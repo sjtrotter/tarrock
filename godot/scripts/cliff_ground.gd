@@ -1,21 +1,36 @@
 extends Node2D
 class_name CliffGround
 
-## Procedural ground for the Cliff.
+## Ground for the Cliff.
 ##
-## The island is one authored polygon. Everything else is derived from it:
-##   Base       - a flat fill of the polygon. Belt-and-braces so the cloud-sea can
-##                never show through a seam.
-##   Meadow     - the coverage layer. A brick lattice of meadow blobs, spaced so the
-##                art-measured opaque disc of every blob overlaps its neighbours.
-##                `tile_coverage_at()` is the queryable form of that guarantee.
-##   Path/Worn  - dirt where feet have been.
-##   Detail     - zoned overlays: rock toward the rim, flowers in the sheltered
-##                bowl, bare earth at the camps and in the dead tree's shade.
-##   Rim/Motes  - cliff edge sprites, suspended motes in the air layer.
+## The island is one authored polygon. The ground inside it is FOUR LARGE PAINTED
+## PLATES, and that is the whole ground layer:
+##   Base    - a flat fill of the polygon, in the plates' own average colour. It is
+##             both belt-and-braces against a seam and the clip mask that trims the
+##             plates back to the island silhouette.
+##   Plates  - `GROUND_PLATES`, each covering a quadrant of the island at one texel
+##             per world pixel. The zoning is IN THE PAINT: the dry scoured rim, the
+##             rich sheltered bowl, the worn path, the campsites and the dead ground
+##             under the tree were all painted at generation time against a layout
+##             rendered from the constants in this file. Plates overlap their
+##             neighbours and the overlap is feathered, so no two meet on a line.
+##   Detail  - one sparse interspersal pass: flowers in the sheltered bowl.
+##   Rim     - cliff edge sprites.
+##   Motes   - suspended specks in the air layer.
 ##
-## Terrain composition is zoned, never noise: see `exposure_at`, `shelter_at`,
-## `worn_at` and `shade_at`.
+## NOTHING IS TINTED AT RUNTIME. The previous ground was ~565 small blob sprites at
+## random rotations, each multiplied by a zone colour sampled at its own centre. That
+## composite is what the director read as a "paint-mixing look", and the blobs' baked,
+## mutually disagreeing light directions are what read as a "weird depth look" on
+## flat ground. Both are gone: there is no `modulate` on any ground node, and the
+## plates are painted with flat ambient light and no cast shadows.
+##
+## The zone functions below (`exposure_at`, `shelter_at`, `worn_at`, `shade_at`)
+## survive because they are still the source of truth for WHERE things go - they
+## drove the layout the plates were painted from, and they place the grass, the
+## flowers and the props. They no longer colour anything.
+##
+## Regenerating the plates: `art/ground-plates-v1/README.md`.
 
 const ISLAND: PackedVector2Array = [
 	Vector2(700, 900),
@@ -56,13 +71,14 @@ const PATH_POINTS: PackedVector2Array = [
 
 # --- zones ---------------------------------------------------------------------
 # The sheltered bowl holds the campsites; the rim is exposed; the dead tree casts a
-# dead patch nothing grows in.
+# dead patch nothing grows in. These are the shapes the plates were painted from, and
+# they still decide where grass, flowers and props may stand.
 const BOWL_CENTRE := Vector2(2900, 2100)
 const BOWL_RADIUS := 980.0
 const EXPOSURE_DEPTH := 700.0
 const DEAD_TREE_POSITION := Vector2(2250, 1250)
 const SHADE_RADIUS := 470.0
-## Nothing grows in the dead tree's shade (kept from the first pass).
+## Nothing grows in the dead tree's shade.
 const GROWTH_SUPPRESSION_RADIUS := 520.0
 const CAMPSITES: PackedVector2Array = [
 	Vector2(3750, 2500),
@@ -71,70 +87,61 @@ const CAMPSITES: PackedVector2Array = [
 	Vector2(3250, 1800),
 ]
 
-# --- coverage tiler ------------------------------------------------------------
-# The meadow art is an organic blob, not a seamless tile. Each blob's largest fully
-# opaque inscribed disc was measured from the alpha channel (radius 114-118 px,
-# centred well off the cell centre) - the anchors below move that safe centre onto
-# the sprite's origin so rotation and mirroring cannot shift it.
-const MEADOW_TILES := [
+# --- ground plates ---------------------------------------------------------------
+# Array order is draw order. Each plate's `rect` is its world-space footprint; the
+# texture is stretched onto it, so a plate can be stored at any resolution. Every
+# plate after the first reaches `PLATE_OVERLAP` px into the ones already drawn and
+# has that strip feathered out, which is why they can be independently painted
+# images and still read as one page.
+const PLATE_OVERLAP := 160.0
+const GROUND_PLATES := [
 	{
-		"texture": preload("res://art/game-ready-sprites-v1/frames/environment/terrain/meadow-0.png"),
-		"anchor": Vector2(-32.0, -20.0),
+		"texture": preload("res://art/ground-plates-v1/plate-nw.webp"),
+		"rect": Rect2(600, 260, 1940, 1440),
 	},
 	{
-		"texture": preload("res://art/game-ready-sprites-v1/frames/environment/terrain/meadow-1.png"),
-		"anchor": Vector2(-16.0, -28.0),
+		"texture": preload("res://art/ground-plates-v1/plate-ne.webp"),
+		"rect": Rect2(2380, 260, 2100, 1440),
 	},
 	{
-		"texture": preload("res://art/game-ready-sprites-v1/frames/environment/terrain/meadow-2.png"),
-		"anchor": Vector2(9.0, -25.0),
+		"texture": preload("res://art/ground-plates-v1/plate-sw.webp"),
+		"rect": Rect2(600, 1540, 1940, 1600),
 	},
 	{
-		"texture": preload("res://art/game-ready-sprites-v1/frames/environment/terrain/meadow-3.png"),
-		"anchor": Vector2(15.0, -27.0),
+		"texture": preload("res://art/ground-plates-v1/plate-se.webp"),
+		"rect": Rect2(2380, 1540, 2100, 1600),
 	},
 ]
-## Conservative floor of the measured inscribed radii (114 px), minus a safety margin.
-const TILE_SAFE_RADIUS := 112.0
-## Brick lattice. Covering radius is STRIDE_X / sqrt(3) = 86.6 px; jitter adds at most
-## TILE_JITTER * sqrt(2). Both together stay inside TILE_SAFE_RADIUS.
-const TILE_STRIDE_X := 150.0
-const TILE_STRIDE_Y := 130.0
-const TILE_JITTER := 10.0
-## The lattice runs past the rim so points on the polygon edge are still covered.
-const TILE_OVERSHOOT := 200.0
-const TILE_BUCKET := 150.0
+## Opacity at or above which the plate layer counts as covering a point. Plates are
+## straight-alpha and overlap, so coverage is the composite, not any single plate.
+const PLATE_OPAQUE := 0.99
 
-const DETAIL_FLOWERS := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/detail-flowers.png")
-const DETAIL_STONES := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/detail-stones.png")
-const DETAIL_IVY := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/detail-ivy.png")
-const DETAIL_EARTH := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/detail-disturbed-earth.png")
+## The plates' own average colour, so a sliver of base showing anywhere reads as more
+## ground rather than as a hole. Measured, not eyeballed - see
+## `art/ground-plates-v1/README.md`.
+const BASE_GROUND_COLOR := Color(0.478, 0.424, 0.215, 1.0)
+
+## The one interspersal pass over the plates. Flat-lit, so it cannot reintroduce the
+## depth conflict the scattered stones and dug-pit earth blobs caused; see
+## `art/derived-placeholder/make_flat_ground.py`.
+const DETAIL_FLOWERS := preload("res://art/derived-placeholder/flat-ground/flowers-0.png")
+const FLOWER_COUNT := 22
+
 const CLIFF_NORTH := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/cliff-north.png")
 const CLIFF_EAST := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/cliff-east.png")
-const PATH_TEXTURE := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/path-vertical.png")
-const PATH_WORN := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/path-horizontal.png")
-const PATH_CROSSROADS := preload("res://art/game-ready-sprites-v1/frames/environment/terrain/path-crossroads.png")
-
-# --- tints ---------------------------------------------------------------------
-# Multiplied onto the meadow art. Dry and bleached on the exposed rim, deeper green
-# in the sheltered bowl, trodden brown along the path, grey and dead under the tree.
-const BASE_GROUND_COLOR := Color(0.30, 0.30, 0.17, 1.0)
-const TINT_DRY := Color(1.0, 0.94, 0.66)
-const TINT_LUSH := Color(0.86, 1.0, 0.80)
-const TINT_WORN := Color(0.96, 0.86, 0.68)
-const TINT_SHADE := Color(0.62, 0.60, 0.55)
 
 ## Motes hang in the air layer, above ground and characters both.
 const MOTE_Z_INDEX := 60
 
-var _tile_centres: PackedVector2Array = PackedVector2Array()
-var _tile_buckets: Dictionary = {}
+## Decoded plate alpha, built on demand. Only the coverage query needs it, and that
+## is a test and tooling path - the game never pays for the decode.
+var _plate_images: Array[Image] = []
 
 
 func _ready() -> void:
-	# The base fill doubles as the clip mask: the tile lattice deliberately overshoots
-	# the rim so edge points stay covered, and clipping to the island polygon keeps
-	# that overshoot from spilling out over the cloud-sea.
+	# The base fill doubles as the clip mask: the plates deliberately overshoot the
+	# rim so edge points stay covered, and clipping to the island polygon keeps that
+	# overshoot from spilling out over the cloud-sea.
 	var base := Polygon2D.new()
 	base.name = "Base"
 	base.polygon = ISLAND
@@ -142,16 +149,10 @@ func _ready() -> void:
 	base.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	add_child(base)
 
-	var meadow := Node2D.new()
-	meadow.name = "Meadow"
-	base.add_child(meadow)
-	_build_meadow(meadow)
-
-	var path := Node2D.new()
-	path.name = "Path"
-	base.add_child(path)
-	_build_path(path)
-	_build_worn_ground(path)
+	var plates := Node2D.new()
+	plates.name = "Plates"
+	base.add_child(plates)
+	_build_plates(plates)
 
 	var detail := Node2D.new()
 	detail.name = "Detail"
@@ -225,152 +226,77 @@ static func growth_allowed_at(point: Vector2) -> bool:
 	return point.distance_to(DEAD_TREE_POSITION) >= GROWTH_SUPPRESSION_RADIUS
 
 
-static func ground_tint_at(point: Vector2) -> Color:
-	var tint := Color.WHITE
-	tint = tint.lerp(TINT_LUSH, shelter_at(point) * 0.55)
-	tint = tint.lerp(TINT_DRY, exposure_at(point) * 0.85)
-	tint = tint.lerp(TINT_WORN, worn_at(point) * 0.7)
-	tint = tint.lerp(TINT_SHADE, shade_at(point))
-	return tint
-
-
 # --- ground coverage -----------------------------------------------------------
 
-## True when the meadow tile layer paints opaque art over this point. This is the
-## regression-testable form of "no cloud shows through the island".
-func tile_coverage_at(point: Vector2) -> bool:
-	var cell := Vector2i(floori(point.x / TILE_BUCKET), floori(point.y / TILE_BUCKET))
-	for offset_x in range(-1, 2):
-		for offset_y in range(-1, 2):
-			var key := Vector2i(cell.x + offset_x, cell.y + offset_y)
-			if not _tile_buckets.has(key):
-				continue
-			for index in _tile_buckets[key]:
-				if point.distance_to(_tile_centres[index]) <= TILE_SAFE_RADIUS:
-					return true
-	return false
+## Opacity of the plate layer at a world point, compositing every plate that reaches
+## it. This is the regression-testable form of "no cloud shows through the island".
+func plate_opacity_at(point: Vector2) -> float:
+	_ensure_plate_images()
+	var transparency := 1.0
+	for index in range(GROUND_PLATES.size()):
+		var rect: Rect2 = GROUND_PLATES[index]["rect"]
+		if not rect.has_point(point):
+			continue
+		var image: Image = _plate_images[index]
+		var local := (point - rect.position) / rect.size
+		var x := clampi(int(local.x * image.get_width()), 0, image.get_width() - 1)
+		var y := clampi(int(local.y * image.get_height()), 0, image.get_height() - 1)
+		transparency *= 1.0 - image.get_pixel(x, y).a
+		if transparency <= 0.0:
+			break
+	return 1.0 - transparency
+
+
+## True when the painted plates cover this point on their own.
+func plate_coverage_at(point: Vector2) -> bool:
+	return plate_opacity_at(point) >= PLATE_OPAQUE
 
 
 ## True when anything opaque is under this point - the base fill counts.
 func has_ground_at(point: Vector2) -> bool:
-	if tile_coverage_at(point):
+	if plate_coverage_at(point):
 		return true
 	return Geometry2D.is_point_in_polygon(point, ISLAND)
 
 
-func ground_tile_count() -> int:
-	return _tile_centres.size()
+func ground_plate_count() -> int:
+	return GROUND_PLATES.size()
 
 
-func ground_tile_centres() -> PackedVector2Array:
-	return _tile_centres
+func _ensure_plate_images() -> void:
+	if not _plate_images.is_empty():
+		return
+	for plate in GROUND_PLATES:
+		var texture: Texture2D = plate["texture"]
+		_plate_images.append(texture.get_image())
 
 
 # --- builders ------------------------------------------------------------------
 
-func _build_meadow(parent: Node2D) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 74071
-	var bounds := _island_bounds().grow(TILE_OVERSHOOT)
-	var row := 0
-	var y := bounds.position.y
-	while y <= bounds.end.y:
-		var row_offset := 0.0 if row % 2 == 0 else TILE_STRIDE_X * 0.5
-		var x := bounds.position.x + row_offset
-		while x <= bounds.end.x:
-			var centre := Vector2(x, y) + Vector2(
-				rng.randf_range(-TILE_JITTER, TILE_JITTER),
-				rng.randf_range(-TILE_JITTER, TILE_JITTER)
-			)
-			x += TILE_STRIDE_X
-			# Keep any tile whose safe disc can still reach the island.
-			if distance_to_island_edge(centre) > TILE_OVERSHOOT and not Geometry2D.is_point_in_polygon(centre, ISLAND):
-				continue
-			var choice: Dictionary = MEADOW_TILES[rng.randi_range(0, MEADOW_TILES.size() - 1)]
-			var sprite := Sprite2D.new()
-			sprite.texture = choice["texture"]
-			sprite.offset = choice["anchor"]
-			sprite.position = centre
-			# Rotation and mirroring are about the origin, which the anchor has put on
-			# the blob's safe centre - so neither can shrink the coverage disc.
-			sprite.rotation = rng.randf_range(0.0, TAU)
-			var tile_scale := rng.randf_range(1.0, 1.14)
-			sprite.scale = Vector2(-tile_scale if rng.randi_range(0, 1) == 1 else tile_scale, tile_scale)
-			sprite.modulate = ground_tint_at(centre)
-			parent.add_child(sprite)
-			_tile_centres.append(centre)
-			_bucket_tile(_tile_centres.size() - 1, centre)
-		row += 1
-		y += TILE_STRIDE_Y
+func _build_plates(parent: Node2D) -> void:
+	for plate in GROUND_PLATES:
+		var texture: Texture2D = plate["texture"]
+		var rect: Rect2 = plate["rect"]
+		var sprite := Sprite2D.new()
+		sprite.texture = texture
+		# Anchored top-left so the plate lands on its world rect exactly, whatever
+		# resolution it happens to be stored at.
+		sprite.centered = false
+		sprite.position = rect.position
+		sprite.scale = rect.size / Vector2(texture.get_size())
+		parent.add_child(sprite)
 
 
-func _bucket_tile(index: int, centre: Vector2) -> void:
-	var key := Vector2i(floori(centre.x / TILE_BUCKET), floori(centre.y / TILE_BUCKET))
-	if not _tile_buckets.has(key):
-		_tile_buckets[key] = PackedInt32Array()
-	var bucket: PackedInt32Array = _tile_buckets[key]
-	bucket.append(index)
-	_tile_buckets[key] = bucket
-
-
-func _build_path(parent: Node2D) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 74073
-	for edge_index in range(PATH_POINTS.size() - 1):
-		var a := PATH_POINTS[edge_index]
-		var b := PATH_POINTS[edge_index + 1]
-		var heading := b - a
-		var steps := maxi(1, ceili(heading.length() / 150.0))
-		for step_index in range(steps):
-			var point := a.lerp(b, (step_index + 0.5) / float(steps))
-			var sprite := Sprite2D.new()
-			sprite.texture = PATH_TEXTURE
-			sprite.position = point
-			sprite.rotation = heading.angle() - PI / 2.0
-			var path_scale := rng.randf_range(0.80, 1.15)
-			if point.distance_to(Vector2(1655, 1240)) < 220.0:
-				path_scale = 0.8
-			sprite.scale = Vector2(path_scale, path_scale)
-			sprite.modulate = Color.WHITE.lerp(TINT_DRY, exposure_at(point) * 0.6)
-			parent.add_child(sprite)
-
-
-## Trampled dirt where the camps are, so the path does not read as the only worn ground.
-func _build_worn_ground(parent: Node2D) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 74076
-	for campsite in CAMPSITES:
-		var patches := rng.randi_range(2, 3)
-		for index in range(patches):
-			var sprite := Sprite2D.new()
-			sprite.texture = PATH_CROSSROADS if index == 0 else PATH_WORN
-			sprite.position = campsite + Vector2(rng.randf_range(-150.0, 150.0), rng.randf_range(-110.0, 110.0))
-			sprite.rotation = rng.randf_range(0.0, TAU)
-			var worn_scale := rng.randf_range(0.7, 1.05)
-			sprite.scale = Vector2(worn_scale, worn_scale)
-			sprite.modulate = Color(1.0, 0.96, 0.88, 0.85)
-			parent.add_child(sprite)
-
-
+## The plates carry the ground. This is the only thing scattered on top of them: a
+## few flowers in the sheltered bowl, where nobody walks and the tree has not killed
+## everything. No stones and no dug earth - see the class comment.
 func _build_detail(parent: Node2D) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 74072
-	# Rock and scree gather on the scoured rim; flowers and ivy only in shelter;
-	# bare earth where feet have been and where the dead tree has killed the grass.
-	_scatter(parent, rng, DETAIL_STONES, 54, 0.45, 0.95, func(point: Vector2) -> float:
-		return pow(exposure_at(point), 1.6) * (0.25 if distance_to_path(point) < 130.0 else 1.0))
-	_scatter(parent, rng, DETAIL_FLOWERS, 30, 0.45, 0.8, func(point: Vector2) -> float:
+	_scatter(parent, rng, DETAIL_FLOWERS, FLOWER_COUNT, 0.34, 0.6, func(point: Vector2) -> float:
 		if not growth_allowed_at(point):
 			return 0.0
 		return shelter_at(point) * (1.0 - worn_at(point)))
-	_scatter(parent, rng, DETAIL_IVY, 16, 0.4, 0.75, func(point: Vector2) -> float:
-		if not growth_allowed_at(point):
-			return 0.0
-		return shelter_at(point) * 0.8 * (1.0 - worn_at(point)))
-	# Sparingly: this tile has a distinctive dug pit in it, so it reads as repetition
-	# fast. A plain bare-earth tile is on the art request list.
-	_scatter(parent, rng, DETAIL_EARTH, 13, 0.35, 0.8, func(point: Vector2) -> float:
-		return maxf(shade_at(point) * 0.7, worn_at(point) * 0.5))
 
 
 func _scatter(
@@ -401,7 +327,6 @@ func _scatter(
 		sprite.rotation = rng.randf_range(0.0, TAU)
 		var detail_scale := rng.randf_range(min_scale, max_scale)
 		sprite.scale = Vector2(detail_scale, detail_scale)
-		sprite.modulate = ground_tint_at(point)
 		parent.add_child(sprite)
 		placed += 1
 

@@ -71,6 +71,13 @@ const MIN_RIM_DISTANCE := 260.0
 const MIN_PATH_DISTANCE := 95.0
 const MIN_CAMP_DISTANCE := 230.0
 
+## The placeholder blades are a more saturated green than the painted ground plates,
+## so they are graded toward the plates' olive to sit IN the ground rather than on top
+## of it (measured: tuft mean 124/121/59, sheltered-bowl plate mean 121/105/61). ONE
+## constant for every tuft - this is a correction to placeholder art, not a zone tint,
+## and it goes with the real tuft art (godot/art/ART-REQUESTS.md item (c)).
+const TUFT_PLACEHOLDER_GRADE := Color(0.86, 0.90, 0.78)
+
 @export var body_paths: Array[NodePath] = [NodePath("../Fool"), NodePath("../Pip")]
 
 var _tufts: Array[Sprite2D] = []
@@ -250,9 +257,7 @@ func _add_tuft(rng: RandomNumberGenerator, point: Vector2) -> void:
 	# standing up out of it is foreshortened.
 	var tuft_scale := rng.randf_range(0.25, 0.35)
 	sprite.scale = Vector2(-tuft_scale if rng.randi_range(0, 1) == 1 else tuft_scale, tuft_scale * 0.9)
-	# The placeholder blades are painted brighter than the meadow art; knock them
-	# back so they sit in the ground rather than on top of it.
-	sprite.modulate = CliffGround.ground_tint_at(point) * Color(0.84, 0.89, 0.76)
+	sprite.modulate = TUFT_PLACEHOLDER_GRADE
 	# Wind-combed: a static lean, stronger where the ground is exposed.
 	var exposure := CliffGround.exposure_at(point)
 	var rest: float = lerpf(REST_LEAN, REST_LEAN_EXPOSED, exposure) + rng.randf_range(-REST_LEAN_VARIANCE, REST_LEAN_VARIANCE)

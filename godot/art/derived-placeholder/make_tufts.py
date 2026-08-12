@@ -7,9 +7,11 @@ same colour world as the ground they grow out of.
 import numpy as np
 from PIL import Image
 import os
+import tempfile
 
-SRC = "/home/betty/Projects/tarrock/godot/art/game-ready-sprites-v1/frames/environment/terrain"
-OUT = "/home/betty/Projects/tarrock/godot/art/derived-placeholder"
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "..", "game-ready-sprites-v1", "frames", "environment", "terrain")
+OUT = HERE
 os.makedirs(OUT, exist_ok=True)
 
 W, H = 192, 256
@@ -109,5 +111,6 @@ for name, seed, blades, lean, sh in VARIANTS:
 sheet = Image.new("RGBA", (W * 3, H), tuple(int(v) for v in MID) + (255,))
 for i, (name, *_rest) in enumerate(VARIANTS):
     sheet.alpha_composite(Image.open(f"{OUT}/{name}.png"), (i * W, 0))
-sheet.save("/tmp/claude-1000/-home-betty-Projects-tarrock/c09ffe84-7f03-4059-a66b-6f3d9ae6015d/scratchpad/tufts-sheet.png")
-print("sheet written")
+sheet_path = os.path.join(tempfile.gettempdir(), "tufts-sheet.png")
+sheet.save(sheet_path)
+print("sheet written to", sheet_path)

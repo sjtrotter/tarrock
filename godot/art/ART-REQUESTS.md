@@ -89,32 +89,42 @@ meadow palette. Real art replaces them 1:1.
 - Note for whoever wires it: `scripts/grass_field.gd` `TUFT_ANCHOR` must be
   re-measured when the cell size changes from the placeholder's 192×256.
 
-## (d) Terrain variety — gaps found composing the island
+## (d) Ground plates — the ground architecture, and what would replace it
 
-The pack's 16 terrain tiles cover meadow, path and cliff. These are the tiles the
-composition wanted and could not have. Same format as the existing terrain atlas:
-**1280×1280**, 4×4 grid of **320×320** cells, organic blob silhouettes, style anchor
-`game-ready-sprites-v1/atlases/cliff-terrain.png`.
+**This item replaces the old "terrain variety" request** (more blob tiles: bare earth,
+scree, dry meadow, dead meadow, transition blobs, extra meadow variants, a tileable
+grass fill). None of that is wanted any more, because the thing it was patching is
+gone. The Cliff's ground is no longer scattered blob sprites at all.
 
-New sheet → `game-ready-sprites-v1/atlases/cliff-terrain-2.png`, cells in this order:
+### What shipped
 
-| Cell | Tile | Why |
+Four large painted ground plates, one per quadrant of the island, with the zoning
+**painted in** — dry scoured rim, rich sheltered bowl, worn path, campsites, dead
+ground under the tree. They are generated art, post-processed, and consumed by
+`scripts/cliff_ground.gd` → `GROUND_PLATES`. Full spec, provenance, prompt lessons and
+the regeneration recipe: **[`ground-plates-v1/README.md`](ground-plates-v1/README.md)**.
+
+Two hard rules the ground now keeps, and the reasons they exist:
+
+1. **No runtime tinting anywhere in the ground layer.** Multiplying a zone colour onto
+   each blob is what the director read as a "paint-mixing look".
+   `tests/ground_coverage_test.gd` fails if any ground node carries a `modulate`.
+2. **Flat ambient light, no cast shadows, no form shading.** Blobs painted as lit
+   objects — `detail-stones` is a dome, `detail-disturbed-earth` is a pit — scattered
+   at random rotations gave flat ground fake relief: the "weird depth look". Both of
+   those blobs have been pulled from the scene entirely.
+
+### What is still wanted, in priority order
+
+| # | Item | Why |
 |---|---|---|
-| 0–1 | `bare-earth-0/1` | Trodden dirt with **no dug pit**. Today the only bare ground is `detail-disturbed-earth`, whose pit repeats visibly wherever worn ground is wanted. |
-| 2–3 | `scree-0/1` | Loose rock field, denser than `detail-stones`, for the wind-scoured rim. |
-| 4–5 | `meadow-dry-0/1` | Bleached, thin, wind-burnt grass. Currently faked by tinting `meadow-*` toward straw. |
-| 6–7 | `meadow-dead-0/1` | Grey-brown dead grass for the dead tree's shade. Currently faked with a grey modulate. |
-| 8–10 | `edge-grass-to-dirt`, `edge-grass-to-rock`, `edge-grass-to-scree` | Transition blobs. Nothing in the pack blends one ground type into another; zones currently butt up against each other. |
-| 11 | `path-end-cap` | The path stops dead at the leap point and at the spawn. |
-| 12 | `path-tee` | Only horizontal/vertical/bend/crossroads exist. |
-| 13–15 | `meadow-4/5/6` | Three more meadow variants. Four blobs across ~565 placed tiles is visibly repetitive at any zoom-out. |
+| d1 | **Painted replacements for the four plates**, same rects and the same flat-light rule. `2100×1600` max, one texel per world pixel. | The shipped plates are generated at ~1450 px on the long edge and upsampled, so the brushwork is softer than the character sprites above it. |
+| d2 | **Softer zone transitions** on `plate-sw` and `plate-ne`. | Both were painted from a hard-edged layout map and reproduced its borders; grass should thin out into dirt, not stop at a line. `plate-ne`'s dry rim is also flatter than `plate-nw`'s. |
+| d3 | **Flat-lit ground scatter**, one sheet: **1280×1280**, 4×4 grid of **320×320** cells → `game-ready-sprites-v1/atlases/cliff-scatter-flat.png`. Cells: 4 × wildflower clumps, 4 × loose stones, 4 × twig/leaf litter, 4 × grass tussocks. | The only interspersal on the plates today is `derived-placeholder/flat-ground/flowers-0.png`, which is `detail-flowers` with its lighting divided out by script — serviceable, one asset, and visibly derived. **Every cell must be flat-lit: no cast shadow, no dome, no pit, no directional light.** That is the whole point of the request; a beautiful shaded stone is a rejection. |
+| d4 | Cliff rim facings — see (e) below, unchanged. | |
 
-Also wanted, separately (different format):
-
-- **A seamless, tileable grass fill**, 512×512, wrapping on all four edges
-  → `game-ready-sprites-v1/atlases/meadow-tileable.png`. The island's base layer is
-  currently a flat colour under blob art; a real fill would let the blobs be detail
-  instead of load-bearing coverage.
+Style anchor for all of the above: `ground-plates-v1/plate-nw.webp` first, then
+`game-ready-sprites-v1/atlases/cliff-terrain.png`.
 
 ## (e) Cliff rim facings — known gap
 
