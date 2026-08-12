@@ -7,8 +7,14 @@ extends SceneTree
 ##      across physics steps.
 ##   2. Everything moves when a body moves through it - the Fool walking up to a tuft
 ##      leans it away from him, and it returns to its rest pose once he has passed.
+##
+## And the shape of (2) in time, which the director flagged as jarring: the tuft is
+## on a critically damped spring, so it must leave rest SLOWLY (barely moving on the
+## first frame the Fool arrives), reach its target in about `GrassField.SETTLE_TIME`,
+## and never overshoot it.
 
 const STEP := 1.0 / 60.0
+const GrassFieldScript := preload("res://scripts/grass_field.gd")
 
 var _all_passed := true
 var _frame := 0
@@ -53,8 +59,42 @@ func _physics_process(_delta: float) -> bool:
 	# Walk the Fool up beside the tuft: it must lean away from him.
 	var tuft_position: Vector2 = grass.tuft_position(index_under_test)
 	fool.global_position = tuft_position + Vector2(40.0, 0.0)
-	for index in 20:
+
+	# The target is a pure function of where the bodies are, so it is there the instant
+	# he is - it is the tuft that takes its time getting to it.
+	var target: float = grass.tuft_target_lean(index_under_test)
+	_all_passed = check(
+		absf(target - rest) > 0.1,
+		"Standing beside a tuft moves its lean target at once (%.3f -> %.3f rad)" % [rest, target]
+	) and _all_passed
+
+	# Ease-in. A critically damped spring starts from a standstill, so the first frame
+	# after the target jumps is a nudge. The exponential smoothing this replaced
+	# covered 17% of the gap on frame one, which is what read as a snap.
+	grass.step_displacement(STEP)
+	var first_frame_fraction: float = absf(grass.tuft_lean(index_under_test) - rest) / absf(target - rest)
+	_all_passed = check(
+		first_frame_fraction < 0.05,
+		"The first frame of a part is a nudge, not a snap (%.1f%% of the way)" % (first_frame_fraction * 100.0)
+	) and _all_passed
+
+	# ... and it is nearly all the way there after SETTLE_TIME, without whipping past.
+	var settle_direction: float = signf(target - rest)
+	var worst_overshoot := 0.0
+	for index in int(round(GrassFieldScript.SETTLE_TIME / STEP)) - 1:
 		grass.step_displacement(STEP)
+		worst_overshoot = maxf(worst_overshoot, (grass.tuft_lean(index_under_test) - target) * settle_direction)
+	var settled_fraction: float = absf(grass.tuft_lean(index_under_test) - rest) / absf(target - rest)
+	_all_passed = check(
+		settled_fraction > 0.85,
+		"A tuft has settled into the part after SETTLE_TIME (%.2fs, %.1f%% of the way)"
+			% [GrassFieldScript.SETTLE_TIME, settled_fraction * 100.0]
+	) and _all_passed
+	_all_passed = check(
+		worst_overshoot < 0.001,
+		"The tuft never whips past its target - critically damped, not springy (%.4f rad past)" % worst_overshoot
+	) and _all_passed
+
 	var pushed: float = grass.tuft_lean(index_under_test)
 	_all_passed = check(absf(pushed - rest) > 0.05, "A tuft leans when the Fool stands in it (%.3f -> %.3f rad)" % [rest, pushed]) and _all_passed
 	_all_passed = check(pushed < rest, "The tuft leans away from the body, not into it") and _all_passed
@@ -75,6 +115,12 @@ func _physics_process(_delta: float) -> bool:
 			mid_recovery = grass.tuft_lean(index_under_test)
 	var recovered: float = grass.tuft_lean(index_under_test)
 	_all_passed = check(absf(mid_recovery - rest) < absf(pushed_other - rest), "The tuft eases back rather than snapping") and _all_passed
+	# Easing back is also gradual: four frames in, most of the lean is still there.
+	_all_passed = check(
+		absf(mid_recovery - rest) > 0.6 * absf(pushed_other - rest),
+		"Recovery eases out too - the tuft does not spring straight back (%.0f%% of the lean left after 4 frames)"
+			% (100.0 * absf(mid_recovery - rest) / absf(pushed_other - rest))
+	) and _all_passed
 	_all_passed = check(recovered == rest, "The tuft returns exactly to its rest pose once the body has passed") and _all_passed
 
 	# Pip displaces grass too.

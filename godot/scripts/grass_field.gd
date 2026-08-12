@@ -8,9 +8,12 @@ class_name GrassField
 ## yields to touch. So every tuft sits in a STATIC wind-combed lean (the pose the
 ## last wind left, stronger on exposed ground than in shelter) and only moves when
 ## the Fool or Pip walks into it: it parts away from the passing body in proportion
-## to how close the body is, then returns to its rest pose. The lean is a pure
-## function of body position each physics frame; with nobody near, the field is a
-## still image.
+## to how close the body is, then returns to its rest pose.
+##
+## The lean TARGET is a pure function of body position - no clock anywhere - and the
+## tuft chases that target through a critically damped spring, so it eases in and
+## eases back over about `SETTLE_TIME`. With nobody near, the field is a still image:
+## a settled tuft is snapped exactly onto its rest pose and then skipped entirely.
 
 const TUFT_TEXTURES := [
 	preload("res://art/derived-placeholder/tall-grass-tuft-0.png"),
@@ -28,11 +31,28 @@ const REST_LEAN_EXPOSED := 0.44
 const REST_LEAN_VARIANCE := 0.06
 
 ## Displacement response.
-const INFLUENCE_RADIUS := 200.0
-const MAX_DISPLACEMENT_LEAN := 0.85
-const EASE_RATE := 11.0
-## Below this the tuft is snapped to its rest pose, so a settled field is exactly static.
+##
+## The lean TARGET is a pure function of where the bodies are - that is the canon
+## rule and it does not change. What the tuft does with that target is a
+## critically-damped spring: it accelerates from a standstill, never overshoots, and
+## comes to rest. Exponential smoothing (what this used to be) jumps to its highest
+## speed on the very first frame the target moves, which is what read as a snap when
+## the Fool stepped into a swatch. A spring has zero velocity at that instant, so the
+## blades lean into the part and drift back out of it.
+const INFLUENCE_RADIUS := 230.0
+const MAX_DISPLACEMENT_LEAN := 0.62
+## Time for a tuft to cover 95% of a step change in its target. For a critically
+## damped spring that is omega*t = 4.744.
+const SETTLE_TIME := 0.42
+const SPRING_OMEGA := 4.744 / SETTLE_TIME
+## How far a body has to be off to one side before the tuft commits to leaning that
+## way. Wide enough that a body walking straight over a tuft rolls the lean through
+## the middle instead of flipping it.
+const SIDE_RAMP := 85.0
+## Below this - with the tuft nearly still as well - it is snapped onto its target, so
+## a settled field is exactly static rather than asymptotically close to it.
 const REST_EPSILON := 0.0015
+const REST_SPEED_EPSILON := 0.02
 
 ## Authored swatches - the sheltered bowl and one pocket under the standing stones.
 const SWATCHES := [
@@ -56,6 +76,7 @@ const MIN_CAMP_DISTANCE := 230.0
 var _tufts: Array[Sprite2D] = []
 var _rest_leans: PackedFloat32Array = PackedFloat32Array()
 var _leans: PackedFloat32Array = PackedFloat32Array()
+var _lean_speeds: PackedFloat32Array = PackedFloat32Array()
 var _bodies: Array[Node2D] = []
 
 
@@ -90,6 +111,11 @@ func tuft_rest_lean(index: int) -> float:
 	return _rest_leans[index]
 
 
+## The lean this tuft is heading for right now - a pure function of body positions.
+func tuft_target_lean(index: int) -> float:
+	return _target_lean(index)
+
+
 ## Index of the tuft nearest a world point, or -1 when the field is empty.
 func nearest_tuft(point: Vector2) -> int:
 	var best := -1
@@ -107,34 +133,62 @@ func nearest_tuft(point: Vector2) -> int:
 func step_displacement(delta: float) -> void:
 	if _tufts.is_empty():
 		return
-	var weight := 1.0 - exp(-EASE_RATE * maxf(delta, 0.0))
+	var step := maxf(delta, 0.0)
 	for index in range(_tufts.size()):
-		var tuft := _tufts[index]
-		var rest := _rest_leans[index]
-		var target := rest
-		for body in _bodies:
-			if not is_instance_valid(body):
-				continue
-			var to_tuft := tuft.global_position - body.global_position
-			var distance := to_tuft.length()
-			if distance >= INFLUENCE_RADIUS:
-				continue
-			# Smoothstep, not linear: the response dies away smoothly at the edge of
-			# the radius (no popping as a body walks in) but still bites at mid range.
-			var push := 1.0 - distance / INFLUENCE_RADIUS
-			push = push * push * (3.0 - 2.0 * push)
-			# Lean away from the body. The horizontal ramp keeps the direction from
-			# snapping when a body passes directly above or below the tuft.
-			var away := clampf(to_tuft.x / 60.0, -1.0, 1.0)
-			target += away * MAX_DISPLACEMENT_LEAN * push
+		var target := _target_lean(index)
 		var lean: float = _leans[index]
-		if is_equal_approx(lean, target):
+		var speed: float = _lean_speeds[index]
+		# Already sitting on its target and not moving: nothing to integrate, and
+		# nothing written, so an untouched field is bit-for-bit static.
+		if lean == target and speed == 0.0:
 			continue
-		lean = lean + (target - lean) * weight
-		if absf(lean - target) < REST_EPSILON:
+		var next := _spring(lean, speed, target, step)
+		lean = next.x
+		speed = next.y
+		if absf(lean - target) < REST_EPSILON and absf(speed) < REST_SPEED_EPSILON:
 			lean = target
+			speed = 0.0
 		_leans[index] = lean
-		tuft.rotation = lean
+		_lean_speeds[index] = speed
+		_tufts[index].rotation = lean
+
+
+## Where body proximity says this tuft should be leaning. No clock, no state: the same
+## bodies in the same places always give the same answer.
+func _target_lean(index: int) -> float:
+	var position := _tufts[index].global_position
+	var target: float = _rest_leans[index]
+	for body in _bodies:
+		if not is_instance_valid(body):
+			continue
+		var to_tuft := position - body.global_position
+		var distance := to_tuft.length()
+		if distance >= INFLUENCE_RADIUS:
+			continue
+		# Smoothstep, not linear: the response dies away smoothly at the edge of
+		# the radius (no popping as a body walks in) but still bites at mid range.
+		var push := 1.0 - distance / INFLUENCE_RADIUS
+		push = push * push * (3.0 - 2.0 * push)
+		# Lean away from the body. The horizontal ramp keeps the direction from
+		# snapping when a body passes directly above or below the tuft.
+		var away := clampf(to_tuft.x / SIDE_RAMP, -1.0, 1.0)
+		target += away * MAX_DISPLACEMENT_LEAN * push
+	return target
+
+
+## One implicit-Euler step of a critically damped spring, returned as (value, speed).
+## Implicit rather than explicit so a long frame cannot make it explode - it just
+## converges more slowly, which is the failure mode you want in a background effect.
+static func _spring(value: float, speed: float, target: float, delta: float) -> Vector2:
+	var omega := SPRING_OMEGA
+	var f := 1.0 + 2.0 * delta * omega
+	var oo := omega * omega
+	var delta_oo := delta * oo
+	var determinant := 1.0 / (f + delta * delta_oo)
+	return Vector2(
+		(f * value + delta * speed + delta * delta_oo * target) * determinant,
+		(speed + delta_oo * (target - value)) * determinant
+	)
 
 
 # --- placement -----------------------------------------------------------------
@@ -207,3 +261,4 @@ func _add_tuft(rng: RandomNumberGenerator, point: Vector2) -> void:
 	_tufts.append(sprite)
 	_rest_leans.append(rest)
 	_leans.append(rest)
+	_lean_speeds.append(0.0)
