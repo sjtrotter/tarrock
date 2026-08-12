@@ -20,6 +20,33 @@ south-east cycle's (mean frame-to-frame delta 7.7 vs 24.7) and frames 3→0 are 
 duplicates, so it reads as a shuffle rather than a walk. Requests below state motion
 amplitude explicitly to fix that.
 
+## Frames-path evaluation — SE 8-frame walk cycle (feat/anim-frames)
+
+Follow-up to the probe above, run as an iterate-until-match loop (4 Codex rounds,
+capped at 8) specifically to test whether the painted-frames path can be pushed to a
+fair, high-craft result rather than judged from a 4-frame sample. Result: **yes** —
+`godot/art/fool-frames-v2/` (manifest.json has full provenance) is a clean, correctly
+mirrored, non-running 8-frame SE walk cycle that beats the shipping 4-frame cycle's
+own defects (bindle stick present in frame 1 only, bag changing shape, head-bob once
+per cycle instead of twice):
+
+| Measure | old 4-frame | new 8-frame | bar |
+|---|---|---|---|
+| head-bob amplitude | 0.34% of figure height | 5.97% | ≥ 2.5% |
+| aligned mean frame-to-frame delta | 9.71 | 10.31 | ≥ old (9.71) |
+| stride symmetry d(f0→f1) vs d(f4→f5) | n/a | ratio 1.34 (not tight) | ≈ |
+| item consistency (stick/bag/rose/trim) | broken (stick frame-1-only) | present & shape-consistent in all 8 | pass |
+
+Wired into a spike-scene variant (`scripts/spike/painted_walk8.gd`,
+`scenes/spike/anim_spike.tscn` layouts `walk8`, `walk8_gamesize`, `walk8_compare`,
+`walk8_compare_gamesize`), never the shipping Cliff scene. `tests/spike_walk8_test.gd`
+pins the timing/wiring facts. **Still not wired into `scripts/player.gd`** — that swap
+(and the seven remaining directions, still item (a) below) is a director call once the
+residuals are reviewed: stride symmetry is a 34% ratio rather than tight equality (a
+stricter pass hit near-1:1 but tipped into a running flight-phase pose and an alpha
+bleed bug — see manifest.json "known_residuals" — so the accepted round deliberately
+traded perfect symmetry for staying a walk, not a run, with clean alpha).
+
 ## Global acceptance criteria (all items)
 
 1. PNG RGBA, **straight alpha**, fully transparent background — no chroma key, no

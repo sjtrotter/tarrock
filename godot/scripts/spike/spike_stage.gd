@@ -16,6 +16,7 @@ class_name SpikeStage
 
 const RigScript := preload("res://scripts/spike/fool_cutout_rig.gd")
 const PaintedScript := preload("res://scripts/spike/painted_walk.gd")
+const Painted8Script := preload("res://scripts/spike/painted_walk8.gd")
 const SouthRigScript := preload("res://scripts/spike/fool_cutout_rig_south.gd")
 
 const BG_TOP := Color(0.30, 0.35, 0.32)
@@ -82,6 +83,18 @@ const LAYOUTS := {
 		["60% - 73 px", "painted", 73.0, 0, "walk"],
 		["40% - 49 px", "painted", 49.0, 0, "walk"],
 		["40% + 6-level palette", "painted", 49.0, 6, "walk"],
+	],
+	## SPIKE B2: the 8-frame Codex-generated cycle (godot/art/fool-frames-v2,
+	## feat/anim-frames) versus the shipping 4-frame cycle, both timing-fixed.
+	"walk8": [["painted 8-frame - 244 px", "painted8", 244.0, 0, "walk"]],
+	"walk8_gamesize": [["painted 8-frame - game size", "painted8", 122.0, 0, "walk"]],
+	"walk8_compare": [
+		["old: 4-frame, timing fixed", "painted", 244.0, 0, "walk"],
+		["new: 8-frame, timing fixed", "painted8", 244.0, 0, "walk"],
+	],
+	"walk8_compare_gamesize": [
+		["old: 4-frame, timing fixed", "painted", 122.0, 0, "walk"],
+		["new: 8-frame, timing fixed", "painted8", 122.0, 0, "walk"],
 	],
 }
 
@@ -164,6 +177,16 @@ func _make_panel(spec: Array, index: int, x0: float, width: float, height: float
 		# An idling Fool is not going anywhere: the ground holds still.
 		speed = 0.0 if clip == "idle" else FoolCutoutRig.walk_speed_px() * s
 		walker = rig
+	elif kind == "painted8":
+		var painted8: PaintedWalk8 = Painted8Script.new()
+		painted8.figure_height = figure_height
+		painted8.posterize_levels = posterize
+		painted8.speed_override = float(extras.get("speed", 0.0))
+		root.add_child(painted8)
+		painted8.build()
+		speed = painted8.speed_px()
+		cycle = painted8.cycle()
+		walker = painted8
 	else:
 		var painted: PaintedWalk = PaintedScript.new()
 		painted.figure_height = figure_height
@@ -206,6 +229,8 @@ func _make_panel(spec: Array, index: int, x0: float, width: float, height: float
 static func _cycle_for(kind: String, clip: String) -> float:
 	if kind == "painted":
 		return PaintedWalk.CYCLE
+	if kind == "painted8":
+		return PaintedWalk8.CYCLE
 	return FoolCutoutRig.IDLE_CYCLE if clip == "idle" else FoolCutoutRig.WALK_CYCLE
 
 
@@ -239,6 +264,8 @@ func scrub(t: float) -> void:
 	for panel in _panels:
 		if panel["kind"] == "painted":
 			(panel["walker"] as PaintedWalk).scrub(t)
+		elif panel["kind"] == "painted8":
+			(panel["walker"] as PaintedWalk8).scrub(t)
 		else:
 			(panel["walker"] as Node2D).call("scrub", panel["clip"], t)
 	queue_redraw()

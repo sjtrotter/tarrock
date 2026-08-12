@@ -1,0 +1,46 @@
+{
+  "note": "8-frame SE walk cycle for the Fool, generated via Codex image-gen (director's order: give the painted-frames path a fair, high-quality showing against the Skeleton2D rig spike). Produced by the anim-frames iterate-until-match loop, godot/scripts/spike/painted_walk8.gd consumes this set.",
+  "source_task": "feat/anim-frames",
+  "cell_px": 320,
+  "frame_count": 8,
+  "cycle_seconds": 0.6,
+  "contact_frames": [0, 4],
+  "contact_ratio": 1.5,
+  "native_figure_px": 273.375,
+  "reference_display_scale_note": "scale = (297 * 0.419) / native_figure_px = 0.4552, matching the shipping SE 4-frame cycle's on-screen height (124.44 px)",
+  "iterations_used": 4,
+  "pose_order": [
+    "f0 contact, right leg forward and planted (lowest body position)",
+    "f1 in-between, rising off the right foot",
+    "f2 passing, legs crossing, right leg swinging back (highest body position)",
+    "f3 in-between, falling toward the left-foot plant",
+    "f4 contact, left leg forward and planted - mirror of f0 (lowest body position)",
+    "f5 in-between, rising off the left foot - mirror of f1",
+    "f6 passing, legs crossing the opposite way - mirror of f2 (highest body position)",
+    "f7 in-between, falling toward the right-foot plant - mirror of f3, loops to f0"
+  ],
+  "offsets_cell_centre_minus_anchor": [
+    { "frame": 0, "offset": [-15.9, -138.0] },
+    { "frame": 1, "offset": [-7.2, -136.0] },
+    { "frame": 2, "offset": [26.0, -136.0] },
+    { "frame": 3, "offset": [41.1, -136.0] },
+    { "frame": 4, "offset": [-17.6, -135.0] },
+    { "frame": 5, "offset": [-4.6, -134.0] },
+    { "frame": 6, "offset": [20.6, -136.0] },
+    { "frame": 7, "offset": [43.6, -136.0] }
+  ],
+  "offset_convention": "Same as scripts/player.gd / scripts/character_animator.gd: offset = cell_centre(160,160) - anchor(alpha centroid x, alpha bottom y).",
+  "measured_vs_old_4_frame_cycle": {
+    "old_head_bob_amplitude_pct": 0.34,
+    "new_head_bob_amplitude_pct": 5.97,
+    "old_mean_aligned_delta": 9.71,
+    "new_mean_aligned_delta": 10.31,
+    "new_stride_symmetry_ratio_f0f1_over_f4f5": 1.34,
+    "measurement_tool": "scratchpad anim-frames/measure.py (foot-anchor aligned silhouette delta, hair-colour head-top-y tracking, colour-patch item presence)"
+  },
+  "known_residuals": [
+    "Stride symmetry (d(f0->f1) vs d(f4->f5)) is within ~34% rather than tight equality; a stricter round (r3) achieved near-1:1 symmetry but overshot into a running/flight-phase pose and introduced an alpha-vignette bug, so r4 deliberately re-relaxed back toward r2's timing to stay a walk, not a run.",
+    "Per-frame prop pixel-area (stick/bag/trim) varies by up to ~2x between the two halves of the cycle due to arm/torso angle changes that occlude/reveal more of the prop - visually confirmed as consistent shape and identity, not a disappearance defect."
+  ],
+  "generation_log": "See docs/codex-2d.md and this task's report for the 4-round prompt history (r1: full regen, item-consistent but no leg mirroring; r2: fixed leg mirroring by editing r1's bottom row; r3: fixed amplitude/symmetry but introduced alpha vignette + running overshoot; r4: fixed both by re-deriving the bottom row from clean r2 at moderate amplitude with an explicit grounded-foot constraint)."
+}
