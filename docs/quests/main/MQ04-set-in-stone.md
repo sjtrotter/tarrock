@@ -292,7 +292,7 @@ higher statues where masons once worked and, three centuries ago, stopped mid-re
 planks and pins are exactly where the Stall left them.
 
 **[Tutorial prompt: climb the monuments. Grip the carved arms, shoulders, and ledges;
-haul up ledge to ledge; a stamina meter drains and refills at rest-ledges. This is the
+haul up ledge to ledge; rest-ledges break the climb into stages. This is the
 colossus-climb taught in miniature — same grips, same rhythm, a fraction of the height.]**
 
 At the top of the stair, a broad terrace opens, and from it — for the first time — the
@@ -691,6 +691,8 @@ crime begins appearing world-wide as ambient events.]**
 - `arcana.md` §IV. The Emperor — colossus-climb design, the four Edicts (wrists,
   shoulders, crown), the strict learnable rota, the one-time schedule amendment at one
   Edict remaining, Trump IV (Decree)'s slots and reversed *tyranny* burden, the unbinding.
+- `combat.md` §Traversal — the Monument Stair is the colossus climb taught in miniature
+  (a scripted set-piece in both forms); no stamina for any verb.
 - `world.md` §The Bastion — region sketch (granite grids, precise gold, gong-timed
   schedule-sacred citizens, vertical/monumental).
 - `world.md` §World-state matrix (`WS_EMPEROR_UNBOUND`) — exact world effects (gates open,

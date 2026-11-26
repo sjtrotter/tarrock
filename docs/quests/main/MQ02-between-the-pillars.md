@@ -13,7 +13,7 @@ fires: [WS_PRIESTESS_UNBOUND]
 
 ## Introduction
 
-The player follows the Longroad's western spur into permanent moonlit mist and finds a
+The player follows a spur of the Longroad into permanent moonlit mist and finds a
 cloister-library strung between two colossal pillars, its archivist nuns moving in
 total silence. There is no monster gate here, no obvious boss door — only a rule,
 whispered by the one novice who will speak at all: *nothing is asked twice, and nothing
@@ -37,23 +37,31 @@ to.
 
 GAMEPLAY
 
-The Longroad's western spur narrows to a single pale causeway, and the mist comes up to
-meet it. Within a dozen strides the road behind the Fool is gone, the sky is gone, the
-horizon is gone — and two things remain: two colossal pillars, far ahead, rising out of
-the white until their tops are lost in it. The moon hangs at one fixed angle above them,
-bright and cold and utterly still, as though someone stopped the sky mid-breath and never
-came back to start it again.
+The spur narrows to a single pale causeway, and the mist comes up to meet it: ice fog
+off the frozen country beyond, cold enough to rime the causeway's edges. Within a dozen
+strides the road behind the Fool is gone, the sky is gone, the horizon is gone — and two
+things remain: two colossal pillars, far ahead, rising out of the white until their tops
+are lost in it. The mist itself is lit, a cold, even silver with no lamp anywhere to
+account for it: the Veil's moonlight is its own. Low beyond the pillars, faint through
+the white, hangs the true moon, dim and coppery-red and utterly still, as though someone
+stopped the sky mid-breath and never came back to start it again.
 
 Everything here is quiet in the wrong way — not peaceful, *held*. The Fool's own
 footsteps sound too loud. Pip walks close at heel, game as ever, entirely unbothered —
 though even his trot has dropped, unbidden, to something like a dog's idea of a whisper.
 
-[If WS_SUN_UNBOUND: elsewhere in the Spread the sky has learned to move again — but here
-the moon still hangs nailed at its one angle, and the wrongness of that is now plain to
-anyone who has seen a real evening.]
+[If WS_SUN_UNBOUND and not WS_MOON_UNBOUND: the sky moves again, even here — somewhere
+above the white the sun goes round, and the mist brightens a little toward its noon — but
+the true moon still hangs nailed at its one angle, red now only for its hour each day, and
+the mist keeps its silver regardless. The wrongness of that is plain to anyone who has
+seen a real evening.]
 
-[If WS_STAR_UNBOUND: a few stars have pricked back into the frozen dark above the pillars,
-caught there like everything else in the Veil — present, but not permitted to wheel.]
+[If WS_MOON_UNBOUND: the true moon is gone from its old place beyond the pillars; it
+wanders the sky now like any honest moon. The mist's silver never needed it, and shines on
+just the same.]
+
+[If WS_STAR_UNBOUND and NIGHT HERE: a few stars have pricked back into the dark above the
+pillars, faint through the silver — present, but outshone.]
 
 **[Prompt: follow the causeway toward the pillars. The two pillars are the only
 navigational landmark; the mist has no other features.]**
@@ -198,7 +206,7 @@ GAMEPLAY
 The stair climbs to an open gallery strung between the two pillars — the Bell-Walk, a
 rank of a dozen cloister bells hung along a stone rail, each the size of a cauldron,
 each utterly silent. The mist pours through the gallery. Below, the whole white nothing;
-above, the frozen moon.
+above, the mist's frozen silver.
 
 Sister Amity waits at the rail, hands clasped, nervous as a held breath.
 
@@ -309,11 +317,11 @@ at the end of Task Three.]
 GAMEPLAY
 
 A second stair, tighter and older, climbs the near pillar to a broken belfry where the
-mist thins and the frozen moon is nearest. Here an owl — one of the "small hunters,"
-unmoving as everything else, mid-swivel of its head — sits over a nest wedged in the
-rafters. The nest is a magpie's midden: bright things an owl has no use for and hoarded
-anyway. A silver thimble. A brass button. A coin gone green. And, torn and half-shredded
-into bedding, a single leaf of an index — the Veil's own lost catalogue-page, the finding
+mist thins and its silver is brightest. Here an owl — one of the "small hunters,"
+held perfectly still, mid-swivel of its head — sits over a nest wedged in the rafters.
+The nest is a magpie's midden: bright things an owl has no use for and hoarded anyway.
+A silver thimble. A brass button. A coin gone green. And, torn and half-shredded into
+bedding, a single leaf of an index — the Veil's own lost catalogue-page, the finding
 -key to a whole sealed wing, dragged up here who knows when and made into a bed.
 
 **[Prompt: call Pip's Seek — Pip noses through the nest and pulls the torn index-leaf
@@ -351,7 +359,12 @@ The Priestess turns her face — barely — toward the great moon-dial underfoot
 of its pale flagstones lies lit by the frozen moon, edge to edge, the whole floor a page
 the moonlight has read a hundred thousand times. Except: at the foot of the second
 pillar, one flagstone lies drowned in the pillar's permanent shadow — the single square
-of this courtyard the moon has never once touched and, frozen where it is, never will.
+of this courtyard the moon has never once touched in three hundred years.
+
+[**TBD** staging (`world.md` §The Veil): whether the dial's light is the office's own
+silver or the true moon's, low and red beyond the pillars, and so whether the shadowed
+stone stays dark once `WS_MOON_UNBOUND` sets the true moon moving. The task plays the same
+either way: one stone the light has never touched.]
 
 **[Prompt: find and stand upon the one flagstone locked in the second pillar's shadow.
 Every other stone is moonlit; the shadowed stone is unlit and, on close approach, a
@@ -730,7 +743,7 @@ GAMEPLAY
 
 The Fool leaves the way they came, back down the pale causeway — only now the mist is
 lifting off it in long slow banners, and the two pillars behind stand clear and whole
-against a sky that is, at last, only *waiting* to move rather than forbidden to. Vesper
+against a sky the Veil has not shown anyone in three hundred years. Vesper
 stands between them, small at this distance, watching the Fool go. She does not wave. She
 lifts one hand, palm out — not a farewell so much as an acknowledgment, keeper to
 Excuse — and lets it fall.
@@ -773,9 +786,15 @@ no other quest reads it.
   never-marked correct option, the honest-no-combat vs. any-lie-mirror-duel fork, the
   Shadow's half-beat mirroring, "liars earn it the hard way," and Trump II (Secrets) — all
   staged here, none altered. Encounter tier S.
-- `world.md` §The Veil — the moonlit cloister-library between two pillars, silent archivist
-  nuns plus a small **lay** staff of under-librarians addressed Brother/Sister by courtesy
-  (not vow), the stealth/riddle register.
+- `world.md` §The Veil — the cloister-library between two pillars at the night side's ice
+  edge, in cold ice fog the office lights silver (its pall, §Time: Palls), with the true moon
+  red and low beyond the pillars; silent archivist nuns plus a small **lay** staff of
+  under-librarians addressed Brother/Sister by courtesy (not vow), the stealth/riddle
+  register. Whether the office's light shows as a moon of its own, and how the moon-dial
+  reads under it, are `world.md`'s **TBD** (staged neutrally at Task Two).
+- `world.md` §Time (the moon: red while the Sun is bound, red only at its daily red hour
+  once the Sun turns, free of its place after `WS_MOON_UNBOUND`; the sky query for
+  `NIGHT HERE`) — the causeway's sky variants.
 - `world.md` §World-state matrix (`WS_PRIESTESS_UNBOUND`) — exact world effects: mist lifts
   world-wide, hidden doors visible to all, NPCs begin dreaming (new bark pool everywhere).
 - `world.md` §Hard and soft gates — the Veil is *not* hard-gated; MQ02 requires nothing and

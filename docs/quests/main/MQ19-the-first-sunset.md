@@ -13,9 +13,10 @@ fires: [WS_SUN_UNBOUND]
 
 ## Introduction
 
-The player comes into the Noonlands — golden grain country under a sun nailed at noon
-since the Stall — where the harvest festival has been "today" for three hundred years and
-the only trouble anyone will name is a drought creeping in at the fields' edges. At the
+The player comes into the Noonlands — a golden festival country held at the heart of a
+ring of scorch, under a sun nailed at noon since the Stall — where the harvest festival
+has been "today" for three hundred years and the drought that rings it round is the one
+trouble nobody at the festival will look at. At the
 heart of it stands the Sunflower Coliseum, whose champion, Aurel, has been challenged by
 every wanderer who ever passed through and beaten every one, because the sun has never
 been allowed to set on him. He is a radiant child-knight on a white pony, and the news of
@@ -25,10 +26,12 @@ quest is built to be the game's trailer moment. Its fight teaches one clean less
 Aurel's own radiance whites out his body's tells, so **read his shadow on the sand, not
 his body** — and its aftermath is the largest scripted set-piece in the main line: the
 first sunset in three hundred years, playing out in real, visible time while Aurel grows
-up inside it. Because MQ19 has no `requires`, it can arrive early or late in the Fool's
+up inside it. The lists open only at clock noon and the clock holds through the bout
+(the noon gate, world.md §Time), so the Sun is let go at exactly noon and the afternoon,
+the sunset and the first night follow at the clock's ordinary pace. Because MQ19 has no `requires`, it can arrive early or late in the Fool's
 Reading — so Daybreak may be the player's first Trump, and the first night that follows
 carries `[If WS_STAR_UNBOUND]` variants: the Mere's returned stars have been *waiting* for
-a night to shine in, and now one exists. If the Fool reaches the Noonlands after MQ13
+a night here to shine in, and now the Noonlands have one. If the Fool reaches the Noonlands after MQ13
 (Death, "An Ending"), the fight's warmth carries a `[If CONFESSED]` ache: Aurel, delighted
 to duel the one card that ends things, and delighted anyway.
 
@@ -40,10 +43,12 @@ to duel the one card that ends things, and delighted anyway.
 
 GAMEPLAY
 
-The road tops a rise and the whole of the Noonlands opens out flat and gold to a horizon
-that shimmers with standing heat. Fields of sunflowers stretch in every direction, and
-every last flower faces the same way — up and slightly south, toward a sun sitting fat
-and white at the exact top of the sky, casting almost no shadow at all. Bunting strung
+The road comes in across scorched country — three hundred years of one noon on the same
+fields, stalks bleached to straw, channels dry as chalk — and tops a rise, and the gold
+opens out below: the held heart of the Noonlands, flat and shining out to a far rim that
+shimmers with standing heat where the scorch begins again. Fields of sunflowers stretch
+away on every side, and every last flower faces the same way — straight up, toward a sun
+sitting fat and white at the top of the sky, casting almost no shadow at all. Bunting strung
 between the poles of a harvest festival hangs bleached to the colour of old paper, the
 paint of its little painted suns long gone to nothing, but not one flag has ever been
 taken down. Music drifts up from the festival ground below — a reel, cheerful, and played
@@ -53,9 +58,10 @@ one time too many.
 the only thing on this whole plain throwing a proper one, because the Fool is the only
 thing here that arrived from somewhere the sun moves.]**
 
-At the near edge of the fields, the gold gives way to a browning fringe — stalks gone
-papery, earth cracked in a fine map of lines, a scarecrow leaning in a patch of dust.
-Nobody down at the festival is looking at it.
+Behind the Fool, the way they came, the gold gives way to the ring of scorch they have
+just walked through — stalks gone papery, earth cracked in a fine map of lines, a
+scarecrow leaning in a patch of dust at the last edge of the gold. Nobody down at the
+festival is looking at it.
 
 BRAMBLE COSS — a broad, sun-freckled woman in a festival steward's sash gone thin at the
 edges, a clipboard-of-tallies under one arm — is re-pinning a length of bunting that does
@@ -91,8 +97,8 @@ TRANSITION TO CUT SCENE
 > the light just right and it — stayed. Best harvest anyone could ask for. It just never
 > quite got itself *brought in*, is all.
 
-She looks, despite herself, at the browning fringe of the west fields, and then very
-deliberately does not look at it again.
+She looks, despite herself, at the west fields, where the gold goes over to scorch, and
+then very deliberately does not look at them again.
 
 END CUT SCENE
 
@@ -155,6 +161,20 @@ have watched the same wonderful thing so many times they can no longer tell it f
 A herald's board at the gate reads, in paint retouched past legibility: ALL CHALLENGERS
 WELCOME — THE CHAMPION AWAITS.
 
+**[GATE — the Sun's hour, the noon gate (world.md §Time): the challenge gate opens only
+at clock noon, when the Coliseum's bell strikes — the one stroke of noon in a place where
+it is always noon. At any other hour the steward Blank stands across the gate and the
+lists stay shut; nothing skips the clock. The Fool waits at the festival, or rests at the
+Noonlands Waystation and wakes at noon (progression.md §Waystations); how the wait is
+offered at the gate itself is TBD with world.md §Time's arena-wait note. From the stroke
+on, the clock holds through the lists and the duel — they run in real time, the hour does
+not — so Aurel's release lands at exactly 12:00. A Fool who falls or turns back lets the
+clock run on, and the gate waits for the next noon.]**
+
+**THE QUERENT** *(if the Fool reaches the gate off the hour)*
+> The sun says noon. The bell says not yet. Here the bell's word goes. Sit a while.
+> The reel's still going round; it always is.
+
 **[Interact with the challenge gate to enter the lists. The gate steward, an ambient Blank
 in a tourney tabard, waves the Fool through without a word — it has no mouth to ask a
 name with.]**
@@ -187,7 +207,7 @@ teaching**: read the shadow, not the glare.]**
 > Up you come, up you come. Nobody's ever made it past the Knight, mind. Nobody but you's
 > ever going to, either, by the look of that footwork.
 
-The last Blank falls. The crowd's noise swells — and for the first time all afternoon,
+The last Blank falls. The crowd's noise swells — and for the first time all day,
 the sanded floor of the great ring lies open and empty, waiting.
 
 ### EXT. THE NOONLANDS: The Sunflower Coliseum, The Practice Pell — HIGH NOON
@@ -343,6 +363,11 @@ whole game.
 > I *lost.* [wondering, gasping, joyous] I lost, I lost — oh, that's what it — I didn't
 > know it would feel like *that!* Like putting something *down!*
 
+**[The release lands here, at exactly clock 12:00 (world.md §Time): the hold ends the
+instant Aurel lets the day go, and the clock runs on from noon. The shadow's first twitch
+is the first second of the afternoon; the office cracking below is that release made
+visible.]**
+
 He sits there grinning up at the Fool. And around him, the light begins, very slightly,
 to change. Not to dim — to *lean*. To go long. The dinner-plate shadow under him, pinned
 tight at noon for three hundred years, twitches — and starts, for the first time since the
@@ -373,8 +398,11 @@ END CUT SCENE
 GAMEPLAY
 
 **[The trailer sequence. Play it in real, visible time — no fade, no cut over the change.
-The player keeps control and can walk the ring while it happens; nothing attacks. This is
-the single largest lighting/art beat in the main-quest line — flag `art-audio.md` for a
+The clock runs on from 12:00 at its ordinary rate, no faster: noon to sundown here is
+about six clock hours, some six real minutes. Whether the clock runs during the sunset's
+cut scenes is **TBD**: technical.md §Time lists menus, dialogue and the Spread as what
+pauses it, not cut scenes. The player keeps control and can walk the ring while it
+happens; nothing attacks. This is the single largest lighting/art beat in the main-quest line — flag `art-audio.md` for a
 priority pass.]**
 
 The sun comes down the sky. Slowly, hugely, unmistakably — three hundred years of held
@@ -440,14 +468,23 @@ END CUT SCENE
 
 GAMEPLAY
 
+**[From the release on, the light in these scenes is the clock's, not the script's
+(world.md §Time): the evening runs on whether or not the Fool is watching. The scenes
+below are written in the order the evening is expected to go (whether the cut scenes pause
+the clock is **TBD**, above), and the gameplay between them plays in whatever light the
+hour has reached. A Fool who lingers in the ring meets Bramble and the grain road in full dark; their twilight
+lines ("the last violet", "the last of the light") need full-dark readings — **TBD** at
+the staging pass.]**
+
 The amber goes to violet, the violet to a deep and unfamiliar blue, and the sun slides
 under the western fields and is, for the first time in three hundred years, simply *gone*.
-Full dark comes down over the Noonlands — the Spread's first true night since the Stall —
+Full dark comes down over the Noonlands — the Noonlands' first night since the Stall —
 and it is enormous, and cool, and quiet, and the harvest folk stand about in it with their
 faces turned up, having no idea at all what one is supposed to do with a dark like this.
 
 **[If WS_STAR_UNBOUND: the moment full dark lands, the sky fills — the Mere's returned
-stars, which have been waiting all this while for a night to be seen in, are *already*
+stars, which the night side has had since the Star's release and which have been waiting
+all this while for a night here to be seen in, are *already*
 overhead in their thousands, complete and blazing, as though they had been holding their
 breath in the daylight the whole time. The crowd's gasp is for the stars. This is the
 other half of the order-motif: the Star gave the sky its lights; the Sun, tonight, gives
@@ -482,15 +519,15 @@ here; let her fear stand unanswered.)*
 > was afraid of, and sadder. Both. I didn't know a thing could be both.]
 
 **THE QUERENT Random Lines** *(idle, first night)*
-> Cool, isn't it. First cool anyone's felt in three hundred years. Go on, enjoy it —
+> Cool, isn't it. First cool anyone here's felt in three hundred years. Go on, enjoy it —
 > the night's new to everyone here but me.
 
 ### EXT. THE NOONLANDS: The West Fields, The Festival's Edge — THE FIRST NIGHT
 
 GAMEPLAY
 
-Away from the crowd, at the browning edge of the west fields where nobody was ever meant
-to look, Bramble Coss stands alone in the dark with her clipboard of tallies hanging
+Away from the crowd, at the edge of the gold where the west fields go over to scorch,
+where nobody was ever meant to look, Bramble Coss stands alone in the dark with her clipboard of tallies hanging
 forgotten at her side, watching the last violet drain out of the western sky. She is not
 cheering. She is not smiling. There are tears on her face, and no performance left in her
 at all.
@@ -542,12 +579,17 @@ GAMEPLAY
 
 **[Montage note — do not script other regions' scenes; this is a single reactive beat
 carried by the world-state bark layer (npc-system.md §rumor propagation, layer 3 keyed to
-`WS_SUN_UNBOUND`). As the first dusk rolls out from the Noonlands, every region with
-sightline to the sky registers the change in one line each: a Prestige barker noticing the
+`WS_SUN_UNBOUND`). The world turns, and each region registers it at its own hour (the sky
+query, world.md §Time): dusk spreading out from the Noonlands on one side, the night side's
+first dawn on the other, a low sun beginning to walk the horizon at the poles. Every
+region with a sky gives one line as its own light changes: a Prestige barker noticing the
 striped canvas has gone rose-coloured; a Confluence boatman watching the water turn amber;
-a Spire bell-watch seeing the first shadow the broken tower has thrown in centuries; a
-Hollows groundskeeper standing bareheaded as it goes dark over the graves. One bark each,
-no cutscenes elsewhere — the whole Spread feeling one sundown at once.]**
+a Mere pilgrim seeing the first grey of a dawn come up behind the jetties; a Hollows
+groundskeeper standing bareheaded as a low sun begins to walk round the graves. Whether
+each example's light is a dusk, a dawn or the polar sun follows its region's placement,
+TBD at the globe prototype (world.md §Layout) except where §Layout already places it.
+One bark each, no cutscenes elsewhere — the whole Spread feeling the same turning, each
+place at its own hour.]**
 
 The Fool walks back up the grain road in the last of the light. The sunflowers along it
 have all finished turning west and now hang their heavy heads toward the vanished sun,
@@ -571,13 +613,13 @@ the wonder itself)*
 > earned this one.
 
 The last light goes. Full dark holds over the Noonlands. Somewhere below, three hundred
-years of daylight lets out its held breath, and the first night of the rest of the world
-settles in for good.
+years of daylight lets out its held breath, and the Noonlands' first night settles in,
+and the world turns on under it.
 
 END CUT SCENE
 
-The eastern reaches of the Noonlands, and the wider night now falling over the whole
-Spread, lie open and cool and turning at last. MQ19 ends here.
+The eastern reaches of the Noonlands lie open and cool, and the wider world beyond them is
+turning at last, day on one side of it and night on the other. MQ19 ends here.
 
 ---
 
@@ -585,8 +627,8 @@ Spread, lie open and cool and turning at last. MQ19 ends here.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Aurel unbound (duel won + sunset cutscene) | `WS_SUN_UNBOUND` | The first sunset in 300 years plays as a set-piece; the global day/night cycle begins world-wide; nocturnal content unlocks everywhere; the Noonlands cool and the drought/sunstroke sidequests become resolvable (SQ-NOONLANDS-01, and SQ-NOONLANDS-02/03 unlock in the new evening); the Fool receives Trump XIX (Daybreak). If it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
-| First night, with the Star already unbound | reads `WS_STAR_UNBOUND` (set by MQ17) | The Mere's returned stars, which require a night to be seen, become fully visible the instant the first dark falls — the order-motif's second half. |
+| Aurel unbound (duel won; the release lands at exactly clock noon and the sunset plays on from it) | `WS_SUN_UNBOUND` | The first sunset in 300 years plays as a set-piece, while the same turning brings the night side its first dawn; days begin everywhere, each place at its own hour (the sky query, world.md §Time); nocturnal content unlocks wherever night comes; the Noonlands begin to cool, and in the days after, the drought breaks (a climate event, world.md §The world underneath), which changes how the drought/sunstroke sidequests read, never whether they can be finished: each is resolvable as its own `requires` says (SQ-NOONLANDS-01 before the Sun too; SQ-NOONLANDS-02 opens in the new evening, SQ-NOONLANDS-03 reframes); the Fool receives Trump XIX (Daybreak). If it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
+| First night, with the Star already unbound | reads `WS_STAR_UNBOUND` (set by MQ17) | The Mere's returned stars, which require night *here* to be seen (the night side has had them since MQ17), become fully visible over the Noonlands the instant its first dark falls — the order-motif's second half. |
 
 ## Consistency references
 
@@ -594,9 +636,12 @@ Spread, lie open and cool and turning at last. MQ19 ends here.
   radiant child-knight on a white pony, the read-his-shadow-not-his-body teaching as the
   fight's single lesson, the sunflower coliseum at permanent high noon, the loss-then-laugh
   beat, Trump XIX (Daybreak) and its slots, the growing-up-in-the-first-sunset unbinding.
-- `world.md` §The Noonlands (the flagship world-change region; endless festival, drought
-  at the edges), §World-state matrix (`WS_SUN_UNBOUND` effects; `WS_STAR_UNBOUND` requiring
-  night), §Interaction rules (order-independence for the Star/Sun night pair).
+- `world.md` §Regions, the Noonlands (the flagship world-change region; a held golden
+  festival heart in a ring of scorch, the drought breaking after the Sun, §Climate bands), §World-state matrix (`WS_SUN_UNBOUND` effects; `WS_STAR_UNBOUND` requiring
+  night), §Interaction rules (order-independence for the Star/Sun night pair), §Time (the
+  noon gate: the lists open only at clock noon, the clock holds through the bout, the
+  release lands at 12:00 and the sunset follows in ordinary time).
+- `progression.md` §Waystations — a rest wakes at morning, noon or midnight.
 - `characters.md` §XIX. The Sun — Aurel (cheer real and exhausting, a little brother's
   hero worship, underneath an envy of anyone allowed to age), §The 21 Arcana dialogue rule
   (a bound Arcanum never pairs "I" with the personal name until unbinding), §Regional named
@@ -610,8 +655,8 @@ Spread, lie open and cool and turning at last. MQ19 ends here.
 - `npc-system.md` §Bark layers, §rumor propagation — the region-wide first-sunset montage
   carried as a layer-3 world-state bark keyed to `WS_SUN_UNBOUND`, not a set of scripted
   scenes.
-- `callings.md` — the Harvest hand Calling (post-MQ19 becomes seasonal, "the first *last*
-  harvest"), the working world the festival-ground barks sit in.
+- `callings.md` — the Harvest hand Calling (post-MQ19: the day's work can finish and
+  evenings come; seasonal once Death is unbound too, "the first *last* harvest"), the working world the festival-ground barks sit in.
 - `progression.md` §Slot unlock pacing — the Present slot unlocking with the first Trump
   acquired, whichever quest grants it (handled here for the order-independent case).
 - `art-audio.md` — the sunset/first-night sequence is this quest's single largest asset;
@@ -626,8 +671,9 @@ Spread, lie open and cool and turning at last. MQ19 ends here.
   never claims the name in their own first person. This script's staging (the Noonlands
   says "Aurel" freely; he never does, until the crack) is the intended pattern.
 - Confirm the exact visual budget for the region-wide sky shift (the montage beat) with
-  `art-audio.md` — the note assumes every region with Noonlands sightline registers the
-  colour change, which may be a significant lighting-system cost.
+  `art-audio.md` — the note assumes every region with a sky registers its own change at
+  its own hour (dusk, first dawn, or the polar sun), which may be a significant
+  lighting-system cost.
 - Aurel's aging needs an art-direction call: a smooth morph paced to the sunset, a series
   of discrete stages, or a single cut under cover of the light going long? Tone note holds:
   nothing that reads as loss.
@@ -637,6 +683,12 @@ Spread, lie open and cool and turning at last. MQ19 ends here.
   practice-pell with a glare-rig) rather than the outline's proposed named squire, to avoid
   inventing canon in a script-status pass. If a named squire is ever wanted, add them to
   `characters.md` §Regional named NPCs first, in the same change.
+- **TBD — when Aurel hands over Daybreak.** The release now lands at noon and the sunset
+  runs about six real minutes of open play before the handover at sundown, so a Fool can
+  walk out of the ring before the Trump is given. Two council seats lean toward moving the
+  personal handover into the noon release, with Aurel's growing-up and the sunset as its
+  aftermath; the director has not ruled. Until then the handover stays at sundown as
+  written.
 - Daybreak's Solar Flare Fortune cost for the order-independent first-Trump tutorial cast
   is TBD at combat tuning (`arcana.md` cost-tier note) — does a first cast here need to be
   discounted or free, as with MQ01's Manifest?

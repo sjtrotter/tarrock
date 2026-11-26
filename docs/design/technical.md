@@ -36,6 +36,167 @@ contract, the save model, quest state machines) is engine-independent; the Godot
 is a translation of the Unity one, not a repudiation of it. Each section is the spec for
 its own project only.
 
+## The sky and the world underneath (both forms)
+
+One engine-neutral contract for [`world.md`](world.md) §Time's sky, its time-as-reward
+stages and its background model; each engine's §Time translates it. world.md owns what
+the sky does; this section owns how it is represented and checked. The shape, ruled
+2026-11-23: **an analytic sky, climate tables baked offline and blended live,
+threshold-fired events, seeded weather, tides at named sites, and golden test vectors.**
+
+- **Inputs, and only these.** The clock (world time, with its pauses and encounter
+  holds), the release stamps (`RELEASE_STAMPS`, world.md §Global states: day and hour
+  per unbinding), the world seed, each region's place on the globe (latitude and
+  longitude, on `RegionDefinition`), and one immutable `SkyDefinition`: day length,
+  year length (28 days), tilt (about 8°), the equinox start, and the moon's distance,
+  size and month (**TBD** at the globe prototype, world.md §Time). Nothing else feeds
+  the sky; in particular no `WS_*` query stands in for a sky answer.
+- **The sky query is a pure function.** `(place, instant) → ` sun direction and height,
+  day / twilight / night band, local season, moon position and phase, red or not,
+  eclipse coverage, and the place's pall while its Arcanum is bound. It is evaluated in
+  closed form from the inputs, with no stepping and no stored sky state, so any instant
+  (a rest's wake, a loaded save) costs one call. The Sun's stamp starts the spin, Death's
+  the orbit, and the Moon's the moon's orbit, built through the moon's position at its
+  stamp so it does not jump. It is the only time-of-day gate in code; the noon gate
+  alone reads the clock's hour (each engine's §Time).
+- **Baked climate tables, blended live.** The climate solver runs **offline** (the
+  build host) and is advisory, never the SSOT: its output is baked into versioned
+  per-region tables of sample points over sky state and season, and the runtime blends
+  them. The bake checks itself against what world.md says of each region's climate (a
+  region the doc says is never scorched is never scorched), and fails on a breach
+  rather than changing canon. Sample counts and table layout: **TBD** at the globe prototype.
+- **Modelled regional state.** Each region carries a small saved state (warmth, snow
+  and ice, wetness) moved toward its blended table values on a fixed, low-frequency
+  world step, for every region whether loaded or not. A rest or a long wait runs every
+  step it covers, in order, with bounded catch-up cost, so a wait gives the same world
+  as playing through it. Step size and response rates: **TBD** at the globe prototype.
+- **Climate events.** `ClimateEventDefinition`: ID, region or site, the modelled value
+  it watches, threshold and direction, hysteresis, once or recurring, and its aftermath.
+  Events are checked at every world step, including the steps a rest covers, and fire in
+  the order their thresholds were crossed. A fired event goes into an append-only
+  climate-event ledger in the save with the instant it fired and whether the Fool
+  witnessed it. Events are never `WS_*` flags.
+- **Aftermath stages and life beats** are derived, not stored: a stage is due when the
+  clock passes day 3, 15 or 40 after a release stamp. What is saved is only what was
+  witnessed (for the Almanack and NPC memory), never a stage flag.
+- **Seeded weather.** `WeatherTable` per region over sky state and season. The weather
+  for a region and a stretch of time is a pure function of the world seed, the region
+  and that time, independent of load order and of every other random draw, so a
+  forecast reads the same schedule the world then plays. Thunderstorms are eligible
+  only once `WS_TOWER_UNBOUND` has fired.
+- **Tide sites.** `TideSiteDefinition`: site, mean level, sun and moon amplitudes, lag,
+  the safe range of water levels, and the shore anchors. A site's level is a closed-form
+  function of the sky query, so unloaded sites keep their phase; only loaded sites
+  animate water.
+- **Rivers: baked flow, live water only near the Fool.** River flow is computed offline
+  from the sculpted terrain and baked into versioned flow maps, two sets: before and
+  after `WS_TEMPERANCE_UNBOUND`, when the pour finishes and the water reaches the sea
+  ([`world.md`](world.md) §Hydrology rule, [`arcana.md`](arcana.md) §XIV). Swimming, the
+  float and every boat read the baked current ([`combat.md`](combat.md) §Water); live
+  water simulation runs only near the Fool. The terrain is the source; a flow map is
+  rebaked when it changes, never hand-painted against it.
+- **The body's weather reactions** read the local temperature and wind at the Fool's
+  and Pip's place from the world model and the wind. They drive animation only, never speed or any
+  number in play ([`combat.md`](combat.md) §Weather and the body).
+- **Golden test vectors.** A fixed reference implementation of the sky and tide maths
+  (the globe test page's, or its successor) produces checked-in vectors: inputs and
+  release stamps in, sky-query answers, tide levels and climate-event days out. Each
+  engine's port must match them within a stated tolerance, so the sky is checked the
+  same way whichever engine ships, and the form and engine choice never blocks it.
+- **Saved values:** the release stamps, each region's modelled state, the climate-event
+  ledger, the witnessed record, the world seed, and the climate-table version (a table
+  version change ships a save migration like any other).
+- **Lints.** A quest `requires` naming a stage, season, tide, weather or climate-event
+  ID fails validation; so does a time-of-day branch that reads a `WS_*` flag instead of
+  the sky query.
+- **Test surfaces** (mandatory once the sky or the model is built, in both engines):
+  every one of the six Sun / Death / Moon release orders and all eight bound/free
+  combinations; continuity of sun and moon across each release; the noon gate and the
+  red hour; polar light; a rest's catch-up equals playing through; a loaded region and
+  an unloaded one end in the same state; each climate event fires exactly once across
+  rests, saves and every order; forecast equals weather; every tide level inside its
+  safe range; the golden vectors.
+
+## The memory of past Fools (both forms)
+
+How [`narrative.md`](narrative.md) §Between deals is kept; narrative.md owns what passes
+from one deal to the next, this section only how it is stored and checked. The shape,
+ruled 2026-11-23: **a profile-level memory file, snapshotted into the save at New Game,
+written once per run ID, with atomic writes; no `WS_*` flag; presentation only;
+deleting it loses nothing.**
+
+- **Where it lives.** One file per player profile, beside the save slots and never
+  inside one. **TBD:** the exact path in each engine, and how several players on one
+  machine are kept apart (separate in-game profiles, or one profile with a choice at New
+  Game to deal from a fresh deck).
+- **What it holds: the last finished run.** Only the most recent finished run passes
+  on. Stable IDs and small values only, never a definition:
+  - the schema version and the run ID (made at New Game and kept in the slot);
+  - the ending: `true` or `early`;
+  - the wake spot that run's Fool woke at, whose fire is the last Fool's fire
+    ([`world.md`](world.md) §Regions, the Cliff);
+  - the Fool's appearance, as appearance IDs and values; what they cover waits on the
+    customisation scope, **TBD** ([`characters.md`](characters.md) §The Fool);
+  - the carving: `finished` or `half-whittled` (an Early Shuffle), and the IDs of the
+    techniques the run learned ([`characters.md`](characters.md) §The Fool — Whittles);
+  - the first card the run turned, for a True Shuffle only (an Early Shuffle's dawn is
+    plain grey); whether the next opening reads it is **TBD** (MQ00 Open questions);
+  - the roads that run's Fool walked, for the next deal's wind. How they are stored
+    (strokes, cells with direction bins, or road edges) and capped is **TBD** at the
+    prototype ([`world.md`](world.md) §What the Stall holds).
+
+  Whether the file also keeps older runs, as the Cliff's camp cap may want
+  ([`world.md`](world.md) §Regions, the Cliff), is **TBD**; only the newest ever passes on.
+- **The pristine default is authored data.** A shipped, immutable pristine-memory
+  definition holds the canon predecessor: the canon Dancer's look, their wake spot and
+  fire, their carving, their road and their camps (narrative.md §Between deals, the
+  pristine state). A missing, unreadable or newer-version file means pristine: it is
+  set aside, never deleted, and never blocks a New Game. An appearance or technique ID the build no
+  longer knows falls back to the pristine value, field by field.
+- **Snapshotted into the save at New Game.** New Game resolves the file (or the
+  pristine default) once and copies it into the new save; the save never reads the
+  file again. Continuing a slot is untouched by another slot finishing, by the file
+  changing, or by its deletion.
+- **Written once per run ID, atomically.** When a Shuffle completes, True or Early, the
+  run writes its entry under its run ID, to a temporary file that is then renamed into
+  place, so an interrupted write leaves the old file or the new one, whole. The Refusal
+  writes nothing (the deal is not finished); nor does quitting or abandoning a slot.
+  A run ID writes once: a second Shuffle from a reloaded save of the same run does not
+  write again. Across runs the most recent finished run always replaces the one that
+  passes on, whatever its ending, so an Early Shuffle of a later run replaces an earlier
+  run's True Shuffle. Within one run the first write stands: an Early Shuffle followed,
+  from a reload of the same run, by a True Shuffle leaves the Early entry.
+- **During a run** the slot carries: its run ID, its snapshot, the wake spot it used,
+  the carving techniques learned (an append-only ID set), and the road being walked,
+  bounded in size (fast travel adds nothing to it; the Fool did not walk it).
+- **No flag, presentation only.** No `WS_*` flag records any of it. WorldState, quest
+  state machines and frontmatter, the Fool's Reading, NPC memory, barks, Renown and
+  combat tuning, the Dancer's fight included ([`arcana.md`](arcana.md) §XXI), never read
+  it. Only presentation does: the Cliff's dressing, the quests' `[Memory: …]` variants
+  ([`quests/README.md`](../quests/README.md)), the Dancer's look, and the old roads'
+  share of the wind. A lint fails any quest frontmatter, quest graph or world-state
+  definition that names it.
+- **Deleting it loses nothing.** New Games after that deal pristine; running slots keep
+  their snapshots; no progress, item or unlock lives in the file.
+- **Test surfaces** (mandatory once built, in both engines, under the existing
+  surfaces of each engine's testing table):
+  - *Save migrations:* the memory file's own schema and migration chain, checked
+    against fixtures; missing, corrupt and newer-version files give pristine; unknown
+    IDs fall back field by field; an interrupted write leaves a whole file; a slot's
+    snapshot is unchanged after the file is edited or deleted.
+  - *Quest state machines:* a True and an Early Shuffle each write once per run ID; the
+    Refusal writes nothing; a second Shuffle from a reload of the same run writes
+    nothing; a later run's Early Shuffle replaces an earlier run's True Shuffle; MQ00
+    completes from every wake spot under every memory state (pristine, after a True
+    Shuffle, after an Early Shuffle).
+  - *World-state transitions:* identical flag and quest transitions under the pristine
+    and fixture memories; the memory fires no flag.
+  - *Definition drift:* every wake spot, appearance and technique ID in the pristine
+    definition resolves.
+  - *Once the old roads are built:* every climate output except the wind is unchanged
+    with any road, and a sail's speed is unchanged by any road ([`world.md`](world.md)
+    §What the Stall holds).
+
 ## Godot — the 2D form
 
 Owns the conventions **the `godot/` project is written against** (from 2026-08-17).
@@ -172,6 +333,10 @@ reads — WorldState). All mutable state lives in the save model (below).
 | `EnemyDefinition` | [`combat.md`](combat.md) §Enemies | Suit × rank composition, stat block, telegraph timings, shared sprite/animation family reference — one asset per suit/rank combination. |
 | `BarkDefinition` | [`npc-system.md`](npc-system.md) bark layers | A line key plus its conditions: layer, required `WS_*` combination, act/`CONFESSED` state, Renown tier, `READING_ORDER` motif query, region, suit. |
 | `NPCProfile` | [`npc-system.md`](npc-system.md) + [`characters.md`](characters.md) | Identity fields: suit, Court rank, region, home/work/gathering anchors, schedule entries; for named NPCs, the per-NPC memory flag set. |
+| `SkyDefinition`, `ClimateEventDefinition`, `WeatherTable`, `TideSiteDefinition` | [`world.md`](world.md) §Time | Fields in **The sky and the world underneath**. |
+| `PristineMemoryDefinition`, `WakeSpotDefinition`, `CarvingTechniqueDefinition` | [`narrative.md`](narrative.md) §Between deals, [`world.md`](world.md) §Regions (the Cliff), [`characters.md`](characters.md) §The Minors | Fields in **The memory of past Fools**: the canon predecessor's record; each wake spot's ID and place on the Cliff; each technique's ID and the detail it adds to the carving. |
+| `PassageRouteDefinition` | [`combat.md`](combat.md) §Passage, [`callings.md`](callings.md) §Working your passage | Route, vehicle (cart, ferry, boat), stops, fare, and the Calling role that works the crossing, if any. |
+| `StableDefinition` | [`combat.md`](combat.md) §Horses | **Not yet built:** horses build after the 3D prototype. Fields then. |
 
 All of them extend one small base resource in `systems/core/` carrying the stable ID and
 its validation, so "has a stable ID" is structural rather than a habit.
@@ -243,27 +408,45 @@ This is the docs' own "nothing else may mutate the matrix" rule, compiled.
 
 `GameClock` (`systems/core/`) is world time — in-game seconds advanced by the composition
 root from the engine's already-scaled delta, paused by menus, dialogue, and the Spread,
-and the only clock gameplay reads. It is the data behind [`world.md`](world.md) §Time:
+held through an Arcanum's encounter (below), and the only clock gameplay reads. It is the data behind [`world.md`](world.md) §Time:
 
 - **Day length is one constant, and the clock's second stays the play-second.**
   `GameClock` keeps counting seconds of play exactly as it does today; day and hour are
   a derived view over it — 60 clock seconds = 1 game hour, 1,440 = 1 day = 24 real
   minutes — exposed as day, hour, and time-of-day queries on the clock. A doc number
   written as "an hour at the post" therefore means one real minute.
-- **The sun is not the clock.** Light and shadow direction read a *sun* query, which
-  answers the light at the region's place under the one sun (`RegionDefinition`): the
-  held hour until `WS_SUN_UNBOUND` has fired and the clock afterwards, in both cases
-  under the region's pall while its Arcanum is bound. `TimeBand` and NPC schedules keep their existing contract —
-  `NONE` / the tableau anchor before the flag, the clock after — because a bound region's
-  NPCs do not know the hour ([`npc-system.md`](npc-system.md) §Bark layers, §Daily
-  life); the held hour is a fact about light. Nothing reads the clock for time-of-day
-  directly, so the stalled sun is one query and not a scattering of `if`s.
-- **Rest sleeps to morning:** a Waystation rest advances the clock. During play it never
+- **The sky is not the clock.** Light and shadow direction read the *sky query*
+  ([The sky and the world underneath](#the-sky-and-the-world-underneath-both-forms)),
+  which answers the light at the region's place (`RegionDefinition`) from the clock and
+  the release stamps: the held hour until `WS_SUN_UNBOUND` has fired, that place's own
+  hour afterwards (it can be midnight at the Mirrormarsh at clock noon), and a held
+  hour that drifts with the season once `WS_DEATH_UNBOUND` has fired, in every case under
+  the region's pall while its Arcanum is bound. `TimeBand` and NPC schedules keep
+  `NONE` / the tableau anchor before `WS_SUN_UNBOUND`, because a bound region's NPCs do
+  not know the hour ([`npc-system.md`](npc-system.md) §Bark layers, §Daily life); after
+  it, the band is the one the sky query gives at the NPC's place, never the clock's
+  hour. (Owed: the shipped `ScheduleService.band_at` derives the band from the clock
+  alone; it must read the sky query. A Systems Gauntlet item.) Nothing reads the clock
+  for time-of-day directly, so the held sky is one query and not a scattering of `if`s.
+- **An encounter holds the clock** ([`world.md`](world.md) §Time, "the office holds its
+  moment"): from the moment an Arcanum's encounter begins until its release, or until
+  the Fool leaves it unfinished, `GameClock` does not advance while play runs on, so a
+  release stamps the hour the encounter began. Admission is checked once, at the start:
+  the Sun's and the Moon's encounters read the clock's hour (clock noon), the one
+  admission that reads the clock directly; the Star's reads the sky query (night at the
+  Mere). An admission is a wait, never a flag, and never moves the clock itself.
+- **Rest sleeps to a chosen hour:** a Waystation rest advances the clock to the next
+  morning, noon or midnight, as the Fool picks. During play the clock never
   rewinds — time only goes forward, the same rule as a `WS_*` flag; a load restores the
   saved day and hour, the one place the clock is set rather than advanced.
+- **The sky and the world model are services.** The sky query and the world model
+  ([The sky and the world underneath](#the-sky-and-the-world-underneath-both-forms)) are
+  plain `RefCounted` services held by `Services`, constructible without a scene tree.
+  The world model steps from `GameClock`'s advance, never from a region scene's
+  `_process`, so unloaded regions move on with the loaded one.
 - **Known unfoldings** ([`combat.md`](combat.md) §Unfoldings) are an append-only ID set
-  in the save, like fired flags; which form the Bindle is in right now is frame state
-  and is never saved.
+  in the save, like fired flags; a new game starts with the coracle in it (innate). Which
+  form the Bindle is in right now is frame state and is never saved.
 
 ### Regions and the persistent layer
 
@@ -291,9 +474,14 @@ and the only clock gameplay reads. It is the data behind [`world.md`](world.md) 
 - **IDs only:** the save never serializes a definition resource. It stores stable string
   IDs (`WS_SUN_UNBOUND`, `MQ13`, Trump IDs) and the mutable data attached to them (quest
   state, Pocket Spread slot assignments and orientations, Renown, inventory counts, the
-  clock's day and hour, shifts worked per Calling, known unfoldings); definitions are
+  clock's day and hour, shifts worked per Calling, known unfoldings, the sky and
+  world-model values listed in **The sky and the world underneath**, the run's memory
+  values listed in **The memory of past Fools**, and, once horses are built, the horses
+  owned and where each is stabled); definitions are
   re-resolved from ID at load. The Calling currently held and the Bindle's current form
   are frame state and are not saved.
+- **The memory of past Fools** is a profile-level file beside `user://saves/`, never
+  inside a slot; New Game snapshots it into the slot (**The memory of past Fools**).
 - **Append-only containers:** the fired-flag set exposes `add(id)` and nothing else; the
   `READING_ORDER` list exposes `append(id)` and nothing else. Per-named-NPC memory is
   stored keyed by NPC ID.
@@ -371,6 +559,8 @@ scene-tree tests together; a test that only passes when run alone does not count
 | Save migrations | headless unit | Every migration is verified against a fixture save; a silent migration bug corrupts existing players' saves. |
 | Definition drift | headless unit | Generated `.tres` assets must still match the docs they came from (see **Generated vs. hand-authored**). |
 | Localization lint | headless unit | Catches a player-facing literal the day it is written. |
+| Sky and world model | headless unit | Once built: the test surfaces and golden vectors in **The sky and the world underneath**; a sky that drifts from the vectors lights the whole world wrong. |
+| Memory of past Fools | headless unit | Once built: the tests in **The memory of past Fools**. A file shared across slots must never corrupt a save, gate a quest or fire a flag. |
 
 Additionally (from the Regions round onward): **one integration test per region scene**, asserting the scene instances
 under the persistent layer, its `RegionDefinition` resolves, its Waystation (if any) is
@@ -561,7 +751,11 @@ mirrors the docs' own SSOT rule: a `TrumpDefinition` asset is to runtime code wh
 | `ArcanaDefinition` | [`arcana.md`](arcana.md) index + per-Arcana sections | ID, region reference, quest reference, encounter type/tier, gate condition, reference to the `TrumpDefinition` it yields. |
 | `QuestDefinition` | `../quests/` scripts | ID (`MQ##` / `SQ-<REGION>-##`), title, arcana reference, region reference, required world states, fired world states, its state machine (below). |
 | `WorldStateDefinition` | [`world.md`](world.md) world-state matrix, one asset per row | The `WS_*` ID (identical string to the matrix), firing quest reference, human-readable effect summary (doc text, not logic — logic lives in the systems that subscribe). |
-| `RegionDefinition` | [`world.md`](world.md) §Regions | ID, display name, Addressable scene reference, difficulty band, adjacency list, Waystation references. |
+| `RegionDefinition` | [`world.md`](world.md) §Regions, §Layout, §Time | ID, display name, Addressable scene reference, difficulty band, adjacency list, Waystation references, place on the globe (latitude and longitude), pall (if any) and the `WS_*` flag that lifts it. |
+| `SkyDefinition`, `ClimateEventDefinition`, `WeatherTable`, `TideSiteDefinition` | [`world.md`](world.md) §Time | Fields in **The sky and the world underneath** (both forms, above). |
+| `PristineMemoryDefinition`, `WakeSpotDefinition`, `CarvingTechniqueDefinition` | [`narrative.md`](narrative.md) §Between deals, [`world.md`](world.md) §Regions (the Cliff), [`characters.md`](characters.md) §The Minors | Fields in **The memory of past Fools** (both forms, above). |
+| `PassageRouteDefinition` | [`combat.md`](combat.md) §Passage, [`callings.md`](callings.md) §Working your passage | As the Godot row. |
+| `StableDefinition` | [`combat.md`](combat.md) §Horses | **Not yet built:** horses build after the 3D prototype. |
 | `DialogueGraph` | [`narrative.md`](narrative.md) style, per-quest dialogue | Node graph asset; branches read WorldState queries, never hardcoded booleans. |
 | `EnemyDefinition` | [`combat.md`](combat.md) Blanks | Suit × rank composition (Cups/Swords/Wands/Coins × the four ranks), stat block, shared rig reference — one definition asset per suit/rank combination, one shared rig family, per the GDD's asset-sharing mandate. |
 | `BarkDefinition` | [`design/npc-system.md`](npc-system.md) bark layers | A line plus its conditions: layer (1–7), required `WS_*` combination, act/`CONFESSED` state, Renown tier, `READING_ORDER` motif query, region reference, suit reference. |
@@ -595,6 +789,29 @@ and quest state. No other system reads or writes a flag by any other route.
 This is deliberately the same shape as the docs' own rule that "nothing else may mutate"
 the world-state matrix (`world.md` §World-state matrix) — the service is that rule,
 compiled.
+
+### Time
+
+The same contract as **Time (Godot)**, in Unity terms; the sky itself is **The sky and
+the world underneath** (both forms, above).
+
+- **One game clock** is world time: seconds of play advanced from the scaled frame
+  delta, paused by menus, dialogue and the Spread, and the only clock gameplay reads.
+  Day and hour are a derived view (60 clock seconds = 1 game hour, 1,440 = 1 day = 24
+  real minutes).
+- **An encounter holds the clock** ([`world.md`](world.md) §Time, "the office holds its
+  moment"): from the start of an Arcanum's encounter until its release, or until the
+  Fool leaves it unfinished, the clock does not advance while play runs on, so a release
+  stamps the hour the encounter began. Admission is checked once, at the start: the
+  Sun's and the Moon's encounters read the clock's hour (clock noon), the one rule that
+  reads the clock for an hour; the Star's reads the sky query (night at the Mere). An
+  admission is a wait, never a flag, and never moves the clock.
+- **Rest sleeps to a chosen hour** (morning, noon or midnight); the clock never rewinds
+  during play, and a load is the one place it is set.
+- **The sky query and the world model** are plain C# services wired by the bootstrap,
+  testable in EditMode without a scene; the world model steps from the game clock in the
+  persistent core scene, never from a region scene, so streamed-out regions move on.
+  Nothing reads the clock for time-of-day directly.
 
 ### World streaming
 
@@ -642,6 +859,17 @@ compiled.
   when the Fool first met them (day and Reading length, for npc-system.md's before/after
   rule), stored keyed by NPC ID alongside quest/Renown state. See
   [`design/npc-system.md`](npc-system.md) §Named vs. ambient NPCs.
+- **The clock and the sky:** the clock's day and hour, plus the sky and world-model
+  values listed in **The sky and the world underneath** (release stamps, modelled
+  regional state, the climate-event ledger, the witnessed record, the world seed, the
+  climate-table version).
+- **Known unfoldings:** an append-only ID set; a new game starts with the coracle in it
+  ([`combat.md`](combat.md) §Unfoldings).
+- **The memory of past Fools:** a profile-level file beside the save slots, never inside
+  one; New Game snapshots it into the slot, which also carries the run's own memory
+  values (**The memory of past Fools**, both forms, above).
+- **Horses**, once built (after the 3D prototype): the horses owned and where each is
+  stabled.
 
 ### Quests at runtime
 
@@ -698,6 +926,8 @@ world-state branch) uniform with everything else.
 | World-state transitions | EditMode | The WorldState service's fire/query/permanence guarantees are the game's single mutation contract (see above); a regression here corrupts every save. |
 | Quest state machines | EditMode | Quest logic is pure data + transitions — testable without a scene, and quests are the only path that writes world state. |
 | Save migrations | EditMode | Each version's migration function must be independently verified against a fixture save; a silent migration bug corrupts existing players' saves. |
+| Sky and world model | EditMode | Once built: the test surfaces and golden vectors in **The sky and the world underneath**. |
+| Memory of past Fools | EditMode | Once built: the tests in **The memory of past Fools** (both forms, above). |
 
 Additionally: **one PlayMode smoke test per region**, verifying the region's additive
 scene loads, its `RegionDefinition` resolves, and its Waystation (if any) is reachable —

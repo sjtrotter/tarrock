@@ -15,10 +15,13 @@ The player character. Card 0, the unnumbered card, formally titled **the Excuse*
 one card that belongs to no position and may be played at any time, which is the in-world
 reason the Fool alone can walk the whole Spread (see `GLOSSARY.md`).
 
-- **Appearance:** fully player-customizable — body, face, hair. Outfits are cosmetic only;
-  none grant stats or gate content, so a player's Fool can look like anything without ever
-  touching balance. Concept direction sits inside the storybook-painterly pillar (see
-  `art-audio.md`), not photoreal.
+- **Appearance:** player-customizable, to a scope still open (the **TBD** below).
+  Outfits are cosmetic only; none grant stats or gate content, so a player's Fool can
+  look as the player likes, within that scope, without ever touching balance. Concept direction sits inside the storybook-painterly pillar (see
+  `art-audio.md`), not photoreal. **TBD:** the scope of customisation is still open
+  (full body, face and hair, or an authored Fool with cosmetic outfits). It also decides
+  what the player's last Fool hands on as the next deal's Dancer, which is appearance
+  only (`narrative.md` §Between deals).
 - **Voice:** the Fool never has spoken monologue. All Fool "speech" is dialogue-choice
   text, per line ≤ 12 words, and every choice set includes one earnest or foolish option
   wherever the scene allows one — per `narrative.md`, that option is the character's soul.
@@ -29,7 +32,17 @@ reason the Fool alone can walk the whole Spread (see `GLOSSARY.md`).
   to play mystery with. The Fool is genuinely new, dealt into the world for the first time
   at the Cliff. Every wonder is a first wonder. The game's hook on this character is
   wonder, not mystery: the Fool asks questions because they are new to everything, not
-  because they are missing something.
+  because they are missing something. What earlier Fools left behind
+  (`narrative.md` §Between deals) is found, never remembered.
+- **Whittles.** At each rest (a Waystation or a campfire) the Fool sits a moment and
+  carves: a short visible beat, no meter, no UI. The carving is a wooden dog, a copy of
+  Pip, like the one they found on the Cliff (MQ00). Optional **Minor
+  carvers** across the world each teach a technique (§The Minors: suit-cultures), and
+  every technique shows as a detail on the finished carving, so it ends crude or fine by
+  what the Fool learned. When the journey ends it stays behind as the next Fool's
+  keepsake (`narrative.md` §Between deals). **TBD:** canon so far rests only at Waystations
+  (`progression.md` §Waystations); what a campfire rest is, and where one can be made,
+  is not yet defined.
 - **Kit:** carries the **Bindle** (weapon and inventory, a traveler's bundle on a
   quarterstaff that also unfolds into their own few tools — `combat.md` §Unfoldings) and
   the **White Rose** (the Fool's vitality — its petals are the health). Full mechanical
@@ -58,6 +71,11 @@ entry covers Pip as a character.
   spelled out in dialogue.
 - **Never speaks, never explained.** No bark-subtitle gimmicks, no inner monologue, no
   quest to learn his origin. Pip is a constant, not a mystery to resolve.
+- **Pip remembers.** On the Cliff he digs up a bone he buried himself last deal (MQ00
+  owns the scene): a comic beat whose honest beat is that the dog remembers what the Fool
+  can't. Shown once, never explained (`narrative.md` §Between deals).
+- **No wake of his own.** The air the current Fool stirs is the Fool's alone; Pip moves
+  things only by touch, as any body does (`world.md` §The Fool's wake).
 - **The one fear:** Pip is afraid of exactly one thing in the world — the Mirrormarsh. He
   will not enter it willingly, balks at its border, and this is the entire narrative setup
   for the illusion beat in MQ18 (owned by that quest's script; do not pre-empt it here).
@@ -232,6 +250,18 @@ Suit-cultures are distributed across regions rather than owning single named reg
 outright (region-by-region population detail belongs to `world.md` and the quest docs);
 the table above is the cultural baseline every suit NPC, in any region, is written from.
 
+**Minor carvers.** Craft and making are Wands values, so the carvers who will show the
+Fool a whittling technique are Wands folk, met across the world and all optional. Each
+teaches one technique, and each technique shows as one detail on the Fool's finished
+carving (§The Fool — Whittles). **TBD:** who they are, how many, where they live, which
+techniques they teach, and how the teaching plays (a conversation, a side quest, or
+something else).
+
+**Minor sail teachers.** The coracle's sail is a learned knot (`combat.md` §Unfoldings),
+taught by Minors and never by a Major. The lean is Cups coastfolk and fishers, since the
+Cups are the coast culture, with several teachers so that no single shore is required.
+**TBD:** who they are, where they live, how many, and how the teaching plays.
+
 ## The Courts
 
 The Minor nobility — Pages, Knights, Queens, and Kings — are social ranks within each
@@ -242,9 +272,12 @@ by `combat.md`).
 | Rank | Social role | Typical age/temperament |
 |---|---|---|
 | **Page** | Messenger, apprentice, child of the house | Young, eager, underestimated |
-| **Knight** | Wanderer, duelist, sworn protector | Restless, code-bound, often far from home |
+| **Knight** | Wanderer, duelist, sworn protector; the horse-folk | Restless, code-bound, often far from home |
 | **Queen** | Local ruler, the suit's felt authority | Settled, exacting, the one people actually petition |
 | **King** | Local ruler, the suit's formal authority | Ceremonial, slower to bend, the one people formally petition |
+
+**Knights are the horse-folk**, in every suit: the cards' Knights are the mounted court,
+and the Spread's horse culture is theirs (horse rules: `combat.md` §Horses).
 
 Every named Court NPC should read as a person first and a rank second — a Page of Wands
 is a specific overexcited teenager before they are "a Page." The enemy Blanks that share
@@ -557,7 +590,10 @@ single region, are gathered in the final subsection.
   known; MQ16's mourning NPC. (MQ16)
 - **Wisp Callow** — a fortune-reader who has spent decades "reading" the exact
   configuration of rubble frozen mid-fall; the Fool's arrival nudges one piece a visible
-  inch, to her delight and mild panic. (SLATE — The Debris Reader)
+  inch, to her delight and mild panic. (SLATE — The Debris Reader) [**TBD (2026-11-23):**
+  the inch meets `world.md` §The Fool's wake, where masonry hung mid-collapse is the
+  office's own effect and never moves; whether the inch stays (and as what) or the beat
+  is restaged is undecided, as in SQ-SPIRE-01.]
 - **Harrow Brock** — a bell-watch veteran and the region's foremost expert on a disaster
   that never finishes happening; when the Spire falls, his post is destroyed and a family
   below loses their home to the very debris he spent 300 years failing to warn anyone
@@ -566,8 +602,9 @@ single region, are gathered in the final subsection.
 ### The Mere
 
 - **Isolde Fenn** — a wish-tender who has wondered for 300 years whether wishes dropped
-  into the Mere go anywhere; a dive finds a modest, real outlet that has carried one
-  coin's worth of wish a year to a marsh three days south all along.
+  into the Mere go anywhere; a dive under the ice at the spring finds a modest, real
+  outlet that has carried one coin's worth of wish a year to the marsh beyond the hills
+  all along.
   (SLATE — What the Lake Holds)
 - **Thomlin Reeve** — an elderly pilgrim who has kept vigil beside his own wish-light for
   300 years; when the wells wake his wish is quietly answered, and having been "the man

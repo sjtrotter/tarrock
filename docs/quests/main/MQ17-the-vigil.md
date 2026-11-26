@@ -13,13 +13,17 @@ fires: [WS_STAR_UNBOUND]
 
 ## Introduction
 
-The player arrives at the Mere, a night-locked lakeland under one enormous fixed star,
-and finds — for the first and only time — a region that will not be fought through.
+The player arrives at the Mere, a frozen lake on the night side, open only at its
+spring-fed heart, under one enormous fixed star, and finds — for the first and only
+time — a region that will not be fought through.
 Fortune does not charge here, Blanks never enter, and the Warden of the Mere does not
 ask to be defeated. She asks the Fool to keep one night's vigil beside her: tend the
 shoreline's wish-lights, hear out three pilgrims who come to the water in the dark, and
 sit a long while with Pip on the jetty. There is no timer but the vigil's own unhurried
-pace, no puzzle to solve, no enemy to read. At the vigil's end she gives the Trump
+pace, no puzzle to solve, no enemy to read. The vigil can begin only at night at the Mere
+— always night while the Sun is bound — and once begun the night holds until the vigil
+ends (world.md §Time: the office holds its moment), so no dawn comes to end it in either
+order. At the vigil's end she gives the Trump
 freely — the only Arcanum in the game unbound by kindness alone. This is the quietest
 quest in Tarrock, set down on purpose among its hardest neighbours; it should feel like
 the whole game exhaling. The player *can* raise the Bindle to her anyway. She will not
@@ -34,16 +38,33 @@ Sun-and-Star order motif, so the aftermath is written both ways (`[If WS_SUN_UNB
 
 ## QUEST: THE VIGIL
 
-### EXT. THE MERE: The Shoreline Road — NIGHT
+### EXT. THE MERE: The Shoreline Road — NIGHT (STATE-DEPENDENT)
 
 GAMEPLAY
 
+**[Staging — the ice (world.md §Regions, the Mere; §Climate bands): while the Sun is
+bound the lake is clear black ice out to the dark, the jetties stand out over the ice, and
+only the spring-fed pool at its heart, by the head of the longest jetty, is open water.
+Once the Sun turns, the ice goes out over days — a climate event, not part of any
+release, and when it lands is TBD at the globe prototype. The scenes read the
+region's state, never a flag: after the ice has gone, every "ice" below reads as open
+black water (flames doubled on the water, reflections on the lake), and the pool, the
+jetty head and the vigil are unchanged.]**
+
 The road comes down out of low hills and simply stops being a road, becoming instead a
-long spit of pale shingle at the edge of black, unmoving water. There is no sun to have
-set; the Mere has always been night, and the night is enormous and calm. One star hangs
+long spit of pale shingle at the edge of clear black ice that runs out flat into the dark.
+There is no sun to have set; the Mere has always been night, and the night is enormous
+and calm. `[If WS_SUN_UNBOUND and NIGHT HERE: The sun sets here now; tonight it has gone,
+and the night it left is enormous and calm.]` One star hangs
 over the middle of the lake — too large, too near, too bright to be any real star — and
-its twin lies perfectly still on the water beneath it, so that the whole world seems
-folded along the line where the lake meets the dark.
+its twin lies in the black ice beneath it, and again, sharper, in the one open pool at the
+lake's heart, so that the whole world seems folded along the line where the lake meets
+the dark.
+
+`[If DAY HERE (only after the Sun): the Mere has days now, and the Fool has come down in
+one — a low sun along the ice, the night gone off round the world. The one star hangs over
+the lake's heart regardless, pale in the daylight, too near to be any real star, waiting
+on the dark.]`
 
 **[No combat prompt appears. If the player opens the Pocket Spread here, the Fortune
 meter is greyed with a small note: *the Mere does not charge*. No Blanks spawn anywhere
@@ -51,7 +72,7 @@ in the region.]**
 
 Along the shingle, a row of wish-lanterns on iron stems stands unlit and waiting, each
 one leaning slightly toward the water like reeds. Wooden jetties reach out over the
-Mere at intervals, and at the mouths of little inlets sit the dark stone rings of
+ice at intervals, and at the mouths of little inlets sit the dark stone rings of
 wish-wells, dry and quiet. Nothing here moves quickly. Nothing here moves much at all.
 
 Pip does not range ahead the way he does everywhere else. He walks close at the Fool's
@@ -64,11 +85,12 @@ on the whole Spread he was walking toward.
 > voice-over, and this is the only night in three hundred years that's kept its own
 > counsel. Go down to the water. Someone's been waiting for you longer than most.
 
-### EXT. THE MERE: The Jetty Head — NIGHT
+### EXT. THE MERE: The Jetty Head — NIGHT (STATE-DEPENDENT)
 
 GAMEPLAY
 
-At the head of the longest jetty a woman stands with her back to the Fool, pouring water
+At the head of the longest jetty, out where the ice gives way to the one open pool, a
+woman stands with her back to the Fool, pouring water
 from one shallow bowl into another and back again, slow and even, the way a person tends
 a small fire they do not want to lose. She is lit from within more than from without —
 a soft, held light, like a lantern turned very low. When she turns, her face is gentle
@@ -85,6 +107,18 @@ someone is glad who has been afraid to be.
 
 > [If CONFESSED: I know what you are. I've known since the star leaned closer. Come and
 > sit anyway. Especially now.]
+
+**[GATE — the Star's hour (world.md §Time): the vigil begins only at night at the Mere.
+While the Sun is bound it is always night here and this never shows. `[If DAY HERE (only
+after the Sun):]` the Warden stands at the jetty head, pouring, and greets the
+Fool with the lines above, but the invitation waits for dark. The Fool waits on the
+shingle, or rests at the Mere's Waystation and wakes to a night hour (progression.md
+§Waystations; which clock hour is night at the Mere waits on its placement, world.md
+§Layout); the scene below plays when night has come.]**
+
+**WARDEN OF THE MERE** *(by day only, after the Sun)*
+> Not yet. A vigil's kept in the dark; that's what makes it one. Sleep at the shrine,
+> if you like. The water will wait. It's good at that.
 
 TRANSITION TO CUT SCENE
 
@@ -134,7 +168,7 @@ END CUT SCENE
 |---|---|
 | What's a vigil? | Staying awake beside something that matters, so it isn't alone in the dark. That's the whole of it. You already know how; you do it for the dog. |
 | Why no fighting here? | Because a raised hand is a kind of ending, and this is the one place that never learned to allow one. The water won't have it. Neither will I. |
-| Do the wishes come back? | Not before dawn — and there's no dawn here. But they wake, once I'm let go. Everywhere. That's the part I'm shy of. It's a great deal of hope to be responsible for. |
+| Do the wishes come back? | Not before dawn — and no dawn comes while a vigil's kept. But they wake, once I'm let go. Everywhere. That's the part I'm shy of. It's a great deal of hope to be responsible for. |
 | Can I really just stay? *(earnest)* | You can really just stay. I know. It's the hardest thing I ever ask anyone, and it's the only thing I ever ask. |
 
 **If the Fool asked "Do the wishes come back?":**
@@ -169,7 +203,7 @@ GAMEPLAY
 **[Vigil task 1. The shoreline holds a row of wish-lanterns, all dark. The Warden walks
 the row with her two bowls; the Fool follows and lights each lantern in turn — a single
 unhurried interact per stem, no timing, no failure. As each catches, its flame doubles
-on the flat water below. There is no reward counter and no completion chime; the lights
+in the black ice below. There is no reward counter and no completion chime; the lights
 simply add up, warmer and warmer along the shore.]**
 
 The Warden pours a little water at the foot of each lit stem as they go — not to douse
@@ -249,7 +283,7 @@ has left. When he speaks it is half to the water and half to no one.
 > Made my wish the night before it all stopped. For my wife. She was ill — very ill —
 > and I stood right here and wished her well with everything I had in me.
 
-A pause. The lantern's flame doubles on the black water.
+A pause. The lantern's flame doubles in the black ice.
 
 **THE SECOND PILGRIM**
 > She died in my arms before the sun came up. One breath before the world forgot how to
@@ -285,7 +319,7 @@ the Fool moves on.]**
 **THE THIRD PILGRIM — a grey old soldier, out of habit** *(the plain one)*
 
 The last to come is an old soldier, spare and grey, an ancient campaign coat buttoned
-against a cold that isn't there. He does not light anything. He stands at the water with
+high against the cold off the ice. He does not light anything. He stands at the water with
 his hands behind his back and looks at it the way a man looks at a field he once fought
 over, long after anyone remembers what for.
 
@@ -300,7 +334,7 @@ over, long after anyone remembers what for.
 > Habit. Nothing more to it. Old man, old feet, old road down to the water. Means
 > nothing.
 
-He does not sound entirely as though he believes it. Neither does the water, which holds
+He does not sound entirely as though he believes it. Neither does the ice, which holds
 his reflection as patiently as anyone's.
 
 ### CHOICE DIALOG — the old soldier *(all questions may be exhausted)*
@@ -359,8 +393,10 @@ the Warden, the game does not stop them and the following plays instead.]**
 
 ### CUT SCENE — the vigil's end
 
-There is no dawn. The Mere has never had one and does not produce one now. But the vigil
-ends all the same — every light along the shore doubled in the black water, three
+There is no dawn. The Mere has never had one and does not produce one now. `[If
+WS_SUN_UNBOUND: The Mere has had its dawns since the Sun was let go, but the night this
+vigil began in has held the whole while, and gives none up now.]` But the vigil
+ends all the same — every light along the shore doubled in the black ice, three
 pilgrims come and gone, the long still hour on the jetty sat all the way through. The
 Warden of the Mere comes to where the Fool sits with Pip, and she is crying a little,
 without any grief in it, the way a person cries who has held something too long and is
@@ -473,9 +509,10 @@ the paused wishes in them wake and begin, at last, to be answerable. The one gre
 over the lake does not go out, but the sky *around* it, for the first time in living
 memory, begins to fill.
 
-**[If WS_SUN_UNBOUND — night already exists across the Spread:]** The new stars come in
-everywhere at once, sky-wide, over every region that has a night to show them. The whole
-Spread is suddenly, quietly roofed in stars that were never there before.
+**[If WS_SUN_UNBOUND — the world turns, and night lies wherever the sky query says it
+does:]** The new stars come in at once over every place where it is night this hour, and
+everywhere else with that place's next dusk. Half the Spread is suddenly, quietly roofed
+in stars that were never there before, and the rest will be by evening.
 
 `[If WS_SUN_UNBOUND: from now on the Sun-then-Star motif (world.md §The Fool's Reading)
 is available to barks in regions that had their first nights before the stars — never at
@@ -483,15 +520,17 @@ the Mere, whose night was always there, and never in this scene — ]`
 
 > First true night we ever had, and not one star in it. Got them later, mind.
 
-**[If NOT WS_SUN_UNBOUND — the Spread is still sunless and locked at its various frozen
-hours:]** The Mere's own eternal night fills with stars immediately — it never needed a
-day to have a night. Elsewhere, the change is set but held: the other regions have no
-night yet to show it in. The stars are *there*, in the world-state, waiting on the Sun
-the way the wishes waited on the Star. When `WS_SUN_UNBOUND` fires later, they arrive
-all at once, already in place.
+**[If NOT WS_SUN_UNBOUND — the world is still held at its held hours:]** The Mere's own
+eternal night fills with stars immediately, and so does the whole night side with it — it
+never needed a day to have a night. On the day side the change is set but held: the
+places under the sun have no night yet to show it in. The stars are *there*, in the
+world-state, waiting on the Sun the way the wishes waited on the Star. When the Sun's
+turning brings night to each of them, they arrive with its first dusk, already in place.
 
 `[If NOT WS_SUN_UNBOUND: the Star-then-Sun motif (world.md §The Fool's Reading) waits for
-the first sunset — it becomes available to barks only once WS_SUN_UNBOUND fires — ]`
+the first sunset — it becomes available to barks only once WS_SUN_UNBOUND fires, and only
+on the day side, where the sun set; never on the night side, which had its stars at once
+and got a dawn from the Sun — ]`
 
 > When the sun finally set, the stars were already waiting. Like they knew.
 
@@ -587,7 +626,7 @@ to something.
 
 **Pilgrim Random Lines** *(post-unbinding)*
 
-> Dropped a coin in this morning and the well *glowed*. First time in my whole life it
+> Dropped a coin in today and the well *glowed*. First time in my whole life it
 > ever did a thing back. I don't mind telling you I cried.
 
 > They say a woman kept this water three hundred years and never asked a thing for
@@ -620,7 +659,7 @@ calling, callings.md)*
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Vigil completed **or** Warden attacked | `WS_STAR_UNBOUND` | The Star is unbound and the Fool receives Trump XVII (Wish). Wish-wells wake world-wide (coin → timed blessing). The night sky fills with stars wherever night exists: sky-wide and immediate `[If WS_SUN_UNBOUND]`; otherwise set now and fully visible once `WS_SUN_UNBOUND` fires (order-independent, world.md). |
+| Vigil completed **or** Warden attacked | `WS_STAR_UNBOUND` | The Star is unbound and the Fool receives Trump XVII (Wish). Wish-wells wake world-wide (coin → timed blessing). The night sky fills with stars wherever it is night at that place (the sky query): `[If NOT WS_SUN_UNBOUND]` at once over the whole night side, and on the day side with each place's first dusk once `WS_SUN_UNBOUND` fires; `[If WS_SUN_UNBOUND]` at once wherever it is night this hour, and elsewhere at each place's next dusk (order-independent, world.md). |
 | Vigil kept (peaceful path) | `WS_STAR_UNBOUND` | The Mere stays fully alive: every wish-light burns, the full three-pilgrim bark rotation plays, Esther is present at the jetty head, and a Minor takes up the Wish-tender calling. Warm handover of Trump XVII. |
 | Warden attacked (sub-state of the same flag) | `WS_STAR_UNBOUND` | Identical Trump and identical world-wide wish/sky effects — **no mechanical penalty.** The Mere alone is permanently dimmer: one wish-light stays dark forever, the pilgrim rotation collapses to a single flat bark pool, Esther is absent, and no dialogue anywhere remarks on it. The game just remembers. |
 
@@ -631,11 +670,15 @@ calling, callings.md)*
   freely as the only Arcanum unbound by kindness alone; Trump XVII (Wish) slot effects
   and reversed burden, staged not altered; the attack-anyway contingency (no resistance,
   Trump comes anyway, Mere permanently dimmer, one bark pool, no mechanical punishment).
-- `world.md` §The Mere (night-locked sanctuary lakeland, one fixed star, wish-wells and
-  pilgrim jetties, water like held breath); §World-state matrix (`WS_STAR_UNBOUND`:
+- `world.md` §Regions, the Mere (frozen lake on the night side with an open spring-fed
+  pool at its heart, one fixed star, wish-wells and pilgrim jetties over the ice; tableau:
+  the Warden pouring at the head of the longest jetty; the ice goes out once the Sun
+  turns, a climate event, §Climate bands and §The world underneath); §World-state matrix (`WS_STAR_UNBOUND`:
   stars return to the whole night sky requiring night, wish-wells activate world-wide);
   §Interaction rules & §The Fool's Reading (Sun/Star order-independence — the two
-  canonical order-motif barks staged in the aftermath).
+  canonical order-motif barks staged in the aftermath); §Time (the Star's hour: the vigil
+  begins only at night at the Mere, and the clock holds while it runs).
+- `progression.md` §Waystations — a rest wakes at morning, noon or midnight.
 - `characters.md` §XVII Esther (luminous, gentle, soft-spoken, almost shy; hope held so
   carefully it went still; regards the Fool as the wish finally answered and is a little
   afraid to believe it; bound Arcana never pair "I" with a personal name — Esther is

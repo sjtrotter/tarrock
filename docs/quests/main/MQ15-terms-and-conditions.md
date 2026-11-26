@@ -34,23 +34,28 @@ transaction he has ever been offered.
 
 ## QUEST: TERMS AND CONDITIONS
 
-### EXT./INT. THE UNDERVAULT: The Gate Stair — DUSK (LAST SKY)
+### EXT./INT. THE UNDERVAULT: The Gate Stair — LAST SKY
 
 GAMEPLAY
 
-The way in is a long stone stair sunk into the western hills, and above it the last open
-sky the Fool will see until they climb back out. A velvet rope, absurdly, cordons the
-descent — gold-tasselled, a little frayed, the sort a theatre keeps to make a queue feel
-chosen. Warm gaslight rises from below in place of daylight, the colour of butter and old
-brandy. It smells of coin, and beeswax, and something sweet underneath that the Fool
+[**TBD** staging (`world.md` §Layout): which of the Undervault's three descents this is —
+from the Mirrormarsh, the Gallowwood or the Dim — and so what the last sky above it looks
+like; written here neutrally.]
+
+The way in is a long stone stair sunk into the hills, and above it the last open sky the
+Fool will see until they climb back out. A velvet rope, absurdly, cordons the descent —
+gold-tasselled, a little frayed, the sort a theatre keeps to make a queue feel chosen.
+Warm gaslight rises from below in place of daylight, the colour of butter and old brandy,
+and the air that comes up the stair with it is warm too, a warm room's breath under the
+cold country overhead. It smells of coin, and beeswax, and something sweet underneath that the Fool
 can't name and isn't sure they want to.
 
 **[Player action: descend the Gate Stair past the velvet rope. Pip trots at heel, game
 as ever — he simply keeps one ear on the Fool the whole way down, the way a good dog
 minds a companion in a stranger's house.]**
 
-[If WS_SUN_UNBOUND: the last sky overhead is a real dusk, colours moving in it. The Fool
-pauses at the rope without being told to.]
+[If WS_SUN_UNBOUND: the last sky overhead is a moving one now, keeping its own hour. The
+Fool pauses at the rope without being told to.]
 
 **THE QUERENT**
 > Down we go, then. Mind the last of the sky on your way past — they don't keep any of it
@@ -502,7 +507,7 @@ down the stair before the cutscene ends — the clause is void with its author.]
 
 END CUT SCENE
 
-### INT. THE UNDERVAULT: The Chains Fall — GASLIGHT INTO FIRST LIGHT
+### INT. THE UNDERVAULT: The Chains Fall — GASLIGHT INTO OPEN SKY
 
 GAMEPLAY
 
@@ -513,12 +518,15 @@ clause at once. Residents look down at their open chains. Some laugh. Some weep.
 after a moment, begin to climb — a slow, dazed, upward tide toward a stair most of them
 haven't taken in decades.
 
-[If WS_SUN_UNBOUND: at the top of the stair a real dawn is breaking, and the climbers
-reach it blinking, hands raised against a genuine, moving light.]
+[If WS_SUN_UNBOUND and DAY HERE: at the top of the stair is real daylight, and the
+climbers reach it blinking, hands raised against a genuine, moving light.]
 
-[If not WS_SUN_UNBOUND: at the top of the stair waits the stalled, colourless not-quite-day
-of the frozen world — no less strange to eyes that haven't seen any sky at all in years,
-the climbers squinting up at a light that at least *is* one.]
+[If WS_SUN_UNBOUND and NIGHT HERE: at the top of the stair is a real night, and the
+climbers stand in it with their faces turned up, learning the dark all over again.]
+
+[If not WS_SUN_UNBOUND: at the top of the stair waits the held sky of the stalled world,
+its hour where the Stall left it — no less strange to eyes that haven't seen any sky at
+all in years, the climbers squinting up at a light that at least *is* one.]
 
 Pip, back at the Fool's side, watches the climbing crowd with his head tilted, tail going
 uncertainly, unsure whether this is a thing to herd.
@@ -528,7 +536,7 @@ uncertainly, unsure whether this is a thing to herd.
 > And the terms *were* good, that's the — the terms were always good. [a beat] So why are
 > they all in such a hurry up that stair. I'll be chewing on that one a while.
 
-### INT. THE UNDERVAULT: The Stair — GASLIGHT INTO FIRST LIGHT
+### INT. THE UNDERVAULT: The Stair — GASLIGHT INTO OPEN SKY
 
 GAMEPLAY
 
@@ -588,7 +596,7 @@ the Fool looks back down at Merrow's small, re-latched figure, at ease at his ta
 
 END CUT SCENE
 
-The western way out of the Undervault stands open, its velvet rope struck, the last stair
+The way out of the Undervault stands open, its velvet rope struck, the last stair
 climbing toward whatever sky the world currently keeps. MQ15 ends here.
 
 ### BARKS — the Undervault *(post-unbinding, freed tiers)*
@@ -644,9 +652,13 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
   Merrow Slate as the "walked back down" NPC (kept distinct from Wend Corrigan / SQ-02;
   Fessy Dunmore / SQ-01 and Prosper Vane / SQ-03 are not featured here, per their quests).
 - `world.md` §The Undervault (the only region with no sky; gilded consensual pit; darkest
-  comedy); §World-state matrix `WS_DEVIL_UNBOUND` (chains fall, freed folk return, some walk
-  back down — per-NPC, permanent, unresolved on purpose); §Layout (Undervault entered from
-  the western regions); the `WS_SUN_UNBOUND` order-independence variant on the surface light.
+  comedy; under the night side and warm, a warm room under the cold — whether that warmth
+  is the springs' warm ground is `world.md`'s **TBD**, not named here); §World-state matrix
+  `WS_DEVIL_UNBOUND` (chains fall, freed folk return, some walk back down — per-NPC,
+  permanent, unresolved on purpose); §Layout (the Undervault entered by its three descents,
+  from the Mirrormarsh, the Gallowwood and the Dim; which one the Gate Stair is: **TBD**);
+  §Time (the sky query: the surface light at the stairhead reads `DAY HERE` / `NIGHT HERE`
+  once the Sun turns, and the held hour before).
 - `narrative.md` §Themes 2 (offices eat people; the name returns at unbinding — bound Arcana
   never pair "I" with a personal name, so Old Nick answers to the residents' epithet but says
   "Nick" of himself only at the crack) and 3 (freedom isn't wanted by everyone — Merrow shown,

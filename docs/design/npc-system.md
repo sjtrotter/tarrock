@@ -40,7 +40,7 @@ will draw from.
 | 3 | **World-state barks** | `WS_*` flag combinations local to the region | Each region's quest/side-quest docs, keyed to `world.md`'s world-state matrix rows |
 | 4 | **Act-state pools** | `ACT_I` / `ACT_II` / `ACT_III`, `CONFESSED` | Region docs, per `narrative.md` §Act structure |
 | 5 | **Standing: role and Renown greetings** | A Calling the Fool has practiced or is dressed for (role-recognition), then Renown tier for the Fool's standing suit, suit-culture speech habits | `callings.md` rules 4–5, `progression.md` §Renown tiers, `characters.md` suit-culture table |
-| 6 | **Time/weather ambient** | Day/night, storms | Region docs — pool only exists where `WS_SUN_UNBOUND` (day/night) or `WS_TOWER_UNBOUND` (storm rotation) has fired |
+| 6 | **Time/weather ambient** | Day/night and season *here* (the sky query), storms | Region docs — pool only exists where `WS_SUN_UNBOUND` (day/night), `WS_DEATH_UNBOUND` (seasons) or `WS_TOWER_UNBOUND` (storm rotation) has fired |
 | 7 (fallback) | **Generic suit-culture baseline** | Suit only | Authored once per suit, always available |
 
 Notes on the ordering:
@@ -58,8 +58,18 @@ Notes on the ordering:
 - Layer 6 is **not evaluable at all** until its prerequisite unbinding fires — before
   `WS_SUN_UNBOUND` a region's sun is held at one hour (`world.md` §Time: the clock runs,
   the light does not), so there is nothing for a time-of-day pool to query; before
-  `WS_TOWER_UNBOUND`, no storm rotation exists. Region docs omit layer 6 entirely until
-  then rather than authoring dead pools.
+  `WS_DEATH_UNBOUND` there are no seasons; before `WS_TOWER_UNBOUND`, no storm rotation
+  exists. Region docs omit layer 6 entirely until then rather than authoring dead pools.
+  Once a band exists, **which line plays reads the sky query at the NPC's place**
+  (`world.md` §Time), never the flag: after the Sun it is midnight at the Mirrormarsh
+  while it is noon in the Noonlands, and the year's first season is spring in the north
+  and autumn in the south.
+- **Weather before the Sun.** Weather blows in bound regions from the first hour
+  (`world.md` §What the Stall holds, §The world underneath), but layer 6 still opens only
+  on the unbindings above. **TBD:** whether non-storm weather lines exist before them,
+  and whether a tableau's held people ever remark on the weather.
+- **Weather extremes** change how people treat the Fool (`combat.md` §Weather and the
+  body: no damage, no meter); which pool carries those lines is **TBD**.
 - **Repeats decay.** Each pool tracks recently-spent lines per NPC (or per ambient
   context, for Minors sharing a pool — see below) and excludes them from the next few
   picks. An NPC should not say the same "aware" line twice in a row; a deep-enough pool
@@ -103,6 +113,22 @@ obligation only where the difference is real. Quests mark these as `[If …]` va
 keyed to that NPC's own memory, the same convention as `[If WS_…]` variants
 ([`quests/TEMPLATE.md`](../quests/TEMPLATE.md)).
 
+The same memory keeps **witnessed or heard** (director ruling, 2026-11-23): for a change
+the world went through (a release's aftermath, a climate event, another NPC's life beat),
+whether the Fool was there for it. A Fool who saw the ice go is remembered as having
+seen it; one who was away is told about it.
+
+**Life beats** (director ruling, 2026-11-23). A named NPC's life goes on after the Fool
+has passed through, in a few authored beats (new work, a wedding, a changed household, a
+death the owning quest scripts) that come due at a release's aftermath stages, days 3,
+15 and 40 after it (`world.md` §Time as reward). A beat happens whether or not the Fool
+is there, and the next meeting reads it through the before/after and witnessed-or-heard
+memory. This is not an aging simulation: deaths stay scripted, and no named NPC's thread
+is lost because the Fool was away; a beat that ends a life leaves the thread somewhere
+to go on (a grave to visit, a relative, a letter). How many NPCs carry beats, and whether
+a beat counts from Death's release or from the release of the NPC's own region, are
+**TBD**.
+
 ## "The world talks about you": rumor propagation
 
 Deeds don't announce themselves only where they happened. Completing a main quest seeds
@@ -132,18 +158,24 @@ what the pillar actually needs:
   gathering place** (market, tavern, chapel, whatever fits the region) — and moves
   between them on a simple time-of-day loop once `WS_SUN_UNBOUND` hands the sun to the
   clock and gives the world a day/night cycle to schedule against (`world.md` §Time).
-  Schedules read the *sun*, not the clock: before that flag a bound region's held hour
-  is the only hour its NPCs know.
-- **Bound regions are deliberately static.** Per `art-audio.md`'s bound/unbound rule
-  (posed mid-flutter, audibly-looping ambience), bound-region NPCs hold tableau-still
-  routines — the same few anchor visits on a short, unvarying loop. Stasis **is** the
-  fiction; a bound region whose NPCs bustle naturally would contradict the region's own
-  art direction.
+  Schedules read the *sky query at the NPC's place*, not the clock: before that flag a
+  bound region's held hour is the only hour its NPCs know, and after it each place keeps
+  its own hour.
+- **Bound regions hold their routines.** Per `world.md` §What the Stall holds (the office
+  holds its act; the air moves around it) and `art-audio.md`'s bound/unbound rule,
+  bound-region NPCs hold tableau-still routines — the same few anchor visits on a short,
+  unvarying loop — while the wind and weather move around them. The held routine **is**
+  the fiction; a bound region whose NPCs bustle naturally would contradict the region's
+  own art direction. (Whether their cloth is held or answers the wind is **TBD** in
+  `world.md`.)
 - **Unbound regions gain schedule variety**, keyed to the world-state matrix: festivals
   (`WS_HIEROPHANT_UNBOUND` weddings, Act III "last days" content per `narrative.md`),
   funerals (`WS_DEATH_UNBOUND` onward), markets and caravans (`WS_CHARIOT_UNBOUND` trade
   traffic), petty-crime events (`WS_EMPEROR_UNBOUND`). Each is an anchor-schedule
   variant plus its bark pool delta, not a new simulation layer.
+- **People talk aboard a passage** (`combat.md` §Passage): carters, ferry hands and
+  fellow passengers have something to say on the way; which pool their lines draw on is
+  **TBD**.
 - Schedules are content data (see `technical.md`'s `NPCProfile`), authored per region
   alongside that region's bark pools — this doc fixes the *shape* (anchors + time bands),
   not the per-region content.

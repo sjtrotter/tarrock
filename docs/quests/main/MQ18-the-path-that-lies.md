@@ -23,10 +23,11 @@ will not follow. He balks at the fog-line — ears back, planted, the one fear h
 shown — and the quest is built around that refusal so completely that no other quest is
 allowed to borrow it. The Mirrormarsh's interior is hard-gated on true light: unless the
 player already carries one — the Hermit's Lantern (`WS_HERMIT_UNBOUND`), the Star's Wish
-(`WS_STAR_UNBOUND`), or the Sun unbound (`WS_SUN_UNBOUND`) — the fog simply loops them back
-to the border, the locked door written as geography instead of a wall. Whichever light the
-player brings changes how the fog receives them, and the script carries three arrival
-textures for it. With true light in hand, the player walks a marsh where the path itself
+(`WS_STAR_UNBOUND`), or the Sun's Daybreak (`WS_SUN_UNBOUND`), never the sky itself —
+the fog simply loops them back to the border, the locked door written as geography
+instead of a wall. Whichever light the player brings changes how the fog receives them,
+and the script carries an arrival texture for each (two for Daybreak, by day and by
+night). With true light in hand, the player walks a marsh where the path itself
 lies: signposts that disagree, a bridge that isn't there, faces wearing borrowed shapes.
 Partway into the deepest fog, "Pip" trots up and confidently leads — and every player who
 has learned Pip's rules feels the wrongness before the reveal, because the real Pip is
@@ -38,8 +39,9 @@ turned honestly against them. At the fight's lowest point the real Pip's howl re
 across the fog from outside the marsh, cracks the false-Pip's glamour and the black glass
 both, and the Moon surfaces to be unbound: her office cracks, her name — **Luned** —
 returns, and Trump XVIII, Glamour, is handed over still dripping, by something never quite
-sure it was ever only one person. The fog lifts region-wide; the "monsters" were lost
-people all along. If the player reaches the Mirrormarsh after MQ13 (Death, "An Ending"),
+sure it was ever only one person. The reflection rises only at the Mirrormarsh's midnight
+(clock noon, world.md §Time), and the Moon is let go at that same midnight. The fog lifts
+region-wide; the "monsters" were lost people all along. If the player reaches the Mirrormarsh after MQ13 (Death, "An Ending"),
 the marsh already knows what the Fool's coming means, and the key scenes carry their
 `[If CONFESSED]` variants.
 
@@ -47,13 +49,14 @@ the marsh already knows what the Fool's coming means, and the key scenes carry t
 
 ## QUEST: THE PATH THAT LIES
 
-### EXT. THE MIRRORMARSH: The Fog-Line — DUSK (STATE-DEPENDENT)
+### EXT. THE MIRRORMARSH: The Fog-Line — NIGHT (STATE-DEPENDENT)
 
 GAMEPLAY
 
 The last dry ground of the border settlement gives out onto a wall of fog that stands
-where a horizon should be — not rolling, not drifting, just *there*, grey and upright and
-patient. The rope-line runs along the safe edge of it, weathered posts and a hand-worn
+where a horizon should be. It is steam off the marsh's warm springs, and steam should rise
+and go; this stays. The wind goes into it and it is still just *there*, grey and upright
+and patient. The rope-line runs along the safe edge of it, weathered posts and a hand-worn
 guide-rope, the one honest handrail in a place that keeps none of its promises. Past the
 rope the land refuses to hold still: a signpost's arms point three ways at a fork the eye
 can't quite find twice, a lit window floats somewhere it has no house to belong to, and a
@@ -61,7 +64,10 @@ path that led left a moment ago now leads left in a different direction.
 
 **[Environmental: no combat here. Approaching the rope-line triggers Pip's refusal below.
 The fog-line is a hard visual boundary — everything past it reads as unreliable, on
-purpose.]**
+purpose. The border lies on the night side near its far point: deep night while the Sun is
+bound, and after it whatever hour the sky query gives (the scene plays the same by day).
+Whether the fog's body drifts in the wind while it holds its line, or stands in the wind
+unmoved, is TBD (world.md §Time, Palls); either way the wall never leaves the line.]**
 
 Pip, who has walked off the Cliff without looking down and sat unbothered through every
 horror the Spread has offered, stops. Six feet short of the rope-line he stops, and will
@@ -107,7 +113,7 @@ The Fool kneels a moment beside Pip. Pip leans his head into the Fool's hand —
 comforted — and stays exactly where he is as the Fool straightens and turns toward the
 rope-line alone.
 
-### EXT. THE MIRRORMARSH: The Border, the Rope-Line — DUSK
+### EXT. THE MIRRORMARSH: The Border, the Rope-Line — NIGHT (STATE-DEPENDENT)
 
 GAMEPLAY
 
@@ -168,7 +174,7 @@ then takes it back, because past the fog-line the rope is one more thing that li
 > No. Rope's no good to you in the deep. Light's your rope in there. Keep it up and keep it
 > honest and you'll keep yourself.
 
-### EXT. THE MIRRORMARSH: The Border Waystation — DUSK
+### EXT. THE MIRRORMARSH: The Border Waystation — NIGHT (STATE-DEPENDENT)
 
 GAMEPLAY
 
@@ -178,7 +184,9 @@ Rose stirs near the basin, petals unfolding.
 
 **[Tutorial prompt: rest at the Waystation. The Rose regrows to full; the player may
 reslot the Pocket Spread here. Design note surfaced diegetically — nothing else: whatever
-the player slots at this Waystation is the spread the Anti-Fool will mirror, reversed.]**
+the player slots at this Waystation is the spread the Anti-Fool will mirror, reversed.
+A rest here can wake at morning, noon or midnight by the clock (progression.md
+§Waystations); clock noon, the marsh's midnight, is the black water's hour (below).]**
 
 Pip lies down beside the Waystation basin, chin on his paws, keeping the border and
 refusing the fog in the same steady look.
@@ -209,19 +217,30 @@ fetch a true light. Nettle, each loop, says only:
 
 > **NETTLE VANCE** *(gate-loop bark)*
 > Back already. You've no light, is why. Fog'll do that all night — it's not toying with
-> you, it just hasn't decided you're real yet. Come back with a lantern, a wish, or the
-> sun on your shoulders.
+> you, it just hasn't decided you're real yet. Come back with the hermit's lantern, a wish,
+> or a bit of sun you can carry.
 
 **[GATE CHECK — true light carried:]** The fog does not part so much as *admit* the Fool.
 A real path resolves underfoot, wet and dark and singular, and holds.
 
-[The arrival texture depends on which true light the Fool carries. If more than one is
-held, daylight dominates, then the Wish, then the Lantern — brightest wins:]
+[Admission reads the true light the Fool carries, never the sky (world.md §Hard and soft
+gates). The arrival texture follows which light that is — and, for Daybreak, whether it is
+day over the marsh. If more than one is held, Daybreak dominates, then the Wish, then the
+Lantern — brightest wins. The flags below stand in for the Trump carried; admission checks
+that the Fool actually holds the Trump, and for Daybreak the two can differ between MQ19's
+noon release and its sundown handover (when Aurel hands it over is **TBD**, MQ19 Open
+questions):]
 
-**[If WS_SUN_UNBOUND (the Sun unbound — daylight):]** The fog thins from above, shallowed
-by an open sky it cannot roof over. This is the least eerie way in: the marsh lies flatly,
-almost ordinarily, its tricks reduced to daylit sleight-of-hand a careful eye can catch.
-The horror here is that it looks so nearly like anywhere.
+**[If WS_SUN_UNBOUND (the Sun's Daybreak — carried sunlight) and DAY HERE:]** The fog
+thins round the Fool, before the light in hand and nothing else; the day overhead has
+never troubled it. This is the least eerie way in: the marsh lies flatly, almost
+ordinarily, its tricks reduced to daylit sleight-of-hand a careful eye can catch. The horror here is that it looks so nearly
+like anywhere.
+
+**[If WS_SUN_UNBOUND (Daybreak) and NIGHT HERE:]** No sky helps. The
+light comes off the Fool instead — Daybreak's warm gold, a small carried noon — and the
+fog draws back from it the way it never draws back from the moon. The marsh shows its
+tricks plainly inside that warmth and keeps the dark close round the edge of it.
 
 **[If WS_STAR_UNBOUND (the Star's Wish — guiding glow):]** A soft wish-light drifts ahead
 of the Fool like a lure — but this lure, for once, does not lie. It picks out the true path
@@ -242,14 +261,22 @@ lie waits exactly one pace out, all the way in.
 
 GAMEPLAY
 
-The first true traversal. Two signposts contradict each other across a single fork; a
-third, further on, contradicts them both. A boardwalk bridge crosses a channel of still
-black water, planks solid to the eye — and the true light, swept across it, shows the
-boards for painted fog with nothing under them but a long drop into the marsh.
+**[Staging — the ice (world.md §Regions, the Mirrormarsh; §Climate bands): while the Sun
+is bound the marsh is frozen to mirror-ice, and its lying ground is thin ice. Once the Sun
+turns, the mirror-ice opens into marsh over days — the Sun's thaw, a climate event, never
+the Moon's release; when it lands is TBD at the globe prototype. After it, the lies
+below are the open marsh's (a false plank over open water, soft mud that looks like
+reed-shelf), and a lie still gives under the Fool into cold water and puts them back, wet
+and no worse. The scenes read the region's state, never a flag.]**
 
-**[Tutorial prompt: raise true light across suspect ground to reveal the real route
-beneath the false one. Where a path lies, the light shows the honest ground a stride off
-to the side.]**
+The first true traversal. Two signposts contradict each other across a single fork; a
+third, further on, contradicts them both. A boardwalk bridge crosses a channel of black
+mirror-ice, planks solid to the eye — and the true light, swept across it, shows the
+boards for painted fog laid over ice too thin to bear a cat.
+
+**[Tutorial prompt: sweep the light you carry across suspect ground to reveal the real route
+beneath the false one. Where a path lies — a false plank, or ice that will not bear the
+Fool — the light shows the honest ground a stride off to the side.]**
 
 **[Tutorial prompt: call Pip's Seek to point the fog-hidden path — then remember the wheel
 is greyed out. Pip is not here. The command does not answer. This is intended: the one
@@ -264,9 +291,10 @@ falls dark.
 > not the boards.
 
 The real route runs a hand's breadth beside every lie — always the less inviting way, the
-narrow reed-shelf beside the handsome bridge, the low mud beneath the floating lamp. Where
-the Fool follows the light instead of the path, the ground holds. Where the Fool trusts the
-path, it opens under them into cold water and puts them back a stretch, wet and no worse —
+narrow frozen reed-shelf beside the handsome bridge, the rough grey ice beneath the
+floating lamp. Where the Fool follows the light instead of the path, the ground holds.
+Where the Fool trusts the path, the ice that looked sound gives under them into cold water
+and puts them back a stretch, wet and no worse —
 the marsh does not kill; it only unmakes your certainty.
 
 ### EXT. THE MIRRORMARSH: The Deep Reeds — NIGHT
@@ -289,7 +317,7 @@ Post-`WS_MOON_UNBOUND`, illusion-type enemies lose this ambush bonus world-wide.
 **THE QUERENT** *(low)*
 > Don't look too long at the faces. Nettle's monsters, these — and Nettle's right about
 > what they're made of, though I'd not say so where they can hear. Put them down gently as
-> you can. You'll understand why by morning, and you'll wish you'd been gentler.
+> you can. You'll understand why before this night's out, and you'll wish you'd been gentler.
 
 The fog-masks fall without cards, without confetti, without the tidy reassembly of a
 Blank — they simply sink back into the fog they were wearing, faces last, and the reeds go
@@ -299,7 +327,7 @@ quiet, and something about the quiet is worse than the fight was.
 
 GAMEPLAY
 
-The path narrows and darkens and leads, always, down. The black water shows more often
+The path narrows and darkens and leads, always, down. The black mirror-ice shows more often
 between the reeds now, flat as poured glass. The true light holds its honest yard. And then,
 from a bank of fog to the Fool's left, small and white and utterly familiar —
 
@@ -349,8 +377,8 @@ TRANSITION TO CUT SCENE
 
 ### CUT SCENE
 
-The false-Pip trots ahead onto a spit of mud that reaches into the black water — and, for
-a moment, forgets to be a dog. Its edges smear. The white coat unravels a thread into grey
+The false-Pip trots ahead onto a spit of frozen mud that reaches into the black glass —
+and, for a moment, forgets to be a dog. Its edges smear. The white coat unravels a thread into grey
 fog and knits back. The ragged ear runs like a candle and re-forms. It is not violent and
 it is not loud; it is the quiet horror of a beloved shape admitting, for one held breath,
 that it is only fog wearing a memory. Then it is Pip again — perfectly, brightly Pip — and
@@ -370,10 +398,28 @@ END CUT SCENE
 GAMEPLAY
 
 The reeds fall away. The Fool stands at the edge of a flat black mere, still as poured
-glass, and above it — the only thing the fog will not veil — hangs the Moon, fixed, full,
+glass, and above it — the only thing the fog will not veil — hangs the Moon, fixed and red,
 three hundred years risen and never once setting. The false-Pip trots to the water's edge,
 sits, and looks up at its own maker with the blank devotion of a reflection. Then it comes
 apart, unhurried, back into the fog it borrowed, its work done.
+
+**[Staging — the black glass: whether it is held water (the Moon's tableau holding its
+surface) or the mirror-ice itself is TBD (world.md §Regions, the Mirrormarsh). The
+scenes below are written for held water: the reflection rises dripping, the cracked glass
+ripples. If it is ice, the rising and the crack read the same and the ripple becomes the
+ice breaking up; that, and how the glass reads once the Sun's thaw has opened the marsh
+round it, wait on the same TBD. The Moon is red here in either order: the red moon while
+the Sun is bound, the red hour at this midnight once it turns (world.md §Time, The
+moon).]**
+
+**[GATE — the Moon's hour, the noon gate (world.md §Time): the reflection rises only at
+the Mirrormarsh's midnight, which is clock noon. Reach the water before it and the black
+glass shows the Moon and the Fool and nothing more; nothing skips the clock. The Fool
+waits by the water, or goes back to the border Waystation and rests to clock noon. How the
+wait is offered at the water's edge is TBD with world.md §Time's arena-wait note. From
+the moment the reflection stands, the clock holds — the fight runs in real time, the
+hour does not — so the Moon's release lands at that same midnight. A Fool who falls or
+turns back lets the clock run on, and the glass waits for the next midnight.]**
 
 The black glass is perfectly, terribly still. It shows the Moon. It shows the Fool. And
 then the Fool's reflection stands up out of the water.
@@ -515,14 +561,20 @@ arcana.md §XVIII — Past: see through mimics and fog-masks; Present: become il
 enemies lose you; Future: dodge swaps you with an illusory copy. Reversed burden: the lie
 deepens, doubled and doubly costly, and while you are a lie, Pip cannot find you.]**
 
-### EXT. THE MIRRORMARSH: The Fog Lifting — DAWN
+### EXT. THE MIRRORMARSH: The Fog Lifting — MIDNIGHT
 
 GAMEPLAY
 
+**[The release lands at the held hour: the Mirrormarsh's midnight, clock noon (world.md
+§Time). The clock runs on from here. No dawn comes with the Moon; whatever the sky does
+next, it does in ordinary time.]**
+
 The fog does not blow away. It *thins* — the way a lie thins when nobody's left keeping it
 — and the Mirrormarsh resolves, for the first time in three hundred years, into simply a
-marsh: reed-beds and dark honest water and a low grey dawn, unremarkable, real. Where the
-fog-masks stood are people. Ordinary, blinking, hollow-cheeked people, wearing their own
+marsh: reed-beds and honest black ice `[once the Sun's thaw has opened the marsh: dark
+honest water]` under a plain midnight sky, unremarkable, real. Overhead the Moon, let go,
+has begun to slide from its place, its red already paling. Where the fog-masks stood are
+people. Ordinary, blinking, hollow-cheeked people, wearing their own
 faces now, loose no longer, looking at their own hands as if to check whose they are.
 
 **[World change: `WS_MOON_UNBOUND`. Fog lifts region-wide; the "monsters" are revealed as
@@ -560,7 +612,7 @@ is no longer a place to be afraid of, because the two of them are in it.
 
 END CUT SCENE
 
-### EXT. THE MIRRORMARSH: The Cleared Reeds — MORNING
+### EXT. THE MIRRORMARSH: The Cleared Reeds — NIGHT
 
 GAMEPLAY
 
@@ -652,7 +704,7 @@ only thing resolved in the whole clearing.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Luned unbound (Anti-Fool defeated + climax + unbinding cutscene) | `WS_MOON_UNBOUND` | The Mirrormarsh fog lifts region-wide; the marsh becomes navigable without true light; its "monsters" are revealed as lost people and the border town un-curses; illusion-type enemies lose their ambush bonus world-wide (combat.md); the Fool receives Trump XVIII (Glamour); Pip enters the Mirrormarsh for the first time. Opens SQ-MIRRORMARSH-02 and the post-MQ18 variants of SQ-MIRRORMARSH-01 and -03. |
+| Luned unbound (Anti-Fool defeated + climax + unbinding cutscene; the release lands at the Mirrormarsh's midnight, clock noon) | `WS_MOON_UNBOUND` | The Mirrormarsh fog lifts region-wide; the marsh becomes navigable without true light; its "monsters" are revealed as lost people and the border town un-curses; illusion-type enemies lose their ambush bonus world-wide (combat.md); the Fool receives Trump XVIII (Glamour); Pip enters the Mirrormarsh for the first time. Opens SQ-MIRRORMARSH-02 and the post-MQ18 variants of SQ-MIRRORMARSH-01 and -03. |
 
 MQ18 does not branch: there is no player choice that sets a mutually exclusive world-state.
 Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
@@ -673,9 +725,15 @@ Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
   until unbinding. §Regional named NPCs (Mirrormarsh) — Nettle Vance (fog-warden), Rue
   Aldous (cartographer bark), Ivy Ashby (MQ18's mourner).
 - `world.md` §Hard and soft gates — the Mirrormarsh any-true-light gate and the loop-out as
-  the locked-door message; §The Mirrormarsh — fog wetlands where paths, lights, and faces
-  lie, "monsters" as lost people; §World-state matrix — `WS_MOON_UNBOUND` results, and the
-  three true-light source flags (`WS_HERMIT_UNBOUND`, `WS_STAR_UNBOUND`, `WS_SUN_UNBOUND`).
+  the locked-door message; §Regions, the Mirrormarsh — the night side's far point under the
+  red moon, a marsh frozen to mirror-ice where paths, lights, faces and the thin ice lie, its
+  fog spring steam made to lie (its pall, §Time), the ice the cold's (it opens with the Sun's
+  thaw, §Climate bands, never the Moon's release), "monsters" as lost people; §World-state
+  matrix — `WS_MOON_UNBOUND` results, and the three true-light source flags (`WS_HERMIT_UNBOUND`, `WS_STAR_UNBOUND`, `WS_SUN_UNBOUND`),
+  read as the Trump carried, never the sky; §Time — the noon gate and the clock hold (the
+  reflection rises only at the Mirrormarsh's midnight, clock noon; the release lands
+  there).
+- `progression.md` §Waystations — a rest wakes at morning, noon or midnight.
 - `combat.md` §Pip — the command wheel (Seek greyed out in Pip's absence); the Anti-Fool
   wearing the player's rig; illusion-type ambush bonus removed on unbinding.
 - `narrative.md` §Dialogue style guide — Fool lines ≤ 12 words with one earnest/foolish
@@ -716,7 +774,7 @@ Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
   navigability or the player's ability to read the honest Anti-Fool, and is that intended
   difficulty or an unfair spiral? Combat tuning to rule. Flagged, not fixed here.
 - **Multiple-light arrival precedence (new tension).** The script rules brightest-wins
-  (Sun > Wish > Lantern) for a player carrying more than one true light. This is asserted
+  (Daybreak > Wish > Lantern) for a player carrying more than one true light. This is asserted
   here, not sourced from an owning doc; confirm against any world.md/art-audio precedent for
   stacked light sources, or promote the rule to world.md if this is the first case of it.
 - **Ivy Ashby vs. Corin Vesk proximity (per SQ-MIRRORMARSH-02's open question).** Both are

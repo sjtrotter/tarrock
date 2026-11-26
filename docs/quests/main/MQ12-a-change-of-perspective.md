@@ -491,14 +491,23 @@ her ceiling, expression caught precisely between grief and a bark of laughter.
 > story, and the kindest thing you did today was cut down a man who was perfectly happy.
 > Do let that sit crooked in you. It's supposed to.
 
-### EXT. THE GALLOWWOOD: The Ordinary Forest — EVENING (RIGHTED)
+### EXT. THE GALLOWWOOD: The Ordinary Forest — EVENING (RIGHTED; STATE-DEPENDENT)
 
 GAMEPLAY
 
-The wood, righted, is only a wood. Handsome, ordinary, gold-lit, and entirely legible to
-anyone with working eyes and no special skill at all. On the trail where the Fool first
-met him, Bracken Loft stands with his good ropes coiled over both shoulders, in a forest
-that no longer holds a single lie for him to see through.
+**[The stalled evening is the Gallowwood's pall and lifts with the unbinding (`world.md`
+§Time, palls); the light under it is the hour here, from the sky query: the wood's held
+hour while the Sun is bound, the real hour once it turns. Whether that held hour is
+itself an evening gold is **TBD** with the Gallowwood's band (`world.md` §Layout: living
+band or its twilight edge); this slugline and the bound-case gold below assume it is.]**
+
+The wood, righted, is only a wood. Handsome, ordinary, and entirely legible to anyone with
+working eyes and no special skill at all. [If DAY HERE: it stands in the light of its hour,
+the held hour's evening gold while the Sun is bound (**TBD**, above), plain day once it
+turns.] [If NIGHT HERE: it stands in an ordinary night, honest dark between trees that
+are all the right way up.] On the trail where the Fool first met him, Bracken Loft
+stands with his good ropes coiled over both shoulders, in a forest that no longer holds
+a single lie for him to see through.
 
 He tests a rope against a bough, out of pure habit. It pulls straight down. It pulls the
 way rope pulls everywhere, for everyone.
@@ -576,7 +585,8 @@ is no mechanical fork, only which delighted line plays before the shared unbindi
   headline #2; the unbinding staged, never altered.
 - `world.md` §The Gallowwood — the forest that forgot which way gravity was going; traversal
   playground. §World-state matrix (`WS_HANGEDMAN_UNBOUND`) — Gallowwood rights itself
-  (traversal reshuffles); world-wide penitent/anxious barks soften.
+  (traversal reshuffles); world-wide penitent/anxious barks soften. §Time — the stalled
+  evening as the Gallowwood's pall, and the sky query for the light after it lifts.
 - `characters.md` §XII. The Hanged Man (Wendel) — the only happy Arcanum, genuinely serene,
   "enlightenment with no way back down," one of the hardest to feel good about defeating;
   real affection, no urgency. §Regional named NPCs, The Gallowwood — Bracken Loft (guide,

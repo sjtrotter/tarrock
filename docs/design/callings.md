@@ -75,7 +75,45 @@ or not the sun has been freed — and a Calling counts against it:
   ever lost that was already paid.
 - Walking away, being attacked, or taking up another Calling sets the role down. A
   bound region's held hour does not stop a shift: the clock runs underneath the stalled
-  sun, and the Bower's farmhand can work an "hour" under a noon that never moves.
+  sun, and the Noonlands' harvest hand can work an "hour" under a noon that never moves.
+
+## Seasons and the work
+
+Once `WS_DEATH_UNBOUND` turns the year ([`world.md`](world.md) §Time), a Calling's work
+follows the season at its post (director ruling, 2026-11-23): the same loop archetype
+with seasonal data (what is carried, cut, lit or tended), never a new behaviour, and
+never a reward that only one season can give. A role that the season empties of work
+gets seasonal work at the same post rather than closing; every Calling stays open in
+every season. For example, the sheaves carried at harvest become stores carried in for
+the winter, and the Groundskeeper clears snow from the paths between the plots. Which
+roles change with the season, and how, is set at the content pass (**TBD** per role).
+Before Death there are no seasons, and a Calling's work is as its region's state leaves
+it.
+
+Waiting and resting move the world on, but pay no shifts: only work at the post earns
+Coins, Renown and stamps.
+
+## Working your passage
+
+A passage with a carter, on a ferry or on a boat ([`combat.md`](combat.md) §Passage) is
+paid in Coins or worked (director ruling, 2026-11-23). Worked, it is a Calling shift
+aboard, and **the crossing is the shift**: the Fool takes up a role on board, works it for
+the crossing, and sets it down at the landing. The passage is the wage, in place of the
+fare.
+
+- **The ordinary rules hold.** The role aboard is built from the five archetypes below
+  (no sixth); one Calling at a time, so taking it up sets down any other; the Almanack
+  stamps it. A Calling that already works a crossing, such as the Divide's Ferry hand,
+  is that crossing's worked passage. Which role each route offers is set with the routes
+  ([`world.md`](world.md) §Travel on the globe); whether a worked crossing also pays
+  Renown, and how a crossing of any length counts against the shift's one-hour unit and
+  the daily cap, are **TBD**.
+- **A coin-only route** (one with no work aboard): its fare can be earned at any Calling,
+  since the wage is never capped.
+- **Never a key.** Everything a passage reaches is reachable on foot
+  ([`combat.md`](combat.md) §Traversal), and a worked passage pays like work, not like
+  adventure (rule 3): never gear, never a Trump, never an unfolding. The coracle's sail is
+  taught by Minors, never as a Calling's reward.
 
 ## Loop archetypes (five behaviours, twenty roles)
 
@@ -115,10 +153,10 @@ when Pip's commands do.
 | The Stillmarsh | Ferryman's mate | Pole Old Sallow's lantern route | Post-MQ13: the route means something else; Sallow says so |
 | The Confluence | Mixer's apprentice | Pour-and-temper repeating orders | Post-MQ14: orders can be *finished* |
 | The Undervault | Vault-teller | Weigh and ledger deposits | The most comfortable Calling in the game — on purpose |
-| The Spire | Bell-watch | Watch the lightning bell; log strikes | Post-MQ16: storm-spotter for real weather |
+| The Spire | Bell-watch | Watch the lightning bell; log strikes | Post-MQ16: storm-spotter for real storms |
 | The Mere | Wish-tender | Trim wicks on the wish-lights | Doing MQ17's vigil forever, by choice |
 | The Mirrormarsh | Fog-warden | Walk the rope-line; guide the lost out | Post-MQ18: guide them *home* instead |
-| The Noonlands | Harvest hand | Sheaf-toss at the eternal festival | Post-MQ19: seasonal — the first *last* harvest |
+| The Noonlands | Harvest hand | Sheaf-toss at the eternal festival | Post-MQ19: the day's work can finish and evenings come; seasonal once Death is unbound too (§Seasons and the work) — the first *last* harvest |
 | The Hollows | Groundskeeper | Tend plots, water, weed | Open from the start, like the region; post-MQ20: gardener of the bloom |
 | The Axis | — | The Axis offers no Calling. The center has exactly one job, and it is taken. | |
 

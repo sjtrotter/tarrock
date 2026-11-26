@@ -66,8 +66,10 @@ river you can walk up to.
 ## Consistency references
 
 - `world.md` §Hydrology rule (the quest's entire spine — credible source, downhill
-  course, real terminus; "the Stall may *pause* water… but the frozen shape must still be
-  a shape water could have had"); §The Confluence; §World-state matrix
+  course, real terminus; one of the two rivers comes from the ice, the other from the
+  sunward side; the rivers run from day one and only Temperance's pour is held, so none
+  reaches the sea until MQ14, and "a held shape must still be a shape water could have
+  had"); §The Confluence; §World-state matrix
   (`WS_TEMPERANCE_UNBOUND`: rivers reach the sea, delta drains, map physically changes).
 - `callings.md` §The Callings — Mixer's apprentice (pour-and-temper repeating orders;
   post-MQ14 "orders can be *finished*") as the quest's doorway.

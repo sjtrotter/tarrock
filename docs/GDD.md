@@ -198,8 +198,11 @@ Summaries only — each links to its SSOT.
    ground plane (no climbing verb) and the viewpoint turns to profile only in the
    side-view sequences listed in [`design/world.md`](design/world.md); in the 3D form the
    Fool jumps, mantles, climbs what was built or grown, and swims. In both, true cliffs
-   refuse and every region stays reachable on foot. → [`design/world.md`](design/world.md),
-   [`design/combat.md`](design/combat.md) §Traversal
+   refuse and every region stays reachable on foot. Rivers run and carry what floats, the
+   Bindle's coracle takes to the water from the start, and between walking and the
+   Chariot sit slow passage (carters, ferries, boats) and horses.
+   → [`design/world.md`](design/world.md), [`design/combat.md`](design/combat.md)
+   §Traversal
 5. **Renown & the Minors** — four suit-cultures with per-suit reputation; Fable-style
    villager reactivity to your deeds and to the world-state.
    → [`design/progression.md`](design/progression.md),
@@ -208,8 +211,9 @@ Summaries only — each links to its SSOT.
    paid in Coins and a trickle of Renown, never gear; the world starts calling you by
    the job. → [`design/callings.md`](design/callings.md)
 7. **Unfoldings and the day** — the Bindle unfolds into the Fool's own few tools (a
-   lantern, a rod), usable anywhere once learned; a twenty-four-minute in-game day runs
-   from the first step, and the sun joins it only when XIX is unbound.
+   lantern, a rod, a coracle known from the start, a float, a sail), usable anywhere once
+   known; a twenty-four-minute in-game day runs from the first step, and the sun joins it
+   only when XIX is unbound.
    → [`design/combat.md`](design/combat.md) §Unfoldings,
    [`design/world.md`](design/world.md) §Time
 

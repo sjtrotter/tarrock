@@ -46,12 +46,22 @@ in three hundred years. The hush is unlike anywhere else in the Spread — not t
 breath of the Prestige or the frozen roar of the Spire, but something older and gentler,
 the quiet of a house where someone is sleeping and everyone has agreed to let them.
 
-[If WS_SUN_UNBOUND: the marsh lies under a genuine night now — real dark, real cold coming
-off the water — and the lanterns burn against it rather than against the old timeless grey.]
+[**TBD** staging (`world.md` §The Stillmarsh): whether this unrippled water is held
+marsh-wide or only at the vigil surfaces (the landing, the lanes' still pools, the
+candle-ring). If only there, the open water between them ripples when the wind crosses
+it; the candles never do.]
 
-[If WS_STAR_UNBOUND *(with WS_SUN_UNBOUND for the full effect)*: the stars have come out
-over the Stillmarsh, and the still water holds every one of them, doubled and motionless,
-so the Fool seems to walk out across two skies.]
+[If WS_SUN_UNBOUND and DAY HERE: somewhere above the candle-dusk a real sun is crossing
+now; the marsh brightens a little toward its noon and stays dim, and the lanterns burn
+against a grey that moves.]
+
+[If WS_SUN_UNBOUND and NIGHT HERE: the marsh lies under a genuine night now — real dark,
+real cold coming off the water — and the lanterns burn against it rather than against the
+old timeless grey.]
+
+[If WS_STAR_UNBOUND and NIGHT HERE: the stars have come out over the Stillmarsh, and the
+still water holds every one of them, doubled, so the Fool seems to walk out across two
+skies.]
 
 At the jetty's end, a long flat-bottomed ferry waits, and leaning on its pole, in no
 hurry whatsoever, stands OLD SALLOW — a thin, weathered man of no describable age, with
@@ -150,8 +160,8 @@ dog who is used to it, and keeps walking.
 
 > Don't mind us. We're only waiting. We're rather good at it by now.
 
-> [If WS_SUN_UNBOUND: First night I've felt the cold of in three hundred years. Do you
-> know, I think I *missed* being cold. Funny thing to miss.]
+> [If WS_SUN_UNBOUND and NIGHT HERE: First night I've felt the cold of in three hundred
+> years. Do you know, I think I *missed* being cold. Funny thing to miss.]
 
 ### INT. THE STILLMARSH: Mortimer's Hearth — TIMELESS DUSK
 
@@ -595,9 +605,12 @@ window who has watched the crossing for three hundred years, and her watching si
 gently, ends, and the ones who love her close her eyes, and it is the first true ending the
 Stillmarsh has held since before the Stall, and it is *right.*
 
-**[Tutorial/world note: WS_DEATH_UNBOUND fires here. Mortality returns to the whole Spread;
-the global CONFESSED state activates; the Hollows fill and MQ20 becomes available. Seasons will begin
-to cycle. Deaths in the world are scripted, never a systemic aging sim — `world.md`.]**
+**[Tutorial/world note: WS_DEATH_UNBOUND fires here. Mortality returns to the whole Spread,
+and the year with it: the world goes on round the sun from its equinox, spring in the north
+and autumn in the south — so autumn here — and the seasons turn every seven days (a year
+of twenty-eight, `world.md` §Time). The global CONFESSED state activates; the Hollows fill
+and MQ20 becomes available. The Stillmarsh's candle-dusk pall lifts (`world.md` §Time,
+Palls). Deaths in the world are scripted, never a systemic aging sim — `world.md`.]**
 
 The vigil-house is already changing when the Fool passes it. Gammer Thist waves from her
 bed, alight with mischief, jabbing a thumb at Old Barrow across the aisle.
@@ -623,7 +636,7 @@ GAMEPLAY
 Over the following in-game days, the Stillmarsh empties the way a lamp lowers — slowly,
 without drama, one light at a time. The lantern lanes thin. The vigil-houses go quiet room
 by room. And into the emptied hush come two things the marsh has not held in three hundred
-years: funerals, and weather.
+years: funerals, and seasons.
 
 The funerals are the world's first, and they are nothing like the dread the word carries —
 modest, communal, more like a barn-raising than a horror: neighbours carrying a neighbour
@@ -751,7 +764,7 @@ END CUT SCENE
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Quest completion (Mortimer unbound) | `WS_DEATH_UNBOUND` | **Mortality returns** across the Spread. Seasons begin cycling (the Stillmarsh's first autumn); NPCs can die (scripted only — no systemic aging sim); the Stillmarsh empties over in-game days; funerals appear as ambient events (modest, communal); the Hollows fill — the waiting gather — and `MQ20` becomes available. The Fool receives Trump XIII — Passage. Also activates the global `CONFESSED` state (`world.md` §Global states), turning on post-confession dialogue variants **world-wide** — every region from MQ02 on now knows what the Fool's journey is. |
+| Quest completion (Mortimer unbound) | `WS_DEATH_UNBOUND` | **Mortality returns** across the Spread. The year returns: the world goes on round the sun from the equinox it stopped at, northern spring and southern autumn, and the seasons begin cycling (`world.md` §Time; the Stillmarsh, south of the equator, gets its first autumn); the Stillmarsh's candle-dusk pall lifts; NPCs can die (scripted only — no systemic aging sim); the Stillmarsh empties over in-game days; funerals appear as ambient events (modest, communal); the Hollows fill — the waiting gather — and `MQ20` becomes available. The Fool receives Trump XIII — Passage. Also activates the global `CONFESSED` state (`world.md` §Global states), turning on post-confession dialogue variants **world-wide** — every region from MQ02 on now knows what the Fool's journey is. |
 
 ## Choices & branches
 
@@ -805,8 +818,12 @@ those variants point back to.
   Trump XIII — Passage (Past/Present/Future effects), the unbinding-is-release rule (office
   cracks → name returns → Trump handed over; no loot, no death).
 - `world.md` §The Stillmarsh (candle-flat wetlands, ferry lanterns, "the world's kindest and
-  wariest people," nothing may end); §World-state matrix (`WS_DEATH_UNBOUND`: mortality
-  returns, seasons cycle, scripted-only deaths, Stillmarsh empties over days, funerals as
+  wariest people," nothing may end; south of the equator, so its first season is autumn;
+  tableau the waiting, the vigil and the candles that never gutter; held-water extent
+  **TBD**, staged at the Ferry Landing); §Time (Death and the year: north spring / south
+  autumn, twenty-eight days; Palls: the candle-dusk; the sky query behind the `DAY HERE` /
+  `NIGHT HERE` variants); §World-state matrix (`WS_DEATH_UNBOUND`: mortality
+  returns with the year, seasons cycle, scripted-only deaths, Stillmarsh empties over days, funerals as
   ambient events, the Hollows fill and MQ20 becomes available, CONFESSED activates world-wide); §Global states
   (`CONFESSED`, `ACT_II` Querent steering); §The Fool's Reading (Old Sallow's "Death last of
   the twenty" / "Death in Act I" sequence motifs, used as layer-2 barks); §Hydrology (the

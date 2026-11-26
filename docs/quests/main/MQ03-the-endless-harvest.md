@@ -374,9 +374,10 @@ The last briar parts. The whole roof of the bower comes down in a slow rain of d
 spent blossom, and — for the first time since the Stall — full daylight reaches the Briar
 Throne, top to bottom, gold and merciless and clean.
 
-**[If WS_SUN_UNBOUND: it is a night when the Fool finishes — then it is not daylight that
-reaches the Throne but the first honest starlight, cool and enormous, the garden silvered
-instead of gilded. Either way: real sky, at last, after three hundred years of ceiling.]**
+**[If NIGHT HERE: it is not daylight that reaches the Throne but the open night, cool and
+enormous. [If WS_STAR_UNBOUND: the first honest starlight, the garden silvered instead of
+gilded.] [Else: a starless dark, the garden greyed instead of gilded.] Either way: real
+sky, at last, after three hundred years of ceiling.]**
 
 TRANSITION TO CUT SCENE
 
@@ -440,7 +441,12 @@ the trees: the stranglevines that roofed the tribute-path are receding visibly, 
 off the boughs; the split, over-fruited branches are letting go their loads at last, apples
 and pears coming down in a soft continuous drumming all across the orchard, three centuries of
 unpicked harvest hitting the grass at once. The interior groves stand open where the vines have
-pulled back. The heavy honeyed light is thinning toward an ordinary, mortal evening.
+pulled back. The heavy honeyed haze is thinning toward ordinary, mortal light.
+
+**[The light under the lifted pall is the hour here, from the sky query (`world.md` §Time):
+the Bower's held hour while the Sun is bound, the real hour once it turns. Whether that
+held hour is itself a late afternoon, or the "endless afternoon" is the pall's alone, is
+**TBD** with the Bower's latitude (`world.md` §Layout).]**
 
 Gaffer Nettle stands in the middle of the falling fruit, shears in one hand, and does not lift
 them. There is nothing left to prune. The briars he tended for sixty years are simply gone.
@@ -459,7 +465,7 @@ them. There is nothing left to prune. The briars he tended for sixty years are s
 > on and do the rest of them. Somebody has to. Might as well be the one who came and *sat* with
 > a man first.]
 
-### EXT. THE BOWER: The Roadside Stall — EVENING
+### EXT. THE BOWER: The Roadside Stall — ORDINARY LIGHT (state-dependent)
 
 GAMEPLAY
 
@@ -532,7 +538,8 @@ falling harvest — cut, this time, and staying cut. MQ03 ends here.
 - `world.md` §The Bower — overripe abundance as horror-lite; wheat to the horizon that may never
   be cut; the abundance-as-famine irony. §World-state matrix (`WS_EMPRESS_UNBOUND`) — exact world
   effects staged above. §Regions — the Bower as an entry region. §Time — the Bower's golden-haze pall, lifted by
-  `WS_EMPRESS_UNBOUND`; the compass this line once cited is retired (globe ruling, 2026-11-20).
+  `WS_EMPRESS_UNBOUND`; the compass this line once cited is retired (globe ruling, 2026-11-20);
+  the sky query (the night variant at the Throne, the light after the pall lifts).
 - `narrative.md` §Themes (1: endings are a mercy, the frozen world is the villain and the Empress
   is not; 2: offices eat people — her name returns; 3: every unbinding hurts someone ordinary —
   Gaffer Nettle, shown not resolved). §Act I tone (playful, joyous unbinding) and §Act II

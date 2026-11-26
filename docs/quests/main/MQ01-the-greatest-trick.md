@@ -34,15 +34,17 @@ visit from the Fool means.
 
 ## QUEST: THE GREATEST TRICK
 
-### EXT. THE PRESTIGE: The Crossroads Gate — DUSK
+### EXT. THE PRESTIGE: The Crossroads Gate — DUSK (STATE-DEPENDENT)
 
 GAMEPLAY
 
 Striped canvas rises ahead like a fairground cathedral, gaslit and warm against a sky
-gone the colour of a bruise. Banners that should have faded decades ago snap crisp in a
-wind that never quite stops. Popcorn smell, old and sweet and a little strange, hangs
-over everything. A hand-lettered arch reads WELCOME, WELCOME, ALWAYS WELCOME, the paint
-retouched so many times the letters have gone soft at the edges.
+gone the colour of a bruise. [If DAY HERE: the sky is plain day instead, and the
+gaslamps burn anyway; the show has never once checked the weather.] Banners that should
+have faded decades ago snap crisp in a wind that never quite stops. Popcorn smell, old
+and sweet and a little strange, hangs over everything. A hand-lettered arch reads
+WELCOME, WELCOME, ALWAYS WELCOME, the paint retouched so many times the letters have gone
+soft at the edges.
 
 FLICK, a lanky young man in a striped waistcoat two sizes too enthusiastic for him,
 spots the Fool climbing out of the haywain and abandons his post at a rope line to
@@ -452,7 +454,7 @@ goes, is still exactly as delighted as he was on page one.
 > [If WS_TROUPE_SETTLED: Turns out I'm rather good at running a market stall. Who
 > knew. Not me, twelve hours ago.]
 
-The eastern road beyond the Prestige, long closed behind the show's endless run, lies
+The road beyond the Prestige, long closed behind the show's endless run, lies
 open for the first time in three hundred years.
 
 ---
@@ -461,7 +463,7 @@ open for the first time in three hundred years.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Wicke unbound (defeat + cutscene) | `WS_MAGICIAN_UNBOUND` | The Prestige's show ends; the carnival packs up over in-game days; eastern roads out of the Prestige reopen; the Fool receives Trump I (Manifest); if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
+| Wicke unbound (defeat + cutscene) | `WS_MAGICIAN_UNBOUND` | The Prestige's show ends; the carnival packs up over in-game days; the roads out of the Prestige reopen; the Fool receives Trump I (Manifest); if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
 | Player encourages the Troupe to travel | `WS_TROUPE_TRAVELING` | The Troupe becomes a recurring touring act — vendors and pop-up shows across the Spread. |
 | Player encourages the Troupe to settle | `WS_TROUPE_SETTLED` | The Prestige becomes a permanent market town with unique Troupe-run shops. |
 
@@ -476,7 +478,9 @@ open for the first time in three hundred years.
   someone ordinary, embodied by Ferridge), theme 2 (offices eat people; Wicke's name
   return), Act I tone (playful, purely joyous unbinding), Act II `CONFESSED` variants.
 - `world.md` §The Prestige, §World-state matrix — carnival packing up over in-game
-  days, eastern roads reopening, the troupe branch flags.
+  days, the roads out of the Prestige reopening, the troupe branch flags. §Time, the sky
+  query — the gate's dusk stages the Prestige's held hour (its band is **TBD**, §Layout); the scene
+  reads the sky query, so after the Sun it can play by day (`[If DAY HERE]`).
 - `progression.md` §Slot unlock pacing, §The Pocket Spread — Present slot unlocking
   with the first Trump acquired, whichever quest grants it (order-independence).
 - `quests/TEMPLATE.md` — script format followed throughout.

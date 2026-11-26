@@ -552,12 +552,14 @@ CUT SCENE
 
 END CUT SCENE
 
-### EXT. THE ASSIZE: The Court Approach — GREY
+### EXT. THE ASSIZE: The Court Approach — STATE-DEPENDENT
 
 GAMEPLAY
 
-The fog is the same fog. The light is the same flat grey it has always been — the sun does
-not come to the Assize until a much later card is turned. But the colonnade the Fool
+The fog is the same fog. The light is not: the perpetual grey has gone with its Arcanum,
+and under the fog the courts stand in whatever light the sky gives them. [If DAY HERE:
+enough, for the first time in three hundred years, for the colonnade to cast a shadow.]
+[If NIGHT HERE: honest dark, and lamps being lit against it.] And the colonnade the Fool
 arrived through is nearly empty of queues now, the folding stools stacked, the mountains of
 knitting rolled and carried off under freed arms.
 
@@ -576,7 +578,7 @@ before the Fool can say a word.
 > the Assize's whole trick: a wall of unfinished paper, and then a man skips out the door.
 > Come on. Other cards still won't turn themselves.
 
-The eastern road out of the Assize, closed behind three centuries of adjournment, stands
+The road out of the Assize, closed behind three centuries of adjournment, stands
 open — and this time, when a case ends, it stays ended. MQ11 concludes here.
 
 ---
@@ -595,8 +597,10 @@ open — and this time, when a case ends, it stays ended. MQ11 concludes here.
   cracks → name returns → Trump handed over personally); blindfolded, highest empty
   courtroom. Staged, not altered.
 - `world.md` §The Assize ("Kafka by way of Ealing comedy"; adjourned trials, patient
-  knitting queues); §World-state matrix (`WS_JUSTICE_UNBOUND`) — verdicts land, queues
-  disperse, prisons empty including three bad actors, NPC dispute events unlock.
+  knitting queues); §Time, Palls — the Assize's perpetual grey is a pall that lifts with
+  `WS_JUSTICE_UNBOUND`, so the closing approach reads the sky query; §World-state matrix
+  (`WS_JUSTICE_UNBOUND`) — verdicts land, queues disperse, prisons empty including three
+  bad actors, NPC dispute events unlock.
 - `characters.md` §XI. Justice — Prudence (scrupulously fair, unable to render a verdict;
   dry courtroom-farce register; regards the Fool as an irregular petitioner who keeps
   having a point); §Recurring named NPCs — Gorrister Vale, the Widow Culpepper, Corvin

@@ -13,9 +13,9 @@ fires: []
 
 ## Introduction
 
-The Noonlands blame the drought creeping in at their western edge on the Sun himself —
-three centuries of noon burning the fields dry from overhead. It is the obvious story,
-and it is wrong. This is a walking-and-looking quest with no fight in it: the Fool (and
+The Noonlands blame the scorch that rings their golden heart on the Sun himself —
+three centuries of noon burning the fields dry from overhead. For the ring at large it is
+the true story; for one farm at the edge of the gold it is wrong. This is a walking-and-looking quest with no fight in it: the Fool (and
 Pip's nose) follow the region's one irrigation canal upstream against the grain of the
 region's proudest complaint, and find the real culprit is a stone that fell before the
 Stall and was never cleared, because nothing here needs clearing when nothing here can
@@ -25,7 +25,8 @@ is the whole point.
 ## Beats
 
 1. **The hook.** Farmer Thatch Corley (characters.md §Regional named NPCs), whose
-   western fields are browning while the rest of the Noonlands still stands gold, is sure
+   western fields lie where the held gold gives out to the scorch ring and are browning
+   while the festival's heart still stands gold, is sure
    the sun is finally burning his land to nothing. He's half-resigned, half-furious, and
    entirely certain there's nothing a mortal can do about a nailed-up sky.
 2. **Reading the land as land.** The Fool walks the canal upstream. Per world.md's
@@ -45,10 +46,11 @@ is the whole point.
    laugh: Thatch, dry as any Coins man, allows that it's a comfort to finally have a
    trouble a body can *mend with a shovel*, for once.
 6. **`[If WS_SUN_UNBOUND]`.** With the first sunset come and the region cooling, the
-   broader drought is already lifting on its own (world.md §matrix — the Sun's unbinding
-   resolves the drought sidequests). The culvert is still physically blocked and still
-   worth clearing — reframed now as restoration for the seasons ahead rather than rescue
-   from ruin, and Thatch's relief is calmer, less desperate.
+   broader drought breaks in the days that follow (a climate event, world.md §Climate
+   bands; when it lands is the model's, **TBD** at the globe prototype). The culvert is
+   still physically blocked and still worth clearing — reframed now as restoration for the
+   years ahead rather than rescue from ruin, and Thatch's relief is calmer, less
+   desperate.
 7. **Closing beat.** Thatch's field greens at the edges; his barks shift from doom to a
    grudging, grateful practicality. A modest reward: coins and a lift of Coins Renown for
    doing right by the plains-folk with honest work.
@@ -61,12 +63,14 @@ is the whole point.
 
 ## Consistency references
 
-- `design/world.md` §The Noonlands — the region's cheerful-surface drought, the fields,
-  the blamed-upon nailed noon.
+- `design/world.md` §Regions, the Noonlands — the held golden heart in a ring of scorch,
+  the fields, the blamed-upon nailed noon; §Climate bands — the drought breaks after the Sun.
 - `design/world.md` §Hydrology rule — waterways begin high, flow down, end somewhere
   real; the canal puzzle is built on and rewards exactly this rule.
-- `design/world.md` §World-state matrix (`WS_SUN_UNBOUND`) — the Sun's unbinding
-  resolves the Noonlands' drought sidequests, which this quest is one of.
+- `design/world.md` §World-state matrix (`WS_SUN_UNBOUND`) — the Sun's release only begins
+  the cooling; the drought breaking in the days after is a climate event that changes how
+  the Noonlands' drought side quests read, never whether they can be finished. This one
+  has `requires: []` and is resolvable before the Sun.
 - `design/characters.md` §Regional named NPCs — Thatch Corley (being promoted in the
   parallel change); §Pip — Pip's nose as the diegetic search tool.
 - `design/narrative.md` §Dialogue style guide — the melancholy rule (one honest beat in
@@ -76,8 +80,7 @@ is the whole point.
 
 ## Open questions
 
-- Should completing the culvert clearing flip whatever internal flag `WS_SUN_UNBOUND`
-  reads as a "drought sidequest resolved," so the region doesn't later auto-resolve a
-  quest the player already finished by hand? (Recommend yes — a per-farm resolution the
-  Sun's unbinding can safely no-op.)
+- *Resolved (2026-11-23):* nothing waits on a climate event and none resolves a quest
+  (world.md §Time as reward). The drought's breaking only changes how this quest reads
+  (beat 6); the culvert is cleared by hand whether or not it has come.
 - Exact reward tuning (coin amount, Renown tier movement) — a content-pass decision.

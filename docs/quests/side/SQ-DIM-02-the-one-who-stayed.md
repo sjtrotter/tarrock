@@ -31,9 +31,10 @@ family or the Fool made kinder for them.
    him down.
    - Fool (earnest): "I'll find him. I can't promise more." / (foolish): "He's probably
      just slow."
-2. **The climb.** With stars back to steer by (`world.md`), the once-blind high slopes are
-   navigable; the Fool follows the family's old landmarks up to where the boy was last
-   seen — and finds, instead of a grave, a tidy path, a mended fence, a life in use.
+2. **The climb.** With the lid of dusk lifted (and, by night, stars back to steer by:
+   `world.md` §Time), the once-blind high slopes are navigable; the Fool follows the
+   family's old landmarks up to where the boy was last seen — and finds, instead of a
+   grave, a tidy path, a mended fence, a life in use.
 3. **The find.** Ansel Corvenna (`characters.md` §Regional named NPCs — promoted in the
    parallel slate change) is grown old on the mountain and entirely himself here: a home,
    a craft, a routine of dusk-work he chose and kept. He was never lost. He simply never
@@ -64,8 +65,9 @@ family or the Fool made kinder for them.
 - `world.md` §World-state matrix (`WS_HERMIT_UNBOUND`) — "lost-traveler NPCs come down
   from the hills (sidequest chain unlocks in four regions)"; this outline is the Dim link
   in that chain, and its `requires` gates on exactly that flag.
-- `world.md` §The Dim — permanent dusk, lost travelers, hermit shacks; the returned stars
-  make the high slopes navigable for the climb.
+- `world.md` §The Dim — permanent dusk, lost travelers, hermit shacks; the lifted lid and,
+  by night, the returned stars make the high slopes navigable for the climb (§Time, the
+  sky query).
 - `characters.md` §Regional named NPCs — Ansel Corvenna, the "lost" son (promoted in the
   parallel slate change).
 - `narrative.md` §Themes (2 — the mountain remade the man into someone the old office of

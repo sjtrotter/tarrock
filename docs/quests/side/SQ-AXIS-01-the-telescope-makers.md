@@ -68,8 +68,9 @@ do, and never one step closer.
   not reveal the Dancer's identity or that finishing ends the world), §Themes 1, §Act
   structure (`[If CONFESSED]`), §Dialogue style guide (Fool lines ≤ 12 words with an
   earnest option; the melancholy rule).
-- `design/world.md` §The Axis (always open; the lone dancing figure visible from
-  everywhere, too far to see clearly), §Hard and soft gates (Axis always open).
+- `design/world.md` §The Axis (always open; the column of silver light in the northern
+  sky, below the horizon south of the equator; the lone dancing figure at its foot, too
+  far to see clearly), §Hard and soft gates (Axis always open).
 - `design/characters.md` §XXI The World (the entry deliberately withholds — this quest
   preserves that reticence), §Regional named NPCs — the Loach family (being promoted in
   the parallel change); §Pip.

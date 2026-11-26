@@ -41,8 +41,8 @@ never allowed to break.
    immediately demanding a rematch, loudly blaming each other and the Fool and the wind.
    The honest beat under the comedy: for one second both go quiet — they *felt* something
    actually move — before papering it over with even louder bickering.
-6. **`[If WS_SUN_UNBOUND]`.** With real days and seasons returned, the eternal tie was
-   already coming undone on its own; the quest reframes as a single friendly match rather
+6. **`[If WS_SUN_UNBOUND]`.** With real days returned (and, once Death is unbound, real
+   seasons), the eternal tie was already coming undone on its own; the quest reframes as a single friendly match rather
    than the breaking of a curse, and the two are already keeping a score that moves. The
    gag retires gracefully into ordinary rivalry.
 7. **Closing beat.** Poll and Fenner keep a *running* score now — one that changes, day to

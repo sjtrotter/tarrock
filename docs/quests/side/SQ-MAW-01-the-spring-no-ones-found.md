@@ -17,7 +17,7 @@ Every hunter in the Maw will tell the player the same thing: the high river isn'
 any spring, it simply *appears* partway down the crags, "of the mountain's own will." It
 is the region's proudest myth, and it is wrong — not because the world is enchanted, but
 because nobody has ever climbed high enough to look. With Pip's nose and some honest,
-punishing limestone climbing, the player traces the water up past where anyone bothers to
+punishing limestone scrambling, the player traces the water up past where anyone bothers to
 go and finds the answer exactly where gravity always said it would be: a modest spring in
 the high rock. This is a quest for the player who reads the land as land, and it rewards
 that reading with the quiet satisfaction of a mystery that was never supernatural.
@@ -43,7 +43,7 @@ that reading with the quiet satisfaction of a mystery that was never supernatura
 3. **The false crest.** A ledge where lesser climbers turned back, marked with an old
    cairn and a hunter's scratched claim that "there's nothing above this." There is. The
    cairn is the exact height of the myth.
-4. **The find.** Above the last handhold: a plain spring welling from the limestone,
+4. **The find.** Above the last scramble **[the way up follows `combat.md` §Traversal: slopes, mantles and scrambles over broken limestone in the 3D form, never a free-climb on sheer living rock; a ground-plane route in the 2D form]**: a plain spring welling from the limestone,
    feeding the whole "sourceless" river, precisely where geology insists it must. No
    miracle, no will of the mountain — just water, doing what water does, in a world that
    only *looked* stopped.

@@ -81,6 +81,27 @@ implemented as separate states (flagged below, not invented).*
 
 ---
 
+## Tier 1b — water and riding
+
+*8 logical states, all proposed names, from `combat.md` §Traversal (§3D form, §Water,
+§Horses) and §Unfoldings. None is coded. The unfolding morphs themselves follow
+`art-bible.md`'s rule for unfoldings (a morph of the one prop, animated once as a hero
+moment); these rows are the body that goes with them. Horses are canon but are **built
+after the 3D prototype**, so their rows wait on that. All rows are P2 until a milestone schedules water.*
+
+| Logical state | Description | Loop | Root motion | Priority | Stand-in (KayKit) |
+|---|---|---|---|---|---|
+| **Swim** *(proposed)* | `combat.md` §3D form: surface swimming, slow, a base verb from the start; no combat in water. Needs a tread-water idle and a slow stroke; currents carry the swimmer, so the stroke must read under drift. | Loop (idle + stroke) | No | P2 | Not checked against the library. |
+| **Dive** *(proposed)* | Only at marked dive sites (the Mere is one); breath is short. A duck-under, an underwater stroke, a surface. | One-shot + loop | No | P2 | Not checked. |
+| **CoraclePaddle** *(proposed)* | §Unfoldings, Coracle: a round one-person hull, the staff as paddle. Kneel-or-sit in the hull, a paddle stroke each side, a hard upstream stroke. Plus the unfold-into-hull entry and the step-out at a bank. | Loop + one-shots | No | P2 | Not checked. |
+| **FloatDrift** *(proposed)* | §Unfoldings, Float: hands-free drift on the current with Pip riding on it. A relaxed ride pose; no paddling. | Loop | No | P2 | Not checked. |
+| **SailRun** *(proposed)* | §Unfoldings, Sail: the coracle under sail, downwind only. A seated hold on the sheet, with a lean as the wind rises. | Loop | No | P2 | Not checked. |
+| **KnockedIntoWater** *(proposed)* | §Water: a hit taken in the coracle or on the float snaps the Bindle back and drops the Fool into the water. It must read as deliberate: a clear splash and surface into **Swim**, never a fail state. | One-shot | No | P2 | Not checked. |
+| **HorseMount / HorseRide / HorseDismount** *(proposed)* | §Horses: called by whistle or collected at a stable; ridden on the ground only. Mount, a ride cycle at the horse's gaits, dismount. Also the whistle (one-shot). Built after the 3D prototype. | Loop + one-shots | No | P2 | Not checked. |
+| **HorseCalmApproach** *(proposed)* | §Horses: calming a wild horse is a slow, quiet approach with Pip's help, with no stamina. A low, slow walk-in with an open hand. How the approach plays is **TBD** in `combat.md`, so this clip list is too. | Loop + one-shot | No | P2 | Not checked. |
+
+---
+
 ## Tier 2 — the Bindle
 
 *9 logical states/pairs. None are implemented in code yet — no combat script exists
@@ -107,24 +128,49 @@ doc had occasion to name them before this manifest. Two-handed grip throughout �
 
 ## Tier 3 — interactions
 
-*11 logical states, drawn from MQ00, MQ07, MQ08, MQ12, MQ16, MQ17 (per the read-through
-required for this manifest) plus `arcana.md`'s Trump IX. `art-audio.md`'s own animation
+*12 logical states, drawn from MQ00, MQ07, MQ08, MQ12, MQ16, MQ17 (per the read-through
+required for this manifest) plus `arcana.md`'s Trump IX and `characters.md` §The Fool —
+Whittles. `art-audio.md`'s own animation
 contract example (§Current build rule 4) names "Dig" and "Sit" directly among its
 canonical logical-state examples — both land here.*
 
 | Logical state | Description | Loop | Root motion | Priority | Stand-in (KayKit) |
 |---|---|---|---|---|---|
-| **CrouchInspect** ("dig-assist") | MQ00: Pip digs up the whittled wooden dog; the Fool's own action at the same beat is approaching/crouching to receive it, and separately "interact with a fire-ring to inspect it" (environmental-only, no dialogue). Note: **Pip is the one who physically digs** in every quest reference found (MQ00 only); no quest has the Fool digging directly. This state covers the Fool's crouch/kneel-to-inspect beat, not a dig animation for the Fool — a true "Dig" clip belongs to a **future companion (Pip) manifest**, out of scope here per the task brief. | One-shot / held | No | **P0** (MQ00, M1) | `Interact` (general) — exists, unused by any installer today. |
+| **CrouchInspect** ("dig-assist") | MQ00: Pip digs up his own old bone (`characters.md` §Pip — Pip remembers); the whittled wooden dog is not dug up but found beside the last Fool's fire, which the Fool crouches to inspect ("interact with a fire-ring to inspect it", environmental-only, no dialogue) before taking the carving. Note: **Pip is the one who physically digs** in every quest reference found (MQ00 only); no quest has the Fool digging directly. This state covers the Fool's crouch/kneel-to-inspect beat, not a dig animation for the Fool — a true "Dig" clip belongs to a **future companion (Pip) manifest**, out of scope here per the task brief. | One-shot / held | No | **P0** (MQ00, M1) | `Interact` (general) — exists, unused by any installer today. |
 | **Sit — ground** | MQ17 (the Mere, Star): the long, un-timed "sit-with-Pip" vigil beat — "The only prompt offered is: sit." Also implied by MQ00's "sit up" wake beat (distinct pose — waking, not settling) and MQ07's Corporal Pike inviting the Fool to sit at the toll-fort (an NPC seat, not necessarily animated for the Fool depending on staging — flagged as a case that may or may not need this state, a staging call). | Loop (settle + idle-in-seat) | No | P1 | `Sit_Floor_Down` → `Sit_Floor_Idle` → `Sit_Floor_StandUp` — full three-part cycle exists in KayKit's Simulation library, unused. |
 | **Sit — edge / jetty** | MQ17: the shoreline jetty is a specific seated posture (legs over an edge) distinct from a flat-ground sit; the brief calls this out by name. No quest text describes the leg position explicitly enough to confirm it's mechanically different from Sit — ground, but the location (an edge, over water) suggests it should be. | Loop | No | P1 | None distinct — `Sit_Floor_*` reused as a placeholder; a true edge-sit (legs hanging) isn't in the library. |
+| **SitWhittle** *(proposed name)* | `characters.md` §The Fool — Whittles: at each rest (a Waystation or a campfire) the Fool sits a moment and carves the wooden dog — "a short visible beat, no meter, no UI" — and MQ00 plays it at the first rest (a few curls of shaving, Pip watching). One settle, a carving loop, a rise. The carving prop's look changes with the techniques learned (crude to fine); that is a prop-variant concern, not extra clips. | Settle + loop + rise | No | **P0** (MQ00 plays it at the first rest) | `Sit_Floor_Down` → `Sit_Floor_Idle` → `Sit_Floor_StandUp` as the body, with no carving hands; nothing knife-shaped in the library. |
 | **Kneel** | No quest scene puts the *Fool* kneeling on-screen in the docs read for this manifest (MQ08's kneeling figure is Maud, the tableau NPC, not the Fool; MQ17's kneeling is the Warden). Included per the brief's ask, flagged as **currently unconfirmed by any quest beat** — likely needed for a Waystation-rest gesture (progression.md: Waystations are "the game's rest points"; MQ00's tutorial prompt is "rest at the Waystation," staging unspecified) or a future dialogue/cutscene beat not yet scripted. | One-shot / held | No | P2 | None. |
 | **CarryObject** | Not found as an explicit Fool verb in the quests read for this manifest. Included per the brief's ask as a generic kit action (item-carry poses are common utility clips); flagged as **unconfirmed by any quest** — no doc currently calls for the Fool visibly carrying a held object outside combat/the Bindle. | Loop (locomotion overlay) | No | P2 | `Holding_A/B/C` (KayKit Tools library, generic held-object idles) — unused, imperfect fit for a moving carry. |
 | **PickUp** | MQ00: "pick up the Bindle" (the game's opening gesture — the Fool's first action after waking). Also generic item pickups implied throughout an open world with the Bindle as inventory. | One-shot | No | **P0** (MQ00, M1) | `PickUp` — exists, unused by any installer today; also `Use_Item` (General library) as an adjacent unused candidate for consumable-use, not itself a pickup. |
 | **Hang** | MQ12 (Gallowwood, Hanged Man): "leap and grab the low bough. The Fool hangs from it... the camera settles into the hang." A held, static hang — "This is the ordeal's whole motion in miniature." | Loop | No | P1 (MQ12 is a mid-game main quest, not M1) | None. |
 | **TraverseHang** | MQ12: the canopy circuit — "The Fool climbs across to the stranded traveler" while hanging/traversing inverted terrain; distinct from the static **Hang** above by being a locomotion cycle, not a held pose. | Loop | No | P1 | None. |
 | **Mantle / Climb** | MQ16 (the Spire, the Tower): "mantle a handhold — grip-marked ledges the eye can read"; also "take the rope" to bridge a sheared staircase, and the ascent's "climb on its offbeats" against the Warden's telegraphed rubble shifts (a traversal-combat hybrid, not pure platforming). MQ07 also uses climbing verbs (gate-arm, banner rigging) during the Chariot chase — same underlying state, different dressing. | One-shot (mantle) / Loop (rope-climb) | No | P1 (MQ16/MQ07 are not M1) | None. |
-| **LanternRaise** | `arcana.md` Trump IX (the Hermit, Ellery): Present-slot effect is *"Raise the lantern: reveal hidden paths, rout shadow-Blanks, counts as true light (Mirrormarsh gate)."* This is a core, repeatable **gameplay** action once Trump IX is held (not a one-off), so it belongs in the core kit tier despite being Trump-gated content. | One-shot (raise) + loop (held/active) | No | P2 (gated behind MQ09, later than M1/combat-vertical) | None. |
+| **LanternRaise** | `arcana.md` Trump IX (the Hermit, Ellery): Present-slot effect is *"Raise the lantern: reveal hidden paths, rout shadow-Blanks."* (The Mirrormarsh gate needs only the Trump carried, not the raise.) This is a core, repeatable **gameplay** action once Trump IX is held (not a one-off), so it belongs in the core kit tier despite being Trump-gated content. | One-shot (raise) + loop (held/active) | No | P2 (gated behind MQ09, later than M1/combat-vertical) | None. |
 | **Emote — LookAroundWonder / Wave / WarmYourHands** | Generic emote set. `LookAroundWonder` is the *amplified, player-triggerable* cousin of the base Idle's wonder-read (art-bible.md's idle-is-personality principle) — for barks/cutscenes where the ambient idle isn't enough emphasis. `Wave` and `WarmYourHands` (a cold-weather/campfire gesture) are generic social/ambience emotes not tied to a specific quest beat found in this read-through; included per the brief as baseline emote-wheel content. | One-shot each | No | P2 | `Waving` (KayKit Simulation library) covers Wave directly; no stand-in for LookAroundWonder (arguably just Idle re-triggered) or WarmYourHands. |
+
+---
+
+## Tier 3b — weather and the body
+
+*8 logical states, all proposed names, from `combat.md` §Weather and the body (director
+ruling, 2026-11-23). Heat and cold do no damage and there is no meter; the body answers
+the **local temperature** (`world.md` §The world underneath) and the wind as **look
+only, never speed**: these are idle, additive and gait-overlay clips, and no state here
+may change the motor's speed or a number. Pip's matching reactions (pressing against the
+Fool's leg with a paw up in the cold; panting and seeking shade in the heat) belong to the
+future Pip manifest (see Open questions).*
+
+| Logical state | Description | Loop | Root motion | Priority | Stand-in (KayKit) |
+|---|---|---|---|---|---|
+| **ColdBreath** *(proposed)* | Fogged breath in the cold. A VFX puff timed to the breathing in the idle and gait, not a body clip; listed so it is not lost. | Loop (VFX) | — | P2 | None (VFX). |
+| **ColdHunch** *(proposed)* | Hunched shoulders, arms drawn in: an additive layer over Idle, Walk and Jog. | Loop (additive) | No | P2 | Not checked. |
+| **ColdRubHands** *(proposed)* | Rubbing the hands together, an idle fidget in the cold. | One-shot (idle fidget) | No | P2 | Not checked. |
+| **ColdShiverIdle** *(proposed)* | A shiver idle that replaces the wonder idle's calm beats in deep cold; the looking-around stays. | Loop | No | P2 | Not checked. |
+| **WarmYourHands** | Hands held to a fire. Already listed in Tier 3's emote row; here it also plays on its own when the Fool stands by a fire in the cold. One clip serves both. | Loop | No | P2 | None (see Tier 3). |
+| **HotFan / HotBrowWipe** *(proposed)* | Fanning the face with a hand; wiping the brow. Idle fidgets in the heat. | One-shot each | No | P2 | Not checked. |
+| **HotHeavyWalk** *(proposed)* | A heavy, dragging walk in the heat. A gait overlay only: the motor's speed does not change (`combat.md`: look, never speed). | Loop (gait overlay) | No | P2 | Not checked. |
+| **SquintBlizzard / LeanIntoWind** *(proposed)* | Squinting, a forearm raised, into a blizzard; leaning into a strong wind, read from the real wind at the Fool (`world.md` §What the Stall holds). Additive over locomotion and idle; again no speed change. | Loop (additive) | No | P2 | Not checked. |
 
 ---
 
@@ -140,7 +186,7 @@ scenework it doesn't own).*
 | Logical state | Description | Loop | Root motion | Priority | Stand-in (KayKit) | Quest |
 |---|---|---|---|---|---|---|
 | **LeapOfFaith** *(proposed name)* | MQ00's closing beat: "The Fool steps out into nothing, and falls" — the game's real opening move, transitioning into the cutscene skydive over the Spread. Likely partly/wholly cutscene-baked rather than a real-time Animator state (the fall becomes a "long, held breath of a skydive," clearly a camera-driven cinematic beat) — flagged so a bespoke animator doesn't assume this needs to be a re-enterable gameplay state. **Despite Tier-4 placement (quest-owned, one-off), this is P0**: MQ00 is the M1 exit criterion (`GDD.md` §Schedule) — tier here organizes by kit-scope (is this reusable across quests, or owned by one scene), not by schedule. | One-shot (likely cutscene) | No | **P0** (MQ00 is the M1 exit criterion, despite Tier-4 kit-scope) | None; not attempted by any installer. |
-| **GrappleHold / GrappleBreakAway** *(proposed names)* | MQ08 (the Maw, Strength): "The encounter, exactly per `arcana.md` §VIII. This is a grapple-duel, not a fight... the only verbs are grapple-hold, break-away, and the gentleness prompts." A sustained stamina-wrestling loop plus a release. Full mechanical detail owned by `arcana.md` §VIII — this manifest only lists the animation need. | Hold: loop; break-away: one-shot | No | P2 (MQ08 is not M1/combat-vertical) | None. |
+| **GrappleHold / GrappleBreakAway** *(proposed names)* | MQ08 (the Maw, Strength): "The encounter, exactly per `arcana.md` §VIII. This is a grapple-duel, not a fight... the only verbs are grapple-hold, break-away, and the gentleness prompts." A sustained loop of holding against the lion's surges, plus a release (no stamina resource: the fight tracks the lion's calm). Full mechanical detail owned by `arcana.md` §VIII — this manifest only lists the animation need. | Hold: loop; break-away: one-shot | No | P2 (MQ08 is not M1/combat-vertical) | None. |
 | **TakeTheReinsPull** *(proposed name)* | MQ07 (the Longroad, the Chariot): "a sustained grab-and-pull — the Fool's grip closing over the Charioteer's, both of them straining against the train's gathered momentum... Escalating pull. The Fool wins it by inches." Note: MQ07's own Open Questions flag the input rig for this beat as undecided ("does the 'take the reins' tug-of-war need its own bespoke input rig, or can it reuse an existing QTE/grapple system") — the animation need tracks that same uncertainty; a final clip count depends on how many escalating pull-stages the eventual input rig has. | Loop (sustained pull) + one-shot (win) | No | P2 (MQ07 is not M1/combat-vertical) | None. |
 
 ---
@@ -206,4 +252,7 @@ scenework it doesn't own).*
 - **A companion (Pip) animation manifest** is explicitly out of scope here per the task
   brief (`characters.md` §Pip is combat.md/characters.md's territory, not this doc's) —
   noted as future work. Pip's own dig, sit, seek-point, and command-response clips are
-  not covered by this document.
+  not covered by this document, nor are the ones `combat.md` §Traversal now adds for him:
+  his weather reactions (pressing against the Fool's leg with a paw up in the cold;
+  panting and seeking shade in the heat), riding the float, paddling beside a swimming
+  Fool, and helping calm a wild horse.

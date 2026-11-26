@@ -117,42 +117,63 @@ This is the project's central scope strategy: **an unbinding is an art/audio sta
 far more often than it is a new asset.** Every region ships in two visual/audio states
 from day one, keyed off its Arcanum's world-state flag (`world.md`'s world-state matrix):
 
-- **Bound regions hold their breath.** Cloth and banners are posed mid-flutter, not
-  animated. No wind, no ambient weather particles. Water is glassy, not lapping. Audio
-  ambience is a short loop played without crossfade variation, so a careful ear can
-  *hear* that it loops — the stasis is audible, not just visible. The one particulate
-  allowed while bound: **suspended motes** (dust/pollen hanging nearly motionless in
-  light) — stasis made visible, not weather. Living drift — fireflies, blown pollen,
-  falling leaves — is reserved for the unbound state, where it reads as motion
-  returning.
-- **A bound world still yields to touch.** The stasis is the *world's*, not the Fool's.
-  Nothing moves on its own, but everything moves when the Fool or Pip moves through it: grass
-  parts around them and settles back once they have passed, hanging cloth swings off a
-  shoulder that brushes it, motes drift out of the way of a passing body. This is the
-  one motion allowed while bound, and it is the difference between a held breath and a
-  painted backdrop. It is a **displacement response** — driven by a body's position, not
-  by a clock — so a still frame of a bound region still contains no moving thing.
-  (Director ruling, 2026-07-31.)
-- **"Wind-combed" is a shape, not a movement.** Where a bound region's description calls
-  for combed grass, leaning banners or drifted snow, that is the pose the *last* wind
-  left before the Stall — authored as a static lean with a coherent direction, stronger
-  on exposed ground than in shelter. Reading it as ambient sway puts wind back into a
-  region that canon says has none; prose like MQ00's "wind-combed grass" describes the
-  *shape* the last wind left, not motion. (Director ruling, 2026-07-31.)
+- **The office holds its breath; the land breathes.** The rule is `world.md` §What the
+  Stall holds. A bound region has live wind, cloud and weather from the first hour, like
+  anywhere. What is held is the office's **tableau**: the act, its people and their
+  cloth, the things of the act, any held water surface. Tableau assets are posed or
+  looped and do not move with the weather; everything else answers the wind. Use the contrast on
+  purpose: grass streams round a banner that keeps its fold, rain crosses a cornice hung
+  mid-collapse, dust divides round an arrested gesture. Held cloth never flutters and
+  never makes a flapping sound. A held water surface is glassy and takes no wind or rain,
+  while unheld water round it laps and runs. **Suspended motes** (dust hanging nearly
+  motionless in light) belong to a tableau, never to a whole region. Audio: the
+  tableau's own sound is a short loop played without crossfade variation, so a careful
+  ear can *hear* that it loops, and it plays over a wind and weather bed that varies and
+  never repeats; the hold is audible against the moving air. Whether living drift
+  (fireflies, blown pollen, falling leaves) waits for the unbound state is **TBD**
+  (`world.md` §What the Stall holds).
+- **Where held cloth meets the wind.** The held thing does not answer: it keeps its pose
+  while the grass and grit around it agree on the wind, and what the wind carries goes
+  round it. **TBD** at the greybox: whether a held pose leans along the last wind before
+  the Stall, so that it often leans against today's; whether a calm lies in its lee or
+  the wind closes behind it with no pocket of still air; whether a held rope or banner
+  hums in a strong wind or stays silent; whether rain wets it and snow settles on it
+  (`world.md`).
+- **A tableau still yields to touch.** The stasis is the *world's*, not the Fool's.
+  Grass parts round the Fool and Pip as they pass, and a held thing a body brushes moves
+  aside and settles back once they have passed: hanging cloth swings off a shoulder that
+  brushes it, motes drift out of the way of a passing body. It is a **displacement
+  response**, driven by a body's position, not by a clock. (Director ruling,
+  2026-07-31, narrowed 2026-11-23: it is no longer the only motion in a bound region.)
+- **Superseded 2026-11-23 (kept for the record).** Until then this section ruled that a
+  bound region had no wind and no ambient weather particles, that its water was all
+  glassy, that a body's displacement was "the one motion allowed while bound", so "a
+  still frame of a bound region still contains no moving thing", and (director ruling,
+  2026-07-31) that **"wind-combed" is a shape, not a movement**: combed grass, leaning
+  banners and drifted snow in a bound region were a static pose the last wind left
+  before the Stall, and MQ00's "wind-combed grass" described that shape. The director
+  reversed these on 2026-11-23 (real wind): wind-combed grass outside a tableau moves in
+  today's wind, and the quests' wind lines (MQ00, MQ01, MQ06, MQ08) mean moving air.
 - **Light and shadow are world-state too.** Every region has a sun vector fixed by its
   held hour, its place under the one sun, with any pall laid over it (`world.md` §Time): long dusk shadows on the Dim, a tight puddle under the
   Fool at Noonlands noon, the Bastion's shadows "aligned to a clock that never
   advances." Characters and props cast shadows from that vector — a flattened, skewed
   copy of the sprite itself, never a second drawn sprite set — so one set of art lights
   correctly in every region and, after `WS_SUN_UNBOUND`, sweeps with the day: the first
-  thing that moves after the first sunset is every shadow in the Spread. Carried and
+  thing that moves after the first sunset is every shadow in the Spread. The vector is
+  the sky query's (`world.md` §Time), so once `WS_DEATH_UNBOUND` turns the year a held
+  hour's shadows also lengthen and shorten slowly with the season, before any day
+  exists; the 3D form takes the same vector for its one sun light. Carried and
   placed lights (the lantern unfolding, the wish-lights, the Dim's one lantern, a
   forge) are real 2D point lights over the same sprites. Per-lighting sprite variants
   are not made; normal-mapped sprites are an optional later polish, never a dependency.
-- **Unbound regions gain motion.** Wind returns to cloth and foliage, weather rotation
-  activates, water animates properly, ambience beds gain layered one-shots (birds,
-  distant voices, weather) so the loop point disappears. NPC posing loosens from
-  tableau-still to naturally idling.
+- **Unbinding gives the tableau to the weather.** The wind was always blowing; the first
+  change is the held things answering it: the banner swings round into today's wind, the
+  held grass bends, the held pool takes its first ripple. The tableau's loop dissolves
+  into the varied bed, ambience beds gain layered one-shots (birds, distant voices) so
+  the loop point disappears, and NPC posing loosens from tableau-still to naturally
+  idling. Weather does not switch on at an unbinding; it was there all along
+  (thunderstorms still wait for the Tower, `world.md` §The world underneath).
 
 Building a region "twice" (bound/unbound) is cheaper than it sounds because the base
 geometry, textures, and rigs are shared — only pose, particle, lighting, and audio state
@@ -168,26 +189,48 @@ signature visual may be invented outside `world.md`'s canon description.
 |---|---|---|
 | The Cliff | pale dawn gold, wind-scoured green | the one tree on the plateau that visibly dies |
 | The Prestige | gaslit amber, red velvet | confetti and bunting frozen mid-fall |
-| The Veil | moonlit silver-blue, ink black | mist that clings to the pillars but never drifts |
+| The Veil | moonlit silver-blue, ink black | mist that clings to the pillars (whether its body drifts is **TBD**, `world.md` §Time, palls) |
 | The Bower | overripe emerald, honeyed gold | boughs bowed nearly to breaking under their own fruit |
 | The Bastion | granite grey, cold gold | shadows aligned to a clock that never advances |
 | The Chantry | candle-wax ivory, stained-glass jewel tones | bells caught mid-swing, silent |
 | The Divide | canyon rust, dusk lavender | an unfinished bridge reaching but not meeting |
-| The Longroad | sun-bleached banner-gold, road-dust brown | a procession frozen mid-stride, banners stiff as boards |
+| The Longroad | sun-bleached banner-gold, road-dust brown | the procession marching and never arriving, its banners held (a loop, `world.md` §What the Stall holds) |
 | The Maw | limestone bone-white, blood-rust | the woman and the lion, jaws held forever |
 | The Dim | slate blue-grey, single lantern-gold | one distant light that is never overtaken |
 | The Wheelhouse | split: gilt/emerald (lucky) vs. ash/bruise-purple (cursed) | a titanic stopped wheel splitting the skyline |
 | The Assize | fog grey, ledger brown | patient queues of the accused, still knitting |
 | The Gallowwood | inverted canopy green, hanging-vine violet | a figure hanging content from the World-Tree |
-| The Stillmarsh | candle-flat silver, marsh green | lantern light on water that never ripples |
+| The Stillmarsh | candle-flat silver, marsh green | lantern light on unrippled vigil water (marsh-wide or only at the vigil surfaces: **TBD**, `world.md` §Regions) |
 | The Confluence | river teal, tarnished copper | a bridge frozen half-built across the delta |
 | The Undervault | gilded ochre, shadow black | chains worn smooth and comfortable with wear |
 | The Spire | storm grey, lightning white | rubble and staircases suspended mid-collapse |
-| The Mere | midnight blue, single star-white | one impossible star, whole, in glass-still water |
-| The Mirrormarsh | fog white, wrong-colored murk | a path — or a face — that has moved when you look away |
-| The Noonlands | high-noon gold, drought brown at the edges | a sun nailed motionless directly overhead |
+| The Mere | midnight blue, single star-white | one impossible star, whole, doubled in black ice and in the one open pool |
+| The Mirrormarsh | fog white, mirror-ice black, wrong-colored murk | a path — or a face — that has moved when you look away |
+| The Noonlands | high-noon gold at the heart, drought brown in the ring of scorch | a sun nailed motionless directly overhead |
 | The Hollows | headstone grey, waiting-candle amber | terraces of graves, tended, and empty of mourners who ever leave |
 | The Axis | white-silver, near-colorless | one dancer, alone, at the center of everything |
+
+## The Fool's wake
+
+The rule, and its draft numbers, are `world.md` §What the Stall holds (The Fool's wake);
+this section owns how it looks.
+
+- **One field.** The wake is one small field of moving air centred on the Fool, added to
+  the world's wind and read by everything that already reads the wind: grass and
+  foliage, cloth and hair, embers, dust and snow particles. Free things take wind and
+  wake together; held dressing inside a tableau takes the wake and settles back to its
+  pose. The office's own effects (a pall, the lying fog, the pour, a held mechanism,
+  masonry hung mid-collapse) never move (`world.md` §The Fool's wake).
+- **Shape.** A soft push ahead and a short curling trail behind a moving Fool; little or
+  nothing standing still. No visible ring, aura or orbiting leaves, and it never
+  clutters a fight.
+- **3D form.** Foliage and cloth shaders and particle forces sample the field; no cloth
+  or fluid simulation. Walls and shelter cut it off.
+- **2D form.** The same field in world space on the ground plane bends the grass shader,
+  pushes particles, and gives cloth sprites a skew or a stir frame or two. Side-view
+  sequences use the same reach, measured against the Fool's body, not in screen pixels.
+- **Pip** has no wake; he parts the grass by touch only (§The world-state is the art
+  direction, the touch response).
 
 ## Map, the Almanack, and UI
 
@@ -200,7 +243,12 @@ document; it has been added to `GLOSSARY.md`. The Almanack collects quest logs, 
 Bestiary of Blanks and beasts encountered, the Pocket Spread's collected Trumps, any
 lore pages found in the world, and the **Days Lived** page that stamps the Fool's
 Callings (`callings.md`), styled as a hand-annotated manuscript rather than a database
-screen.
+screen. It also keeps the world's turning (`world.md` §Time as reward): the firsts the
+Fool **witnessed** (sketched in their own hand) apart from the ones they only **heard
+of** (written down as told), and, once the sky moves, what the Fool knows of it ahead
+of time — the season, the weather to come, the next tides and eclipses. Page names,
+layout and how far ahead a forecast reaches are **TBD**; like Days Lived it is a diary,
+with no percentages, no streaks and no list of what was missed.
 
 **UI/UX pillars:**
 
@@ -213,6 +261,7 @@ screen.
   a setting, not a default.
 - **HUD restraint:** health (White Rose petals) and Fortune are always visible; everything
   else (minimap, prompts) fades to unobtrusive when not in use.
+- No HUD compass (standing director ruling).
 - **Conversational framing (draft direction, 2026-07-23 — validate in the MQ00 build):**
   interactions and dialogue are framed in-world by a slight camera adjustment — an easing
   zoom into the shared space between the participants (the Fool and Pip especially; the
@@ -266,8 +315,10 @@ production speed): **TBD**, a production decision rather than a design one.
   bound-region audio-loop rule above. On unbinding, the stinger (below) resolves the
   loop into a full, unlooped arrangement of the same motif, which then becomes that
   region's unbound ambient theme.
-- **Region ambient beds in two states**, per the bound/unbound rule above: a static,
-  audibly-looping bed while bound; a layered, evolving bed once unbound.
+- **Region ambient beds in two states**, per the bound/unbound rule above: while bound,
+  the tableau's audible loop over a wind-and-weather bed that varies (§The world-state is
+  the art direction), not a static bed for the whole region; a layered, evolving bed once
+  unbound.
 - **The Axis** is the tonal outlier: near-silence, with one distant, half-heard dance
   rhythm — the lone dancer's music, never resolving, audible from everywhere in the
   region and nowhere quite loud enough to place.

@@ -69,7 +69,8 @@ a mean thing out loud so you can be done with it.
 
 ## Open questions
 
-- Does un-wishing need a small defined interaction (dredging a specific coin from the shallows)
+- Does un-wishing need a small defined interaction (dredging a specific coin from the open pool,
+  which is open in every ice state — `world.md` §Regions, the Mere)
   or should it stay pure dialogue? Recommend a tiny fetch — retrieving *the* coin — so the
   player has something to physically hand back to the lake; keeps it a quest, not a chat.
 - Betsy's sister: alive-and-elsewhere in the Spread, or long dead? If alive, a possible

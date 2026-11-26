@@ -44,8 +44,8 @@ deepens to night and never lifts to morning — a held breath of a sky, cloudles
 starless both, giving the eye nothing to fix on. The cold here is the patient kind, the
 kind that has all the time it needs. Underfoot, frost that has never once melted.
 
-[If WS_SUN_UNBOUND: the turning sky reaches even the Dim now — a real evening tries to
-gather at the ridgelines — but the mountain keeps its own gloom regardless, a dusk the
+[If WS_SUN_UNBOUND: the turning sky reaches even the Dim now — the real day tries to turn
+at the ridgelines — but the mountain keeps its own gloom regardless, a dusk the
 moving sun can't quite lift. It will lift when the light comes down, and not before.]
 
 Far off, on a slope the eye can barely make out, a single warm point of light moves. It
@@ -68,7 +68,7 @@ just cold, and glad of the company, breath smoking.
 GAMEPLAY
 
 A little further on, a light that *doesn't* move: a low stone shack with a lit window and
-smoke standing straight up from its chimney in the windless cold. A Waystation shrine
+smoke standing straight up from its chimney in the sheltered cold. A Waystation shrine
 stands beside it under a lean-to, its basin swept clear of frost by a hand that plainly
 does it daily. The White Rose stirs as the Fool nears it.
 
@@ -411,8 +411,8 @@ allowed to set into someone else's keeping.
 The Fool takes the lantern. It is, in their hands, only a lantern again — warm, and light,
 and easy to carry. The weight was never in the lamp. It was in the carrying it alone.
 
-**[The Fool receives Trump IX — Lantern. Its Present effect counts as a true light source
-(the Mirrormarsh gate). Its Past effect pings nearby undiscovered points of interest on
+**[The Fool receives Trump IX — Lantern. Its Present effect raises the lantern; carried,
+slotted or not, the Trump counts as a true light for the Mirrormarsh gate. Its Past effect pings nearby undiscovered points of interest on
 the Almanack. If this is the first Trump the Fool has gained, the Pocket Spread's Present
 slot unlocks now.]**
 
@@ -428,9 +428,15 @@ thousands, laid across a sky that has shown nothing at all for three hundred yea
 the first time, the valleys are not star-blind. There is something overhead to steer by,
 and nothing left up here that needs steering to.
 
-[If WS_SUN_UNBOUND: the stars arrive into a sky that already turns — they take their
-places among a real night, and the Dim's held dusk breaks at last into an ordinary,
-merciful dark-and-dawn like everywhere else.]
+[If WS_SUN_UNBOUND: the stars arrive into a sky that already turns, and the Dim's held
+dusk breaks at last into an ordinary, merciful dark-and-dawn like everywhere else.]
+
+[If DAY HERE: the lid thins into plain daylight instead; the stars wait for the
+mountain's first real night, and the lost come down by the light of day.]
+
+**[TBD staging (2026-11-23): the main staging assumes it is not day at the Dim when the
+lid lifts. While the Sun is bound that is the Dim's held hour, which waits on its
+placement (`world.md` §Layout; its band is **TBD**).]**
 
 [If WS_STAR_UNBOUND: these are not the Mere's single impossible star but the Dim's own
 returned host — and up the slope a lamplighter stops dead, looks from one sky to the
@@ -510,8 +516,8 @@ the mountain is emptying and there is, by any sensible reckoning, nobody left to
 > hope)* Well — in case someone's still finding their way. You never do know. And a body
 > likes a purpose. Even a made-up one. *Especially* a made-up one.
 
-The kettle begins, very quietly, to sing. Outside, the new stars hold steady over a
-mountain that has finally, after three hundred years, arrived somewhere.
+The kettle begins, very quietly, to sing. Outside, the open sky (stars, by night) holds
+steady over a mountain that has finally, after three hundred years, arrived somewhere.
 
 END CUT SCENE
 
@@ -544,7 +550,9 @@ Fool carries the Lantern, and Widow Fenner keeps a kettle on for no one, in case
 - `world.md` §World-state matrix (`WS_HERMIT_UNBOUND`) — stars return; the lost come down;
   sidequest chain unlocks; §Interaction rules and order-independence with `WS_SUN_UNBOUND`
   (day/night) and `WS_STAR_UNBOUND` (the Mere's star) — the Dim's dusk/star-blindness is
-  this mountain's own stasis, lifting only at its own unbinding.
+  this mountain's own stasis, lifting only at its own unbinding. §Time (the Dim's pall,
+  the lid of dusk; the sky query for the `[If DAY HERE]` variant: a flag never says it is
+  night here).
 - `world.md` §Global states / §The Fool's Reading — the `READING_ORDER`-style "save value,
   not a flag" pattern that `HERMIT_ANSWER` follows; `[If CONFESSED]` per Act II.
 - `narrative.md` §Themes (1 endings are a mercy; 2 offices eat people — Ellery's name

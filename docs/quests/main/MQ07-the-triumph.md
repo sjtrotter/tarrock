@@ -17,18 +17,18 @@ The player reaches the Longroad, the great ring-causeway circling the Axis, and 
 war-train still marching a triumph three centuries after its war ended — banners bleached
 white, trumpets dented past tune, momentum long since curdled past the point of meaning
 anything. Nothing on this road stops, which is the whole problem: the procession never
-arrives, and no one marching it remembers what it won. To unbind the Chariot the Fool
-must catch the galloping column on foot (no mounts exist yet — the Chariot itself is the
-game's first mount), leap aboard from a toll-fort's gate-arm, and fight the length of it
-along carriage roofs and banner rigging to the Charioteer at the head. He cannot be beaten
-with the Bindle: he fights one-handed because the reins are in the other, and the only way
-through is to take those reins and *pull*. The halt is the unbinding. Completing MQ07 lights
-the Waystation network for fast travel across the whole Spread and grants Trump VII, which
-answers as a summonable mount — so this quest is also the moment the map opens up. Two
-locals frame the change: Corporal Pike, a marching soldier resting at a toll-fort, and Widow
-Tallow, whose roadside inn was built entirely on feeding a parade that will never pass her
-door again. If the player reaches the Longroad after MQ13 (Death, "An Ending"), the key
-scenes below carry their `[If CONFESSED: …]` variants.
+arrives, and no one marching it remembers what it won. To unbind the Chariot the Fool must
+catch the galloping column on foot (no horse born could keep pace with it — the Chariot
+itself is the game's first summonable mount), leap aboard from a toll-fort's gate-arm, and
+fight the length of it along carriage roofs and banner rigging to the Charioteer at the
+head. He cannot be beaten with the Bindle: he fights one-handed because the reins are in the
+other, and the only way through is to take those reins and *pull*. The halt is the
+unbinding. Completing MQ07 lights the Waystation network for fast travel across the whole
+Spread and grants Trump VII, which answers as a summonable mount — so this quest is also the
+moment the map opens up. Two locals frame the change: Corporal Pike, a marching soldier
+resting at a toll-fort, and Widow Tallow, whose roadside inn was built entirely on feeding a
+parade that will never pass her door again. If the player reaches the Longroad after MQ13
+(Death, "An Ending"), the key scenes below carry their `[If CONFESSED: …]` variants.
 
 ---
 
@@ -41,8 +41,8 @@ GAMEPLAY
 The road the Fool steps onto is wider than any road has a right to be — a raised stone
 causeway, four wagons abreast, curving away in both directions until the curve becomes a
 ring and the ring becomes a rumour of distance. To the inward side, far off and centred on
-everything, a single silver point turns, turns, turns: the Axis, which the whole causeway
-exists to circle and never reach.
+everything, a column of silver light stands high in the sky: the Axis, which the whole
+causeway exists to circle and never reach.
 
 And on the road, always on the road, there is dust. A long banner of it, kicked up by
 something moving fast and moving away, circling the Axis exactly as it has for three hundred
@@ -115,7 +115,7 @@ END CUT SCENE
 |---|---|
 | Does the parade ever stop? | Stop? Never. Arrive? Never. It goes round. That's the whole of it — round, and round, and mind the wheels. |
 | Who's at the front of it? | The General. The Charioteer. Rides at the head with the reins in his fist and never once looks back to see if we're still there. We're still there. |
-| How do I get aboard? | On foot, poor devil. Nothing on this road is faster than the column, and there's no mount in the world yet — you'd have to catch its tail and leap. Off the gate-arm's your best shot. |
+| How do I get aboard? | On foot, poor devil. Nothing on this road is faster than the column — no horse born could catch it — so you'd have to catch its tail and leap. Off the gate-arm's your best shot. |
 | Sit down. The war can wait. *(earnest)* | *(a long pause)* Can it. Nobody's ever told me it could. I might just — no. Next lap. I'll rest properly next lap. We always say that, don't we. |
 | Race you to the front. *(foolish)* | *(almost, almost a laugh)* Race the parade. Gods turn your card, you're mad as a Cliff-dropper. ...Go on, then. Somebody ought to, before we all forget we had legs of our own. |
 
@@ -418,8 +418,8 @@ marching soldiers, musicians, a colour-bearer folding a bone-white banner with u
 care — and those ones are beginning, very slowly, to walk in whatever direction they like.
 
 **[Tutorial prompt: summon the Chariot for the first time — Triumph in the Past slot. It
-answers on the open causeway: the first mount in the game. Ride a stretch of the now-quiet
-Longroad to feel the difference between a road you march and a road you own.]**
+answers on the open causeway: the game's first summonable mount. Ride a stretch of the
+now-quiet Longroad to feel the difference between a road you march and a road you own.]**
 
 Ahead, where the ring-causeway meets one of the region roads, a merchant caravan sits stopped
 at the edge of the Longroad — drivers who have waited three hundred years for the parade to
@@ -619,6 +619,10 @@ Longroad is a road again.
   the Waystation network; the region as the world's traffic spine and mid-game unlock.
 - `world.md` §World-state matrix (`WS_CHARIOT_UNBOUND`) — procession ends, Waystation fast
   travel activates, Chariot mount granted, safe trade route with caravans spawning.
+  §Layout, the Axis — a column of silver light, high in the sky from the Longroad.
+- `combat.md` §Passage, §Horses — slow passage and horses exist before MQ07 (horses are
+  built after the 3D prototype); none is faster than the Chariot, and its mount is the
+  first that comes when summoned anywhere: the turning point stands.
 - `characters.md` §VII. The Chariot — Cassian: the Longroad's conquering hero, "momentum with
   the destination surgically removed," brisk/commanding/quietly horrified, "recruit at first,
   then the only soldier still capable of stopping"; the bound-Arcana never-self-name rule.

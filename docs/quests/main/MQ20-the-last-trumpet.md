@@ -72,11 +72,22 @@ the most cared-for place the Fool has yet walked, and there is not one living so
 sight — only the pale, patient shapes of those waiting between the stones, turned toward
 the centre, none of them in any hurry.
 
-[If WS_SUN_UNBOUND: a real dusk lies over the terraces now, the first the Hollows have
-ever kept — long gold light going blue in the open graves, and a proper darkness gathering
-in the low centre.] [Else: the light here never changes — a held, even greyness, the
-colour of the hour before a thing is decided, that has been the hour before a thing was
-decided for three hundred years.]
+[If WS_SUN_UNBOUND: the sun goes round the Hollows' sky now, low all the way and never
+climbing far, and its long light moves across the terraces with it — going blue in the
+open graves where it dips lowest, a dimness gathering in the low centre.] [Else: the sun
+has not moved in the Hollows' sky for three hundred years, and the day here still holds —
+but since Death let the year go the season has been turning the light: lifted a little
+and warmed toward the Hollows' summer, sunk toward twilight in its winter. Either way it
+is the colour of the hour before a thing is decided, that has been the hour before a thing
+was decided for three hundred years.]
+
+[If snow lies on the terraces (the Hollows' winter, `world.md` §Climate bands): the paths
+are swept and the headstones brushed clean, the open graves white to their lips, and the only
+footprints ahead are the tenders'.]
+
+[**TBD** staging (`world.md` §Time, the tilt and the poles): how polar light looks in each
+sky state is set at the globe prototype. Whatever it is, the pole is never fully dark and never in high day; how far out across
+the Hollows that holds waits on the same TBD.]
 
 **[Combat prompt: none yet. The waiting spirits do not stir as the Fool passes. This
 approach is a walk, deliberately — the region introduces itself before it asks anything.]**
@@ -92,6 +103,10 @@ is sleeping.
 
 A beat. Wind moves along the terraces without disturbing a single blade of the trimmed
 grass.
+
+[**TBD** staging (`world.md` §The Hollows): this beat stands only if the trimmed terrace
+grass is part of Judgement's tableau; if it is not, the wind combs it like any grass and
+the beat is cut.]
 
 **THE QUERENT**
 > You gave it that, you know. Back in the Stillmarsh. Every grave down here came unlatched
@@ -267,7 +282,7 @@ END CUT SCENE
 [All versions pick up here:]
 
 Fennimore settles back onto the lip of his grave, feet swinging, and turns his soft old
-face up toward the changeless light, savouring it while it lasts. **[He is flagged for the
+face up toward the low light, savouring it while it lasts. **[He is flagged for the
 aftermath: Fennimore is the last ghost in the Hollows to fade, beat 14.]**
 
 ### EXT. THE HOLLOWS: The Shrine Rim — LOW LIGHT
@@ -360,7 +375,7 @@ the reluctant one and all the rest.
 > after patience, when patience has been used entirely up.
 
 She lifts the trumpet — not to her lips, only to the light, turning it so its bell catches
-the grey.
+the light.
 
 **THE HERALD**
 > [If CONFESSED: They tell me you are the ending. That every card you turn comes loose and
@@ -616,11 +631,14 @@ faster, greening and blooming up every level shelf until the whole amphitheater 
 graves is, visibly, unmistakably, a *garden* — a hillside in flower where a waiting-room
 used to be.
 
-[If WS_SUN_UNBOUND: the first true dusk over the Hollows deepens toward the region's first
-real night, and the bloom opens under it — pale night-flowers unfolding among the day's,
-the graveyard greener in the dark than it ever was in the changeless grey.] [Else: even
-in the held, changeless light, the colour comes — the one thing on this hillside that has
-ever truly *changed* in three hundred years, and it changes everything.]
+[If NIGHT HERE: the bloom opens in the dimness, pale night-flowers unfolding among the
+day's, the graveyard greener in the half-dark than it ever was in three hundred years of
+held light.] [If not WS_SUN_UNBOUND: the sun keeps its one low place, and the colour comes
+anyway — the season has turned the light here since Death, but this is the first thing on
+the hillside itself to change in three hundred years, and it changes everything.]
+
+[If snow lies on the terraces: the flowers come up through it, green breaking white, as
+if the snow were only one more thing that had been waiting.]
 
 Pip, who kept an easy, companionable heel the whole approach — game as ever, matching
 the hush the way a good dog matches a walking pace — breaks away now and races up a
@@ -742,7 +760,13 @@ END CUT SCENE
   blooms after Judgement), §Hard and soft gates (the Herald's encounter: Death→Judgement is
   one of two hard story gates, on the quest, not the region; the diegetic rationale),
   §World-state matrix (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`: goodbye wave, bloom,
-  ancestor shrines' final gifts), §Global states (`CONFESSED` at MQ13; `ACT_II`/`ACT_III`
+  ancestor shrines' final gifts), §Time (Death and the year: the year always turns by the
+  time this quest begins, so the Hollows' light changes with the season even while the Sun
+  is bound; the tilt and the poles: a sun circling low once the Sun turns, never fully
+  dark, never high day, polar light **TBD**; the sky query behind `NIGHT HERE`), §Climate
+  bands (once Death turns the year the high latitudes' winters bring snow, the Hollows'
+  terraces under it), §The Hollows tableau (**TBD** whether the trimmed grass is held,
+  staged at the approach), §Global states (`CONFESSED` at MQ13; `ACT_II`/`ACT_III`
   scaling of the wave).
 - `characters.md` §XX. Judgement — Clemency (solemn, patient, the grief of a duty
   perpetually almost-done; the freed name, spoken only at the unbinding beat; the

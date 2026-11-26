@@ -45,9 +45,10 @@ the same hour, the light itself hung at one unmoving angle of afternoon. Choir s
 comes off every surface — off the flagstones, the gutters, the gravestones worn smooth —
 so that the hymn seems to rise out of the town rather than be sung by it.
 
-[If WS_SUN_UNBOUND: elsewhere on the Spread the sky has learned to move again, but not
-here — the Chantry keeps its one hour like a held breath, doctrine outweighing weather,
-the light refusing the sunset every other region now gets.]
+[If WS_SUN_UNBOUND: the sky has learned to move again, here as everywhere, and the light
+no longer holds its angle of afternoon; it comes and goes over the Chantry at its own
+hours. The bells take no notice. They ring the one sacred hour still, doctrine
+outweighing daylight, whatever the sun says.]
 
 **[The hymn is audible from this first step: a slow four-beat measure the whole quest is
 built to teach. Accessibility mode marks each beat with a soft visual pulse at the screen
@@ -65,8 +66,8 @@ that never quite arrives anywhere and crosses to the Fool, openly, hungrily curi
 > Mind the third measure, it wanders — no. No, it doesn't. It never wanders. I only
 > always think it's about to.
 
-> [If WS_SUN_UNBOUND: They say the sky moves now, out past the walls. The sun sets and
-> everything. Imagine — a thing that's allowed to be different tomorrow.]
+> [If WS_SUN_UNBOUND: The sky moves now. Even over us — the sun sets and everything. The
+> bells ring as if it doesn't. Imagine — a thing that's allowed to be different tomorrow.]
 
 > [If CONFESSED: You're the one who ends things. I've heard. I find I'm less frightened
 > of that than I ought to be, and I can't for the life of me tell you why.]
@@ -442,12 +443,12 @@ badly, gloriously — a bell-ringer's mate up in the tower tries a peal that is 
 old one*: three notes, a fumble, a laugh, and three notes again. The town flinches at it,
 and then, one by one, leans toward it.
 
-[If WS_SUN_UNBOUND: and the held afternoon finally tips — the light that refused every
-other region's sunset lets go at last, and the Chantry gets its first evening in three
-hundred years to ring the new peal into.]
+[If WS_SUN_UNBOUND: and for the first time the bells may follow the sky instead of the
+hymn — the days have turned over the Chantry ever since the Sun let go, and only now is
+the town allowed to ring them.]
 
-The light does move, now, however it moves. The hour is over. Every hour after this one
-will be a different hour.
+Whatever the light is doing, the bells no longer hold the hour. The hour is over. Every
+hour after this one will be a different hour.
 
 Linnet stands in the middle of the square where the bell-Blank fell, sheet music unrolled
 and — for the first time in her life — being written *on* rather than read from.
@@ -546,9 +547,9 @@ out through. MQ05 ends here.]**
 > My daughter was to be married at the sacred hour. We're still waiting on the hour. She's
 > waited so long she's stopped being sure it's the wedding she wants, or only the waiting.
 
-> [If WS_SUN_UNBOUND: They say the sun sets, elsewhere. Sets and comes back different. I
-> can't picture it. Here it's always this same kind afternoon, and I'm told that's a
-> mercy, and I believe it, mostly.]
+> [If WS_SUN_UNBOUND: The sun sets now, even here. Sets and comes back different. I don't
+> look. The bells say it's the sacred hour, and I'm told that's a mercy, and I believe
+> it, mostly.]
 
 **Chorister Random Lines**
 
@@ -601,7 +602,7 @@ out through. MQ05 ends here.]**
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Hierophant unbound (harmony broken + unbinding cut scene) | `WS_HIEROPHANT_UNBOUND` | The bells fall silent for the first time since the Stall, then begin ringing *new* songs (badly, joyfully); the Chantry's fixed hour ends and time moves here again; weddings and festivals resume as ambient events in every settled region. The Fool receives Trump V (Rite). |
+| Hierophant unbound (harmony broken + unbinding cut scene) | `WS_HIEROPHANT_UNBOUND` | The bells fall silent for the first time since the Stall, then begin ringing *new* songs (badly, joyfully); the bells' fixed hour ends and the town keeps the clock's hours again (the light was always the sky's: the Chantry has no pall); weddings and festivals resume as ambient events in every settled region. The Fool receives Trump V (Rite). |
 | Soft choice: coax Linnet to sing off-hymn in the nave | none — NPC-level only | Linnet's aftermath song is bold and grown-in; Brother Tolliver's nave discomfort is seeded a beat earlier. Sets no flag; read only by this quest's own closing scene. |
 | Soft choice: tell Linnet to save the note | none — NPC-level only | Linnet's aftermath song is tentative and astonished — first voice rather than second. Sets no flag; read only by this quest's own closing scene. |
 
@@ -613,7 +614,10 @@ out through. MQ05 ends here.]**
   Trump V — Rite (Past/Present/Future effects, reversed *dogma* burden); unbinding =
   "the bells learn new songs."
 - `world.md` §The Chantry — cathedral-town, the same hour/same hymn since the Stall,
-  doctrine-as-weather, choir acoustics off every surface.
+  doctrine-as-weather, choir acoustics off every surface. §Time (held hours, palls, the
+  sky query) — the Chantry has no pall: its held afternoon is the sky's held hour, which
+  `WS_SUN_UNBOUND` lets turn whatever the bells do; `WS_HIEROPHANT_UNBOUND` frees the
+  bells, never the light.
 - `world.md` §World-state matrix (`WS_HIEROPHANT_UNBOUND`) — exact aftermath (bells fall
   silent, then ring new songs; weddings/festivals resume in every settled region).
 - `characters.md` §V. The Hierophant — Bede; "genuine comfort to his flock" turned sermon-
@@ -660,3 +664,6 @@ out through. MQ05 ends here.]**
   (pre-unbinding) / "THE NEW HOUR" (post) rather than DAY/NIGHT, because the region's fixed
   single hour is its defining stasis. Confirm this state-dependent slug convention is
   acceptable for a region whose whole premise is that time does not advance.
+  *(2026-11-23: the held hour these slugs name is the bells' and the hymn's. The light is
+  the sky's — the Chantry has no pall (`world.md` §Time) — so after `WS_SUN_UNBOUND` it
+  turns over the Chantry while the bells still ring the one hour.)*

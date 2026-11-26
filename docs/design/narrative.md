@@ -1,7 +1,7 @@
 # Narrative — SSOT
 
-Owns: story, themes, act structure, the twist, endings, the Querent mystery, dialogue
-style. Character detail lives in [`characters.md`](characters.md); per-boss story beats
+Owns: story, themes, act structure, the twist, endings, what passes between deals (the
+memory of past Fools), the Querent mystery, dialogue style. Character detail lives in [`characters.md`](characters.md); per-boss story beats
 live in [`arcana.md`](arcana.md); quest-level scripting lives in `../quests/`.
 
 ## Premise
@@ -12,11 +12,16 @@ final card turns, the Shuffle comes: the world is gathered up and dealt anew. It
 happened countless times. Every deal, a world; every world, a journey; every journey, a
 Fool.
 
-Three hundred years ago, the Reading stalled one card from the end. The final card — The
-World — was never turned. Since the Stall, the 21 Arcana have been locked in position,
+This world was dealt after the last Shuffle, age by age, one Arcanum to an age — twenty
+ages, and how long any of them lasted is never stated. Three hundred years ago, the
+Reading stalled one card from the end. The final card — The World — was never turned. Since the Stall, the 21 Arcana have been locked in position,
 and their virtues have calcified into tyrannies: the Sun cannot set, the Emperor's law
 cannot amend, the Lovers cannot choose, and Death cannot end anything at all. The land
 lives in a golden, airless *pause*.
+
+**TBD (director call):** real wind (2026-11-23, [`world.md`](world.md) §What the Stall
+holds) makes "airless" literally false; whether the word stays as a figure of speech or
+is replaced, here and in MQ21's Answer, is undecided.
 
 The Fool wakes at the Cliff with a dog, a rose, a bindle, and a voice in their ear — the
 Querent, the one the Reading is for. The task, as first presented: the Arcana are stuck,
@@ -42,8 +47,10 @@ it could have asked for.
 
 **The World's identity:** the previous Fool. Whoever completes the journey becomes The
 World — the wreath-dancer at the Axis — and holds the world together until the next
-Fool comes to relieve them. The Stall happened because for three hundred years, no Fool
-came (why is the Querent mystery, below). The final fight is not a villain; it is an
+Fool comes to relieve them. The Dancer has held this world since the last Shuffle:
+through all twenty ages, and through the Stall. There is only ever one World, and it is
+the last Fool to finish a journey (§Between deals). The Stall happened because for three
+hundred years, no Fool came (why is the Querent mystery, below). The final fight is not a villain; it is an
 exhausted predecessor who must be *earned past*, testing whether this Fool is strong
 enough to carry what comes next.
 
@@ -138,20 +145,70 @@ same.
    Fool, learns the Querent's identity, hears the Fool's Reading read back (§above),
    and turns the final card. The Shuffle plays out — not fire, but a gathering-up:
    regions fold closed **in the order the player unbound them**, each with a one-line
-   farewell drawn from the player's choices. Final scene: a new deal, a new world, a
-   new Fool at a cliff's edge — wearing one small detail the player will recognize
-   from their journey, its opening dawn styled by the first card the player ever
-   turned. The player's Fool is now The World; Pip is already waiting beside the new
-   one.
+   farewell drawn from the player's choices. Final scene: a new deal, and a new Fool
+   waking on the Cliff — the same Cliff, which no Shuffle gathers — its opening dawn
+   styled by the first card the player ever turned; beside the player's Fool's old fire
+   rests the carving they whittled on the road, finished (§Between deals). The player's
+   Fool is now The World; Pip is already waiting beside the new one.
 2. **The Early Shuffle** (MQ21 attempted with 1–20 Arcana still bound): the final fight
    includes a phase per still-bound Arcana. Brutally hard by design; beating it earns a
    shorter, harsher ending — the Shuffle comes with the world still half-frozen, and the
-   farewell montage shows what never got to wake. Legendary for challenge runners,
-   melancholy on purpose.
+   farewell montage shows what never got to wake: still-bound regions fold frozen
+   mid-gesture, no Reading is read, the Querent stays unrevealed, and the new deal comes
+   up in a plain grey dawn. It completes the deal all the same, and passes everything on
+   that the True Shuffle does, except that the carving is left half-whittled (§Between
+   deals). Legendary for challenge runners, melancholy on purpose.
 3. **The Refusal** (at the final choice, walk away): the game continues; the world stays
    alive at whatever state it has reached — mortal, and aging, only if Death has been unbound. The Axis stays open.
    This is not a fail state — it is a genuine, playable "not yet," and the Querent
-   respects it. The credits roll only on a Shuffle ending.
+   respects it. The credits roll only on a Shuffle ending. The deal is not finished, so
+   the Refusal passes nothing on; a Shuffle taken later from the same journey does.
+
+## Between deals (the memory of past Fools)
+
+The Shuffle gathers the Spread. It does not gather what was never dealt into it: the
+Cliff, Pip, and the air. So a finished journey leaves a little of itself in the next
+deal — never the old world, its people or its choices, only the traces below. Card
+defence: the World is completion and the seed of the next cycle; and in the card game the
+Excuse is never taken with the trick — it goes back to the hand that played it.
+
+- **One World, and it is the last Fool.** Only the most recent finished journey passes
+  on. The player's last Fool becomes the next deal's Dancer — **appearance only**; the
+  fight is unchanged ([`arcana.md`](arcana.md) §XXI) and the name stays withheld (MQ21).
+  What "appearance" carries waits on the Fool's customisation scope, which is
+  **TBD** ([`characters.md`](characters.md) §The Fool).
+- **The Cliff is the same place every deal.** Each new deal wakes the Fool at one of a
+  few authored wake spots on it, and the last Fool's fire — the one they woke beside —
+  is there, cold. Layout and camp counts: [`world.md`](world.md) §Regions (the Cliff).
+- **The carving.** Every Fool whittles at their rests ([`characters.md`](characters.md)
+  §The Fool); the finished carving is the next Fool's keepsake, and it sits beside the
+  last Fool's fire. A True Shuffle leaves it finished, crude or fine by what the Fool
+  learned; an Early Shuffle leaves it half-whittled. The opening that finds it is MQ00's.
+- **Pip remembers.** He digs up a bone he buried himself last deal (MQ00;
+  [`characters.md`](characters.md) §Pip). The dog remembers what the Fool can't.
+- **The old roads** the last Fool walked enter the next deal's wind, and only its wind,
+  never its heat ([`world.md`](world.md) owns the wind; how is prototype work, **TBD**).
+
+**Which endings pass it on.** Any Shuffle completes the deal and passes all of the above.
+The Early Shuffle keeps its own tone (§Endings), plain grey dawn included where a True
+Shuffle's first card would style it (§The Fool's Reading), and differs in one trace
+only: the half-whittled carving. The Refusal passes nothing.
+
+**The pristine state.** A world nobody has played still has its history: the canon
+predecessor's own road, fire and camps, all authored, with their carving beside their
+fire; they are the Dancer at the Axis.
+
+**Ambient, never spoken.** The memory is shown, never said: nothing speaks of it beyond
+the Querent's existing one-wink rule (§Dialogue style guide), which it does not extend.
+No NPC recognises the Fool from a past deal, and the Fool remembers nothing of one
+([`characters.md`](characters.md) §The Fool — not an amnesiac, genuinely new). No quest
+requires the memory, no `WS_*` flag records it, and deleting it loses nothing: it is
+presentation only (storage: [`technical.md`](technical.md)).
+
+**TBD:** why the next deal stalls in its turn, and whether canon ever says. The Fool who
+holds it did not cause its Stall (a Stall is a world's flinch, §The Querent); whether to
+state that each world is its own querent with its own flinch, or to leave it unanswered,
+is undecided.
 
 ## Themes (writer's checklist)
 

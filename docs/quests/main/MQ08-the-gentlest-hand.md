@@ -22,13 +22,13 @@ by patience, and who asks the Fool for the one thing nobody has offered her sinc
 Stall — a turn. The road there teaches the grammar of the fight to come: a spooked
 mountain cat that only worsens when struck, a wounded bear in a hunter's cull-trap that
 can be freed with mercy or forced with violence. The encounter itself is a grapple-duel
-with the lion — stamina wrestling and gentleness prompts where **attacking is the
-mistake** — won by calm, not damage. Coz Yarrow, a border hide-hunter, walks much of this
-road with the Fool and mourns its end: a Maw where beasts go neutral until provoked leaves
-him with a spear and no reason to carry it. This quest requires nothing and may be played
-in any order; if the Fool reaches the Maw after MQ13 (Death, "An Ending"), its key scenes
-carry `[If CONFESSED: …]` variants — the woman on the ridge already senses larger endings
-coming, and lays this one down gladly before the rest arrive.
+with the lion — holding against its surges and gentleness prompts where **attacking
+is the mistake** — won by calm, not damage. Coz Yarrow, a border hide-hunter, walks much
+of this road with the Fool and mourns its end: a Maw where beasts go neutral until
+provoked leaves him with a spear and no reason to carry it. This quest requires nothing
+and may be played in any order; if the Fool reaches the Maw after MQ13 (Death, "An
+Ending"), its key scenes carry `[If CONFESSED: …]` variants — the woman on the ridge
+already senses larger endings coming, and lays this one down gladly before the rest arrive.
 
 ---
 
@@ -337,13 +337,13 @@ is no health bar on the lion and no health bar to drain — the win condition is
 as the beast's settling, not its damage. The Fool's staff-strike input is disabled for the
 duration; the only verbs are grapple-hold, break-away, and the gentleness prompts.]**
 
-**[Stamina wrestling: the lion strains in surges — heave, twist, snap. The Fool holds
-against each surge (a stamina contest) and must break away and reset at the peak of the
-worst lunges (break-away timing) rather than muscling through them. Holding *too* hard reads
-to the beast as an attack and spikes its panic; going slack lets the jaws close. The
-gentleness prompts thread between: ease when it strains, brace when it eases, meet fury with
-stillness. Every prompt met bleeds a measure of the lion's terror away; every prompt fought
-adds it back.]**
+**[Holding: the lion strains in surges — heave, twist, snap. The Fool holds against each
+surge and must break away and reset at the peak of the worst lunges (break-away timing)
+rather than muscling through them. No stamina: the holding tracks only the lion's calm.
+Holding *too* hard reads to the beast as an attack and spikes its panic; going slack lets
+the jaws close. The gentleness prompts thread between: ease when it strains, brace when it
+eases, meet fury with stillness. Every prompt met bleeds a measure of the lion's terror
+away; every prompt fought adds it back.]**
 
 **[Exact input scheme for the gentleness prompts — timing window vs. hold-and-release — TBD
 per combat.md / progression.md; see Open questions. The Fool does not yet hold Trump VIII,
@@ -546,10 +546,10 @@ branches converge at the climb to the ridge; neither blocks the unbinding.
 
 ## Consistency references
 
-- `arcana.md` §VIII. Strength — the grapple-duel design (stamina wrestling, break-away timing,
-  gentleness prompts, calm-not-damage win condition), her one request ("hold it for me"), the
-  empty-hands watch, Trump VIII (Tame) and its slots/reversed burden, and the unbinding (the
-  lion becomes a friend of the road).
+- `arcana.md` §VIII. Strength — the grapple-duel design (holding against its surges,
+  break-away timing, gentleness prompts, calm-not-damage win condition; no stamina), her one
+  request ("hold it for me"), the empty-hands watch, Trump VIII (Tame) and its
+  slots/reversed burden, and the unbinding (the lion becomes a friend of the road).
 - `world.md` §The Maw — savage limestone highlands, hunting/taming culture, vertical crags, the
   frozen tableau of a woman holding a lion's jaws. §World-state matrix (`WS_STRENGTH_UNBOUND`) —
   exact world effects. §The Cliff (dead-tree / standing-walking-stick imagery, echoed in Coz's
@@ -588,8 +588,8 @@ branches converge at the climb to the ridge; neither blocks the unbinding.
 - The exact gentleness-prompt input scheme (timing window vs. hold-and-release) needs confirmation
   from `combat.md` / `progression.md`. (Carried forward from the outline. **Flagged tension:** the
   outline lists this as needing confirmation *before* script status; this promotion writes the
-  mechanic in canon terms — attacking-is-the-mistake, calm-not-damage, stamina/break-away —
-  while marking the raw input scheme TBD in the gameplay blocks. If reviewers require the scheme
+  mechanic in canon terms — attacking-is-the-mistake, calm-not-damage,
+  surge-holding/break-away — while marking the raw input scheme TBD in the gameplay blocks. If reviewers require the scheme
   locked before `script`, hold this at `outline` until `combat.md` settles it.)
 - The trapped-bear force-branch (SCRIPT ADDITION): forcing the bear frees it in a panic — a
   camp-hand takes a non-lethal knock, no beast is killed, the quest fails forward to the same

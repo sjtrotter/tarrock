@@ -23,8 +23,8 @@ a deliberate, explicit scope cut: it keeps the build space small enough to balan
 hand (20 Trumps × 3 slots × 2 orientations is already the intended ceiling of
 build complexity) and it keeps every visible outfit a pure expression of player taste
 rather than a stat trap. The Bindle's **unfoldings** ([`combat.md`](combat.md)
-§Unfoldings) are not a fourth vector: a lantern or a rod is a verb the Fool learns, and
-none of them changes a number, a move, or a fight.
+§Unfoldings) are not a fourth vector: a lantern, a rod or the coracle is a verb the Fool
+knows or learns, and none of them changes a number, a move, or a fight.
 
 ## The Pocket Spread
 
@@ -135,7 +135,11 @@ Wayside shrines, one per region and along the Longroad, are the game's rest poin
 [`world.md`](world.md) §Regions for their placement). At a Waystation the Fool can:
 
 - **Rest** — fully regrow the White Rose, respawn ambient (non-boss) enemies, and sleep
-  to the next morning ([`world.md`](world.md) §Time).
+  to the next morning, noon or midnight by the clock, whichever the Fool chooses; clock
+  noon is the hour the Sun's and the Moon's encounters wait on ([`world.md`](world.md)
+  §Time). Each rest also plays the Fool's whittling beat, which changes nothing the rest
+  does ([`characters.md`](characters.md) §The Fool — Whittles, where the campfire rest
+  it names is still **TBD**: no campfire rest is defined yet).
 - **Respec the Pocket Spread** — save, name, and switch between full loadouts.
 - **Fast travel** — Waystations become fast-travel points world-wide once
   `WS_CHARIOT_UNBOUND` fires (see [`world.md`](world.md) §World-state matrix); before
@@ -156,6 +160,11 @@ found, looted, earned through quests and **as wages** at a Calling
   reflection of the world-state matrix in [`world.md`](world.md), not a static price
   list. (E.g., `WS_EMPEROR_UNBOUND` halves nothing by itself, but food prices halve
   Spread-wide on `WS_EMPRESS_UNBOUND` — shop pricing simply reads that state.)
+- **Passage and horses are bought like anything else:** a seat with a carter, on a ferry
+  or on a boat, and a horse at a stable, cost Coins at the local price. Their rules are
+  [`combat.md`](combat.md) §Traversal's; working a passage instead of paying is
+  [`callings.md`](callings.md) §Working your passage. Prices are **TBD** at the content
+  pass.
 - **Staff heads** are the game's only "gear": roughly **8–10** exist across the Spread,
   found in the world or bought from specific shops. Each is a small, distinct twist on
   the Bindle's moveset or a minor property (reach, an elemental tag, a different heavy

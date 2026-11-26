@@ -28,9 +28,9 @@ truly fair deal is, to this suit-culture, its own quiet form of care.
    precise, increasingly personal accounting.
 2. **The complication.** Neither is cheating. The scale itself has drifted, imperceptibly,
    over 300 years of stasis — a hairline warp in wood that's never once been re-seasoned
-   because nothing in the Noonlands has been allowed to age naturally. Both merchants have
-   been unconsciously "correcting" for a fault they never identified, which is why their
-   figures never quite agree.
+   because nothing in the Noonlands' golden heart has been allowed to age naturally. Both
+   merchants have been unconsciously "correcting" for a fault they never identified, which
+   is why their figures never quite agree.
 3. **The investigation.** The Fool can borrow calibration weights from a Confluence
    mixer or Bastion clerk (small cross-region errand, played briskly), examine the scale's
    construction directly (a short physical puzzle rewarding attention to detail, in the
@@ -59,7 +59,8 @@ truly fair deal is, to this suit-culture, its own quiet form of care.
 - `design/characters.md` §The Minors: suit-cultures — Coins row (trade, thrift, the
   earth's yield; measured, transactional speech; the driest jokes in the game) is the
   quest's entire design brief.
-- `design/world.md` §The Noonlands — golden-fields harvest-market setting, kept distinct
+- `design/world.md` §The Noonlands — the golden heart's harvest market (inside the
+  scorch ring, which has aged under the long noon as the heart has not), kept distinct
   from MQ19's Sun/drought content by focusing on ordinary commerce rather than the
   region's central crisis.
 - `design/world.md` §Hydrology rule — the "wood warped by 300 years of unaging stasis"

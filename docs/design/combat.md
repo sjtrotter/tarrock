@@ -1,7 +1,9 @@
 # Combat — SSOT
 
 Owns: the player combat kit, enemy design (the Blanks and other families), encounter and
-boss-fight philosophy, difficulty modes, and accessibility. Trump power *content* (what
+boss-fight philosophy, difficulty modes, and accessibility; and the Fool's traversal
+verbs, water craft, passage and riding (§Traversal) and the Bindle's unfoldings. Routes,
+rivers and travel times belong to [`world.md`](world.md). Trump power *content* (what
 each Arcana's Present/Past/Future effects actually do) belongs to
 [`arcana.md`](arcana.md) — this doc only covers how Fortune is earned and spent in a
 fight. The equip system (staff heads, Rose graftings, respec) belongs to
@@ -59,20 +61,24 @@ replacing it — full detail, list, and acquisition is owned by
 The Bindle unfolds into more than a staff. A traveler's bundle is everything its owner
 needs, and the Fool's turns out to hold exactly that: pull the right knot and the sack
 cinches into a lantern; pull another and it shrinks to a bobber while the cord pays out
-from the staff's tip as a line. These are the Fool's **unfoldings** — their own few tools,
-as distinct from a Calling's, which belong to the workplace and stay there
-([`callings.md`](callings.md)). The card carries it: the Fool's bundle is the provision
-they already carry without knowing it.
+from the staff's tip as a line; and the first knot of all, the one the Fool has known
+since the Cliff, opens the whole sack into a hull. These are the Fool's **unfoldings** —
+their own few tools, as distinct from a Calling's, which belong to the workplace and stay
+there ([`callings.md`](callings.md)). The card carries it: the Fool's bundle is the
+provision they already carry without knowing it.
 
 | Unfolding | The knot | What answers it |
 |---|---|---|
-| **Lantern** | Pull the knot's tail; the sack cinches into a lamp and the staff is its pole — the Fool, for a moment, a small Hermit. The light is the bag itself. | Anything that wants a flame: the dark (the Undervault, every night once `WS_SUN_UNBOUND` has fired, the ground at the Fool's feet on the Dim), unlit wicks and braziers, and whatever a region declares burnable — a dry thicket, a cobweb, a seal of wax. The burnable list is each region's to author and is **TBD** per greybox. |
-| **Rod** | The sack shrinks to a bobber; the cord string-ifies off the staff's tip; the Fool fly-casts with the staff itself. | Any water's edge. Bound water does not bite — nothing in it has moved for three hundred years — so a region's fish arrive with its unbinding. |
+| **Lantern** | Pull the knot's tail; the sack cinches into a lamp and the staff is its pole — the Fool, for a moment, a small Hermit. The light is the bag itself. | Anything that wants a flame: the dark (the Undervault, wherever it is night here by the sky query (`world.md` §Time), the ground at the Fool's feet on the Dim), unlit wicks and braziers, and whatever a region declares burnable — a dry thicket, a cobweb, a seal of wax. The burnable list is each region's to author and is **TBD** per greybox. |
+| **Rod** | The sack shrinks to a bobber; the cord string-ifies off the staff's tip; the Fool fly-casts with the staff itself. | Any water's edge. A bound region's water does not bite; its fish arrive with its unbinding. **TBD:** why free water has no biting fish while its region is bound sits with `world.md` §What the Stall holds' living-drift TBD. |
+| **Coracle** | Known from the start, the one knot the Fool never has to learn. The sack opens into a round, one-person hull; the staff is the paddle. | Any water the Fool can reach: paddle across a lake, cross a river, go upstream against its current (§Traversal, Water). |
+| **Float** | The sack becomes a float the Fool rides hands-free; Pip rides on it too. How the knot is learned is **TBD** (lean: learned like the other knots). | Moving water: it drifts wherever the current goes, with no paddle and no way upstream (§Traversal, Water). |
+| **Sail** | A learned knot, rigged on the coracle. How the Bindle makes mast and cloth is **TBD** at the prototype. | The real wind (`world.md` §What the Stall holds). A coracle runs downwind only: a round hull has no keel (§Traversal, Water). |
 | Further unfoldings | **TBD.** A pipe is the leading candidate (busking in squares; Renown to Wands by the craft deed, `progression.md` §Renown); one region-specific find is wanted. | |
 
 Rules:
 
-- **Once learned, usable anywhere, always.** An unfolding is never gated by place or
+- **Once known, usable anywhere, always.** An unfolding is never gated by place or
   state; the *world* decides what answers it. A lantern lit at noon in the Noonlands is
   simply a lantern lit at noon. Whatever it touches that can take a flame, takes it.
 - **Unfoldings are verbs, not growth.** None does combat damage, retunes the moveset, or
@@ -88,10 +94,15 @@ Rules:
   unfolding is one press away again afterwards.
 - **Staff heads stay on the stick; unfoldings happen to the sack and the knot.** The
   lantern form still wears its head above the cinched bag.
+- **The staff snaps back on the water too.** A hit taken in the coracle or on the float
+  drops the Fool into the water (§Traversal, Water).
 - **No Arcana hands one over.** An unfolding is knot-craft, not a Trump: the Bindle has
-  always been able to do this; the Fool just had not found the knot. How each knot is
-  learned is **TBD** — the lean is found in the world or shown by a Minor, never by a
-  Major, and never as a Calling's reward ([`callings.md`](callings.md) rule 3).
+  always been able to do this; the Fool just had not found the knot. The **coracle** is
+  innate: known from the first step, never learned. The **sail** is taught by Minors
+  ([`characters.md`](characters.md) §The Minors: suit-cultures, sail teachers), never by
+  a Major, and never as a Calling's reward ([`callings.md`](callings.md) rule 3). How
+  every other knot is learned is **TBD**: the lean is found in the world or shown by a
+  Minor, under the same two nevers.
 - **There is no spade unfolding.** Finding what is hidden is Pip's (§Pip, Seek) and
   stays his; a Calling's spade is the workplace's.
 - The Hermit rhyme — a figure with a lamp on a staff — is deliberate, and licensed for
@@ -129,6 +140,10 @@ The game's form is open (`GDD.md` §Theme / Setting / Genre), so traversal is wr
 both forms. One rule holds in both: **every region and every main quest stays reachable
 on foot with the starting kit; traversal verbs buy shortcuts and secrets, never keys.**
 Hard gates are only the diegetic few in [`world.md`](world.md) §Hard and soft gates.
+Travel is meant to take real time; the travel-time targets and where passage runs are
+[`world.md`](world.md)'s (§Travel on the globe). Water, passage, horses, and weather and the body hold in both
+forms and follow the two form sections. The Fool's wake is not a verb: it changes no
+traversal and plays no part in a fight ([`world.md`](world.md) §The Fool's wake).
 
 ### 2D form (the top-down grammar)
 
@@ -145,6 +160,8 @@ The 2D form resolves the old **climb-lite TBD**: there is no climbing verb.
 - **Scripted climbs stay set-pieces**, not a verb: the Emperor colossus (taught in
   miniature in MQ04) and the Spire ascent are authored sequences — both on the canon list
   of side-view sequences owned by [`world.md`](world.md) §Side-view sequences.
+- **Water plays on the ground plane** (§Water below). How a swimmer, a current and the
+  wind on a sail read from the top-down camera is **TBD**.
 
 #### Overturn in 2D
 
@@ -180,15 +197,95 @@ climbing, not swimming, not anything else; the game has no stamina mechanics.
   - **No free-climb.** The old reason stands: free-climb dissolves every geographic
     soft-gate in `world.md`.
 - **Swimming.** Surface swimming is a base verb from the start: slow, and no combat in
-  water. Diving happens only at marked dive sites (the Mere is one); breath is short and
-  never grows. The Confluence delta caves stay gated — physically underwater until the
-  rivers drain (`world.md` §Hard and soft gates).
+  water. Diving happens only at marked dive sites (the Mere's, under the ice at its
+  spring, is one); breath is short and never grows. The Confluence delta caves stay
+  gated — physically underwater until MQ14 finishes the pour and the delta drains
+  (`world.md` §Hard and soft gates). The rest of the water kit is §Water.
 - **Gliding.** The Hanged Man's feather-fall (Trump XII Overturn, Past slot) is the 3D
   glide; the effect is owned by [`arcana.md`](arcana.md) §XII. Whether the Bindle gets any
   air form is **TBD** (see **Open questions**).
 - **Scripted climbs stay set-pieces.** The Emperor colossus and the Spire ascent are
   authored sequences; in the 3D form the `world.md` §Side-view sequences list plays as
   authored-camera set-pieces.
+
+### Water (both forms)
+
+Every way onto the water is supported (director ruling, 2026-11-23):
+
+- **Swimming** — surface, slow, from the start (§3D form above). The Fool never drowns.
+- **The coracle** — the innate unfolding (§Unfoldings): a one-person hull and a paddle.
+  It crosses lakes and goes upstream.
+- **The float** — an unfolding: hands-free drift on the current, with Pip riding on it.
+- **The sail** — a learned knot rigged on the coracle (§Unfoldings).
+- **Boats owned by the world** — ferries, skiffs and paid seats (§Passage below).
+
+Rules:
+
+- **Rivers flow from day one** by real physics on crafted land, and their currents carry
+  swimmers, floats and boats alike ([`world.md`](world.md) §Hydrology rule). The only
+  water an office holds is its own act's ([`world.md`](world.md) §What the Stall holds);
+  for the rivers that is Temperance's eternal pour (`arcana.md` §XIV).
+- **Sailing is physically real, with no speed cap.** The real wind decides
+  ([`world.md`](world.md) §What the Stall holds). A coracle with a sail runs downwind only, because a round hull
+  has no keel; keeled world boats can tack. Whether the Fool can take a world boat's
+  helm is **TBD**.
+- **A hit on the water drops the Fool into it.** The staff is always one pull away
+  (§Unfoldings), so a hit taken in the coracle or on the float, or an attack input there,
+  snaps the Bindle back and leaves the Fool swimming. This is the rule working, and it
+  must read as deliberate: a clear splash and surface, never a fail state. The Fool never
+  drowns, and Pip paddles beside. Whether an unfolding can be made again while swimming is
+  **TBD** at the prototype.
+- **Pip on the water:** he rides the float and paddles beside a swimming Fool. Where he
+  goes while the Fool paddles a one-person coracle is **TBD**.
+- **Water never opens a hard gate.** The delta caves stay underwater until MQ14, and the
+  Mirrormarsh refuses entry by water as by road ([`world.md`](world.md) §Hard and soft
+  gates).
+
+### Passage (both forms)
+
+Before the Chariot, the world will carry the Fool, slowly: ride with a carter, take a
+ferry, buy a seat on a boat. A passage takes real time on the clock
+([`world.md`](world.md) §Time); people talk and the world goes by. **No passage is ever
+faster than the Chariot.**
+
+- **Paid or worked.** A passage is paid in Coins ([`progression.md`](progression.md)
+  §Currency, shops, and gear-lite) or worked as a Calling shift aboard, where the crossing
+  is the shift ([`callings.md`](callings.md) §Working your passage).
+- **Never a key.** Everything a passage reaches is reachable on foot.
+- **The Chariot stays the turning point.** MQ07's summonable mount, world-wide Waystation
+  fast travel and safe Longroad caravans are unchanged ([`arcana.md`](arcana.md) §VII;
+  [`world.md`](world.md) §World-state matrix, `WS_CHARIOT_UNBOUND`).
+
+### Horses (both forms)
+
+Approved 2026-11-23 and written into canon now; **built after the 3D prototype**, which
+must first show that the gap between walking and the Chariot is worth filling.
+
+- **Bought or calmed.** Buy a horse at a stable for Coins, or calm one from the wild: a
+  slow, quiet approach, with Pip's help, and no stamina here or anywhere. How the
+  approach plays is **TBD** at the prototype.
+- **Slower than the Chariot mount** ([`arcana.md`](arcana.md) §VII, Triumph).
+- **Called, never summoned.** A horse comes when whistled for within range, or is
+  collected from a stable. It is never summoned anywhere; that is the Chariot's.
+- **Ground-bound.** Rough terrain balks a horse, and a fight spooks it.
+- **Knights are the horse-folk** ([`characters.md`](characters.md) §The Courts).
+- What Pip does while the Fool rides, and how many horses the Fool can keep, are **TBD**.
+
+### Weather and the body (both forms)
+
+- **Heat and cold do no damage**, and there is no temperature meter (no survival meters,
+  ever). Extremes change routes instead: a whiteout hides paths, ice is slick, heat
+  shimmer lies. They also change how people treat the Fool (bark pools:
+  [`npc-system.md`](npc-system.md), **TBD**). They never take a route away
+  ([`world.md`](world.md) §The world underneath).
+- **The body answers the local temperature**, as animation only (look, never speed):
+  - **Cold:** fogged breath, hunching, rubbing hands, a shiver idle, hands held to a fire.
+  - **Heat:** fanning, a brow wipe, a heavy walk.
+  - **Weather:** squinting into a blizzard, leaning into a strong wind.
+  - **Pip:** in the cold he presses against the Fool's leg and holds a paw up; in the heat
+    he pants and seeks shade.
+  The clips are listed in the Fool animation manifest
+  (`3d-models-inwork/fool-animation-manifest.md`); Pip's wait for a future Pip manifest.
 
 ## Defense
 
@@ -415,3 +512,11 @@ restated here.
 - **3D form: how the rest of the combat kit translates** — Focus strafing, the dodge
   family, and the stagger launcher are written for the 2D form; their 3D reading is
   undecided.
+- **Everything a player might try with the Bindle** (§Unfoldings). The director wants to
+  think through everything a player might expect the Bindle to do, and to support as much
+  of it as possible — possibly crafting in the manner of *Tears of the Kingdom*; where
+  that would sit is unknown. A note only (2026-11-23): nothing is designed yet.
+- **The water and riding TBDs** (§Traversal): how the float is learned; how the sail
+  rigs; whether the Fool can helm a world boat; unfolding again while swimming; where Pip
+  goes in a one-person coracle and while the Fool rides; how calming a wild horse plays;
+  how many horses the Fool keeps; how water reads in the 2D form.

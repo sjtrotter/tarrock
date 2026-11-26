@@ -42,9 +42,9 @@ helps.
    wrong and unwatched until his hands stop being afraid of it. The Fool's best line here
    is offered quietly; the earnest option is presence, not instruction (≤ 12 words).
 6. **Closing.** Rennick rings the new peal — still rough, half a beat behind — but rings
-   it. He keeps the old rhythm too, for himself, at dusk: both hands, both songs. [If
-   CONFESSED: knowing what's coming, he says he'd sooner learn one new song badly than
-   ring the old one perfectly into the end.]
+   it. He keeps the old rhythm too, for himself, at each day's end: both hands, both
+   songs. [If CONFESSED: knowing what's coming, he says he'd sooner learn one new song
+   badly than ring the old one perfectly into the end.]
 
 Rewards, if any: modest coins; a small rise in the local suit's Renown.
 

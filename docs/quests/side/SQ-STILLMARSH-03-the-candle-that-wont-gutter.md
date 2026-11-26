@@ -64,9 +64,11 @@ wax, not arguing, for once. The laugh inside the ending.
 
 ## Consistency references
 
-- `world.md` §The Stillmarsh ("the world's kindest and wariest people"); §Hydrology /
-  stasis logic and §World-state matrix (`WS_DEATH_UNBOUND`: what an *ending* means for the
-  candle, applied here as order-independence handling).
+- `world.md` §The Stillmarsh ("the world's kindest and wariest people"; its tableau is the
+  waiting, the vigil and the candles that never gutter); §What the Stall holds (the candle
+  is held because it is in the act, and only the unbinding ends it) and §World-state
+  matrix (`WS_DEATH_UNBOUND`: what an *ending* means for the candle, applied here as
+  order-independence handling).
 - `characters.md` §Pip (bow-on-sight reverence, written as instinctive, never stated).
 - `narrative.md` §Themes 1 & 3 (endings as mercy; the ordinary grief an ending touches,
   shown and not resolved); §Dialogue style guide (melancholy rule — the merchant's honest

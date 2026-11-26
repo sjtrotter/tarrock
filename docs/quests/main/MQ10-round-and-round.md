@@ -478,8 +478,10 @@ swings shut clean on its hinge. A lucky fountain, for the first time in three hu
 runs a little short. Luck has stopped being a verdict and started being *weather* — and weather
 moves.
 
-[If WS_SUN_UNBOUND: and for once the Wheelhouse lets a clock be honest — the gaslamps dim as
-real evening comes on, and nobody minds, because now there's a morning worth waiting up for.]
+[If WS_SUN_UNBOUND: and for once the Wheelhouse lets a clock be honest — the gaslamps dim to
+let the real hour in, and nobody minds. [If DAY HERE: plain daylight comes down the split
+street.] [If NIGHT HERE: real night comes on, and now there's a morning worth waiting up
+for.]]
 
 Baroness Fettle stands where her carriage was, watching the gutter-line creep toward her side
 of the street. She holds a single die in one gloved hand, turning it over and over, and for the
@@ -499,12 +501,12 @@ She holds up the die. Her hand is not quite steady.
 > me, card. You didn't curse me. You did something so much worse. You made me *play.*
 
 She rolls it, once, against the cobbles — and then can't bear to look, and turns away before it
-settles, and walks back toward a lucky house that is, from this evening on, only as lucky as
+settles, and walks back toward a lucky house that is, from today on, only as lucky as
 the next honest morning allows.
 
 END CUT SCENE
 
-### EXT. THE WHEELHOUSE: The Cursed Streets — EVENING
+### EXT. THE WHEELHOUSE: The Cursed Streets — GASLIT, AFTERMATH
 
 GAMEPLAY
 
@@ -513,7 +515,7 @@ new schedule, the cursed side gets its first good turn in three hundred years �
 the street to meet it. A signboard stays *up.* A roof, mended that morning, does not leak.
 Someone wins a hand of cards fair and honest and simply cannot stop laughing. The whole
 district spills out cheering, loud enough to drown out any dread drifting over from the gilded
-half — at least for one evening.
+half — at least for now.
 
 Della Quill stands in her doorway with the Bad Luck Book under her arm, watching her neighbours
 dance in a street that isn't trying to kill them, and shakes her head, grinning.
@@ -591,6 +593,8 @@ SQ-WHEELHOUSE-02.)*
   street-by-street split; the "no one may move house" rule; economy hub, dense side-quest den.
 - `world.md` §World-state matrix (`WS_FORTUNE_UNBOUND`) — exact world effect: luck districts
   begin cycling; world-wide periodic fortune weather.
+- `world.md` §Time (the sky query) — the aftermath's hour is the Wheelhouse's own: its held
+  hour while the Sun is bound, `[If DAY HERE]` / `[If NIGHT HERE]` once it turns.
 - `characters.md` §X. Wheel of Fortune (Penny Farthing; she/her) — genial, theatrical,
   quietly aware that a wheel that cannot turn is a verdict not luck; delights in the Fool as the
   first unpredictable variable in 300 years. §Regional named NPCs — The Wheelhouse: Deuce

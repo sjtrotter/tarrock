@@ -42,8 +42,8 @@ brown channel and simply stops — a clean lip of dressed stone, a bucket of mor
 gone hard as the rock it never joined. A plank walkway, added later and clearly meant to be
 temporary, carries foot traffic the rest of the way.
 
-Below and ahead, two rivers braid through a wide delta of mudbanks and reed-islands, running
-toward a pair of cups too large to be architecture — vessels the size of cathedrals, tilted
+Below and ahead, two rivers — one warm off the sunward country, one cold from the ice —
+braid through a wide delta of mudbanks and reed-islands, running toward a pair of cups too large to be architecture — vessels the size of cathedrals, tilted
 toward one another at the delta's heart, a thread of something bright pouring endlessly
 between them and never spilling a drop.
 
@@ -608,14 +608,17 @@ Mixer's-apprentice Calling shifts to orders that can be *finished* (`callings.md
 > [a real laugh, only a little frightened] Doesn't seem a fair trade for you, whatever comes
 > at the end of your road. But I'll take my finished cups and be grateful. Someone should be.]
 
-### EXT. THE CONFLUENCE: The Drained Delta Overlook — DUSK
+### EXT. THE CONFLUENCE: The Drained Delta Overlook — DAYS LATER
 
 GAMEPLAY
 
-From the wharf where the old bench sits, the whole drained delta lies out under a lowering
-light — mudbanks gone to grass, the risen rooftops of the old city catching the last of the
-sun, the two great empty cups tilted quiet above it all, and Averil somewhere down among the
-new-dry streets with two empty jugs and nothing left to hold.
+From the wharf where the old bench sits, the whole drained delta lies out below — mudbanks
+gone to grass, the risen rooftops of the old city catching the light, the two great empty
+cups tilted quiet above it all, and Averil somewhere down among the new-dry streets with
+two empty jugs and nothing left to hold.
+
+[If DAY HERE: the wet roofs shine in the sun.] [If NIGHT HERE: the rooftops catch the
+wharf-lamps instead, a street of small gold lights coming up out of the dark.]
 
 CUT SCENE
 
@@ -644,7 +647,7 @@ ends here; the Confluence is finished, and the road turns on.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| The Mixer unbound (falter + cutscene) | `WS_TEMPERANCE_UNBOUND` | The eternal pour stops; the two rivers reach the sea; over following in-game hours the Confluence delta drains — mudflats firm into grassland, the sunken pre-Stall city surfaces, and the previously submerged delta caves become enterable; elixir crafting unlocks at mixers' benches; the great half-bridge completes by physics; the Fool receives Trump XIV — Blend. |
+| The Mixer unbound (falter + cutscene) | `WS_TEMPERANCE_UNBOUND` | The eternal pour finishes, and the two rivers, which have run all along, reach the sea; over following in-game hours the Confluence delta drains — mudflats firm into grassland, the sunken pre-Stall city surfaces, and the previously submerged delta caves become enterable; elixir crafting unlocks at mixers' benches; the great half-bridge completes by physics; the Fool receives Trump XIV — Blend. |
 
 ## Consistency references
 
@@ -653,8 +656,14 @@ ends here; the Confluence is finished, and the road turns on.
   into each other to cut neutral lanes and expose her between mixtures); patience-and-geometry
   fight rewarding conducting over scrambling; Trump XIV — Blend (slots and reversed burden);
   the unbinding as the rivers reaching the sea and the delta draining.
-- `world.md` §The Confluence (delta city where nothing may be finished), §Hydrology rule
-  (the drain reads as correct plumbing finally finishing — no flood, an arrival), §Hard and
+- `world.md` §The Confluence (delta city where nothing may be finished; two rivers, one
+  warm off the sunward country and one from the ice, running into the held pour),
+  §Hydrology rule (rivers run from day one and only the pour is held, so none reaches the
+  sea and the delta stays flooded until this quest; the drain reads as correct plumbing
+  finally finishing — no flood, an arrival), §Time (the sky query behind the overlook's
+  `DAY HERE` / `NIGHT HERE` variants), §Layout (the Confluence's band is **TBD** — living
+  band, twilight ring or the ice's margin; the DAY sluglines assume day-side light and
+  change with it if it is placed at the ice's margin), §Hard and
   soft gates (the delta caves, underwater until Temperance unbound), §World-state matrix
   (`WS_TEMPERANCE_UNBOUND`: rivers reach the sea, delta drains exposing new land, elixir
   crafting unlocks), §The Fool's Reading order-independence rule, `WS_CHARIOT_UNBOUND`

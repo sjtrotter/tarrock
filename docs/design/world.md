@@ -1,9 +1,11 @@
 # World — SSOT
 
-Owns: map layout, region descriptions, gating, traversal, the **world-state matrix**
-(every permanent change and what fires it), and global state thresholds. Boss and Trump
-detail lives in [`arcana.md`](arcana.md); story meaning lives in
-[`narrative.md`](narrative.md).
+Owns: map layout, placement and climate bands, region descriptions, gating, routes,
+rivers and travel times, the **world-state matrix** (every permanent change and what
+fires it), and global state thresholds. Boss and Trump detail lives in
+[`arcana.md`](arcana.md); story meaning lives in [`narrative.md`](narrative.md); the
+traversal verbs, water craft, passage and riding live in [`combat.md`](combat.md)
+§Traversal.
 
 ## The Spread
 
@@ -21,11 +23,29 @@ scale, traversal and engine are unproven until the globe prototype.
 Axis at the north pole, with the Hollows around it; the Cliff at the south pole; the
 Noonlands directly under the stalled sun; the Mirrormarsh at the exact opposite point,
 under the stalled moon; the Mere near the Mirrormarsh (north or south of it: TBD). Every
-other region goes wherever its light should be (§Time). A draft placement lives on the
-globe test page (`docs/reviews/2026-11-20-canon-council/concepts/index.html`). Until
-placement is ruled, the wheel diagram and adjacency below are the **pre-globe layout**:
-they still say which regions border which, but not where anything sits under the sun,
-and the hydrology rule's compass directions wait on the same ruling.
+other region goes wherever its light should be (§Time).
+
+**Placement bands** (director ruling, 2026-11-23; what each band is: §Climate bands).
+Ruled so far; exact coordinates wait on the globe prototype for every region:
+
+| Region | Band | Latitude | Still open (**TBD**) |
+|---|---|---|---|
+| The Noonlands | Sunward: directly under the sun (fixed) | Equator | — |
+| The Bower | The living band, moved out of the scorch; never scorched | — | Latitude (three seats lean south) |
+| The Gallowwood | Moved sunward, a living wood near the cold | Low | Whether in the living band or on its twilight edge |
+| The Stillmarsh | Moved sunward, cold country near | **South** (MQ13: Death's release brings it autumn) | Whether in the living band or at its cold edge |
+| The Confluence | Where a sunward river and a river from the ice meet | South | Its band (living band, twilight ring, or the ice's margin) |
+| The Veil | The night side's ice edge | North | Exact latitude, and with it whether it stands on the Longroad's ring (adjacency, below) |
+| The Mere | The night side, near the Mirrormarsh | — | North or south of the Mirrormarsh (three seats lean north) |
+| The Mirrormarsh | The night side's far point, under the moon (fixed) | Equator | — |
+| The Undervault | Under the night side | — | Whether its warmth is the same warm ground that feeds the springs (§Hydrology rule) |
+
+Every other region's band and latitude is **TBD** at the globe prototype; the draft
+placement on the globe test page (`docs/reviews/2026-11-20-canon-council/concepts/index.html`)
+and the council's round-6 drafts are not canon. The wheel diagram and adjacency below
+stay the **pre-globe layout**: they still say which regions border which, but not where
+anything sits under the sun, and the hydrology rule's compass directions wait on the
+same prototype. Whether to retire the wheel picture is **TBD**.
 
 ```
                     N
@@ -45,10 +65,13 @@ and the hydrology rule's compass directions wait on the same ruling.
 The flat wheel's compass of meanings (east morning, west evening, north stone, south
 water) is retired: on a globe, a region's hour is where it stands relative to the sun
 (§Time). Placement guide, a draft and not a rule: **daylight cards** (the outward,
-worldly ones) near the sun, **night cards** (the Priestess, the Star, the Moon) around
-the moon, and **threshold cards** (Death, the Hanged Man, the Hermit) on the twilight
-ring. The Fool starts at the south pole, on the twilight ring in permanent dawn, where
-every way off the Cliff is north.
+worldly ones) near the sun, **night cards** around the moon, and **threshold cards** on
+the twilight ring. Where the bands above place a region, they win (2026-11-23): the
+Priestess's Veil stands at the ice edge rather than round the moon, and Death's
+Stillmarsh and the Hanged Man's Gallowwood moved sunward off the twilight ring. The Fool
+starts at the south pole, where the held sky keeps the sun on the horizon (a dawn that
+holds while the world is held at its equinox, §Time), and every way off the Cliff is
+north.
 
 - **The Longroad** (Chariot) is a grand circular causeway around the Axis — the eternal
   procession marches it. Every region's main road eventually meets it, which makes it
@@ -59,8 +82,8 @@ every way off the Cliff is north.
   closer the Fool comes, and it is below the horizon south of the equator. At its foot
   is a still, silver eye of the world with a lone dancing figure at its center, too far
   to see clearly. Weather never touches it.
-- **The Undervault** is underground, entered from the western regions; the only region
-  with no sky.
+- **The Undervault** is underground, under the night side, entered by its three
+  descents (below); the only region with no sky.
 
 **Adjacency, read from the diagram (the SSOT for which regions touch; the picture above
 stays the picture).** Regions touch by *road* unless marked. Clockwise around the rim from
@@ -79,18 +102,72 @@ light gate is applied on entry to the region from any neighbour (the interior lo
 is the presentation of that refusal); the Confluence delta caves are a sub-area gate
 inside the Confluence, not a region edge.
 
+**Strained by the placement bands (2026-11-23), TBD at the globe prototype:** the
+Stillmarsh–Mere and Mirrormarsh–Gallowwood borders, now that the Stillmarsh and the
+Gallowwood moved sunward and the Mere and the Mirrormarsh lie on the night side; the
+Gallowwood's descent into the Undervault, which lies under the night side; and whether
+the Veil stands on the Longroad's ring. They stand until the prototype proves or breaks
+them, and no new border is added meanwhile.
+
+### Climate bands (the held sky and after the Sun)
+
+While the Sun is bound the world keeps one face to the sun (§Time), and three hundred
+years of one noon and one night have laid the land out in bands by distance from the sun
+(director ruling, 2026-11-23). This section owns the bands and how they look; it states
+no temperature. The climate solver informs the baked tables and never decides canon
+(§The world underneath).
+
+- **Sunward:** the country nearest the sun, under a noon that never ends: baked, bleached
+  and dry. The Noonlands' golden heart is the one held gold in it (§Regions).
+- **The living band:** the day side's lower-sun country, out to about the twilight ring,
+  where things grow and people farm. The Bower stands here.
+- **The ice edge:** just past the twilight ring on the night side, where the living band
+  gives out to frost and the ice begins. The Veil stands here.
+- **The night side:** under ice, deepest at the far point beneath the moon. Standing water
+  lies frozen, but springs from warm ground keep a little open (§Hydrology rule): the
+  Mere's pool, the Mirrormarsh's steaming springs.
+
+**After the Sun.** An unbinding lets its office's act go at once; the land answers the
+changed sky over days, not at the release. Once the world turns, the extremes ease: the
+sunward country cools and its drought breaks, and the night side thaws, the Mere's ice
+going out and the Mirrormarsh's mirror-ice opening into marsh. The thaw is the Sun's
+turning, not the Moon's release: the Moon clears the lie, never the ice. The poles and the
+high latitudes round them, which the held sky kept in low light, grow colder, and once
+Death turns the year their winters bring snow (the Hollows' terraces under it, the
+Axis's wreath untouched). These are climate events (§The world underneath), so they fire
+in any order; when each lands is the model's, and **TBD** at the globe prototype.
+
+Names for the hot and cold extremes as places (*the Glare* and *the Rime*, or *the
+scorch* and *rime*) are **TBD**; until one is ruled, write plain words.
+
+Card defence: the Sun's reversed burden is already *scorch* ([`arcana.md`](arcana.md)
+§XIX); a noon that cannot end burns the land it was meant to bless.
+
 ## Hydrology rule (waterways must be physically possible)
 
 Every waterway in the Spread obeys real gravity-fed logic, because players who look
 closely deserve a world that survives the looking: rivers **begin** at credible sources
-(the Maw's and Dim's high ground, the Spire's storm-fed heights), **flow downhill** along
-the whole visible course, and **end** somewhere real (the southern sea via the
+(the Maw's and Dim's high ground, the Spire's storm-fed heights, and the ice: one of the
+Confluence's two rivers comes from it, the other from the sunward side), **flow downhill**
+along the whole visible course, and **end** somewhere real (the southern sea via the
 Confluence delta; lakes like the Mere with an inlet and either an outlet or a basin that
 plausibly holds). No river may run level around a ring, fork uphill, or appear from
-nowhere behind a hill. The Stall may *pause* water (the Confluence's eternal pour, the
-Mere's held-breath stillness) — stasis is fiction — but the frozen shape must still be a
-shape water could have had. Greybox passes check this rule the way they check
-walkability; MQ14's delta drain must read as *correct plumbing finally finishing*.
+nowhere behind a hill. **Springs come from warm ground** (director ruling, 2026-11-23):
+fissures under the night side carry the deep heat up, and where they reach the surface
+they keep a little water open in the ice and send steam off it — the Mere's spring-fed
+pool, the Mirrormarsh's springs. They open small waters, never a thawed country.
+Rivers run from day one, and the Stall stops none of them. Water is held only where an
+office's act holds it (§What the Stall holds): Temperance's eternal pour, which the
+rivers run into and never pass, so none reaches the sea and the delta stays flooded
+until MQ14 finishes the pour. A held shape must still be a shape water could have had.
+(2026-11-23: reverses the earlier wording that the Stall could pause water generally,
+e.g. the Mere's held-breath stillness.)
+Flow is real physics on crafted land: sculpt the terrain, compute the flow from it, and
+bake flow maps for before and after MQ14 ([`technical.md`](technical.md) §The sky and
+the world underneath). The currents carry swimmers, floats and boats
+([`combat.md`](combat.md) §Water); live water simulation runs only near the Fool.
+Greybox passes check this rule the way they check walkability; MQ14's delta drain must
+read as *correct plumbing finally finishing*.
 
 ## Intended difficulty bands (soft, never enforced)
 
@@ -109,17 +186,38 @@ Hard gates are few and diegetic:
 
 | Gate | Requirement | Rationale |
 |---|---|---|
-| The Mirrormarsh (interior) | Any true light: Hermit's Lantern, Star's Wish, or the Sun unbound | The fog lies; without true light the region loops the player back out (the loop *is* the locked-door message). The refusal applies to entry by any route — road, water, climbing, or air. |
+| The Mirrormarsh (interior) | Any true light the Fool carries: the Hermit's Lantern, the Star's Wish, or the Sun's Daybreak. The gate reads the Trump in hand (slotted or not, no Fortune spent), never the sky: daylight over the marsh does not count, and neither does the Bindle's lantern ([`combat.md`](combat.md) §Unfoldings). (2026-11-23: the third light was "the Sun unbound"; it is now Daybreak, carried.) | The fog lies; without true light the region loops the player back out (the loop *is* the locked-door message). The refusal applies to entry by any route — road, water, climbing, or air. |
 | The Herald's encounter (MQ20) | Death unbound (MQ13) | Judgement cannot call souls that cannot leave. The Hollows themselves are open land from every side, from the start; only the quest waits. |
 | The Axis inner sanctum | None — always open | BotW rule: the finale is a right, not a reward. It scales instead (see `arcana.md` §XXI). |
-| The Confluence delta caves | Temperance unbound | Physically underwater until the rivers drain. |
+| The Confluence delta caves | Temperance unbound | Physically underwater: the rivers run into Temperance's held pour and none reaches the sea, so the delta stays flooded until MQ14 finishes the pour and it drains. |
 
 Everything else is soft-gated by difficulty band, geography (steep, exposed, punishing
 routes; per form, `combat.md` §Traversal: in the 2D form they read on the ground plane
 and there is no climbing verb; in the 3D form the material rule decides what can be
 climbed, and sheer living rock refuses), and traversal Trumps (Chariot mount for
 distance, Hanged Man feather-fall for descents and marked gaps, Overturn gravity-flip
-inside its marked spaces).
+inside its marked spaces). Open water is a route, never a gate: swimming and the
+Bindle's coracle cross it from the start. The rest of the water kit, slow passage and
+horses ([`combat.md`](combat.md) §Water, §Passage, §Horses) shorten the way and open
+nothing (§Travel on the globe).
+
+## Travel on the globe
+
+Every region and every main quest is reachable on foot with the starting kit; traversal
+verbs buy shortcuts and secrets, never keys (the founding rule, confirmed 2026-11-23). The
+hard gates are only the few above.
+
+Travel takes real time, and is meant to: "almost boring", the director's words, but
+balanced. **Draft targets, TBD at the globe prototype:** about 10–15 minutes on foot
+between neighbouring regions, and about 1–1.5 hours pole to pole, roughly three or four
+in-game days (§Time).
+
+**Slow passage** (a carter, a ferry, a seat on a boat: [`combat.md`](combat.md)
+§Passage) runs on routes between places, paid or worked
+([`callings.md`](callings.md) §Working your passage). Which routes exist, where they
+stop, their fares and the role each offers aboard are **TBD** with placement, and so is
+where the stables stand ([`combat.md`](combat.md) §Horses). From MQ07 the Chariot's
+fast travel and caravans are the `WS_CHARIOT_UNBOUND` row's.
 
 ## Side-view sequences (2D form)
 
@@ -148,83 +246,142 @@ the same list plays as authored-camera set-pieces.
 ## Regions
 
 One paragraph each — enough to brief a quest writer or a greybox. Full sensory /
-art detail belongs to [`art-audio.md`](art-audio.md) and the quest docs.
+art detail belongs to [`art-audio.md`](art-audio.md) and the quest docs. Placement is
+§Layout's and the bands are §Climate bands'. Each sketch names its office's **tableau**
+(§What the Stall holds) where canon gives one; where it says **TBD**, the subjects are
+settled with the region's quest. Every tableau's extent is **TBD** at its greybox.
 
 - **The Cliff (0):** A high meadow plateau at the world's broken edge, floating over
-  the south pole, scattered with the campsites of Fools long gone. It lies on the
-  twilight ring, so its sun sits on the horizon: permanent dawn (§Time). Tutorial
+  the south pole, scattered with the campsites of Fools long gone. While the world is
+  held at its equinox the pole lies on the twilight ring, so the Cliff's sun sits on its
+  horizon: a dawn that holds (§Time). Tutorial
   space: an **island in a sea of cloud** —
-  sealed from the Spread by sheer drop on every side, the drop lost in a bright,
-  motionless cloud deck below the lip; the sanctioned exit is the leap of faith.
+  sealed from the Spread by sheer drop on every side, the drop lost in a bright cloud
+  deck drifting below the lip; the sanctioned exit is the leap of faith.
   An unscripted fall from any other edge is just a defeat (`combat.md` §Defeat — Pip,
   lick, Waystation); no other landing exists. Contains the first Waystation and the
   game's thesis in miniature — one tree here is the only thing on the plateau that
-  visibly *dies*. (Deferred idea, not current canon: a late-game callback vantage
-  where the Spread is finally visible from this height — revisit at MQ19+.)
+  visibly *dies*. No office holds the Cliff, so it has no tableau.
+  **The same Cliff every deal:** no Shuffle gathers it (what passes between deals is
+  [`narrative.md`](narrative.md) §Between deals). A new deal wakes the Fool at one of a
+  few authored **wake spots** (4–5; the count is **TBD** at the Cliff greybox), each with
+  its own fire, a place for the Bindle and for Pip, and a short way onto the one tutorial
+  route. The dead tree, the stones gate, the Waystation and the leap never move. **Camps
+  on the Cliff are capped at 5.** In a never-played world the last Fool's road, fire and
+  camps are the canon predecessor's, all authored. **TBD:** whether the cap of 5 counts
+  the authored old campsites; how a new deal picks its wake spot; and the layout need
+  that the way from the Old Campsites to the dead tree passes within sight of the last
+  Fool's fire, from any wake spot (Cliff greybox). (Deferred idea, not current canon: a
+  late-game callback vantage where the Spread is finally visible from this height —
+  revisit at MQ19+.)
 - **The Prestige (I):** A carnival that has been mid-performance for 300 years. Tents
   like cathedral naves, an audience that cannot leave its seats, popcorn older than
-  nations. Warm, gaslit, uncanny. Intended first region.
-- **The Veil (II):** A cloister-library in perpetual moonlit mist between two colossal
-  pillars. Silent order of archivist nuns, plus a small lay staff of under-librarians
-  (addressed as Brother or Sister by cloister courtesy, not vow); the world's secrets
-  shelved and sealed.
-  Stealth- and riddle-flavored.
+  nations. Warm, gaslit, uncanny. Intended first region. *Tableau:* the show and its
+  seated audience.
+- **The Veil (II):** A cloister-library between two colossal pillars at the night
+  side's ice edge, in perpetual mist: cold ice fog that the office lights silver (its
+  pall, §Time). That silver is the Priestess's own light, kept from the sky; the true
+  moon, red, hangs low beyond the pillars. Silent order of archivist nuns, plus a small
+  lay staff of under-librarians (addressed as Brother or Sister by cloister courtesy,
+  not vow); the world's secrets shelved and sealed. Stealth- and riddle-flavored.
+  **TBD:** whether the office's light shows as a moon of its own over the pillars or
+  only as lit mist; how the moon-dial task (MQ02) reads under it. *Tableau:* **TBD**
+  (MQ02).
 - **The Bower (III):** A garden gone glorious and wrong — orchards so heavy the boughs
   weep, wheat to the horizon that may never be cut. Overripe abundance as horror-lite.
+  It stands in the living band, never scorched: the Empress's abundance must be real, so
+  her garden grows in growing country. *Tableau:* the harvest that cannot be gathered,
+  the bowed boughs and the uncut wheat.
 - **The Bastion (IV):** A granite city of perfect grids where the law has not amended
   in three centuries. Citizens live to the minute; the schedule is sacred. Vertical,
-  monumental, grey with precise gold.
+  monumental, grey with precise gold. *Tableau:* **TBD** (MQ04).
 - **The Chantry (V):** A cathedral-town where the bells have rung the same hour, the
   same hymn, since the Stall. Doctrine as weather. Choir acoustics everywhere.
-- **The Divide (VI):** A canyon splitting the southern east — two towns glaring across
-  it, joined by an unfinished bridge and an unsealed engagement. Every ferryman is a
-  gossip. Romantic, ridiculous, quietly sad.
+  *Tableau:* **TBD** (MQ05).
+- **The Divide (VI):** A canyon — two towns glaring across it, joined by an unfinished
+  bridge and an unsealed engagement. Every ferryman is a gossip. Romantic, ridiculous, quietly sad. *Tableau:* **TBD** (MQ06).
 - **The Longroad (VII):** The great ring-causeway; a triumphal procession has circled
   it since the Stall — banners bleached, trumpets dented, glory long since curdled into
-  momentum. Includes roadside inns, toll-forts, and the Waystation network.
+  momentum. Includes roadside inns, toll-forts, and the Waystation network. *Tableau:*
+  the procession, marching and never arriving.
 - **The Maw (VIII):** Savage limestone highlands of beasts and hunters, centered on the
   frozen tableau of a woman holding a lion's jaws. The wilds-region: monster hunts,
-  taming, vertical crags.
+  taming, vertical crags. *Tableau:* the woman and the lion.
 - **The Dim (IX):** A mountain of permanent dusk; one lantern-light moves on its far
   slopes and has never been caught. Lost travelers, hermit shacks, star-blind valleys.
+  *Tableau:* **TBD** (MQ09).
 - **The Wheelhouse (X):** A casino-city built on a titanic stopped wheel. The lucky
   half lives in absurd fortune, the cursed half in absurd calamity, street by street —
   and no one may move house. Economy hub; the game's densest side-quest den.
+  *Tableau:* **TBD** (MQ10).
 - **The Assize (XI):** Fog-grey court complexes where every trial stands adjourned;
   the accused of three centuries wait in patient queues, knitting. Kafka by way of
-  Ealing comedy.
+  Ealing comedy. *Tableau:* **TBD** (MQ11).
 - **The Gallowwood (XII):** A forest where gravity forgot which way it was going —
   canopy paths, inverted glades, a serene figure hanging from the World-Tree's bough,
-  perfectly content. Traversal playground.
+  perfectly content. Traversal playground. A living wood near the cold, moved sunward
+  so the card of suspension has a wood to hang in, not an ice field. *Tableau:* the
+  figure hanging from the World-Tree.
 - **The Stillmarsh (XIII):** Where the dying have gathered since the Stall, waiting.
   Candle-flat wetlands, ferry lanterns, the world's kindest and wariest people. Nothing
   here can end — and everyone knows exactly what the Fool's arrival means. (Keystone
-  region; see narrative.md.)
-- **The Confluence (XIV):** A delta city where two rivers pour eternally between two
-  colossal cups and nothing may ever be finished — bridges half-built for 300 years,
-  perfect tea eternally steeping. Alchemists, mixers, diplomats.
+  region; see narrative.md.) It lies south of the equator, so when Death lets the year
+  go the Stillmarsh's first season is autumn (MQ13). *Tableau:* the waiting: the dying
+  at their vigil and the candles that never gutter. **TBD:** whether the marsh's
+  unrippled water is held marsh-wide or only at named vigil surfaces (MQ13).
+- **The Confluence (XIV):** A delta city where two rivers meet, one warm off the
+  sunward country and one from the ice, and run into the eternal pour between two
+  colossal cups; nothing may ever be finished — bridges half-built for 300 years,
+  perfect tea eternally steeping. The rivers run; only the pour is held, so none reaches
+  the sea and the delta stays flooded until MQ14 (§Hydrology rule). Alchemists, mixers,
+  diplomats. Temperance's balance is a meeting of unlike waters. *Tableau:* the Mixer's
+  pour between the cups.
 - **The Undervault (XV):** A gilded underground pit-city where every resident signed
   for their chains — comfort, appetite, debt — and will tell you they're very happy,
-  thanks. Opulent, claustrophobic, the game's darkest comedy.
+  thanks. Opulent, claustrophobic, the game's darkest comedy. It lies under the night
+  side and is warm, a warm room under the cold: the comfortable cage offers real
+  comfort. *Tableau:* **TBD** (MQ15).
 - **The Spire (XVI):** A lightning-struck tower frozen mid-collapse: rubble hangs in
   the air, staircases end in sky. Vertical dungeon-region ascended through suspended
   debris — a side-view sequence (§Side-view sequences). The Stall's violence made visible.
-- **The Mere (XVII):** Night-locked lakeland under one impossible star. Wish-wells,
-  pilgrim jetties, water like held breath. The game's quiet, beautiful sanctuary
-  region.
-- **The Mirrormarsh (XVIII):** Fog wetlands where paths, lights, and faces lie. Its
-  "monsters" are lost people wearing the fog's masks. Hard-gated on true light.
-- **The Noonlands (XIX):** Golden grain country under a sun fixed at noon for 300
-  years. Joyful on the surface — endless harvest festivals — with drought and sunstroke
-  creeping in at the edges. The flagship world-change region.
+  *Tableau:* the collapse held mid-fall, rubble and staircases hung in the air.
+- **The Mere (XVII):** A frozen lake on the night side under one impossible star:
+  clear black ice, pilgrim jetties reaching out over it, wish-wells. At its heart is an open
+  pool that never freezes, fed by a spring from warm ground (§Hydrology rule), and the star
+  doubles in ice and water. The dive goes under the ice at the spring (SQ-MERE-01). Once
+  the Sun turns, the ice goes out (§Climate bands). The game's quiet, beautiful
+  sanctuary region: hope is the one water that never froze. *Tableau:* the Warden
+  pouring water bowl to bowl at the head of the longest jetty (MQ17). **TBD:** whether
+  the pool's still surface is part of her tableau or simply open water.
+- **The Mirrormarsh (XVIII):** The night side's far point, under the red moon: a marsh
+  frozen to mirror-ice, where paths, lights, and faces lie, and the thin ice lies about
+  where it will bear you. Its fog is steam off springs from warm ground, made to lie by
+  the Moon's office (its pall, §Time). Its "monsters" are lost people wearing the fog's
+  masks. Hard-gated on true light. The Moon is let go at the Mirrormarsh's midnight
+  (§Time), not at a dawn. The ice is the cold's, not the office's: it opens with the
+  Sun's thaw, not the Moon's release, and ice only makes the Moon's lying surface
+  literal. *Tableau:* the black glass water under the Moon (MQ18). **TBD:** whether the
+  black glass is held water or the mirror-ice itself; whether plain steam goes on rising
+  off the springs once the fog's lie and its pall lift.
+- **The Noonlands (XIX):** A held golden festival heart in a ring of scorch, under a sun
+  fixed at noon for 300 years. At the heart, gold as the Stall left it, the endless
+  harvest festival and the Sunflower Coliseum; around it, three hundred years of one
+  noon have burned the fields to bleached stalks, cracked earth and dry channels, and
+  the roads in cross that ring first. Joyful at the heart, with drought and sunstroke
+  all round it. Once the Sun turns, the drought breaks (§Climate bands). The flagship
+  world-change region. The Sun's joy is real; a noon that cannot end exhausts the land
+  around it. *Tableau:* the golden heart, the festival and the Sunflower Coliseum.
 - **The Hollows (XX):** Terraced graveyards ringing the Axis approach, tended and
   waiting; the road to the Axis runs through them. Open land from the start: before
   Death the terraces are tended but empty of gathered souls, their living tenders at
   work (Yew Halloway among them), and the Herald waits — MQ20 cannot begin until Death
   is unbound (§Hard and soft gates). After MQ13 it fills with the newly-able-to-die and
-  the long-overdue; after MQ20 it empties, blooming.
+  the long-overdue; after MQ20 it empties, blooming. *Tableau:* **TBD** (MQ20; whether
+  the trimmed terrace grass is held).
 - **The Axis (XXI):** The still center. A wreath-shaped amphitheater of white stone; a
-  single figure dancing, and has been, for three hundred years. Always open. The end.
+  single figure dancing, and has been since the last Shuffle, three hundred years past the
+  hour they should have been relieved ([`narrative.md`](narrative.md) §The Twist). Always
+  open. The end. *Tableau:* **TBD** (MQ21).
 
 ## World-state matrix
 
@@ -234,7 +391,7 @@ else may mutate them. (Technical representation: see
 
 | State ID | Fired by | Effect (mechanical / visible) |
 |---|---|---|
-| `WS_MAGICIAN_UNBOUND` | MQ01 | Prestige show ends; carnival packs up over in-game days; eastern roads reopen; **troupe branch** per MQ01 choice (`WS_TROUPE_TRAVELING` or `WS_TROUPE_SETTLED`). |
+| `WS_MAGICIAN_UNBOUND` | MQ01 | Prestige show ends; carnival packs up over in-game days; the roads out of the Prestige reopen; **troupe branch** per MQ01 choice (`WS_TROUPE_TRAVELING` or `WS_TROUPE_SETTLED`). |
 | `WS_TROUPE_TRAVELING` | MQ01 (branch; exclusive with `WS_TROUPE_SETTLED`) | The Troupe becomes a recurring touring act — vendors and pop-up shows across the Spread. |
 | `WS_TROUPE_SETTLED` | MQ01 (branch; exclusive with `WS_TROUPE_TRAVELING`) | The Prestige becomes a permanent market town with Troupe-run shops. |
 | `WS_PRIESTESS_UNBOUND` | MQ02 | The Veil's mist lifts world-wide: hidden doors become visible to all players (not just Trump users); NPCs begin dreaming (new bark pool everywhere). |
@@ -250,13 +407,13 @@ else may mutate them. (Technical representation: see
 | `WS_FORTUNE_UNBOUND` | MQ10 | The Wheel turns again: Wheelhouse luck districts begin cycling on a schedule (dynamic region); world-wide drop rates gain small periodic "fortune weather." |
 | `WS_JUSTICE_UNBOUND` | MQ11 | Verdicts land; Assize queues disperse; prisons empty (**including three genuinely bad actors** — each seeds a later side quest); NPC dispute events unlock (Verdict Past-slot hooks). |
 | `WS_HANGEDMAN_UNBOUND` | MQ12 | Gallowwood rights itself (traversal reshuffles); world-wide, penitent/anxious NPC barks soften — his peace spreads. |
-| `WS_DEATH_UNBOUND` | MQ13 | **Mortality returns.** Seasons begin cycling; NPCs can die (scripted only — no systemic aging sim); Stillmarsh empties over days; funerals appear as ambient events; the Hollows fill (the waiting gather; MQ20 becomes available). Post-confession dialogue variants activate world-wide (narrative.md Act II). |
-| `WS_TEMPERANCE_UNBOUND` | MQ14 | Rivers flow to sea; Confluence delta drains exposing new explorable land (map physically changes); elixir crafting unlocks at mixers. |
+| `WS_DEATH_UNBOUND` | MQ13 | **Mortality returns, and the year with it:** the world goes on round the sun from the equinox it stopped at, northern spring and southern autumn, and the seasons begin cycling (§Time); NPCs can die (scripted only — no systemic aging sim); Stillmarsh empties over days; funerals appear as ambient events; the Hollows fill (the waiting gather; MQ20 becomes available). Post-confession dialogue variants activate world-wide (narrative.md Act II). |
+| `WS_TEMPERANCE_UNBOUND` | MQ14 | The pour finishes: the rivers, which have run all along, reach the sea; the Confluence delta drains and new land surfaces to explore (map physically changes); elixir crafting unlocks at mixers. |
 | `WS_DEVIL_UNBOUND` | MQ15 | Chains fall in the Undervault; freed folk return to families across the Spread — **and some walk back down** (per-NPC, permanent, unresolved on purpose). |
-| `WS_TOWER_UNBOUND` | MQ16 | **The Spire finally falls** — skyline change visible from everywhere; debris opens cave routes; thunderstorms join the weather rotation. |
-| `WS_STAR_UNBOUND` | MQ17 | Stars return to the whole night sky: seen at once wherever it is night, and on the day side only once the Sun's turning brings night there (§Time); wish-wells activate world-wide (coin → timed blessing). |
-| `WS_MOON_UNBOUND` | MQ18 | **The moon moves:** it slides out of the world's shadow, brightens from red to full, and begins its cycle — phases, rising and setting, and eclipses of the sun while the Sun is bound (§Time). Mirrormarsh fog lifts; its "monsters" revealed as lost people — a town un-curses; illusion-type enemies lose ambush bonuses world-wide. |
-| `WS_SUN_UNBOUND` | MQ19 | **The sun begins to circle the world**, seen first from the Noonlands beneath it; **the first sunset in 300 years** (set-piece); global day/night cycle begins; nocturnal content unlocks across the day side; Noonlands cool, drought sidequests resolve. Palls of still-bound Arcana stay (§Time). |
+| `WS_TOWER_UNBOUND` | MQ16 | **The Spire finally falls** — the skyline changes wherever the Spire could be seen (on a globe that is not everywhere; sightlines **TBD** at the globe prototype); debris opens cave routes; thunderstorms join the weather rotation. |
+| `WS_STAR_UNBOUND` | MQ17 | Stars return to the whole night sky: seen at once wherever it is night at that place (the sky query, §Time), and on the day side only once the Sun's turning brings night there; wish-wells activate world-wide (coin → timed blessing). |
+| `WS_MOON_UNBOUND` | MQ18 | **The moon moves:** let go at the Mirrormarsh's midnight into an orbit of its own that starts from where it hangs (no jump), it slides out of the world's shadow, brightens from red to full, and begins its cycle — phases, rising and setting, its tides at the tide sites, and eclipses of the sun while the Sun is bound (§Time). Mirrormarsh fog lifts; its "monsters" revealed as lost people — a town un-curses; illusion-type enemies lose ambush bonuses world-wide. |
+| `WS_SUN_UNBOUND` | MQ19 | **The world turns again** (the spin): the sun begins to cross every sky, seen first from the Noonlands beneath it; **the first sunset in 300 years** (set-piece), while the same turning brings the night side its first dawn; days begin everywhere, each place's light following its own hour (the sky query, §Time); nocturnal content unlocks wherever night now comes; the Noonlands begin to cool, and the drought breaks over the following days (a climate event, §Time), which changes how their drought side quests read, never whether they can be finished (each is resolvable as its own `requires` says). Palls of still-bound Arcana stay (§Time). |
 | `WS_JUDGEMENT_UNBOUND` | MQ20 | Ghost NPCs across the Spread say goodbyes (closes every "waiting" sidequest); Hollows bloom; ancestor shrines give final gifts. |
 | `WS_WORLD_UNBOUND` | MQ21 | The Shuffle. See narrative.md §Endings. |
 
@@ -267,83 +424,366 @@ else may mutate them. (Technical representation: see
   stack additively; quest docs must list which states they assume in
   `Consistency references`.
 - Night-dependent content (`WS_STAR_UNBOUND` sky, nocturnal spawns) checks whether it is
-  night *at that place* — the sun query plus any pall (§Time) — at runtime, never
+  night *at that place* — the sky query, pall included (§Time) — at runtime, never
   `WS_SUN_UNBOUND` alone: the night side has night before the Sun moves. Writers must
   handle both orders. **Order-independence
   is the rule for all pairs** except the two hard story gates (Death→Judgement,
   everything→World's scaling).
-- Time itself is §Time, below: the clock runs from the first step; `WS_SUN_UNBOUND` is
-  the one row that changes what the *sun* does.
+- Time itself is §Time, below: the clock runs from the first step, and three rows change
+  the sky — `WS_SUN_UNBOUND` (the spin: days), `WS_DEATH_UNBOUND` (the orbit: the year)
+  and `WS_MOON_UNBOUND` (the moon's own orbit).
+- Seasons, tides, weather, aftermath stages and climate events are **derived state, never
+  flags**: no row here stands for one (§Time, The world underneath).
 
-## Time: the clock and the sun
+## Time: the clock and the sky
 
 The Spread keeps time even while it holds still. Two separate facts, and the design
-depends on keeping them separate:
+depends on keeping them separate: the clock, and the sky.
 
 - **The clock runs from the Fool's first step.** A day is twenty-four in-game hours and
   lasts **twenty-four real minutes** of play — one game minute per real second, one game
   hour per real minute (what stops or stretches it is [`technical.md`](technical.md)
-  §Time). Resting at a Waystation sleeps to the next morning
+  §Time). The clock keeps the Noonlands' hour: clock noon is noon beneath the sun and,
+  at the same instant, midnight at the Mirrormarsh. A rest at a Waystation sleeps to the
+  next morning, noon or midnight by this clock, as the Fool chooses
   ([`progression.md`](progression.md) §Waystations). The day count is what the
   Almanack's Days Lived page, a Calling's wages, and every "per day" rule in the design
   count against ([`callings.md`](callings.md)). A quest that waits "a day" waits a day
-  of this clock — under half an hour of play, or one rest — and should be written
+  of this clock — under half an hour of play, or a rest or two — and should be written
   meaning that.
-- **One sun, stalled over the Noonlands.** There is one sun and one sky; no region has a
-  sky of its own (director ruling, 2026-11-20). Before `WS_SUN_UNBOUND` the sun stands
-  still, directly over the Noonlands, and a region's light follows from where it sits:
-  noon beneath the sun; the sun lower and more golden the farther off; twilight a quarter
-  of the way round, on the **twilight ring** (a great circle through both poles, dawn on
-  one side and dusk on the other); and night beyond it, deepest at the far side under the
-  moon. That light is the region's **held hour**: whatever the clock says, its light
-  holds and shadows lie where the Stall left them ([`art-audio.md`](art-audio.md) §The
-  world-state is the art direction). Wake at a Waystation on the night side and it is
-  still night. The held hour is a fact about *light*; what a bound region's NPCs know of
-  the hour is [`npc-system.md`](npc-system.md)'s — they hold their tableau, and the
-  time-of-day bark pool does not exist yet. The globe has no tilt, so both poles lie on
-  the twilight ring for good: the Cliff keeps a sun lying on its horizon (permanent dawn),
-  and the Axis and the Hollows keep a permanent low light, before and after the Sun moves.
+
+  **The office holds its moment.** While an Arcanum's encounter runs, the clock holds:
+  the fight, vigil or ordeal plays in real time, but the world's hour does not move until
+  the encounter ends, so the release lands at exactly the hour the encounter began. An
+  encounter the Fool leaves unfinished (a retreat, or a fall at zero petals) lets the
+  clock run on from that held hour, and a new attempt keeps the encounter's hour again.
+  Three encounters keep an hour. **The noon gate:** the Sun's (MQ19) and the Moon's
+  (MQ18) begin only at clock noon, so the Sun is let go at the Noonlands' noon, the one
+  hour when the clock agrees with the light the Noonlands have held, and the Moon at the
+  Mirrormarsh's midnight. The Star's vigil (MQ17) begins only at night at the Mere, which
+  is night always while the Sun is bound. Nothing skips the clock to meet an hour: the
+  Fool waits, or rests to the hour (a rest to clock noon wakes the Mirrormarsh at its
+  midnight). How a noon-gated arena puts the Fool at its door on the stroke (a Waystation
+  by the gate, or a place there to sit and wait), and whether a rest names the hour by
+  the clock or by the place, are **TBD** at the greybox.
+- **The held sky: three offices, three motions.** There is one sun, one moon and one
+  sky; no region has a sky of its own (director ruling, 2026-11-20). The bound world
+  keeps one face to the sun: it stopped at an **equinox**, with the Noonlands directly
+  under the sun and the Mirrormarsh at the exact opposite point, under the moon. Three
+  offices hold the sky still, and each unbinding lets go one motion (director ruling,
+  2026-11-23):
+
+  | Office | Holds | Its unbinding lets go |
+  |---|---|---|
+  | The Sun (`WS_SUN_UNBOUND`) | the spin | the days: the world turns once a clock day |
+  | Death (`WS_DEATH_UNBOUND`) | the orbit | the year: the world goes on round the sun, and the seasons turn |
+  | The Moon (`WS_MOON_UNBOUND`) | the moon's orbit | the moon: it leaves its place and keeps its own month |
+
+  They can go in any order. Each lets go from wherever the sky stands at that instant,
+  so nothing in the sky jumps at a release.
+- **Held hours.** Before `WS_SUN_UNBOUND` the sun stands still over the Noonlands, and a
+  region's light follows from where it sits: noon beneath the sun; the sun lower and
+  more golden the farther off; twilight a quarter of the way round, on the **twilight
+  ring** (the circle where the sun sits on the horizon, dawn on one side and dusk on the
+  other; while the year is held at its equinox it runs through both poles); and night
+  beyond it, deepest at the far side under the moon. That light is the region's **held
+  hour**: whatever the clock says, its light holds and shadows lie where the Stall left
+  them ([`art-audio.md`](art-audio.md) §The world-state is the art direction). Wake at a
+  Waystation on the night side and it is still night. The held hour is a fact about
+  *light*; what a bound region's NPCs know of the hour is
+  [`npc-system.md`](npc-system.md)'s — they hold their tableau, and the time-of-day bark
+  pool does not exist yet. The held hour is held in the day, not the year: once Death
+  lets the year go, the sun drifts north and south with the seasons, so a held hour's
+  sun climbs and sinks a little through the year and its shadows lengthen and shorten,
+  though its place in the day never moves until the Sun is unbound.
+- **The tilt and the poles.** The world leans about **8°** on its axis (director ruling,
+  2026-11-23; the exact figure is tuned at the globe prototype). This reverses the
+  earlier rule that the globe had no tilt and both poles lay on the twilight ring for
+  good (2026-11-20). The lean shows only once something moves:
+  - *Before the Sun and Death:* the world is held at its equinox, so both poles lie on
+    the twilight ring. The Cliff keeps its sun lying on the horizon (its held dawn), and
+    the Axis and the Hollows a low light.
+  - *Once the Sun turns:* at a pole the sun walks once round the horizon each day; near
+    one it circles low, dipping in and out of sight.
+  - *Once Death turns the year:* each pole has a summer of low sun and a winter of
+    twilight. The sun never climbs or sinks more than the tilt from a pole's horizon, so
+    a pole is never in high day and never fully dark.
+
+  How polar light looks in each of those states is **TBD** at the globe prototype.
+- **Death and the year.** `WS_DEATH_UNBOUND` lets the world go on round the sun, starting
+  from the equinox where it stopped: **northern spring and southern autumn**. The year
+  is **twenty-eight clock days**: four seasons of seven days each (director ruling,
+  2026-11-23). At twenty-four real minutes a day, a season lasts about 2.8 hours of play
+  and a year about 11, so a player who plays in short sittings gets two or three sittings
+  to a season, and a long session sees the seasons turn. The year counts from Death's
+  release (its stamp, §Global states), not from the first step. Seasons can come before
+  days (Death unbound before the Sun) or after them; before Death there are no seasons
+  anywhere. A place's season comes from its latitude and the year's turn, never from a
+  flag (the sky query, below).
+- **The Sun and the days.** `WS_SUN_UNBOUND` sets the world turning and hands the sun to
+  the clock: one turn a clock day, so the sun crosses each place's sky at that place's
+  own hour — noon over the Noonlands at clock noon, noon over the Mirrormarsh at clock
+  midnight. The player sees it begin from the Noonlands beneath it: the release lands
+  at exactly clock noon (the noon gate, above), and the first sunset follows at the
+  clock's own pace. The same turning brings the night side its first dawn, and the poles
+  a sun walking the horizon. The turning keeps whatever season the year is in (the
+  equinox, if Death is still bound). From the first sunset on, every region's light,
+  shadows and time-of-day content follow the sky query, under any pall still held; NPC
+  schedules and the time/weather bark pool become evaluable
+  ([`npc-system.md`](npc-system.md)). The clock does not reset or jump at the unbinding
+  — the day the Fool was living continues, and the sun joins it.
 - **Palls.** A bound Arcanum may hold a **pall** over its own region: a local atmosphere
   laid over the sun's light, so the Stillmarsh stays candle-dark under a sun that should
   light it. The pall lifts when that Arcanum is unbound, which is the unbinding's first
   visible change. A pall is local and never moves the sun, the moon or the sky; once the
   Sun moves, a pall-held region brightens a little at its noon but stays held down.
+  A pall is the office's, not the weather's (§What the Stall holds): the wind blows
+  through it and under it, free cloud and rain cross it, and no wind thins, shreds or
+  clears it; only the unbinding lifts it. **TBD:** whether a pall's visible body (its
+  mist, fog or haze) drifts with the wind while the office keeps renewing it in place, or
+  stands in the wind unmoved like a held thing; one candidate for the Mirrormarsh is fog
+  that drifts *against* the wind.
   Draft palls (approved in principle 2026-11-20; each region's greybox and quest settle
   the look, and a region not listed has none):
 
   | Region | Pall | Lifted by |
   |---|---|---|
   | The Stillmarsh | Candle-dusk | `WS_DEATH_UNBOUND` |
-  | The Mirrormarsh | Night fog that lies | `WS_MOON_UNBOUND` |
+  | The Mirrormarsh | Night fog that lies: steam off its springs, made to lie | `WS_MOON_UNBOUND` |
   | The Dim | A lid of mountain dusk, star-blind (MQ09) | `WS_HERMIT_UNBOUND` |
-  | The Veil | Moonlit mist | `WS_PRIESTESS_UNBOUND` |
+  | The Veil | Moonlit mist: ice fog lit silver by the office, not by the red moon | `WS_PRIESTESS_UNBOUND` |
   | The Spire | Storm overcast | `WS_TOWER_UNBOUND` |
   | The Gallowwood | Stalled evening under the inverted canopy | `WS_HANGEDMAN_UNBOUND` |
   | The Assize | Perpetual grey | `WS_JUSTICE_UNBOUND` |
   | The Bower | Golden haze (warm, barely darkening) | `WS_EMPRESS_UNBOUND` |
 
-- **The moon.** There is one moon, stalled at the exact opposite point from the sun,
-  over the Mirrormarsh. Dead in line with the sun, it sits inside the world's shadow and
-  hangs dim and coppery: the **red moon**. `WS_MOON_UNBOUND` sets it moving; it slides
-  out of the shadow, brightens to full, and begins its cycle of phases, rising and
-  setting. Cycle length and orbit tilt: TBD at the globe prototype.
+- **The moon.** There is one moon, and it is near. While bound it hangs above the
+  Mirrormarsh and turns with the world, so every sky that sees it keeps it in one place,
+  whether or not the Sun is unbound. The moon is red whenever it lies inside the world's
+  shadow, and it is near enough that the shadow there is wider than the tilt, so no
+  season carries it out:
+  - *While the Sun is bound* the moon stays in the shadow, dim and coppery: the **red
+    moon**.
+  - *Once the Sun turns,* the moon passes through the shadow once a day, at the
+    Mirrormarsh's midnight (clock noon): the **red hour**. The rest of the day it shines,
+    running through its phases once a day without moving.
+  - *`WS_MOON_UNBOUND`* lets it go into an orbit of its own, built through the place it
+    hangs at its release, so it does not jump. The Moon is let go at the Mirrormarsh's
+    midnight (the noon gate), which always finds it inside the shadow; it slides out,
+    brightens to full, and from then on rises and sets and keeps its own phases. It goes
+    red again only when it passes through the world's shadow, at a lunar eclipse.
+
+  The moon's distance and size, its month, its orbit's tilt and how long the red hour
+  lasts are **TBD** at the globe prototype.
 - **Eclipses.** Each of the two lights eclipses the other's region while the other is
   still bound. Moon unbound first: during its cycle the moon crosses the frozen sun and
-  eclipses it over the Noonlands, in some cycles and not others (the orbit's tilt
-  decides). Sun unbound first: the circling sun passes behind the still-frozen moon once
-  a day, an eclipse over the Mirrormarsh at its noon. Both unbound: eclipses come only
-  now and then.
+  eclipses it over the Noonlands, in some cycles and not others (its orbit decides;
+  which cycles: **TBD** with the orbit). Sun unbound first: once a day, at the
+  Mirrormarsh's noon (clock midnight), the turning sun passes behind the bound moon, an
+  eclipse over the Mirrormarsh, total while the year is held at its equinox. Once Death
+  turns the year, the sun's path drifts with the season; whether the daily eclipse then
+  thins to a partial one towards the solstices or comes only in eclipse seasons is
+  **TBD** (it waits on the moon's distance and size). Both unbound: eclipses come only
+  now and then. An eclipse is local: only the places under the moon's shadow see the sun
+  go out.
 - **Stars.** Before `WS_STAR_UNBOUND` the sky is starless but for two lights that belong
   to offices: the Mere's one impossible star (the Star's) and the Dim's own host, which
   the Hermit's unbinding returns to the Dim's sky (MQ09). After `WS_STAR_UNBOUND` every
   night sky fills: at once on the night side, and on the day side only when the Sun's
   turning brings night there.
-- **`WS_SUN_UNBOUND` sets the sun circling the world** and hands it to the clock.
-  The player sees it begin from the Noonlands beneath it. From the first sunset on, every
-  region's light, shadows, and time-of-day content follow the one global clock (the
-  matrix row above), under any pall still held; NPC schedules and the time/weather bark
-  pool become evaluable ([`npc-system.md`](npc-system.md)). The clock does not reset or
-  jump at the unbinding — the day the Fool was living continues, and the sun joins it.
+- **Tides.** While the sun and the moon both stand still there are no tides. Once the
+  Sun turns, a small sun tide comes and goes twice a day (**TBD:** whether there is any
+  tide at all while the Moon is still bound, or the water stays level until it is let
+  go); once the Moon is let go, its larger tides follow its own month. Tides are shown only at named **tide sites**,
+  chosen shores where the water's rise and fall is authored; which shores, how many,
+  how high the water goes, and whether the sun tide alone is big enough to show are
+  **TBD** at the water prototype. Every tide level leaves a
+  way out of the water, and no quest needs a particular tide.
+- **The sky query.** One query answers every question about the time of day, and it is
+  the only gate for one (director ruling, 2026-11-23): at this place, at this instant on
+  the clock, where the sun and the moon stand, how high the sun is, whether it is day,
+  twilight or night *here*, the season here, whether the moon is red, whether an eclipse
+  is on, under any pall laid over it. Light, shadows, NPC schedules, the time/weather bark
+  pool, Daybreak's daylight, night-dependent content and quest variants all read it. A
+  flag never answers it: `WS_SUN_UNBOUND` means days exist, never that it is day here,
+  and `WS_DEATH_UNBOUND` means seasons exist, never which one it is here. A quest scene
+  that plays differently by day and by night writes its variants against the query (day
+  here, night here), not the flag. The one rule that reads the clock instead is the noon
+  gate, whose hour is the clock's by definition. How it is computed is owned by
+  [`technical.md`](technical.md) §The sky and the world underneath.
+
+### Time as reward
+
+The longer the Fool lives in the Spread, the more it changes around them. Time spent is
+rewarded and never required (director ruling, 2026-11-23):
+
+- **Aftermath stages.** Each release goes on unfolding after the moment itself, in
+  stages at **days 3, 15 and 40** after it, counted on the clock from its stamp (§Global
+  states). A stage is authored content: the released region changed again, people living
+  differently, a scene that can only happen once some days have passed. The three sky
+  releases (Sun, Death, Moon) age the whole world this way, not one region. What each
+  stage holds, and which regions get stage art, is authored per region and quest
+  (**TBD**); a stage only adds, and never undoes a release.
+- **The world goes on without the Fool.** Stages, NPC life beats and climate events
+  (below) happen whether or not the Fool is there to see them. A missed moment leaves its
+  aftermath to find and someone who saw it.
+- **Witnessed or heard.** The Almanack keeps the firsts the Fool saw apart from the ones
+  they only heard about ([`art-audio.md`](art-audio.md) §Map, the Almanack, and UI);
+  named NPCs read the same difference through their before/after memory
+  ([`npc-system.md`](npc-system.md) §Named vs. ambient NPCs).
+- **NPC life beats.** Named NPCs' lives go on in authored beats that come due at the
+  stages ([`npc-system.md`](npc-system.md) §Named vs. ambient NPCs). Deaths stay
+  scripted (the `WS_DEATH_UNBOUND` row).
+- **Seasonal Callings.** Once Death turns the year, a Calling's work follows the season
+  ([`callings.md`](callings.md) §Seasons and the work).
+- **The sky comes round again.** Red hours, eclipses, tides and seasons recur, so a sky
+  missed once comes back.
+
+Nothing is gated on time. No quest, Trump, route or ending waits on a stage, a season, a
+tide or a climate event, and the finale never counts days. There are no meters, no
+attendance and no checklist. Rushing is fine: a Fool who goes straight on loses nothing
+they were owed, and the Early Shuffle stays legitimate. Waiting and resting move the
+world on but never pay Calling shifts ([`callings.md`](callings.md) §Shifts, wages, and
+the day).
+
+### The world underneath (background model and climate events)
+
+- **The model runs everywhere.** Under the sky, each region keeps a small modelled state
+  (its warmth, its snow and ice, its wetness, its weather) that moves on with world time
+  whether the region is loaded or not and whether or not the player can feel it. It keeps
+  the clock's rules: it stops when the clock pauses, holds inside an encounter, and is
+  carried forward by a rest.
+- **Climate events.** Authored events fire when a region's modelled state crosses a
+  threshold: a long winter thawing, the first frost somewhere that has never had one, the
+  ice pulling back, meltwater flooding, a drought breaking. They key off the state, never
+  off which flag fired or in what order, so they are order-independent: a thaw fires
+  whichever release brought it on. Each fires once as a first and leaves a lasting
+  aftermath; one that comes back with the seasons comes back as an ordinary seasonal
+  version, not a replay of the first. Which events each region has, and their
+  thresholds, are **TBD** with each region's sketch and at the globe prototype.
+- **Derived state, never a flag.** Aftermath stages, seasons, tides, weather and climate
+  events are worked out from the clock, the release stamps and the model. None is a
+  `WS_*` flag and no quest `requires` may name one; a quest that reacts to one writes a
+  variant, as it does for the sky query.
+- **It never takes a route away.** A season, a tide or a climate event can change how a
+  place looks and how a route feels; it never removes access a quest needs. Heat and
+  cold never harm the Fool and there is no meter: extremes change how a route reads and
+  how people treat the Fool ([`combat.md`](combat.md) §Weather and the body).
+- **Weather** is drawn from seeded tables per region, season and sky state, so what the
+  Almanack forecasts is what comes; thunderstorms join only after `WS_TOWER_UNBOUND`.
+  Weather blows in bound regions as it does anywhere, because an office holds only its
+  tableau (§What the Stall holds). Before the Sun turns, a region's weather **stands**:
+  steady winds and its own local weather, set by where it lies under the held sun, with
+  cloud, rain and snow moving in them but no fronts travelling from region to region.
+  Once the Sun turns, weather travels.
+- **Runtime.** The sky is computed, not simulated: an analytic sky, climate tables baked
+  offline and blended live, threshold-fired events, seeded weather, tides at the tide
+  sites, and golden test vectors that pin the numbers
+  ([`technical.md`](technical.md) §The sky and the world underneath). The climate solver
+  on the globe test page is an offline, advisory tool: it informs the baked tables and
+  never decides canon. Where it disagrees with this doc, this doc wins.
+
+## What the Stall holds (the office holds its act; the air moves around it)
+
+The Stall holds acts, not air (director ruling, 2026-11-23). Each office was caught in an
+act it can neither finish nor put down, and in its region it holds that act as a
+**tableau**: the unfinished act itself, its people and their cloth, the things the act
+is done with, and the surface of held water where the act holds it. A held act can be a
+pose or a loop: the woman holds the lion's jaws, the procession marches and never
+arrives, the pour runs and never finishes. Each region's sketch (§Regions) and its quest
+name the tableau's subjects and extent. A thing is held because it is in the act, never
+because it stands in a bound region.
+
+Around the tableau the air moves by physics, as it does everywhere:
+
+- **Heat and cold** drive it, and **the relief of the land** steers it: ridges turn it,
+  valleys and gaps channel it.
+- **Sea and land breezes** run along the coasts. Until the Sun turns there is no day for
+  them to turn with, so each holds one way, as the standing weather follows (§The world
+  underneath; the exact behaviour is **TBD** at the globe prototype); once the Sun turns
+  they turn with the day.
+- **The tides** move the shore once there are tides (§Time, Tides).
+- **Cloud, rain, snow, dust and unheld water** go where the air and the ground take
+  them; rivers run (§Hydrology rule), and weather comes as §The world underneath says.
+- **Shelter is still shelter.** A cellar, a hollow or the lee of a wall can keep still
+  air without any office, and the Axis is the one place weather never touches
+  (§The Spread).
+
+How hard the wind blows where, and what each region's climate makes of it, belong to the
+region sketches (§Regions) and the globe prototype, not to this section.
+
+None of this weather finishes a held act. Where it meets a tableau, the held thing does
+not answer: the air and what it carries go round it, and it keeps its pose or its loop.
+A pall sits in the wind as §Time's palls bullet says. Unbinding does not bring a region
+its first wind; it lets the held things answer the wind that was already blowing. How
+all this looks and sounds is [`art-audio.md`](art-audio.md)'s (§The world-state is the
+art direction).
+
+**The old roads.** The roads the last Fool walked enter the next deal's wind, and only
+its wind, never its heat: a heat nudge flips biomes (what passes between deals is
+[`narrative.md`](narrative.md) §Between deals). The globe prototype's wind does not yet
+carry moisture. A real wind and transport stage, a region-scale local wind model, how a
+road is stored and how strong it may be are prototype work, **TBD**. The memory is
+presentation only ([`technical.md`](technical.md) §The memory of past Fools), so an old
+road may not change travel: whether that is met by leaving the old roads out of the wind
+that drives sailing, or by a cap too small to matter, is **TBD** at the prototype.
+
+Card defence: the Stall is the World reversed, incompletion, so what stopped is the
+ending, not the breath. The air was never dealt into the Spread (the Shuffle does not
+gather it, [`narrative.md`](narrative.md) §Between deals), so no office holds it; the
+Fool is the card of Air. This reverses the still-air rule of 2026-07-31; its history is
+kept in `art-audio.md` §The world-state is the art direction.
+
+**TBD** (not yet ruled):
+- whether every hem on a tableau's people is held, or some are authored free;
+- whether a bound region's ordinary people, who keep their tableau-still routines
+  ([`npc-system.md`](npc-system.md) §Daily life), are in the act, so their cloth is held,
+  or outside it, so their cloth answers the wind;
+- whether rain wets a held thing and snow settles on it, or neither touches it;
+- whether living drift (blown pollen and seed, falling leaves, fireflies, and fish in free water: `combat.md` §Unfoldings, the Rod) moves before
+  its region's unbinding, and whether leaves fall at all while Death is bound.
+
+### The Fool's wake
+
+The Fool is the card of Air, and the current Fool stirs the air close around them:
+grass, cloth and hair, embers and ash, dust, loose leaves and snow (director ruling,
+2026-11-23, to be tried at the prototype). The wake is a little moving air of the Fool's own,
+strongest at the body and gone a few steps away. It grows with how the Fool moves: little
+or nothing standing still, a short trail behind a walk or a run. It is never stronger
+than a light breeze. It belongs to the current Fool alone: Pip parts the grass with his
+body, as any body does, but he has no wake.
+
+- **Free things** take the wake as they take the wind, and stay where it leaves them.
+- **Held things** move with it inside their held tableau, and **spring back**: a held
+  sleeve stirs as the Fool passes, then settles exactly into its pose. The wake can stir
+  an act; only an unbinding ends one. **The office's own effects never move**: a pall,
+  the Mirrormarsh's lying fog, the pour, a held mechanism, masonry hung mid-collapse.
+  Other things within an Arcanum's influence do not move on purpose.
+- **The wake never clears a pall or a gate** (director ruling, 2026-11-23), and it is
+  never a true light (§Hard and soft gates). It never pushes an enemy or a prop, never
+  lights or puts out a flame, plays no part in stealth or detection, changes no
+  traversal, and no clue or quest needs it. It has no button, meter, charge or upgrade.
+- **Play use: atmosphere first.** The wake shows where the held meets the free: the
+  things that take the wind, and the things that answer only the Fool and spring back.
+  Candidate small tells, each optional and each also found by Pip's Seek: a hidden
+  card's corner lifting, loose cover brushed off a small find. Which tells ship is
+  **TBD** at the prototype.
+- **Both forms.** The wake is measured against the Fool's body, and reaches the same in
+  the 2D form (on the ground plane, side-view sequences included) as in the 3D form.
+  How it looks in each: [`art-audio.md`](art-audio.md) §The Fool's wake.
+
+**Numbers are TBD at the prototype:** reach, strength, trail and how fast a held thing
+settles back. *Draft only, not canon:* strongest within about a metre of the Fool and
+gone by about three or four; at most a light breeze (roughly 0.3–1 m/s); a held thing
+back in its pose within a second or two.
+
+**TBD:** whether a held flame leans to the wake and settles back, or counts among the
+office's effects that never move; and whether cold embers glow for a breath as the Fool
+passes, or only live ones stir.
+
+Card defence: the Fool is the Excuse, the one card that belongs to no position
+([`GLOSSARY.md`](../GLOSSARY.md)), so no office's hold has a claim on the Fool's own air.
+Nothing the wake moves stays moved, so it finishes no act.
 
 ## Global states (act thresholds)
 
@@ -354,6 +794,7 @@ depends on keeping them separate:
 | `ACT_III` | 15–20 unbound | "Last days" content: festivals, farewells, troupe's final show |
 | `CONFESSED` | MQ13 complete | Post-confession dialogue variants everywhere (independent of act) |
 | `READING_ORDER` | Always tracked | The ordered sequence of unbindings — **the Fool's Reading** (an ordered list in the save, not a flag). Displayed in the Almanack; read aloud in MQ21's True Shuffle; queryable by barks and quest variants. |
+| `RELEASE_STAMPS` | Set once per unbinding, at its release | The clock day and hour of each Arcanum's release (the hour its encounter held, §Time). A save value on the `READING_ORDER` model, not a flag: gates nothing, mutates nothing. The sky reads the Sun's, Death's and the Moon's stamps; aftermath stages and NPC life beats count from them (§Time as reward). |
 | `HERMIT_ANSWER` | Set once, at MQ09's tea question | The Fool's recorded answer to the Hermit's one question (one of four fixed lines; MQ09 owns the wording). A save value on the `READING_ORDER` model, not a flag: gates nothing, mutates nothing. Exists solely to be barked back by later NPCs — callback sites must be licensed through narrative review, not scattered ad hoc. |
 
 ## The Fool's Reading (sequence reactivity)
@@ -371,7 +812,8 @@ cheap by construction:
 | Motif | Example bark flavor |
 |---|---|
 | Moon unbound before Sun | The moon's first eclipse of the frozen sun over the Noonlands; harvest folk who never saw the sun move see it go out. |
-| Sun unbound before Moon | A daily eclipse over the Mirrormarsh while the moon stays frozen; the marsh folk set their day by it. |
+| Sun unbound before Moon | A daily eclipse over the Mirrormarsh while the moon stays frozen, and a red hour each midnight; the marsh folk set their day by it. |
+| Death unbound before Sun | Seasons before days: the year turns under a sun that will not move, and noon shadows lengthen and shorten with it. "We had a winter before we ever had a night. Try explaining that to a child." |
 | Sun unbound before Star | "First true night we ever had, and not one star in it. Got them later, mind." |
 | Star unbound before Sun | "When the sun finally set, the stars were already waiting. Like they knew." |
 | Death unbound in Act I (first 7) | The world learns what the Fool is *early*; wonder-tinged dread colors Act II barks everywhere. |

@@ -141,6 +141,10 @@ The ferry bumps a landing.
 **[Tutorial prompt: the two towns and the bridge's broken end are marked. They may be
 visited in any order.]**
 
+**[After this first crossing, Pell's ferry is ordinary passage: a crossing is paid in
+Coins or worked as the Divide's Ferry hand, the crossing being the shift (`combat.md`
+§Passage; `callings.md` §Working your passage). It is never the only way over the water.]**
+
 ### INT./EXT. THE DIVIDE: The East Town, the Bride's Hall — DAY
 
 GAMEPLAY
@@ -575,7 +579,7 @@ Over the following in-game days the canyon changes in a way three centuries coul
 manage overnight: the bridge *completes*. The two half-spans grow toward each other and
 meet — the gap that was always the choice made physical, closed now that the choice is
 made — and the last plank, Cutwright Fenn's plank, the one that never seated, seats itself
-in the night with a sound like a lock turning.
+while both towns sleep, with a sound like a lock turning.
 
 **[Tutorial prompt: the finished bridge is now the way between the towns. Cross it to
 continue.]**
@@ -713,6 +717,8 @@ whichever town loses the wedding still loses the future it built its whole ident
   staged, not altered.
 - `world.md` §The Divide — two towns glaring across an unfinished bridge and unsealed
   engagement, the gossiping ferry culture; "romantic, ridiculous, quietly sad."
+- `combat.md` §Passage, §Water; `callings.md` §Working your passage — Pell's ferry as
+  paid or worked passage after the first crossing, never a key.
 - `world.md` §World-state matrix (`WS_LOVERS_UNBOUND`, branch flags `WS_DIVIDE_EASTMARRIED` /
   `WS_DIVIDE_WESTMARRIED`) — exact world effects: bridge completes, towns unite per choice,
   ferry replaced by bridge traffic.

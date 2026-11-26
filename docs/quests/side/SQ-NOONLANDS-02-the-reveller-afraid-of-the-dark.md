@@ -26,6 +26,12 @@ player's job is company, and the quiet discovery that company is enough.
    evening. Sunny Loft (characters.md §Regional named NPCs), harvest-hand and festival
    dancer, is still dancing — too brightly, too fast, insisting to anyone near that she's
    perfectly fine as the gold drains out of the sky.
+   `[If the Fool missed the first evening — the sunset runs in clock time (MQ19), so a Fool
+   who left the Noonlands before sundown, or comes back days later, misses it — the quest
+   opens on a later evening instead, at the festival's dusk (the sky query, world.md
+   §Time): Sunny has danced through every dusk since the first, and this is the one she
+   cannot outdance. Beats 2–7 play the same, with beat 4's dark this night's rather than
+   the first.]`
 2. **The tell.** She isn't afraid of the dark, exactly. She's afraid of the *rest* it so
    plainly wants from her. She has never been tired, because there was never an evening
    to be tired in — and the tiredness arriving now, all three centuries of it at once,
@@ -36,7 +42,8 @@ player's job is company, and the quiet discovery that company is enough.
    dark; sit with her at the festival's edge; or walk her out to the fields to watch the
    horizon do the thing it has never done. There is no wrong choice — each is just a
    different shape of *staying*.
-4. **The first night.** Full dark falls: the Noonlands' first true night.
+4. **The first night.** Full dark falls: the Noonlands' first true night (or, in the
+   later-evening version, the first she has stayed still for).
    `[If WS_STAR_UNBOUND]`: the Mere's returned stars are already waiting overhead, and
    Sunny has a whole sky to be astonished by. `[If NOT WS_STAR_UNBOUND]`: the dark is
    plain and starless, ordinary and enormous — different, equally overwhelming, per the
@@ -68,8 +75,9 @@ player's job is company, and the quiet discovery that company is enough.
   variants this quest mirrors at a personal scale.
 - `design/characters.md` §Regional named NPCs — Sunny Loft (being promoted in the
   parallel change).
-- `design/callings.md` — the Harvest hand Calling (post-MQ19: seasonal, "the first *last*
-  harvest"), Sunny's working world.
+- `design/callings.md` — the Harvest hand Calling (post-MQ19: the day's work can finish
+  and evenings come; seasonal once Death is unbound too, "the first *last* harvest"),
+  Sunny's working world.
 - `design/narrative.md` §Themes 2 and 3, §Act structure (`CONFESSED`), §Dialogue style
   guide (one laugh owned by the sad scene; Fool lines ≤ 12 words with an earnest option).
 

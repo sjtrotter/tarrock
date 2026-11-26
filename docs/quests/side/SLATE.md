@@ -25,6 +25,10 @@ existing Calling (`design/callings.md`) without duplicating its loop.
 > **Corporal Pike** (was Fitch), the Spire's bell-watch veteran is **Harrow Brock** (was
 > Vane), the Confluence alchemist is **Comfrey Cross** (was Betony), and the Stillmarsh
 > ferryman's mate is **Tarn Loach** (was Perrin).
+>
+> **Status note (2026-11-23):** the region one-liners below follow the globe canon in
+> `design/world.md` §Regions. The premise texts are left as first pitched; where one
+> disagrees with `world.md` or with its promoted outline, those win.
 
 **Rules honored throughout:** no premise invents a new `WS_*` flag — world-state hooks
 here only *reference* flags already in `design/world.md` §World-state matrix; new NPCs
@@ -700,7 +704,10 @@ A local fortune-teller has spent decades "reading" the exact configuration of ru
 frozen mid-fall, insisting each hanging chunk's position predicts weather, luck, love. It
 is charming nonsense, and the Fool's own arrival is the first thing to genuinely disrupt
 her readings in living memory — his presence nudges one piece of debris a visible inch,
-to her utter delight and mild panic.
+to her utter delight and mild panic. [**TBD (2026-11-23):** the inch meets `world.md`
+§The Fool's wake, where masonry hung mid-collapse is the office's own effect and never
+moves; whether the inch stays (and as what) or the beat is restaged is undecided, as in
+SQ-SPIRE-01.]
 
 *Key NPC:* Fortune-reader Wisp Callow (canon, `characters.md` §Regional named NPCs).
 
@@ -736,8 +743,8 @@ script status); distinct from Harrow Brock above.
 
 ## The Mere (XVII. The Star)
 
-Night-locked lakeland; paused wishes. `WS_STAR_UNBOUND` wakes the wish-wells and fills
-the sky.
+A frozen lake on the night side, open only at its spring-fed pool; paused wishes.
+`WS_STAR_UNBOUND` wakes the wish-wells and fills the sky.
 
 ### What the Lake Holds
 
@@ -745,7 +752,7 @@ Wish-tender Isolde Fenn has quietly wondered for 300 years whether the wishes dr
 into the Mere go anywhere, or simply sit at the bottom forever — the lake, after all, is
 one long held breath. A dive (within the region's gentle, no-combat rules) finds the lake
 does have a modest, real outlet: a slow spring-fed seep that has, this whole time, been
-carrying one coin's worth of wish a year to a marsh three days south. Proof the world was
+carrying one coin's worth of wish a year to the marsh beyond the hills. Proof the world was
 never as stopped as it looked, in the one region built entirely around looking stopped.
 
 *Key NPC:* Isolde Fenn, wish-tender (canon, `characters.md` §Regional named NPCs).
@@ -781,8 +788,9 @@ spoken aloud.
 
 ## The Mirrormarsh (XVIII. The Moon)
 
-Illusion-fog wetlands; paths, lights, and faces lie. `WS_MOON_UNBOUND` lifts the fog and
-reveals the "monsters" as lost people.
+A marsh frozen to mirror-ice under the red moon, wrapped in steam fog; paths, lights,
+faces and thin ice lie. `WS_MOON_UNBOUND` lifts the fog and reveals the "monsters" as
+lost people.
 
 ### The One Truth in the Fog
 
@@ -825,8 +833,8 @@ about care disguised as ritual.
 
 ## The Noonlands (XIX. The Sun)
 
-Golden fields under a sun nailed at noon; drought creeping in. `WS_SUN_UNBOUND` brings
-the first sunset in 300 years.
+A held golden festival heart in a ring of scorch, under a sun nailed at noon.
+`WS_SUN_UNBOUND` brings the first sunset in 300 years.
 
 ### The Canal That Ran Dry
 
