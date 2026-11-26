@@ -477,10 +477,11 @@ memory, begins to fill.
 everywhere at once, sky-wide, over every region that has a night to show them. The whole
 Spread is suddenly, quietly roofed in stars that were never there before.
 
-`[If WS_SUN_UNBOUND: an ambient bark carries in from the shingle, per the Sun-then-Star
-motif — ]`
+`[If WS_SUN_UNBOUND: from now on the Sun-then-Star motif (world.md §The Fool's Reading)
+is available to barks in regions that had their first nights before the stars — never at
+the Mere, whose night was always there, and never in this scene — ]`
 
-> When the sun finally set, the stars were already waiting. Like they knew.
+> First true night we ever had, and not one star in it. Got them later, mind.
 
 **[If NOT WS_SUN_UNBOUND — the Spread is still sunless and locked at its various frozen
 hours:]** The Mere's own eternal night fills with stars immediately — it never needed a
@@ -489,10 +490,10 @@ night yet to show it in. The stars are *there*, in the world-state, waiting on t
 the way the wishes waited on the Star. When `WS_SUN_UNBOUND` fires later, they arrive
 all at once, already in place.
 
-`[If NOT WS_SUN_UNBOUND: the Sun-not-yet motif is available to Noonlands barks after the
-fact — ]`
+`[If NOT WS_SUN_UNBOUND: the Star-then-Sun motif (world.md §The Fool's Reading) waits for
+the first sunset — it becomes available to barks only once WS_SUN_UNBOUND fires — ]`
 
-> First true night we ever had, and not one star in it. Got them later, mind.
+> When the sun finally set, the stars were already waiting. Like they knew.
 
 Esther stands at the jetty head and watches her lake begin to answer people again, and
 looks, for the first time, like someone who has set a very heavy thing down and is

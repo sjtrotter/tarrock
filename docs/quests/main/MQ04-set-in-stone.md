@@ -215,7 +215,7 @@ without being asked.
 
 **NAN OSTLER**
 > I've a word wants correcting on my husband's plaque. Wrong guild. A clerk's slip, the
-> week he died — thirty years gone, he is, and the letter's still wrong, and the law
+> week he died — three hundred years and more gone, he is, and the letter's still wrong, and the law
 > can't touch it. I file it every lawful morning. Not because it'll take. Because the
 > filing's the only place I still get to put him.
 

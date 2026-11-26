@@ -91,7 +91,7 @@ gets the deliberate bonus. The Axis gets none, on purpose (see below).
 | Band 2 — Noonlands, Bastion, Assize, Longroad, Confluence, Gallowwood, Dim | 2 each (14) | |
 | Band 2 — Wheelhouse | 5 | Deliberate density bonus per its "densest side-quest den" billing. |
 | Band 3 — Veil, Stillmarsh, Undervault, Spire, Mere, Mirrormarsh | 3 each (18) | Fewer regions, but each region's puzzles should be the hunt's trickiest — Band 3 traversal and Trump variety is assumed. |
-| Hollows (finale, gated) | 2 | Placed with the region's tone — quiet, contemplative finds, nothing frantic. |
+| Hollows (finale band) | 2 | Placed with the region's tone — quiet, contemplative finds, nothing frantic. |
 | The Axis | 0 | The still center holds nothing hidden. The Cartomancer, asked why, only ever says she "wouldn't dream of hiding anything there" — a small, deliberate mercy for a region that's meant to feel found, not searched. |
 
 **Total: 56.**

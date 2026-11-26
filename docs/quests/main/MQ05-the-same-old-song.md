@@ -483,7 +483,7 @@ stepping-stones across a river she's never been allowed near.
 | The Fool | Chorister Linnet's response |
 |---|---|
 | It's a beautiful note. | It's a *wrong* note, is what it is, and it's *mine*, and those turn out to be the same wonderful thing. |
-| Now teach the whole square. | ...I will. I truly will. Give me a hundred years. We've got them again now — that's the joke, isn't it. We've got them back the same day we found out they'll run out. |
+| Now teach the whole square. | [If CONFESSED: ...I will. I truly will. Give me a hundred years. We've got them again now — that's the joke, isn't it. We've got them back the same day we found out they'll run out.] [If NOT CONFESSED: ...I will. I truly will. Give me a hundred years. We've got them again now, haven't we? Years with something *in* them.] |
 | Sing it badly forever. *(foolish)* | *(laughs)* Badly forever! Put it on the bells! That's the first hymn I'd actually choose. |
 
 END CUT SCENE

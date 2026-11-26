@@ -26,6 +26,11 @@ code identifiers use these exact spellings. Add new terms here **before** using 
 | **The Minors** | The common folk of the Spread, organized in four suit-cultures: **Cups** (coasts — feeling, hospitality), **Swords** (peaks — intellect, soldiery), **Wands** (woods — craft, passion), **Coins** (plains — trade, earth). |
 | **Courts** | The Minor nobility: **Pages** (messengers, children), **Knights** (wanderers, fighters), **Queens** and **Kings** (local rulers). Also the elite enemy tier. |
 | **Blanks** | The standard enemies: **humanoid** soldier-figures with blank oval faces, each *bearing* a card that lost its face in the Stall (worn as tabard/heraldry showing suit and rank). The card is the being's anchor — fell the body and its card flutters off to raise a new bearer elsewhere. They represent cards; they are never literal walking cards. |
+| **The Bataleur** | The Magician's bound-state title (the Marseille name for card I); his freed name is Wicke. See `design/arcana.md` §I. |
+| **The Betrothed** | The Lovers as the Divide knows them: one duelist from each bank, mirrored on the unfinished bridge. Freed names Elsbeth (east) and Wystan (west). See `design/arcana.md` §VI. |
+| **The Anti-Fool** | The Moon's boss form: the Fool's own reflection, carrying the player's Pocket Spread reversed. See `design/arcana.md` §XVIII. |
+| **The Dancer** | The World as met at the Axis — the previous Fool, holding the world together. See `design/narrative.md` §The Twist. |
+| **The World-Tree** | The Gallowwood's great tree, from whose bough the Hanged Man hangs. See `design/world.md` §Regions. |
 
 ## Player systems
 
@@ -37,18 +42,29 @@ code identifiers use these exact spellings. Add new terms here **before** using 
 | **The Bindle** | The Fool's weapon and inventory: a traveler's bundle on a quarterstaff. Unfolds into the fighting staff and, once each knot is learned, into its **unfoldings**. See `design/combat.md` §The Bindle. |
 | **Unfoldings** | The other things the Bindle can become — the lantern, the rod, and the few more the Fool learns. The Fool's own tools, as distinct from a Calling's, which belong to the workplace; usable anywhere once learned; verbs, never weapons or growth. See `design/combat.md` §Unfoldings. |
 | **Fool's Chance** | Perfectly-timed dodge: brief slow-motion window and a free Trump cast. |
-| **Stagger launcher** | The Bindle's charged heavy in the 2D grammar: lifts the target into a brief helpless stagger that opens bonus follow-ups — the opener a launcher gives, with no aerial moveset. See `design/combat.md` §The Bindle. |
-| **Side-view sequence** | One of the canon-designated set-pieces where the oblique top-down view turns to profile for the drama's sake (the leap, the under-stage, the colossus, the carriage roofs, the Gallowwood, the Spire). The list lives in `design/world.md` §Side-view sequences. |
+| **Stagger launcher** | The Bindle's charged heavy in the 2D form: lifts the target into a brief helpless stagger that opens bonus follow-ups — the opener a launcher gives, with no aerial moveset. See `design/combat.md` §The Bindle. |
+| **Side-view sequence** | One of the canon-designated set-pieces where the 2D form's oblique top-down view turns to profile for the drama's sake (the leap, the under-stage, the colossus, the carriage roofs, the Gallowwood, the Spire). In the 3D form the same list plays as authored-camera set-pieces. The list lives in `design/world.md` §Side-view sequences. |
+| **Material rule** | The 3D form's climbing rule: *climb what was built or grown; scramble what is broken; sheer living rock refuses.* No free-climb. See `design/combat.md` §Traversal, 3D form. |
 | **Waystations** | Wayside shrines: rest, respec the Pocket Spread, regrow the Rose. Become fast-travel points after MQ07 (Chariot). |
 | **Renown** | Per-suit reputation with the Minors. Governs prices, greetings, and some quest branches. |
 | **The Almanack** | The Fool's journal: quest log, Bestiary, collected Trumps, and found lore, styled as a hand-annotated manuscript. See `design/art-audio.md`. |
-| **The Fool's Reading** | The recorded order in which the player unbinds the 21 Arcana — the tarot spread the player deals across the whole playthrough. The world comments on it, and it styles the True Shuffle ending. See `design/narrative.md` §The Fool's Reading. |
+| **The Fool's Reading** | The recorded order in which the player unbinds the twenty Arcana before The World — the tarot spread the player deals across the whole playthrough. The world comments on it, and it styles the True Shuffle ending. See `design/narrative.md` §The Fool's Reading. |
 | **Callings** | The repeatable, mundane roles the world offers the Fool (librarian, farmhand, ferryman's mate…) — the temptation to stay, made playable. One per region. See `design/callings.md`. |
 | **Shift** | A Calling's unit of work: one in-game hour at the post (one real minute). Each loop pays Coins; each shift pays Renown; the Almanack stamps shifts. See `design/callings.md` §Shifts, wages, and the day. |
 | **Days Lived** | The Almanack page that records the Fool's Callings — shifts worked per role, as hand-drawn stamps. A diary, never a checklist. See `design/callings.md`. |
 | **The day** | Twenty-four in-game hours in twenty-four real minutes — one game minute per real second. The clock runs from the Fool's first step; the sun does not move until `WS_SUN_UNBOUND`. See `design/world.md` §Time. |
-| **Held hour** | The time of day a bound region's sun is stuck at — the Noonlands' noon, the Dim's dusk — which its light and shadows show until `WS_SUN_UNBOUND`. A fact about light, not about what its NPCs know. See `design/world.md` §Time. |
+| **Held hour** | The light a region holds while the one sun stands still, set by where the region sits under it — the Noonlands' noon, dusk on the twilight ring, night on the far side — and shown by its light and shadows until `WS_SUN_UNBOUND`. A fact about light, not about what its NPCs know. See `design/world.md` §Time. |
+| **Pall** | A local atmosphere a bound Arcanum holds over its own region, laid over the sun's light — the Stillmarsh's candle-dusk, the Mirrormarsh's fog. It lifts at that Arcanum's unbinding and never moves the sun, moon or sky. See `design/world.md` §Time. |
+| **Twilight ring** | The great circle through both poles where the stalled sun sits on the horizon — dawn on one side, dusk on the other. The Cliff and the Axis both lie on it. See `design/world.md` §Time. |
+| **Red moon** | The stalled moon, frozen dead opposite the sun inside the world's shadow, hanging dim and coppery over the Mirrormarsh until `WS_MOON_UNBOUND`. See `design/world.md` §Time. |
 | **The Scattered Deck** | The 56 Minor Arcana cards scattered across the Spread in the Stall — the game's hidden-collectible hunt (Korok-scale). Found cards return to the Cartomancer. See `quests/side/`. |
+
+## The Trumps (effects owned by `design/arcana.md`)
+
+I Manifest · II Secrets · III Bloom · IV Decree · V Rite · VI Union · VII Triumph ·
+VIII Tame · IX Lantern · X Spin · XI Verdict · XII Overturn · XIII Passage · XIV Blend ·
+XV Bargain · XVI Ruin · XVII Wish · XVIII Glamour · XIX Daybreak · XX Reveille.
+The World (XXI) yields no Trump: its card is turned, not carried.
 
 ## The world (see `design/world.md` for detail)
 

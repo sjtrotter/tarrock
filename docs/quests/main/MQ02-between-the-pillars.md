@@ -582,7 +582,7 @@ time, as if remembering it is allowed to move.
 
 The office cracks with the wax. The Priestess's face — that unhurried, reading, rude-with-
 patience mask — comes apart at some seam the Fool cannot see, and underneath is only a
-tired woman who has been holding her breath since before anyone alive was born.
+tired woman who has been holding her breath for three hundred years.
 
 **THE HIGH PRIESTESS**
 > [If liar's path — optional acknowledgment, per Open questions: You earned this the hard

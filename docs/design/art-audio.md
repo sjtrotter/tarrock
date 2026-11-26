@@ -43,10 +43,10 @@ time for what matters; they are not a poverty plan):
 
 ## Current build: sculpted terrain, stand-in characters (playtest phase)
 
-**2D production (2026-08-17).** The shipping game is 2D (`GDD.md` §Theme / Setting / Genre), so everything
-in this section — Unity Terrain, sculpted human-scale landforms, 3D stand-in characters —
-describes the **historical / 3D telling's** build, not what is being built now. The visual
-philosophy above is unchanged and transfers intact: silhouette first, the fill-black test,
+**Two forms (2026-11-21).** The game's form is open (`GDD.md` §Theme / Setting / Genre:
+a 3D form and a 2D form), so everything in this section — Unity Terrain, sculpted
+human-scale landforms, 3D stand-in characters — describes the **3D form's** build in
+`unity/`. The visual philosophy above is unchanged and transfers intact to the 2D form: silhouette first, the fill-black test,
 the shape-language table, and the materials and costume rules
 ([`art-bible.md`](art-bible.md)). Working 2D sprite and animation standards live in
 `godot/art/ART-REQUESTS.md` and `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md`
@@ -126,7 +126,7 @@ from day one, keyed off its Arcanum's world-state flag (`world.md`'s world-state
   falling leaves — is reserved for the unbound state, where it reads as motion
   returning.
 - **A bound world still yields to touch.** The stasis is the *world's*, not the Fool's.
-  Nothing moves on its own, but everything moves when he or Pip moves through it: grass
+  Nothing moves on its own, but everything moves when the Fool or Pip moves through it: grass
   parts around them and settles back once they have passed, hanging cloth swings off a
   shoulder that brushes it, motes drift out of the way of a passing body. This is the
   one motion allowed while bound, and it is the difference between a held breath and a
@@ -140,7 +140,7 @@ from day one, keyed off its Arcanum's world-state flag (`world.md`'s world-state
   region that canon says has none; prose like MQ00's "wind-combed grass" describes the
   *shape* the last wind left, not motion. (Director ruling, 2026-07-31.)
 - **Light and shadow are world-state too.** Every region has a sun vector fixed by its
-  held hour (`world.md` §Time): long dusk shadows on the Dim, a tight puddle under the
+  held hour, its place under the one sun, with any pall laid over it (`world.md` §Time): long dusk shadows on the Dim, a tight puddle under the
   Fool at Noonlands noon, the Bastion's shadows "aligned to a clock that never
   advances." Characters and props cast shadows from that vector — a flattened, skewed
   copy of the sprite itself, never a second drawn sprite set — so one set of art lights
@@ -231,9 +231,10 @@ screen.
   always the primary read, color is secondary.
 - Subtitles and cardspeak murmur captions (see VO plan) ship as a baseline, not a
   post-launch add.
-- Full control-remapping and a photo-mode/text-scaling pass appropriate for a mobile port
-  are aspirational, gated behind the mobile port itself per `GDD.md`'s target platforms:
-  **TBD** whether any accessibility feature must be locked at launch scope to hit M5.
+- Full input remapping is a launch requirement, owned by [`combat.md`](combat.md)
+  §Accessibility. A photo-mode/text-scaling pass appropriate for a mobile port is
+  aspirational, gated behind the mobile port itself per `GDD.md`'s target platforms:
+  **TBD** whether any further accessibility feature must be locked at launch scope to hit M5.
 
 ## Card art
 

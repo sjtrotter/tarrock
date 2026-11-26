@@ -72,7 +72,7 @@ found — the first of his names to belong, at last, to someone who got to leave
   never spelled out).
 - `world.md` §The Stillmarsh (candle-flat wetlands, ferry lanterns, "the world's kindest
   and wariest people"); §World-state matrix (`WS_DEATH_UNBOUND`: Stillmarsh empties over
-  days, Hollows unlock).
+  days, the Hollows fill).
 - `callings.md` §The Callings — Ferryman's mate (pole Old Sallow's lantern route; post-
   MQ13 "the route means something else, Sallow says so") as the quest's doorway.
 - `quests/main/MQ13-an-ending.md` §Beats — for Old Sallow's characterization and the

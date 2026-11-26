@@ -21,17 +21,22 @@ this document links to them rather than restating them.
 - **Setting:** The Spread — a storybook-medieval land that is literally a stalled tarot
   reading. Each region grew around one Major Arcana card; the common folk are the Minor
   Arcana. Nothing has truly ended here for 300 years.
-- **Genre:** Oblique top-down 2D storybook action-adventure in the *A Link to the Past*
-  tradition — isometric composition as flavor, side-view sequences as punctuation.
-  Open-world, boss-driven, single-player. (Form and decision record:
-  [`final-claude-2d.md`](final-claude-2d.md) §3; engine split:
-  [`design/technical.md`](design/technical.md) §Engine status.)
+- **Genre:** Storybook action-adventure. Open-world, boss-driven, single-player.
+- **Form (open; director ruling 2026-11-21):** the game's dimension is not yet chosen.
+  Two forms are documented side by side, and the same design is translated for each:
+  - **3D form** — third-person.
+  - **2D form** — oblique top-down in the *A Link to the Past* tradition: isometric
+    composition as flavor, side-view sequences as punctuation (record:
+    [`final-claude-2d.md`](final-claude-2d.md) §3).
+
+  The globe prototype decides. Engine status:
+  [`design/technical.md`](design/technical.md) §Engine status.
 
 ### Core Gameplay Mechanics (Brief)
 
 1. **Unbinding the Arcana** — 21 handcrafted bosses, approachable in nearly any order.
    Each defeat permanently transforms the world.
-2. **The Pocket Spread** — every boss yields their Trump card; slot it in the Past
+2. **The Pocket Spread** — every boss but the last yields their Trump card; slot it in the Past
    (passive), Present (active), or Future (fate/trigger) position, upright or reversed.
    One card, six expressions.
 3. **Readable action combat** — staff-based light/heavy/dodge combat where a perfect
@@ -59,18 +64,19 @@ this document links to them rather than restating them.
 
 ### Project Scope
 
-- **2D v1 decision (2026-08-11):** Tarrock v1 ships as a complete 2D game — all 22
-  regions, all 21 Arcana, all three endings. The decision lives here; the reasoning,
-  the perspective audit, and the amendment list are recorded in
-  [`final-claude-2d.md`](final-claude-2d.md) (a report, not canon). A 3D Tarrock remains
-  a possible later *retelling*, never a replacement.
+- **v1 scope:** a complete game — all 22 regions, all 21 Arcana, all three endings —
+  in whichever form the globe prototype picks (§Theme / Setting / Genre). The 2D v1
+  decision of 2026-08-11 is reopened by the 2026-11-21 ruling; its reasoning, perspective
+  audit, and amendment list stay recorded in [`final-claude-2d.md`](final-claude-2d.md)
+  (a report, not canon).
 - **Team & staffing model:** one human creative director, with Claude Fable as design
   lead and validator, delegating implementation to Opus- and Sonnet-level agents (never
   Haiku). Planning and validation happen at the top level; execution fans out. The
   binding constraint is therefore **iteration count and coherence, not headcount or
   asset budget** — we have time, and we iterate until it's polished.
-- **Playtime target:** 12–20 hours main journey ([`final-claude-2d.md`](final-claude-2d.md)
-  §1; the earlier 20–30 h figure was the 3D-scale estimate). The completionist figure is
+- **Playtime target:** 12–20 hours main journey in the 2D form
+  ([`final-claude-2d.md`](final-claude-2d.md) §1); the earlier 20–30 h figure was the
+  3D-scale estimate. Which applies waits on the form. The completionist figure is
   **TBD** until the v1 side-quest subset is fixed.
 - **Build order (sequence, not a poverty plan — ship value at every rung):**
   1. **Vertical slice:** the Cliff + the Prestige — MQ00, MQ01, one side quest, core
@@ -114,14 +120,14 @@ journey.
 
 ### Project Description (Brief)
 
-Tarrock is an oblique top-down 2D open-world action-adventure in which the player, as the
+Tarrock is an open-world action-adventure (3D or 2D: the form is open) in which the player, as the
 Fool of the tarot, must defeat ("unbind") the other 21 Major Arcana. The world is a stalled tarot
-reading: the final card was never turned, so nothing — days, verdicts, harvests, deaths —
+reading: the final card was never turned, so nothing — sunsets, verdicts, harvests, deaths —
 has been able to end for three centuries. Each Arcana rules a region shaped by their card,
 and each unbinding permanently transforms the world: the first sunset in 300 years, a
 frozen tower finally falling, mortality returning to the deathless.
 
-Every defeated Arcana yields their Trump, slotted into the Fool's three-card Pocket
+Every Arcana unbound before The World yields their Trump, slotted into the Fool's three-card Pocket
 Spread — Past, Present, or Future, upright or reversed — so one card yields six distinct
 effects and build-craft emerges from a small, legible set of pieces. The tone is Fable by
 way of MediEvil: a warm, funny, gently mournful storybook. The twist is structural: the
@@ -156,7 +162,7 @@ possible and legendary, while full preparation earns the true ending.
 
 1. **The premise is the twist.** "Kill the bosses, destroy the world — and be right to
    do it" inverts the open-world power fantasy without cynicism.
-2. **One card, six effects.** The Pocket Spread turns 21 collectibles into hundreds of
+2. **One card, six effects.** The Pocket Spread turns 20 collectibles into hundreds of
    builds while staying legible enough to balance by hand.
 3. **Tarot is a pre-built world bible.** 600 years of iconography and meaning, in the
    public domain, that players half-know already — instant depth, zero license fee.
@@ -174,7 +180,7 @@ possible and legendary, while full preparation earns the true ending.
 
 Summaries only — each links to its SSOT.
 
-1. **Combat** — staff-based real-time top-down action: light/heavy/charged strings, dodge,
+1. **Combat** — staff-based real-time action: light/heavy/charged strings, dodge,
    block-step, Fool's Chance perfect-dodge, Pip commands, Fortune-fueled Trump powers.
    Enemy backbone is the Blanks (blank-faced humanoid soldiers bearing the cards of
    four suits and four ranks),
@@ -188,11 +194,12 @@ Summaries only — each links to its SSOT.
    [`design/arcana.md`](design/arcana.md)
 4. **Open-world traversal** — the Hanged Man's feather-fall (Overturn, per
    [`design/arcana.md`](design/arcana.md) §XII), the Chariot mount, and gravity inversion
-   inside its marked spaces open the map in layers; the viewpoint turns to profile only in
-   the side-view sequences listed in [`design/world.md`](design/world.md). Elevation reads on the ground plane rather than being
-   climbed: in the 2D grammar the old "climb-lite" verb dissolves into level design, and
-   true cliffs still refuse. → [`design/world.md`](design/world.md),
-   [`design/combat.md`](design/combat.md) §Traversal in the top-down grammar
+   inside its marked spaces open the map in layers. In the 2D form elevation reads on the
+   ground plane (no climbing verb) and the viewpoint turns to profile only in the
+   side-view sequences listed in [`design/world.md`](design/world.md); in the 3D form the
+   Fool jumps, mantles, climbs what was built or grown, and swims. In both, true cliffs
+   refuse and every region stays reachable on foot. → [`design/world.md`](design/world.md),
+   [`design/combat.md`](design/combat.md) §Traversal
 5. **Renown & the Minors** — four suit-cultures with per-suit reputation; Fable-style
    villager reactivity to your deeds and to the world-state.
    → [`design/progression.md`](design/progression.md),

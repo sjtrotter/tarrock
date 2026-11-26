@@ -50,7 +50,7 @@ happens when the player closes that window early.
    wronged soul, or their marker, lingers a beat longer, and the Fool may deliver the
    apology *on her behalf*, a quieter and sadder shape of the same errand. The alternative
    is a hard close, the thread folded silently into MQ20's wave.
-7. **No unconfessed variant.** Reachable only after `WS_DEATH_UNBOUND` (MQ13) = `CONFESSED`;
+7. **No unconfessed variant.** This quest requires `WS_DEATH_UNBOUND` (MQ13) = `CONFESSED`;
    every scene is post-confession by construction. No un-confessed variant to write.
 
 ## World-state changes
@@ -69,7 +69,7 @@ happens when the player closes that window early.
   many such threads exist; this quest should be registered in that survey.
 - `design/characters.md` §Regional named NPCs — Elder Petronella Dusk (being promoted in
   the parallel change); §XX Judgement — Clemency, for the call-and-waiting frame.
-- `design/narrative.md` §Theme 1, §Act structure (always-confessed region), §Dialogue
+- `design/narrative.md` §Theme 1, §Act structure (always-confessed quest: it requires Death), §Dialogue
   style guide (one laugh in the sad scene; Fool lines ≤ 12 words with an earnest option).
 
 ## Open questions

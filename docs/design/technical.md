@@ -8,36 +8,37 @@ Content facts (what a Trump does, what a world-state fires) live in
 [`arcana.md`](arcana.md) and [`world.md`](world.md); this doc owns only how those facts
 are represented and enforced in code.
 
-Code exists now: the shipping 2D game in `godot/` (Godot 4.7.1, GDScript) and the
-historical 3D telling in `unity/` (Unity 6, C#). Read **Engine status** next, then work
-from the section for the engine you are in.
+Code exists in two engine projects: the 2D form in `godot/` (Godot 4.7.1, GDScript) and
+the 3D form in `unity/` (Unity 6, C#). Read **Engine status** next, then work from the
+section for the engine you are in.
 
-## Engine status (2026-08-17)
+## Engine status (2026-11-21)
 
-**Tarrock v1 ships as a complete 2D game** — oblique top-down in the *A Link to the Past*
-tradition, isometric composition as flavor, side-view sequences as punctuation (the form
-itself is stated in [`GDD.md`](../GDD.md) §Theme / Setting / Genre; the record of the
-decision and its reasoning is [`final-claude-2d.md`](../final-claude-2d.md)) — built in
-**Godot 4.7.1**, in `godot/`. The **Unity project in `unity/` is the historical / 3D
-telling**: it is not deleted and it is not the build target for v1; a 3D Tarrock is a
-possible later retelling (`final-claude-2d.md` §8), not a parallel branch of this one.
+**The game's dimension is open** (director ruling, 2026-11-21). Two forms are documented
+side by side — 3D third-person and 2D oblique top-down — with the same design translated
+per form; the form itself is stated in [`GDD.md`](../GDD.md) §Theme / Setting / Genre.
+**The engine choice waits on the globe prototype**; until it decides, neither project is
+named the build target. The 2D v1 decision of 2026-08-11 and its reasoning are recorded in
+[`final-claude-2d.md`](../final-claude-2d.md) (a report, not canon); that decision is
+reopened, not reversed.
 
-This document therefore has two bodies:
+The repo as it stands:
 
-- **[Godot 2D — the shipping architecture](#godot-2d--the-shipping-architecture)** — the
-  conventions all game code is written against from now on.
-- **[Unity / 3D telling (historical)](#unity--3d-telling-historical)** — retained because
-  the architecture reasoning (data-driven definitions, the single world-state mutation
-  contract, the save model, quest state machines) is engine-independent; the Godot section
-  is a translation of it, not a repudiation of it.
+- **`godot/`** — the Godot 4.7.1 project, built from 2026-08-17 under the 2D decision.
+  Its conventions: **[Godot — the 2D form](#godot--the-2d-form)**.
+- **`unity/`** — the Unity project (URP, Input System; PC and Mobile renderer assets),
+  open in Unity Hub. Its conventions: **[Unity — the 3D form](#unity--the-3d-form)**.
+- **`shared/`** — `Tarrock.Shared`, an engine-agnostic C# library seeded before the 2D
+  decision; the Godot systems do not consume it (one language, one toolchain there).
 
-**Where the two disagree about the 2D game, the Godot section wins.** `shared/` holds
-`Tarrock.Shared`, an engine-agnostic C# library seeded before the 2D decision; it stays a
-seed — not expanded, and not consumed by the Godot systems (one language, one toolchain).
+The architecture reasoning (data-driven definitions, the single world-state mutation
+contract, the save model, quest state machines) is engine-independent; the Godot section
+is a translation of the Unity one, not a repudiation of it. Each section is the spec for
+its own project only.
 
-## Godot 2D — the shipping architecture
+## Godot — the 2D form
 
-Owns the conventions **all Tarrock game code is written against from 2026-08-17 onward**.
+Owns the conventions **the `godot/` project is written against** (from 2026-08-17).
 It is a translation of the engine-independent architecture reasoning kept in the Unity
 body below — same contracts, Godot vocabulary. Where the two disagree about the 2D game,
 this section wins. Content facts still live in their owning docs
@@ -165,7 +166,7 @@ reads — WorldState). All mutable state lives in the save model (below).
 | `ArcanaDefinition` | [`arcana.md`](arcana.md) index + per-Arcana sections | ID, region reference, quest reference, encounter type/tier, gate condition, the `TrumpDefinition` it yields. |
 | `QuestDefinition` | `../quests/` scripts | ID (`MQ##` / `SQ-<REGION>-##`), title key, arcana and region references, required/fired world states, branch groups, its state machine. |
 | `WorldStateDefinition` | [`world.md`](world.md) §World-state matrix, one asset per row | The `WS_*` ID (character-identical to the matrix), firing quest reference, human-readable effect summary (doc text, not logic — logic lives in whoever subscribes). |
-| `RegionDefinition` | [`world.md`](world.md) §Regions, §Layout, §Time | ID, display-name key, scene path, difficulty band, adjacency list, Waystation references, held hour (the sun's stalled time-of-day before `WS_SUN_UNBOUND`; TBD where the sketch names none). |
+| `RegionDefinition` | [`world.md`](world.md) §Regions, §Layout, §Time | ID, display-name key, scene path, difficulty band, adjacency list, Waystation references, place on the globe (latitude and longitude; the held hour derives from it and the sun's position), pall (if any) and the `WS_*` flag that lifts it. |
 | `CallingDefinition` | [`callings.md`](callings.md) §The Callings, §Loop archetypes | ID, region reference, loop archetypes (a primary and an optional secondary), wage per loop, Renown suit, outfit item reference, shifts-to-outfit and shifts-to-recognition thresholds, bound/unbound forms (successor Calling and the flag that swaps them). |
 | `DialogueGraph` | [`narrative.md`](narrative.md) style, per-quest dialogue | Node graph resource; branch conditions are WorldState queries, never hardcoded booleans; every line is a translation key. |
 | `EnemyDefinition` | [`combat.md`](combat.md) §Enemies | Suit × rank composition, stat block, telegraph timings, shared sprite/animation family reference — one asset per suit/rank combination. |
@@ -250,8 +251,9 @@ and the only clock gameplay reads. It is the data behind [`world.md`](world.md) 
   minutes — exposed as day, hour, and time-of-day queries on the clock. A doc number
   written as "an hour at the post" therefore means one real minute.
 - **The sun is not the clock.** Light and shadow direction read a *sun* query, which
-  answers the region's held hour (`RegionDefinition`) until `WS_SUN_UNBOUND` has fired
-  and the clock afterwards. `TimeBand` and NPC schedules keep their existing contract —
+  answers the light at the region's place under the one sun (`RegionDefinition`): the
+  held hour until `WS_SUN_UNBOUND` has fired and the clock afterwards, in both cases
+  under the region's pall while its Arcanum is bound. `TimeBand` and NPC schedules keep their existing contract —
   `NONE` / the tableau anchor before the flag, the clock after — because a bound region's
   NPCs do not know the hour ([`npc-system.md`](npc-system.md) §Bark layers, §Daily
   life); the held hour is a fact about light. Nothing reads the clock for time-of-day
@@ -417,18 +419,18 @@ Services are plain objects, so unit tests construct them directly; a test that n
   all settings (difficulty mirror, accessibility, text scale, hold/toggle) live in
   `user://settings.cfg` via `ConfigFile`, never in the save file; the save keeps only the
   difficulty mode itself.
-- **Whether `shared/Tarrock.Shared` is ever revived** for a 3D retelling — out of scope
-  for the 2D game, which does not consume it.
+- **Whether `shared/Tarrock.Shared` is ever revived** for the 3D form — out of scope
+  for the 2D form, which does not consume it.
 - **The Callings work verb** — whether the light-attack input doubles as the work verb
   while a role is held, or a new action is added; [`callings.md`](callings.md) §Open
   questions carries the proposal, the Callings round decides.
 
-## Unity / 3D telling (historical)
+## Unity — the 3D form
 
 Everything below describes the Unity 6 / C# project in `unity/`, written before the 2D
-decision. It stays canonical **for that project** and for a future 3D retelling; it is
-**not** the spec for `godot/`, and nothing in it may be cited to justify a choice in the
-shipping 2D game. Read it for the reasoning behind a contract, not for the API.
+decision. It stays canonical **for that project**; it is **not** the spec for `godot/`,
+and nothing in it may be cited to justify a choice in the Godot project. Read it there for
+the reasoning behind a contract, not for the API.
 
 ### Engine and pipeline
 
@@ -636,8 +638,9 @@ compiled.
   un-turn or change position in the Reading. Consumed by the Almanack display, MQ21's
   True Shuffle read-back, and `npc-system.md`'s sequence-bark layer.
 - **Per-named-NPC memory:** each named NPC (`characters.md` recurring cast + quest
-  promotions) has its own small flag set recording notable dealings with the Fool,
-  stored keyed by NPC ID alongside quest/Renown state. See
+  promotions) has its own small flag set recording notable dealings with the Fool, plus
+  when the Fool first met them (day and Reading length, for npc-system.md's before/after
+  rule), stored keyed by NPC ID alongside quest/Renown state. See
   [`design/npc-system.md`](npc-system.md) §Named vs. ambient NPCs.
 
 ### Quests at runtime

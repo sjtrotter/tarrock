@@ -62,13 +62,13 @@ joke in the region.
 
 ## Consistency references
 
-- `design/world.md` §The Hollows (gated behind Death; the newly-able-to-die gather here),
+- `design/world.md` §The Hollows (open land; this quest requires Death; the newly-able-to-die gather here),
   §Hard and soft gates, §World-state matrix (`WS_DEATH_UNBOUND`).
 - `design/characters.md` §Regional named NPCs — Bess Corrigan (being promoted in the
   parallel change).
 - `design/narrative.md` §Theme 1, §The Twist (reticence — the Fool's epitaph must never
   wink at what the Fool becomes, even for a confessed player), §Act structure (always-
-  confessed region), §Dialogue style guide (melancholy rule; Fool lines ≤ 12 words with an
+  confessed quest: it requires Death), §Dialogue style guide (melancholy rule; Fool lines ≤ 12 words with an
   earnest option).
 - `design/callings.md` — the Groundskeeper Calling, Bess's working world.
 - `design/progression.md` §Player growth (cosmetic-only trinkets), §Renown — legal

@@ -9,12 +9,14 @@ fight. The equip system (staff heads, Rose graftings, respec) belongs to
 
 ## Philosophy
 
-Tarrock is **real-time action combat in the 2D top-down grammar — never turn-based** —
-readable and deliberate: Fable's rhythm, not a character-action mash. The form is the one
-`GDD.md` §Theme / Setting / Genre states: oblique top-down, with side-view sequences as punctuation; the
-combat rules below are written for that grammar and do not change inside a side-view
-sequence. (Boss docs sometimes describe an enemy's "rota," "beat," or "bell" — those are
-telegraphed real-time attack rhythms the player reads and answers live, not turn-taking.)
+Tarrock is **real-time action combat — never turn-based** — readable and deliberate:
+Fable's rhythm, not a character-action mash. The game's form is open (`GDD.md` §Theme /
+Setting / Genre: a 3D form and a 2D form, the same design translated for each). The
+combat rules below are written for the 2D form — oblique top-down, side-view sequences as
+punctuation — and do not change inside a side-view sequence; their 3D translation is
+**TBD** except where this doc states it (§Traversal, 3D form). (Boss docs sometimes
+describe an enemy's "rota," "beat," or "bell" — those are telegraphed real-time attack
+rhythms the player reads and answers live, not turn-taking.)
 Every enemy telegraphs before it commits; every player action
 has a clear windup, a clear active frame, and recovery the player can feel. There is no
 combo-counter, no style meter, and no button-mash reward loop: pressing more buttons
@@ -41,10 +43,11 @@ knows, rather than a new weapon to relearn.
 | **Charged heavy** | Held heavy attack; releases into the **stagger launcher** — the target is lifted off its feet into a brief helpless stagger that opens bonus follow-ups. The opener the launcher always was, without an aerial moveset. |
 | **Running attack** | A forward lunge strike, closes distance and interrupts. |
 
-**No aerial moveset.** In the top-down grammar there is no jump verb and nothing to
-attack from mid-air; vertical play belongs to the side-view sequences (see **Traversal in
-the top-down grammar** below). The stagger launcher gives the opener a launcher gives —
-a helpless window and a follow-up — on the ground plane, where it stays readable.
+**No aerial moveset (2D form).** In the top-down grammar there is no jump verb and nothing
+to attack from mid-air; vertical play belongs to the side-view sequences (see
+**Traversal** below). The 3D form has a jump; whether it has any aerial attacks is
+**TBD**. The stagger launcher gives the opener a launcher gives — a helpless window and a
+follow-up — on the ground plane, where it stays readable.
 
 **Staff heads**, found or bought across the Spread, swap onto the Bindle and lightly
 retune this moveset (reach, a different heavy shape, an elemental tag) rather than
@@ -107,8 +110,9 @@ Focus is what separates *traveling* from *fighting*:
   (below); left/right = a strafing side-hop; backward = a backflip. All directional
   dodges share the roll's i-frame rules and can trigger Fool's Chance.
 - **Out of Focus, the same input is the plain roll** — a travel dodge, nothing more.
-  There is no jump verb: ledge drops are contextual (walk off a marked ledge and the Fool
-  drops), and true vertical play lives in the side-view sequences.
+  In the 2D form there is no jump verb: ledge drops are contextual (walk off a marked
+  ledge and the Fool drops), and true vertical play lives in the side-view sequences.
+  (The 3D form's jump: §Traversal, 3D form.)
 - **The grand backflip is the Focus back-dodge**: the backward dodge is performed as a
   high, deliberately *majestic* flip — taller than any other evasion, carrying the Fool
   roughly 1.5 body-widths back, finished with an emphatic landing. It is theater as much
@@ -119,7 +123,14 @@ Focus is what separates *traveling* from *fighting*:
   similar), not necessarily Trump-granted. Acquisition model: **TBD**, to be settled in
   [`progression.md`](progression.md) before any skill is gated.
 
-## Traversal in the top-down grammar
+## Traversal
+
+The game's form is open (`GDD.md` §Theme / Setting / Genre), so traversal is written for
+both forms. One rule holds in both: **every region and every main quest stays reachable
+on foot with the starting kit; traversal verbs buy shortcuts and secrets, never keys.**
+Hard gates are only the diegetic few in [`world.md`](world.md) §Hard and soft gates.
+
+### 2D form (the top-down grammar)
 
 The 2D form resolves the old **climb-lite TBD**: there is no climbing verb.
 
@@ -135,7 +146,7 @@ The 2D form resolves the old **climb-lite TBD**: there is no climbing verb.
   miniature in MQ04) and the Spire ascent are authored sequences — both on the canon list
   of side-view sequences owned by [`world.md`](world.md) §Side-view sequences.
 
-### Overturn in 2D
+#### Overturn in 2D
 
 The Hanged Man's Trump is the one power whose meaning is tied to the gravity axis; the
 effect itself is owned by [`arcana.md`](arcana.md) §XII, and this is only how the 2D
@@ -150,6 +161,34 @@ grammar expresses it.
 - **Outside side-view spaces, the Present slot's gravity bubble is TBD** — see **Open
   questions** below. It is never to be resolved by whatever falls out of an
   implementation; the doc decides first.
+
+### 3D form
+
+Third-person, with real vertical verbs. There is **no stamina bar** for any verb — not
+climbing, not swimming, not anything else; the game has no stamina mechanics.
+
+- **Jump and mantle.** A base jump, and an automatic mantle onto any ledge about one to
+  one-and-a-half body heights high (the exact height is **TBD** at the prototype).
+- **Climbing — the material rule:** *climb what was built or grown; scramble what is
+  broken; sheer living rock refuses.*
+  - Grip surfaces: carved or ruined masonry, timber, ivy and vines, rope and rigging,
+    rubble, the bark of great trees.
+  - Natural rock is walkable slope plus the mantle, not a climb.
+  - Sheer natural faces, region-edge cliffs, and the Cliff's sides refuse — the true
+    cliffs of `art-audio.md` swap rule 5.
+  - Bloom's Present vine (`arcana.md` §III) extends climbing at marked surfaces.
+  - **No free-climb.** The old reason stands: free-climb dissolves every geographic
+    soft-gate in `world.md`.
+- **Swimming.** Surface swimming is a base verb from the start: slow, and no combat in
+  water. Diving happens only at marked dive sites (the Mere is one); breath is short and
+  never grows. The Confluence delta caves stay gated — physically underwater until the
+  rivers drain (`world.md` §Hard and soft gates).
+- **Gliding.** The Hanged Man's feather-fall (Trump XII Overturn, Past slot) is the 3D
+  glide; the effect is owned by [`arcana.md`](arcana.md) §XII. Whether the Bindle gets any
+  air form is **TBD** (see **Open questions**).
+- **Scripted climbs stay set-pieces.** The Emperor colossus and the Spire ascent are
+  authored sequences; in the 3D form the `world.md` §Side-view sequences list plays as
+  authored-camera set-pieces.
 
 ## Defense
 
@@ -214,6 +253,8 @@ Boss-specific defeat barks (e.g. Mortimer's duel) may layer a line per `arcana.m
 scripts, but the loop above is invariant across the whole game. Animation surfaces:
 `Defeat_Collapse` and a wake-up rise on the Fool (see the Fool animation manifest), one
 `LickFace` interaction clip on Pip's set.
+
+## Fortune in combat
 
 Fortune is the single resource spent by Present-slot Trump powers; its meter size, exact
 costs, and out-of-combat earn sources (discovery, daring) are owned by
@@ -348,8 +389,8 @@ scoring/rank layer) is **TBD** — a decision for closer to the combat-prototype
   feedback (Fool's Chance, charged-heavy releases) are to combat feel.
 
 Further accessibility scope (colorblind palettes for enemy tells, subtitle/caption
-detail for combat barks) is owned jointly with [`art-audio.md`](art-audio.md) once that
-doc exists — not restated here.
+detail for combat barks) is owned jointly with [`art-audio.md`](art-audio.md) — not
+restated here.
 
 ## Open questions (TBD)
 
@@ -365,3 +406,12 @@ doc exists — not restated here.
   **Difficulty modes** above; a decision for the combat-prototype milestone.
 - **The learned-skill acquisition model** — see **Focus**; settled in
   [`progression.md`](progression.md) before any skill is gated.
+- **3D form: does the Bindle get any air form?** Feather-fall is the 3D glide
+  (§Traversal, 3D form). The 2026-11-20 canon council advised against a Bindle air form;
+  the director has not ruled.
+- **3D form: mantle height and aerial attacks.** The mantle's exact height (about one to
+  one-and-a-half body heights) is set at the prototype; whether the jump carries any
+  aerial attacks is undecided.
+- **3D form: how the rest of the combat kit translates** — Focus strafing, the dodge
+  family, and the stagger launcher are written for the 2D form; their 3D reading is
+  undecided.

@@ -12,7 +12,9 @@ personalities live in [`characters.md`](characters.md); their world-state change
    traditional upright and reversed meanings. When a mechanic idea conflicts with the
    card, the card wins.
 2. **Arena + gimmick + character.** One handcrafted space, one mechanical idea expressing
-   the card, one person under the office. No boss is a damage-sponge with phases.
+   the card, one person under the office. No boss is a damage-sponge with phases. (The
+   one exception, by design: The World's finale is a long dance in phases, each with its
+   own arena change and idea — §XXI.)
 3. **Not everything is a fight.** Chases, ordeals, vigils, and choices are "boss
    encounters" too. Roughly a third of the Arcana are unbound without conventional combat
    — this is a feature *and* a scope lever.
@@ -25,13 +27,13 @@ personalities live in [`characters.md`](characters.md); their world-state change
    drawback theme per card, applied to whichever slot it occupies). This is an equip
    system, **not time travel** — the slots are named for tarot spread positions
    ([`progression.md`](progression.md) owns the rules).
-6. **All combat is real-time action in the 2D top-down grammar** — never turn-based
+6. **All combat is real-time action** — never turn-based, in either form
    ([`combat.md`](combat.md) §Philosophy). Where an entry below speaks of a boss's
    "rota," "beat," or "riposte," it describes a telegraphed real-time rhythm the player
    reads and answers live, exactly like any action-game boss pattern.
 7. **Every Arcana is bespoke.** Each boss is a unique character: own design, own
    silhouette, own animation set, sized to their encounter. The medium may change (the
-   shipping game is 2D, `GDD.md` §Theme / Setting / Genre); the bespoke-quality rule does not. Sharing an
+   form is open, 3D or 2D, `GDD.md` §Theme / Setting / Genre); the bespoke-quality rule does not. Sharing an
    art and animation family is a Blanks-only (mook) strategy
    ([`combat.md`](combat.md)). Where the card is more than one being, the boss is more
    than one character — the Lovers are two full duelists; the Moon's Anti-Fool wears the
@@ -42,8 +44,9 @@ personalities live in [`characters.md`](characters.md); their world-state change
 
 ## Index
 
-Gates (only three exist): XVIII needs a true light source, XX needs `WS_DEATH_UNBOUND`,
-XXI is always open (world.md §gates). Everything else can be attempted at any time.
+Encounter gates (only two exist): XVIII needs a true light source, XX needs
+`WS_DEATH_UNBOUND`; XXI is always open (world.md §gates; the Confluence delta caves are a
+sub-area gate, not an encounter gate). Everything else can be attempted at any time.
 
 | # | Card | Region / Quest | Encounter type | How it's won (concretely) | Tier |
 |---|---|---|---|---|---|
@@ -67,7 +70,7 @@ XXI is always open (world.md §gates). Everything else can be attempted at any t
 | XVIII | Moon | Mirrormarsh — MQ18 "The Path That Lies" | Mirror-fight | Defeat the Anti-Fool: your reflection, using your exact current Pocket Spread, reversed. Your own build, fought honestly. | M |
 | XIX | Sun | Noonlands — MQ19 "The First Sunset" | Duel (light-reading) | Duel Aurel: his radiance whites out his body's tells, so read his *shadow* on the sand instead. | L |
 | XX | Judgement | Hollows — MQ20 "The Last Trumpet" | Fight (kill order) | Her trumpet re-raises your fallen enemies on a visible meter — win by managing kill order (or denying rezzes with Death's execute). | M |
-| XXI | World | Axis — MQ21 "The Shuffle" | Scaling finale | One full phase per still-bound Arcana (their movesets, compressed), then a pure duel with the Dancer. Unbind all 21 first and it's *only* the duel. | L |
+| XXI | World | Axis — MQ21 "The Shuffle" | Scaling finale | One full phase per still-bound Arcana (their movesets, compressed), then a pure duel with the Dancer. Unbind all twenty first and it's *only* the duel. | L |
 
 ---
 
@@ -323,7 +326,7 @@ both answers.
 **Trump XII — Overturn.**
 | Slot | Upright |
 |---|---|
-| Past | Feather-fall, always. Fall damage ceases to exist. In the top-down grammar this reads as: no fall damage anywhere, a float off ledges rather than a drop, and drifting across **marked** gaps that cannot otherwise be crossed (`combat.md` §Overturn in 2D); literal at full strength inside side-view sequences (`world.md` §Side-view sequences). **Traversal headline #2.** |
+| Past | Feather-fall, always. Fall damage ceases to exist. In the top-down grammar this reads as: no fall damage anywhere, a float off ledges rather than a drop, and drifting across **marked** gaps that cannot otherwise be crossed (`combat.md` §Overturn in 2D); literal at full strength inside side-view sequences (`world.md` §Side-view sequences). In the 3D form it is literal feather-fall and the game's glide (`combat.md` §Traversal, 3D form): no fall damage, and a slow, steerable descent with modest forward drift (drift ratio **TBD** at the prototype). **Traversal headline #2.** |
 | Present | Invert gravity in a bubble for 4s: puzzles, ambushes, juggling Coins-rank bruisers. Literal inside side-view sequences; **its top-down reading is TBD** (`combat.md` §Open questions) — not implemented outside side-view spaces until decided. |
 | Future | Struck while airborne: right yourself instantly with a beat of slow-motion. (2D: "airborne" = floating/drifting under the Past slot or inside a side-view sequence.) |
 
@@ -445,13 +448,13 @@ mechanical punishment. The game just remembers.)
 |---|---|
 | Past | Fortune regenerates slowly at all times. |
 | Present | A guiding light traces the path to the current objective or nearest secret. |
-| Future | Once per fight, at zero petals: the White Rose fully reblossoms. |
+| Future | At zero petals: the White Rose fully reblossoms (revive-class — once per rest, progression.md). |
 
 **Reversed burden — *wishful thinking*:** regeneration doubles and the light finds
 rarer secrets — but hope untempered spends you: maximum Fortune −20 while slotted.
 
 **Unbinding.** `WS_STAR_UNBOUND` (world.md): wish-wells wake; the night sky fills —
-when there is a night (`WS_SUN_UNBOUND` interaction, world.md).
+wherever it is night: at once on the night side, on the day side once the Sun moves (world.md §Time).
 
 ## XVIII. The Moon — *the path that lies*
 
@@ -513,7 +516,7 @@ The fight is a conversation between the two Trumps of ending and returning.
 |---|---|
 | Past | The waiting dead speak: ghost NPCs give hints and close their old accounts (world.md). |
 | Present | Trumpet blast: knockback + your fallen enemies rise briefly as allies. |
-| Future | Full self-revive with all petals. (Revive-class rule: only one revive-class Future fires per rest — this, Passage, or Bloom; progression.md owns the rule.) |
+| Future | Full self-revive with all petals. (Revive-class: shares the one charge per rest — progression.md §The Pocket Spread owns the rule and the list.) |
 
 **Reversed burden — *the call compels*:** raised allies come back stronger — and after
 ten seconds they answer to no one, including you.
@@ -529,13 +532,17 @@ since the last Shuffle — the previous Fool, who completed this same journey, t
 same office, and has been waiting three hundred years for the Stall to break and a new
 Fool to come relieve them.
 
-**The fight scales to the journey:** every still-bound Arcana lends the Dancer their
-office as a full phase (borrowed movesets, compressed). Walk in at hour two and face a
-21-phase gauntlet — possible, legendary, and the harsh Early Shuffle ending
-([`narrative.md`](narrative.md) §Endings). Unbind all 21 first, and the Dancer has
-nothing left to borrow: the finale becomes a single perfect duel, two Fools dancing —
-deliberately rhyming with MQ13's purity — followed by the choice, the Querent's answer,
-and the True Shuffle.
+**The fight scales to the journey, and is long either way** (director ruling,
+2026-11-21). The Dancer's own fight is a full finale in its own right, never a short
+exchange. On top of it, every still-bound Arcana lends the Dancer their office as a
+phase, and the office is **imbued into the Dancer's own dance**: the Dancer's moveset,
+carrying that card's weight, its idea and an arena change, never a copy of that
+Arcana's moves. Walk in at hour two and the Dancer wears up to twenty offices before the
+duel — the longest fight in the game, possible, legendary, and the harsh Early Shuffle
+ending ([`narrative.md`](narrative.md) §Endings). Unbind all twenty first, and the
+Dancer has nothing left to borrow: the finale is the duel alone, two Fools dancing,
+still long and deliberately rhyming with MQ13's purity, followed by the choice, the
+Querent's answer, and the True Shuffle.
 
 **No Trump.** The World's card is not carried. It is turned.
 
@@ -548,6 +555,8 @@ and the True Shuffle.
 - Passage ⟷ Reveille: execute denies resurrection; the intended Hollows loadout.
 - Lantern / Wish / Daybreak: the three "true lights" — Mirrormarsh honors any.
 - Triumph + Overturn: mounted feather-fall is the traversal endgame; let it be silly.
+  **TBD:** both effects live in the Past slot (the summonable mount, Triumph; feather-fall,
+  Overturn), so as written they cannot be slotted together. Unresolved.
 - Bargain's curses exist so Daybreak's cleanse matters. Keep at least one cleanse.
 - The Anti-Fool (XVIII) reads the player's spread — its difficulty is self-balancing
   and playtests the player's own favorite build against them.

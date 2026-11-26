@@ -21,8 +21,8 @@ stops it but the fight itself: every Arcana still bound lends the Dancer their o
 full phase, so what the player walks into scales exactly to the journey they did or
 didn't take first. There is no Trump to win here — the World's card is not carried, it is
 *turned*. This quest owns all three endings ([`narrative.md`](../../design/narrative.md)
-§Endings): the True Shuffle (all 21 unbound), the Early Shuffle (any still bound), and the
-Refusal (walk away at the final choice). The player who reaches this with all 21 Arcana
+§Endings): the True Shuffle (all twenty unbound), the Early Shuffle (any still bound), and the
+Refusal (walk away at the final choice). The player who reaches this with all twenty Arcana
 freed will, and only here, learn who the Querent has been all along, hear their own
 Reading read back to them, and be handed the game's last input. The Fool is not the
 world's savior. The Fool is its ending — and this is where the world, at last, finds the
@@ -46,7 +46,7 @@ Ahead, the wreath: a ring of white stone, weather never touching it, the ground 
 pale and level toward a still silver center where — near enough now to be a person and
 not a distant rumor — a single figure turns, and turns, and does not stop.
 
-**[If ACT_III (15–21 unbound): the mourning-NPC threshold beat plays. One ordinary Minor
+**[If ACT_III (15–20 unbound): the mourning-NPC threshold beat plays. One ordinary Minor
 NPC stands just outside the wreath line with a packed bag, having walked here from
 wherever the player first helped them — selected at runtime from the player's *completed*
 side quests, highest-Renown suit breaking ties; if the player completed no side quests,
@@ -130,14 +130,14 @@ architecture before the fight ever makes it mechanical.
   in the world, still frozen, still lending its weight to the figure at the center.
 
 **[Tutorial/world note: the ratio of filled to hollow alcoves *is* the player's ending,
-told in stone before a blow is struck. A True Shuffle player walks a ring of twenty-one
-resting cards. An Early Shuffle player walks past a ring that is mostly hollow, humming,
-unfinished — and the fight ahead will make every one of those hollows a phase.]**
+told in stone before a blow is struck. A True Shuffle player walks a ring of twenty
+resting cards around one empty niche — The World's, whose card lies on the dance floor. An
+Early Shuffle player walks past a ring that is mostly hollow, humming, unfinished — and the
+fight ahead will make every hollow among I–XX a phase (The World's own niche is never one).]**
 
-**[If all 21 unbound: the twenty-one cards, read left to right around the ring in card
-order, are also — from where the Fool now stands — laid out in the order they were
-turned; the alcoves quietly double as the Reading the Querent will lay on the floor
-shortly. The player is looking at their own playthrough. Nothing says so yet.]**
+**[If all twenty unbound: the twenty resting cards, here still in card order, are the
+Reading the Querent will shortly lay on the floor in the order the player turned them.
+The player is looking at their own playthrough. Nothing says so yet.]**
 
 The approach is long and it is meant to be. There is nothing to fight here, nothing to
 pick up, nowhere to turn aside. Only the walk, and the alcoves, and the dance getting
@@ -225,23 +225,26 @@ back. The wreath holds. When the Fool commits, the fight begins.]**
 GAMEPLAY
 
 **[This entire sequence plays only if one or more Arcana remain bound. A fully-unbound
-save (all 21) skips part one entirely and goes straight to THE DUEL below — the Dancer
+save (all twenty) skips part one entirely and goes straight to THE DUEL below — the Dancer
 has nothing left to borrow. See `arcana.md` §XXI.]**
 
 Per [`arcana.md`](../../design/arcana.md) §XXI, the fight scales to the journey: one full
 phase per still-bound Arcana, in the order of the card sequence (I, then II, then III…),
-each office lent to the Dancer in compressed form. Each phase opens the same way — the
+each office imbued into the Dancer's own dance. Each phase opens the same way — the
 matching hollow alcove flares along the wreath, its unresolved motif surging up out of
-the near-silence for exactly as long as the phase lasts, and the Dancer takes up that
-office's silhouette: the Magician's three-shell misdirection, the Emperor's unbreakable
-guard, the Chariot's charge, Death's long scythe-reach, the Tower's collapsing arena, and
-so on down whatever list the player left unfinished. As each borrowed office is beaten,
+the near-silence for exactly as long as the phase lasts, and the Dancer's dance takes on
+that office's weight. These are the Dancer's moves, never the Arcana's copied: a dance
+that misdirects where the Magician's office lies on it, a guard that will not break
+under the Emperor's, a forward drive under the Chariot's, a reach that ends things under
+Death's, an arena that falls apart under the Tower's, and so on down whatever list the
+player left unfinished. As each borrowed office is beaten,
 its alcove goes dark and quiet again — not filled, not finished, just *spent* — and the
 next hollow one along the ring flares to take its place.
 
-**[Combat note: the borrowed movesets are the compressed forms specified per Arcanum in
-`arcana.md`; the compression budget per office is set at combat-prototype time. The BotW
-rule holds absolutely — a 20- or 21-phase gauntlet at hour two must be genuinely
+**[Combat note: each imbued phase is authored for the Dancer (`arcana.md` §XXI), never
+a reused Arcana moveset; its length and tuning are set at combat-prototype time. The
+finale is long by design, and longest with every office still bound. The BotW
+rule holds absolutely — a gauntlet of up to twenty borrowed phases (then the duel) at hour two must be genuinely
 *possible*, survivable by the brilliant, never balanced to the player's level. This is
 the Early Shuffle: legendary for challenge runners, brutal on purpose, and never once
 scolding the player for attempting it. See Open questions.]**
@@ -391,7 +394,7 @@ END CUT SCENE
 
 [All versions pick up here — but the two paths now diverge on save state:]
 
-**[If all 21 unbound (True Shuffle path only): proceed to THE READING and THE ANSWER
+**[If all twenty unbound (True Shuffle path only): proceed to THE READING and THE ANSWER
 below, then to THE CHOICE. The Reading recital and the Querent's identity reveal happen
 *only* here — a complete Reading is the only Reading that can be read, and the Querent's
 identity is the reward reserved for the whole journey.]**
@@ -414,7 +417,7 @@ For the first time since the wreath line silenced them, the Querent speaks again
 the return of the voice, after so long a quiet, is its own event. Gentle. Unhurried. No
 wink, no deflection, none of the old sliding-round-it.
 
-Around the ring, the twenty-one alcoves give up their cards — each one lifting free of its
+Around the ring, the twenty filled alcoves give up their cards — each one lifting free of its
 niche and drifting down onto the pale floor between the two Fools, laying themselves out
 left to right not in card order now but in the order the *player* turned them, across the
 whole playthrough, from the first region they freed to the last before this one. The
@@ -427,15 +430,17 @@ dealing it, laid bare on the stone at the center of the world.
 > read it to you until it was whole. It's whole now. So let me read you three.
 
 **[The recital reads exactly three positions from the player's `READING_ORDER`
-(`world.md` §Global states) — never the whole 21, never a branch, only a *styling*
+(`world.md` §Global states) — never the whole twenty, never a branch, only a *styling*
 (`narrative.md` §The Fool's Reading, design guardrail: the Reading styles, it never
-branches). The full set is a 21-cards × 3-positions = 63-line matrix; the template below
-plus three worked examples per position are authored here, and the remaining 54 lines are
-authored at content pass. The three positions are fixed:]**
+branches). The full set is a 20-cards × 3-positions = 60-cell matrix, of which 57 are reachable (the
+Moon and Judgement can never be first — each needs another unbinding before it — and
+Death can never be last, because Judgement needs it); the template below plus three worked
+examples per position are authored here, and the remaining 48 reachable lines are authored
+at content pass. The three positions are fixed:]**
 
 - **First card turned** — *how the world woke*. Styles the ending's opening image and the
   dawn of the new deal.
-- **Eleventh card** *(the exact middle of 21)* — *the heart of the journey*. Styles the
+- **Eleventh card** *(the exact middle of the 21-card spread)* — *the heart of the journey*. Styles the
   Querent's reading of who this Fool was.
 - **Last card before The World** — *the world's final lesson*. Styles the tone of the
   gathering-up and the final farewell.
@@ -477,10 +482,10 @@ that slot):*
 
 **Worked examples — LAST CARD BEFORE THE WORLD (*the world's final lesson*):**
 
-> Last card before this one — Death. So the world's last lesson to you was the plainest
-> it owns: that an ending is a mercy, and the gathering-up you're about to do is nothing
-> to be afraid of. It taught you the ending *last*, on purpose, so you'd turn this card
-> unafraid. Kind of it. Kind of you, to learn it.
+> Last card before this one — Judgement. So the world's last lesson to you was the call
+> answered: that everyone waiting finally gets to go, and gets their goodbyes said first.
+> It taught you the farewell *last*, on purpose, so you'd turn this card with every
+> goodbye already spoken. Kind of it. Kind of you, to stay for them all.
 
 > Last card before this one — the Moon. So the world's last lesson was that the final fog
 > lifts, and the things you dreaded in the dark were only lost folk wanting home. The
@@ -563,7 +568,7 @@ END CUT SCENE
 
 GAMEPLAY
 
-**[If True Shuffle path (all 21 unbound): the reserved final line plays here, after the
+**[If True Shuffle path (all twenty unbound): the reserved final line plays here, after the
 Querent's answer and before the choice prompt appears. This is the Querent's single
 fourth-wall wink for MQ21 (`narrative.md` §Dialogue style guide; the one-wink budget is
 spent nowhere else in this quest) — and it is deliberately not drafted:]**
@@ -593,7 +598,7 @@ game's final input. There will be no other.
 
 | Choice | Consequence |
 |---|---|
-| **Turn the card.** | The Shuffle. `WS_WORLD_UNBOUND` fires. The ending plays out per save state: **10a. The True Shuffle** if all 21 Arcana were unbound, **10b. The Early Shuffle** if any remained bound. Credits roll. |
+| **Turn the card.** | The Shuffle. `WS_WORLD_UNBOUND` fires. The ending plays out per save state: **10a. The True Shuffle** if all twenty Arcana were unbound, **10b. The Early Shuffle** if any remained bound. Credits roll. |
 | **Not yet.** | **10c. The Refusal.** No flag fires. The Fool walks back down the Axis; play continues at the current world state; the Axis stays open and re-enterable. No credits. |
 
 **[The Fool speaks no line at the choice. This is the one place in the game the Fool acts
@@ -606,7 +611,7 @@ left to say that turning or not-turning does not say better.]**
 
 ## QUEST: THE ENDINGS
 
-### 10a. THE TRUE SHUFFLE — *[all 21 unbound; player turned the card]*
+### 10a. THE TRUE SHUFFLE — *[all twenty unbound; player turned the card]*
 
 ### EXT. THE AXIS → THE SPREAD, ENTIRE — TIMELESS
 
@@ -625,7 +630,7 @@ whole *tone* is styled by the last card the player turned before The World (the 
 third read); its opening image and, later, the new deal's dawn are styled by the first
 card they ever turned (the recital's first read).
 
-**[The 21 farewell lines are a matrix: one per region × that region's branch states
+**[The 20 farewell lines are a matrix: one per region × that region's branch states
 (`world.md` §World-state matrix). Five worked examples across different branch states are
 authored here; the remaining regions are authored at content pass to the same one-line,
 folds-in-`READING_ORDER` staging. Each is short — a single held breath as a region closes
@@ -667,7 +672,7 @@ like a card laid down.]**
 > sunset was worth three hundred years of noon. This is the second one. Turns out it's
 > just as good. Down you go, then. Down you go."*
 
-**[Matrix note: the other 16 regional farewells — each keyed to that region's unbinding
+**[Matrix note: the other 15 regional farewells — each keyed to that region's unbinding
 and any branch flags it carries — are authored at content pass to this staging. Regions
 the player unbound fold with a farewell; the fold order is `READING_ORDER`, always.]**
 
@@ -865,7 +870,7 @@ on a post-Refusal return is a proposed *abridged* and flagged for sign-off.]**
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| **Turn the card, all 21 unbound** (10a — The True Shuffle) | `WS_WORLD_UNBOUND` | The world is gathered up in unbinding order, each woken region folding with a branch-keyed farewell; the previous Fool is relieved and departs upward; our Fool takes the center; the White Rose blooms; a new deal begins (new cliff, new Fool, Pip already waiting), its dawn styled by the player's first card, carrying one persisting keepsake from the journey. Credits over the Fool's journey theme, **resolved**. |
+| **Turn the card, all twenty unbound** (10a — The True Shuffle) | `WS_WORLD_UNBOUND` | The world is gathered up in unbinding order, each woken region folding with a branch-keyed farewell; the previous Fool is relieved and departs upward; our Fool takes the center; the White Rose blooms; a new deal begins (new cliff, new Fool, Pip already waiting), its dawn styled by the player's first card, carrying one persisting keepsake from the journey. Credits over the Fool's journey theme, **resolved**. |
 | **Turn the card, 1–20 still bound** (10b — The Early Shuffle) | `WS_WORLD_UNBOUND` | The same gathering-up, shorter and harsher and unstyled: woken regions fold with farewells, still-bound regions fold **frozen, mid-gesture**, unfinished; no Reading is read, the Querent stays unrevealed. A new deal still begins (plain grey dawn, no persisting keepsake). Credits over the Fool's journey theme, **unresolved**. The game does not scold — it shows. |
 | **"Not yet"** (10c — The Refusal) | none | No flag fires. Play continues at the current world state; the Axis stays open and re-enterable, THE CHOICE re-offerable any time; `[If WS_DEATH_UNBOUND]` NPCs begin, gently, to age. No credits. The Refusal is respected, never punished; Act III "last days" content keeps quietly asking. |
 
@@ -902,7 +907,7 @@ omission to be filled at content pass:
 This quest carries `[If CONFESSED]` / `[If NOT CONFESSED]` variants at the yield (the "Do
 you know what turning it does?" exchange), keyed off MQ13 (`main/MQ13-an-ending.md`), the
 origin of the global `CONFESSED` state. Note the structural implication: the True Shuffle
-path (all 21 unbound) is *necessarily* CONFESSED, because all 21 includes Death — so the
+path (all twenty unbound) is *necessarily* CONFESSED, because all twenty includes Death — so the
 Reading recital and the Querent's answer only ever play in a CONFESSED run. The NOT
 CONFESSED variant is reachable only on an Early Shuffle run (Death still bound), and its
 harder, kindness-starved tone carries straight into the 10b ending, exactly as the outline
@@ -974,7 +979,7 @@ staged.
   a sparer, Dancer-voiced, wink-free lead-in instead, to honor "rush endings leave the
   Querent unrevealed"). Confirm that placement is intended.
 - **The two scripting matrices** are now scaffolded, not yet filled: the Reading recital
-  (63 lines = 21 cards × 3 positions) and the 10a regional farewells (21 regions × branch
+  (57 reachable lines of a 20 cards × 3 positions matrix) and the 10a regional farewells (20 regions × branch
   states) each have their frame, staging, and worked examples authored here (nine recital
   examples; five farewell examples), with the remainder marked authored-at-content-pass.
   Both are wanted in full (GDD §Iteration clause); sequencing/VO batching still needs a
@@ -986,9 +991,10 @@ staged.
   fallback, and that one farewell is authored per completable NPC at content pass. (New
   open question surfaced at script status — the outline named the selection rule but not the
   empty-run and per-NPC-authoring implications.)
-- **Early Shuffle phase tuning**: are up-to-21 compressed borrowed phases actually beatable
-  at hour two on Journey difficulty? Must be *possible* (BotW rule) — define the compression
-  budget per borrowed office at combat-prototype time. Unresolved; combat's to answer.
+- **Early Shuffle phase tuning**: are up to 20 imbued phases, then the duel, actually
+  beatable at hour two on Journey difficulty? Must be *possible* (BotW rule) and long by
+  design (director ruling, 2026-11-21: no trimmed phases) — set each phase's length and
+  tuning at combat-prototype time, and decide checkpoints within the gauntlet. Unresolved; combat's to answer.
 - **Refusal → later turn**: if a player refuses, keeps playing, and later returns to turn
   the card, do beats 7–8 (the Reading recital and the Querent's answer) replay in full or
   abridged? Proposed: yes, **abridged**. Flagged for sign-off; the Refusal beat is written

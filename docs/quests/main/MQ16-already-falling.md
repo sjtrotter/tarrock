@@ -76,7 +76,7 @@ permanently, that everything is fine. A rope-and-pulley contraption stands bolte
 belfry: the **lightning bell**, a warning system rigged generations back for the strike
 everyone's grandparents expected any minute. Its rope is frayed grey with age. Its
 striking-hammer is cocked and waiting. Nobody has touched it in living memory, because the
-strike it warns of has been in the middle of happening since before anyone alive was born.
+strike it warns of has been in the middle of happening for three hundred years.
 
 **[Interact prompt: inspect the lightning bell. Environmental only — no dialogue
 triggers.]**
@@ -339,7 +339,7 @@ finally, to move.
 ### CUT SCENE
 
 The summit tilts. Not a lurch — a slow, enormous *leaning*, the whole Spire beginning the
-last of a fall it started before anyone alive was born. And in the Warden's face the
+last of a fall it started three hundred years ago. And in the Warden's face the
 office cracks — the king, the crown, the three hundred years of refusal splitting like
 old plaster, and underneath it a plain, exhausted man surfacing into his own name.
 

@@ -596,7 +596,7 @@ gently, ends, and the ones who love her close her eyes, and it is the first true
 Stillmarsh has held since before the Stall, and it is *right.*
 
 **[Tutorial/world note: WS_DEATH_UNBOUND fires here. Mortality returns to the whole Spread;
-the global CONFESSED state activates; the Hollows unlock (MQ20 gate). Seasons will begin
+the global CONFESSED state activates; the Hollows fill and MQ20 becomes available. Seasons will begin
 to cycle. Deaths in the world are scripted, never a systemic aging sim — `world.md`.]**
 
 The vigil-house is already changing when the Fool passes it. Gammer Thist waves from her
@@ -641,8 +641,8 @@ the still black water, which is, at last, allowed to carry them away.
 > Cold's come in. Proper cold, the kind with an end to it — autumn, they're calling it,
 > them as remember the word. My old bones ache and I could weep for the joy of it.
 
-> [If Death unbound with most of the Spread already woken: We were last. Every other region
-> got its waking before us. But ours is the one that *matters,* isn't it. Ours is the one
+> [If Death unbound with most of the Spread already woken: We were near enough last. Nearly
+> every other region got its waking before us. But ours is the one that *matters,* isn't it. Ours is the one
 > that let all the rest of them mean anything.]
 
 > Sallow's still poling. Same lanes, same lanterns. Only now the far shore's a place folk
@@ -751,7 +751,7 @@ END CUT SCENE
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Quest completion (Mortimer unbound) | `WS_DEATH_UNBOUND` | **Mortality returns** across the Spread. Seasons begin cycling (the Stillmarsh's first autumn); NPCs can die (scripted only — no systemic aging sim); the Stillmarsh empties over in-game days; funerals appear as ambient events (modest, communal); the Hollows unlock (`MQ20` gate). The Fool receives Trump XIII — Passage. Also activates the global `CONFESSED` state (`world.md` §Global states), turning on post-confession dialogue variants **world-wide** — every region from MQ02 on now knows what the Fool's journey is. |
+| Quest completion (Mortimer unbound) | `WS_DEATH_UNBOUND` | **Mortality returns** across the Spread. Seasons begin cycling (the Stillmarsh's first autumn); NPCs can die (scripted only — no systemic aging sim); the Stillmarsh empties over in-game days; funerals appear as ambient events (modest, communal); the Hollows fill — the waiting gather — and `MQ20` becomes available. The Fool receives Trump XIII — Passage. Also activates the global `CONFESSED` state (`world.md` §Global states), turning on post-confession dialogue variants **world-wide** — every region from MQ02 on now knows what the Fool's journey is. |
 
 ## Choices & branches
 
@@ -807,7 +807,7 @@ those variants point back to.
 - `world.md` §The Stillmarsh (candle-flat wetlands, ferry lanterns, "the world's kindest and
   wariest people," nothing may end); §World-state matrix (`WS_DEATH_UNBOUND`: mortality
   returns, seasons cycle, scripted-only deaths, Stillmarsh empties over days, funerals as
-  ambient events, Hollows unlock, CONFESSED activates world-wide); §Global states
+  ambient events, the Hollows fill and MQ20 becomes available, CONFESSED activates world-wide); §Global states
   (`CONFESSED`, `ACT_II` Querent steering); §The Fool's Reading (Old Sallow's "Death last of
   the twenty" / "Death in Act I" sequence motifs, used as layer-2 barks); §Hydrology (the
   still water finally allowed to carry the fallen leaves).

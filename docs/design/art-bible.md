@@ -205,12 +205,12 @@ art direction). Boss animation sets are budgeted per Arcana in `arcana.md`.
 
 ## Production standards
 
-**2D production (2026-08-17).** The shipping game is 2D (`GDD.md` §Theme / Setting / Genre), so the
-benchmark *procedures* below — render-at-camera-distance, Blender/Unity scale contracts,
-Humanoid-compatible rigs — belong to the historical / 3D telling. Their *intent* transfers
-intact and still gates work in 2D: silhouette first, the fill-black test read at gameplay
+**Two forms (2026-11-21).** The game's form is open (`GDD.md` §Theme / Setting / Genre:
+a 3D form and a 2D form), so the benchmark *procedures* below — render-at-camera-distance,
+Blender/Unity scale contracts, Humanoid-compatible rigs — belong to the 3D form. Their
+*intent* transfers intact and also gates work in the 2D form: silhouette first, the fill-black test read at gameplay
 size, clarity over detail, and the shape-language, materials, and costume rules above.
-The 2D sprite and animation standards that replace the procedures are being worked out in
+The 2D form's sprite and animation standards, which stand in for the procedures, are being worked out in
 `godot/art/ART-REQUESTS.md` and `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md`,
 and get promoted into this section by the art lane as they settle.
 

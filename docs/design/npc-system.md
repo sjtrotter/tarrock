@@ -86,6 +86,23 @@ a second memory. This is the one place the bark system reads state narrower
 than the world-state matrix — scoped deliberately, since it's per-NPC save data, not a
 `WS_*` flag (see `technical.md` §Save system).
 
+**Before and after** (director ruling, 2026-11-21). A named NPC's memory keeps *order*,
+not only facts: it records when the Fool first met them (the day, and the Reading's
+length at the time), so it can be compared with every deed they have since heard of,
+whether through their own quest, rumor propagation, or world-state. Wherever it changes
+what they would say, their dialogue reads one of three ways:
+
+- **Never met:** a stranger who has heard of the Fool.
+- **Met before the deed:** a reunion. They knew the Fool before, and now they have heard.
+- **Met after:** they knew of the deed when they met.
+
+Leaving and coming back counts too: an NPC the Fool walked away from mid-encounter
+greets the return as a return. The Arcana are named NPCs for this rule; the Dancer
+remembers a Fool who crossed the wreath and left unfought (MQ21). This is a writing
+obligation only where the difference is real. Quests mark these as `[If …]` variants
+keyed to that NPC's own memory, the same convention as `[If WS_…]` variants
+([`quests/TEMPLATE.md`](../quests/TEMPLATE.md)).
+
 ## "The world talks about you": rumor propagation
 
 Deeds don't announce themselves only where they happened. Completing a main quest seeds

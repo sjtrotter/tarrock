@@ -66,7 +66,7 @@ here and nowhere else:
   happened because the world flinched — it saw the last card coming and refused to hear
   it, and no Fool could be dealt into a reading the querent had abandoned. The Fool
   exists because the world has, at last, found the courage to ask again.
-- This is revealed only in the finale (MQ21), and only if the player has unbound all 21
+- This is revealed only in the finale (MQ21), and only if the player has unbound all twenty
   Arcana (true ending). Rush endings leave the Querent's identity an open question.
 
 ## Act structure
@@ -90,7 +90,7 @@ After MQ13, all remaining quest scripts use their post-confession dialogue varia
 everyone knows what the Fool's journey is now, and treats them accordingly — some with
 gratitude, some with terror. (Every main quest doc from MQ02 on carries both variants.)
 
-### Act III — The Shuffle (15–21 unbound)
+### Act III — The Shuffle (15–20 unbound)
 Tone: elegiac, tender, resolved. The world is more alive than it has been in three
 centuries and everyone knows it is ending. Regions get "last days" content: festivals,
 goodbyes, debts settled, the traveling troupe's final show. The approach to the Axis is
@@ -100,7 +100,7 @@ the emotional summit; the fight itself is the release.
 
 The game is modeling a real divinatory act, so the player's own sequence is sacred: the
 order in which the Arcana are unbound is recorded, card by card, as **the Fool's
-Reading** — a 21-card spread the player deals across their whole playthrough without
+Reading** — a 21-card spread whose first twenty cards the player deals across their whole playthrough without
 being told they are dealing it. It is displayed in the Almanack as cards laid left to
 right in the order they were turned. (Runtime representation: `world.md` §Global
 states; glossary: `GLOSSARY.md`.)
@@ -113,7 +113,7 @@ How the order is felt:
    had stars," "Death came to the carnival before the show even closed"). Canonical
    motif examples live in `world.md` §The Fool's Reading; quests add theirs locally.
 2. **The true ending is styled by it.** In MQ21, on the True Shuffle path only, the
-   Querent lays the player's 21 cards out in the order they were turned — *"your
+   Querent lays the player's twenty cards out in the order they were turned, The World face-down at their end — *"your
    reading, little Excuse — you've been dealing it since the cliff"* — and reads three
    positions aloud:
    - **The first card turned** — *how the world woke*. Styles the ending's opening
@@ -134,7 +134,7 @@ same.
 
 ## Endings
 
-1. **The True Shuffle** (all 21 unbound, then MQ21): the Fool relieves the previous
+1. **The True Shuffle** (all twenty unbound, then MQ21): the Fool relieves the previous
    Fool, learns the Querent's identity, hears the Fool's Reading read back (§above),
    and turns the final card. The Shuffle plays out — not fire, but a gathering-up:
    regions fold closed **in the order the player unbound them**, each with a one-line
@@ -149,7 +149,7 @@ same.
    farewell montage shows what never got to wake. Legendary for challenge runners,
    melancholy on purpose.
 3. **The Refusal** (at the final choice, walk away): the game continues; the world stays
-   alive-but-mortal at whatever state it has reached. NPCs age. The Axis stays open.
+   alive at whatever state it has reached — mortal, and aging, only if Death has been unbound. The Axis stays open.
    This is not a fail state — it is a genuine, playable "not yet," and the Querent
    respects it. The credits roll only on a Shuffle ending.
 

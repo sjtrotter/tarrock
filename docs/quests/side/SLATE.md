@@ -560,7 +560,7 @@ lightly.
 
 ## The Stillmarsh (XIII. Death)
 
-Where the dying gather and cannot pass. `WS_DEATH_UNBOUND` returns mortality and unlocks
+Where the dying gather and cannot pass. `WS_DEATH_UNBOUND` returns mortality and fills
 the Hollows.
 
 ### The Lantern Ledger
@@ -869,7 +869,8 @@ the enormous, delighted outrage of both competitors.
 
 ## The Hollows (XX. Judgement)
 
-Terraced graveyards, gated on `WS_DEATH_UNBOUND`. `WS_JUDGEMENT_UNBOUND` closes every
+Terraced graveyards, open land from the start; they fill on `WS_DEATH_UNBOUND`, and
+quests whose fiction needs mortality require it. `WS_JUDGEMENT_UNBOUND` closes every
 waiting story and blooms the Hollows.
 
 ### The Groundskeeper's Empty Plot
@@ -912,7 +913,7 @@ Hollows.
 
 ## The Axis (XXI. The World)
 
-The still center; a lone dancing figure, visible from everywhere. Always open; no
+The still center; a lone dancing figure at the north pole, under a column of light seen across the north. Always open; no
 Calling.
 
 ### The Telescope-Makers

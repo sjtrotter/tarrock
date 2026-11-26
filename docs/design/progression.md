@@ -20,7 +20,7 @@ growth is horizontal**, not vertical: the Fool does not get bigger numbers, they
 There is no armor system and no charm system. Outfits found or bought across the Spread
 are **cosmetic only** — they change how the Fool looks, never how the Fool plays. This is
 a deliberate, explicit scope cut: it keeps the build space small enough to balance by
-hand (21 Trumps × 3 slots × 2 orientations is already the intended ceiling of
+hand (20 Trumps × 3 slots × 2 orientations is already the intended ceiling of
 build complexity) and it keeps every visible outfit a pure expression of player taste
 rather than a stat trap. The Bindle's **unfoldings** ([`combat.md`](combat.md)
 §Unfoldings) are not a fourth vector: a lantern or a rod is a verb the Fool learns, and
@@ -62,9 +62,9 @@ orientations), not from grinding any one of them.
   covers moment-to-moment adaptation; Waystation loadouts cover deliberate, considered
   builds the player wants to return to.
 - **Revive-class rule (Future slot):** a Future effect that stands the Fool back up from
-  defeat (a *revive-class* Future — [`arcana.md`](arcana.md) names Reveille, Passage, and
-  Bloom) fires **at most once per rest**, whichever card provides it; resting at a
-  Waystation re-arms it. Only one revive can be armed at a time regardless of how the
+  defeat (a *revive-class* Future — in [`arcana.md`](arcana.md): Bloom (III), Rite (V),
+  Passage (XIII), Wish (XVII), and Reveille (XX)) fires **at most once per rest**,
+  whichever card provides it; resting at a Waystation re-arms it. Only one revive can be armed at a time regardless of how the
   Spread is built (there is only one Future slot), and the count resets on rest, not on
   region change or save/load.
 

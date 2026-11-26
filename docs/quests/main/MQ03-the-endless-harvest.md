@@ -531,7 +531,8 @@ falling harvest — cut, this time, and staying cut. MQ03 ends here.
   rule for bound Arcana and the one-wink rule.
 - `world.md` §The Bower — overripe abundance as horror-lite; wheat to the horizon that may never
   be cut; the abundance-as-famine irony. §World-state matrix (`WS_EMPRESS_UNBOUND`) — exact world
-  effects staged above. §Regions/compass — the Bower as an eastern "morning" entry region.
+  effects staged above. §Regions — the Bower as an entry region. §Time — the Bower's golden-haze pall, lifted by
+  `WS_EMPRESS_UNBOUND`; the compass this line once cited is retired (globe ruling, 2026-11-20).
 - `narrative.md` §Themes (1: endings are a mercy, the frozen world is the villain and the Empress
   is not; 2: offices eat people — her name returns; 3: every unbinding hurts someone ordinary —
   Gaffer Nettle, shown not resolved). §Act I tone (playful, joyous unbinding) and §Act II

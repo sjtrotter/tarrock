@@ -77,7 +77,7 @@ or not the sun has been freed — and a Calling counts against it:
   bound region's held hour does not stop a shift: the clock runs underneath the stalled
   sun, and the Bower's farmhand can work an "hour" under a noon that never moves.
 
-## Loop archetypes (five behaviours, twenty-one roles)
+## Loop archetypes (five behaviours, twenty roles)
 
 Every Calling in the table below is built from five loops. A role names its archetype —
 most one, a few (the Stagehand, the Farmhand, the Junior clerk) a primary and a secondary
@@ -119,7 +119,7 @@ when Pip's commands do.
 | The Mere | Wish-tender | Trim wicks on the wish-lights | Doing MQ17's vigil forever, by choice |
 | The Mirrormarsh | Fog-warden | Walk the rope-line; guide the lost out | Post-MQ18: guide them *home* instead |
 | The Noonlands | Harvest hand | Sheaf-toss at the eternal festival | Post-MQ19: seasonal — the first *last* harvest |
-| The Hollows | Groundskeeper | Tend plots, water, weed | Gated with the region; post-MQ20: gardener of the bloom |
+| The Hollows | Groundskeeper | Tend plots, water, weed | Open from the start, like the region; post-MQ20: gardener of the bloom |
 | The Axis | — | The Axis offers no Calling. The center has exactly one job, and it is taken. | |
 
 ## Sub-systems it leans on
@@ -137,7 +137,7 @@ when Pip's commands do.
 
 ## Open questions
 
-- First-ship set: the table's 21 loops range from trivial (lamplighter) to systemic
+- First-ship set: the table's 20 loops range from trivial (lamplighter) to systemic
   (croupier); a scoping pass must pick the 5–6 that ship first, favoring regions in the
   vertical slice's path. Proposal: one per archetype on the MQ01–MQ10 path — Stagehand,
   Farmhand, Under-librarian, Bell-ringer's mate, Lamplighter, Croupier.

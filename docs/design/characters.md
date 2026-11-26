@@ -211,7 +211,7 @@ own bound-state dialogue. Boss fight structure, arenas, and Trumps are owned by
   the one who will finally let the call mean something.
 - **XXI. The World.** Traditional meaning: completion, wholeness, the end of one cycle
   and the seed of the next. The still, silver dancer at the Axis, present from the first
-  hour of the game and visible from everywhere, is the final Arcanum and the final fight.
+  hour of the game and the light column at the north pole (world.md §The Spread), is the final Arcanum and the final fight.
   This entry deliberately stops here — identity, motive, and the full weight of who is
   dancing at the world's center belong entirely to `narrative.md` §The Twist and §Endings.
 
@@ -312,6 +312,15 @@ single region, are gathered in the final subsection.
   every showing for 300 years and can recite Wicke's patter better than he can. She isn't
   stuck like the crowd around her; something in her chose the seat, and she's afraid to
   examine why. (SLATE — The Front-Row Faithful)
+- **Wren** — a girl of about eight in the main tent's third row, ribbon in her hair,
+  unaged, swinging her feet to a rhythm only she can hear. (MQ01) *(Name shared with
+  Tibb Wren, Wren Tamsin and Wren Astley — disambiguation pending director review.)*
+- **Ferridge** — the front-row regular who has sat there longer than anyone, and no longer
+  remembers what he did before the show. (MQ01)
+- **Bram** — the stagehand who runs the House of Mirrors' Vanishing Box, performing a vanish
+  that never quite finishes. (SQ-PRESTIGE-01)
+- **Wyn** — Bram's brother, who built half the cabinet with him; quick hands, quicker
+  tongue, and hidden in the mirror-maze since the night of the Stall. (SQ-PRESTIGE-01)
 
 ### The Veil
 

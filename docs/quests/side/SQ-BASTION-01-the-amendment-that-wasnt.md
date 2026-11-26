@@ -35,7 +35,7 @@ Bastion who has never been taught that "it cannot be changed" is the end of a se
    comedy is the machine's flawless futility: a city that runs to the minute cannot fix
    a single letter.
 4. **The honest beat.** Nan admits the correction was never quite the point. The morning
-   she stops filing is the morning she admits he is thirty years gone and she is still
+   she stops filing is the morning she admits he is three hundred years and more gone and she is still
    here, still queuing. The errand is her grief, kept moving so it never has to land.
 5. **The seam (pre-unbinding).** The Fool finds the one legal gap: not *amending* the old
    Edict but adding a new, separately-Edicted brass plate beside it, naming the true
