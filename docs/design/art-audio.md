@@ -206,7 +206,7 @@ signature visual may be invented outside `world.md`'s canon description.
 | The Spire | storm grey, lightning white | rubble and staircases suspended mid-collapse |
 | The Mere | midnight blue, single star-white | one impossible star, whole, doubled in black ice and in the one open pool |
 | The Mirrormarsh | fog white, mirror-ice black, wrong-colored murk | a path — or a face — that has moved when you look away |
-| The Noonlands | high-noon gold at the heart, drought brown in the ring of scorch | a sun nailed motionless directly overhead |
+| The Noonlands | high-noon gold at the heart; storm slate and steaming mud-russet in the ring of rain | a sun nailed motionless directly overhead, the rain standing round the gold (the office's clear eye, `world.md` §Regions) |
 | The Hollows | headstone grey, waiting-candle amber | terraces of graves, tended, and empty of mourners who ever leave |
 | The Axis | white-silver, near-colorless | one dancer, alone, at the center of everything |
 

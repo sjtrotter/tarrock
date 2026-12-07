@@ -13,10 +13,10 @@ fires: [WS_SUN_UNBOUND]
 
 ## Introduction
 
-The player comes into the Noonlands — a golden festival country held at the heart of a
-ring of scorch, under a sun nailed at noon since the Stall — where the harvest festival
-has been "today" for three hundred years and the drought that rings it round is the one
-trouble nobody at the festival will look at. At the
+The player comes into the Noonlands — a golden festival country held dry at the heart of
+a storm that has stood over it since the Stall, under a sun nailed at noon — where the
+harvest festival has been "today" for three hundred years and the rain that rings it
+round is the one trouble nobody at the festival will look at. At the
 heart of it stands the Sunflower Coliseum, whose champion, Aurel, has been challenged by
 every wanderer who ever passed through and beaten every one, because the sun has never
 been allowed to set on him. He is a radiant child-knight on a white pony, and the news of
@@ -26,8 +26,9 @@ quest is built to be the game's trailer moment. Its fight teaches one clean less
 Aurel's own radiance whites out his body's tells, so **read his shadow on the sand, not
 his body** — and its aftermath is the largest scripted set-piece in the main line: the
 first sunset in three hundred years, playing out in real, visible time while Aurel grows
-up inside it. The lists open only at clock noon and the clock holds through the bout
-(the noon gate, world.md §Time), so the Sun is let go at exactly noon and the afternoon,
+up inside it, while the storm that has stood round the festival for three centuries
+closes in and parts, just once, low in the west, to let the sunset be seen. The lists open only at clock noon and the clock holds through
+the bout (the noon gate, world.md §Time), so the Sun is let go at exactly noon and the afternoon,
 the sunset and the first night follow at the clock's ordinary pace. Because MQ19 has no `requires`, it can arrive early or late in the Fool's
 Reading — so Daybreak may be the player's first Trump, and the first night that follows
 carries `[If WS_STAR_UNBOUND]` variants: the Mere's returned stars have been *waiting* for
@@ -43,25 +44,62 @@ to duel the one card that ends things, and delighted anyway.
 
 GAMEPLAY
 
-The road comes in across scorched country — three hundred years of one noon on the same
-fields, stalks bleached to straw, channels dry as chalk — and tops a rise, and the gold
-opens out below: the held heart of the Noonlands, flat and shining out to a far rim that
-shimmers with standing heat where the scorch begins again. Fields of sunflowers stretch
-away on every side, and every last flower faces the same way — straight up, toward a sun
-sitting fat and white at the top of the sky, casting almost no shadow at all. Bunting strung
-between the poles of a harvest festival hangs bleached to the colour of old paper, the
-paint of its little painted suns long gone to nothing, but not one flag has ever been
-taken down. Music drifts up from the festival ground below — a reel, cheerful, and played
-one time too many.
+The grain road leaves the last farms at the ring's outer edge, where the heat is already
+heavy and the rain never stops, and the edge-farmers stop work to watch the Fool go by.
+
+**Edge-farmer Random Lines** *(the ring's outer edge; repeatable, pick one at random)*
+
+> Going in? Through *that*? Nobody goes in. Nobody's come out, either, not since the rain
+> closed. It's not the wet, love. It's the heat. It'd poach an egg in your pocket.
+
+> My gran swore a card-walker could cross it. Said the heat would sweat one of them but
+> never scald them. Gran said a good many things. She was right about one or two.
+
+> Thatch Corley's west field's a pond again. Or still. He'll tell you it's the sky. He'll
+> tell you at length. *(Seed only — SQ-NOONLANDS-01; do not resolve.)*
+
+> [If CONFESSED: You're the one going card to card. Then the heat won't have you, they
+> say. Go careful anyway. Nobody here's going to come in after you.]
+
+The road goes on in through the storm — three hundred years of one noon on the same
+fields, and the sky over them raining the whole time: rain warm as a bath and then far
+warmer, the fields drowned to sheets of brown water and steaming mud, the old field-walls
+slumped, steam lifting off everything at once, and nobody, anywhere, living in it.
+
+**[Crossing the ring (world.md §Regions): too hot to live in, and nobody does. Feel only:
+the Fool's heat animations (the heavy walk, the brow wipe) and Pip panting and looking
+for shade there isn't; no damage, no meter (combat.md §Weather and the body).]**
+
+Then the road climbs a rise and comes out through the rain as though through a hung
+curtain, and the gold opens out below: the held heart of the Noonlands, dry and shining
+under a clear noon sky, flat out to a far rim where the rain stands all the way round
+like a grey wall, parting round the gold the way a stream parts round a stone. Pip, out
+of the wet, shakes himself from nose to tail, and the spray hangs a moment in the dry
+air.
+
+**[The eye (world.md §Regions, ruled 2026-11-26): the office keeps the noon clear and the
+ground dry over the held heart, and the rain parts round it; both end where the tableau
+ends. Inside, the held festival is warm and livable. The storm makes no thunder: before
+`WS_TOWER_UNBOUND` no weather does (world.md §The world underneath). Three hundred years
+of storm and not once has it thundered; the roar is rain alone. [If WS_TOWER_UNBOUND:
+thunder rolls round the wall of rain, new since the Spire fell, and the reel plays on
+under it.]]**
+
+Fields of sunflowers stretch away on every side, and every last flower faces the same way
+— straight up, toward a sun sitting fat and white at the top of the sky, casting almost
+no shadow at all. Bunting strung between the poles of a harvest festival hangs bleached
+to the colour of old paper, the paint of its little painted suns long gone to nothing,
+but not one flag has ever been taken down. Music drifts up from the festival ground below
+— a reel, cheerful, and played one time too many.
 
 **[The Fool casts a shadow — a small, hard pool directly underfoot. Note it: the Fool is
 the only thing on this whole plain throwing a proper one, because the Fool is the only
 thing here that arrived from somewhere the sun moves.]**
 
-Behind the Fool, the way they came, the gold gives way to the ring of scorch they have
-just walked through — stalks gone papery, earth cracked in a fine map of lines, a
-scarecrow leaning in a patch of dust at the last edge of the gold. Nobody down at the
-festival is looking at it.
+Behind the Fool, the way they came, the rain stands at the edge of the gold like a hung
+sheet, and through it lies the drowned country they have just walked through — a
+scarecrow up to its knees in brown water at the last edge of the gold, steam rising round
+it. Nobody down at the festival is looking at it.
 
 BRAMBLE COSS — a broad, sun-freckled woman in a festival steward's sash gone thin at the
 edges, a clipboard-of-tallies under one arm — is re-pinning a length of bunting that does
@@ -73,8 +111,8 @@ whose whole job, for three centuries, has been making strangers welcome.
 > A new face! Oh, and just in time — you've come on the very best day of the year. It's
 > always the very best day of the year, that's the wonderful thing.
 
-> Welcome, welcome. Mind the west fields, they're a touch dry this season — well. This
-> *year*. Well. It'll come back. It always used to come back.
+> Welcome, welcome. Mind the west fields, they're a touch damp this season — well. This
+> *year*. Well. It'll clear. It always used to clear.
 
 > [If CONFESSED: You'll be the one going card to card, then. Word came down the road
 > ahead of you. You're welcome all the same — more welcome, if anything. Sit, eat, watch
@@ -97,8 +135,8 @@ TRANSITION TO CUT SCENE
 > the light just right and it — stayed. Best harvest anyone could ask for. It just never
 > quite got itself *brought in*, is all.
 
-She looks, despite herself, at the west fields, where the gold goes over to scorch, and
-then very deliberately does not look at them again.
+She looks, despite herself, at the west fields, where the gold goes over to the rain,
+and then very deliberately does not look at them again.
 
 END CUT SCENE
 
@@ -107,7 +145,8 @@ END CUT SCENE
 | The Fool | Bramble's response |
 |---|---|
 | Why hasn't the sun moved? | Because Aurel's still champion, bless him. Sun can't set while the day's own knight stands undefeated — so he stands, and it doesn't, and round we go. Or don't, rather. |
-| What's wrong with the fields? | Nothing a good rain won't— [she stops]. It's the noon. Same noon, on the same soil, for longer than soil was ever meant to hold. Even a blessing gets heavy, held that long. |
+| What's wrong with the fields? | Nothing a dry week won't— [she stops]. It's the noon. Same noon on the same country, for longer than country was ever meant to bear it. The heat goes up and the rain comes down, and neither one's ever let stop. Even a blessing gets heavy, held that long. |
+| Why doesn't the rain come in here? | Not on a festival day, love. Not on *this* one. It goes round. It always has. [cheerfully] I don't ask the rain its business, and it doesn't ask mine. |
 | Where do I find Aurel? | The Coliseum, love — the great ring of sunflowers, you can't miss it. He takes all challengers. Has done, forever. Do be gentle with him. He does so love the company. |
 | Is anyone tired of all this? *(earnest)* | [a long beat] ...You're the first to ask it plain. No. Nobody's tired. That's rather the trouble, isn't it. Nobody's been *let* to be tired. Go on. Go and meet him. |
 
@@ -405,12 +444,35 @@ pauses it, not cut scenes. The player keeps control and can walk the ring while 
 happens; nothing attacks. This is the single largest lighting/art beat in the main-quest line — flag `art-audio.md` for a
 priority pass.]**
 
-The sun comes down the sky. Slowly, hugely, unmistakably — three hundred years of held
-breath let out over a few real minutes. The white glare of noon warms to gold, and the
-gold to amber, and every shadow in the whole vast Coliseum lengthens across the sand in
-step: the benches, the gate-arch, the Fool, Pip, and Aurel most of all — Aurel, who casts
-a longer and longer shadow across the ring, the first long shadow he has ever thrown in
-his life, reaching out ahead of him toward the darkening east.
+**[STAGING — the storm and the sunset (world.md §Regions; director ruling 2026-11-26).
+The release lets the office's hold go: the clear eye and the held warmth go with it, and
+the storm closes over the heart. The first sunset is a storm sunset, with one exception,
+the unbinding's own: the cloud breaks a little at the western edge, a narrow gap low over
+the horizon, and the low sun shines through and under it. Everything round the gap is
+still storm. The globe prototype has the storm getting worse for two or three days after
+the release and drifting west, towards the sunset, so the gap is the office's last act,
+not weather: no later evening in the first days has one. The gap must give the low sun a
+clear line onto the ring, because Aurel's long shadow is the scene's centre.]**
+
+The rain comes in. At the release the storm's wind reaches the heart for the first time
+in three hundred years, and every flag on every pole swings round to meet it, and the
+bunting lifts and snaps (the tableau answering the wind, `art-audio.md` §The world-state
+is the art direction). Then, as the sun begins to lean, the grey wall that has stood round
+the gold since the Stall comes in over it, and the first rain falls on the festival since
+the Stall: warm, heavy, and loud on the benches. The crowd turns its faces up into it. The
+clear sky closes overhead, and for a while every shadow in the ring goes soft and then
+goes out, and the crowd goes quiet.
+
+The sun comes down the sky behind the cloud. Slowly, hugely, unmistakably — three hundred
+years of held breath let out over a few real minutes. And low in the west, where the
+storm meets the horizon, the cloud breaks: a narrow gap, no wider than it needs to be,
+and the sun comes down into it and shines in under the storm. The rain falling over the
+Coliseum lights up gold, then amber; behind the Fool, in the east, a rainbow stands over
+the rain; and every shadow in the whole vast Coliseum comes back at once, long, across
+the sand, wet and shining, in step: the benches, the gate-arch, the Fool, Pip, and Aurel
+most of all — Aurel, who casts a longer and longer shadow across the ring, the first long
+shadow he has ever thrown in his life, reaching out ahead of him toward the rainbow and
+the darkening east.
 
 The ten thousand sunflowers of the arena wall begin, all together, with a sound like a
 long slow sigh, to *turn* — tracking the sun down toward the horizon, doing at last the
@@ -476,25 +538,35 @@ hour has reached. A Fool who lingers in the ring meets Bramble and the grain roa
 lines ("the last violet", "the last of the light") need full-dark readings — **TBD** at
 the staging pass.]**
 
-The amber goes to violet, the violet to a deep and unfamiliar blue, and the sun slides
-under the western fields and is, for the first time in three hundred years, simply *gone*.
-Full dark comes down over the Noonlands — the Noonlands' first night since the Stall —
-and it is enormous, and cool, and quiet, and the harvest folk stand about in it with their
-faces turned up, having no idea at all what one is supposed to do with a dark like this.
+The amber goes to violet in the gap, the violet to a deep and unfamiliar blue, and the
+sun slides under the western fields and is, for the first time in three hundred years,
+simply *gone*. The gap holds a little while, a strip of darkening sky low in the west, and
+then the storm closes over it. Full dark comes down over the Noonlands — the Noonlands'
+first night since the Stall — and it is enormous, and loud with rain, and warm still, and
+the harvest folk stand about in it with their faces turned up into the wet, having no idea
+at all what one is supposed to do with a dark like this. [If WS_TOWER_UNBOUND: and the
+storm thunders, and they flinch at every peal and then laugh at themselves for
+flinching.]
 
-**[If WS_STAR_UNBOUND: the moment full dark lands, the sky fills — the Mere's returned
-stars, which the night side has had since the Star's release and which have been waiting
-all this while for a night here to be seen in, are *already*
-overhead in their thousands, complete and blazing, as though they had been holding their
-breath in the daylight the whole time. The crowd's gasp is for the stars. This is the
-other half of the order-motif: the Star gave the sky its lights; the Sun, tonight, gives
-them somewhere dark to shine.]**
+**[The first night is a storm night (STAGING note above): the sky variants below play in
+the gap before it closes. Whether the gap lasts into the dusk long enough for stars to
+show is **TBD**; it stretches the ruled exception from the sunset into its twilight. The
+rest of the first days' nights are stormy, with no gap.]**
 
-**[If NOT WS_STAR_UNBOUND: the first sky is dark and bare — a plain, starless, ordinary
-night, and no less overwhelming for it. Nobody here has seen the difference between empty
-dark and starred dark, so nobody mourns what isn't there yet. The dark alone is the wonder.
-Consistent with the order-independence rule (world.md §Interaction rules); the Star's lights
-arrive whenever MQ17 is done.]**
+**[If WS_STAR_UNBOUND: in the last of the gap, before the storm closes it, the first
+stars come out — the Mere's returned stars, which the night side has had since the Star's
+release and which have been waiting all this while for a night here to be seen in. A
+handful of them, low and bright in the strip of dusk, as though they had been holding
+their breath in the daylight the whole time. The crowd's gasp is for the stars. Then the
+cloud closes, and the rest wait for the storm to ease. This is the other half of the
+order-motif: the Star gave the sky its lights; the Sun, tonight, gives them somewhere dark
+to shine.]**
+
+**[If NOT WS_STAR_UNBOUND: the gap darkens to a plain, starless strip of night before the
+storm closes it — an ordinary dark, and no less overwhelming for it. Nobody here has seen
+the difference between empty dark and starred dark, so nobody mourns what isn't there
+yet. The dark alone is the wonder. Consistent with the order-independence rule (world.md
+§Interaction rules); the Star's lights arrive whenever MQ17 is done.]**
 
 In the new dark, over by the reel, the bright festival dancer has stopped dancing for the
 first time in three hundred years and is standing very still, staring up, one hand pressed
@@ -504,8 +576,8 @@ here; let her fear stand unanswered.)*
 ### BARKS — the festival ground *(post-unbinding, first night)*
 
 **Harvest Hand Random Lines**
-> It's *cold.* I've never — is this cold? I think this is cold. I don't hate it. I
-> thought I'd hate it.
+> It's *raining.* On the *festival.* I've never — is this rain? I think this is rain.
+> I don't hate it. I thought I'd hate it.
 
 > Poll threw and Fenner threw and — one of 'em *won.* First time ever. They're just
 > staring at the tally board. Neither of 'em knows what to say. *(Seed only —
@@ -519,15 +591,15 @@ here; let her fear stand unanswered.)*
 > was afraid of, and sadder. Both. I didn't know a thing could be both.]
 
 **THE QUERENT Random Lines** *(idle, first night)*
-> Cool, isn't it. First cool anyone here's felt in three hundred years. Go on, enjoy it —
+> Wet, isn't it. First rain on this festival in three hundred years. Go on, stand in it —
 > the night's new to everyone here but me.
 
 ### EXT. THE NOONLANDS: The West Fields, The Festival's Edge — THE FIRST NIGHT
 
 GAMEPLAY
 
-Away from the crowd, at the edge of the gold where the west fields go over to scorch,
-where nobody was ever meant to look, Bramble Coss stands alone in the dark with her clipboard of tallies hanging
+Away from the crowd, at the edge of the gold where the west fields go over to the
+drowned country, where nobody was ever meant to look, Bramble Coss stands alone in the dark with her clipboard of tallies hanging
 forgotten at her side, watching the last violet drain out of the western sky. She is not
 cheering. She is not smiling. There are tears on her face, and no performance left in her
 at all.
@@ -618,8 +690,8 @@ and the world turns on under it.
 
 END CUT SCENE
 
-The eastern reaches of the Noonlands lie open and cool, and the wider world beyond them is
-turning at last, day on one side of it and night on the other. MQ19 ends here.
+The eastern reaches of the Noonlands lie dark under the rain, and the wider world beyond
+them is turning at last, day on one side of it and night on the other. MQ19 ends here.
 
 ---
 
@@ -627,8 +699,8 @@ turning at last, day on one side of it and night on the other. MQ19 ends here.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Aurel unbound (duel won; the release lands at exactly clock noon and the sunset plays on from it) | `WS_SUN_UNBOUND` | The first sunset in 300 years plays as a set-piece, while the same turning brings the night side its first dawn; days begin everywhere, each place at its own hour (the sky query, world.md §Time); nocturnal content unlocks wherever night comes; the Noonlands begin to cool, and in the days after, the drought breaks (a climate event, world.md §The world underneath), which changes how the drought/sunstroke sidequests read, never whether they can be finished: each is resolvable as its own `requires` says (SQ-NOONLANDS-01 before the Sun too; SQ-NOONLANDS-02 opens in the new evening, SQ-NOONLANDS-03 reframes); the Fool receives Trump XIX (Daybreak). If it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
-| First night, with the Star already unbound | reads `WS_STAR_UNBOUND` (set by MQ17) | The Mere's returned stars, which require night *here* to be seen (the night side has had them since MQ17), become fully visible over the Noonlands the instant its first dark falls — the order-motif's second half. |
+| Aurel unbound (duel won; the release lands at exactly clock noon and the sunset plays on from it) | `WS_SUN_UNBOUND` | The first sunset in 300 years plays as a set-piece, while the same turning brings the night side its first dawn; days begin everywhere, each place at its own hour (the sky query, world.md §Time); nocturnal content unlocks wherever night comes; the office's clear eye and its hold on the heat end, and the storm closes over the heart, parting only once, in a narrow gap at its western edge for the first sunset (STAGING note above); it is worse for two or three days, eases after about eleven, and settles into the belt round the world's middle, while the Noonlands cool over weeks (world.md §Regions; climate events, §The world underneath); that changes how the storm sidequests read, never whether they can be finished: each is resolvable as its own `requires` says (SQ-NOONLANDS-01 before the Sun too; SQ-NOONLANDS-02 opens in the new evening, SQ-NOONLANDS-03 reframes as the held harvest is brought in); the Fool receives Trump XIX (Daybreak). If it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
+| First night, with the Star already unbound | reads `WS_STAR_UNBOUND` (set by MQ17) | The Mere's returned stars, which require night *here* to be seen (the night side has had them since MQ17), show over the Noonlands in the sunset's gap before the storm closes it (TBD: whether the gap lasts long enough), and in full once the storm eases — the order-motif's second half. |
 
 ## Consistency references
 
@@ -637,11 +709,17 @@ turning at last, day on one side of it and night on the other. MQ19 ends here.
   fight's single lesson, the sunflower coliseum at permanent high noon, the loss-then-laugh
   beat, Trump XIX (Daybreak) and its slots, the growing-up-in-the-first-sunset unbinding.
 - `world.md` §Regions, the Noonlands (the flagship world-change region; a held golden
-  festival heart in a ring of scorch, the drought breaking after the Sun, §Climate bands), §World-state matrix (`WS_SUN_UNBOUND` effects; `WS_STAR_UNBOUND` requiring
+  festival heart in a ring of storm; the eye, clear and dry by the office's power; the
+  office's hold on the heat, the empty ring and the people at its outer edge; the storm
+  closing over the heart at the release, its one gap at the first sunset, then building
+  and easing into a belt, §Climate bands; the storm never thundering before
+  `WS_TOWER_UNBOUND`, §The world underneath, Weather), §World-state matrix (`WS_SUN_UNBOUND` effects; `WS_STAR_UNBOUND` requiring
   night), §Interaction rules (order-independence for the Star/Sun night pair), §Time (the
   noon gate: the lists open only at clock noon, the clock holds through the bout, the
   release lands at 12:00 and the sunset follows in ordinary time).
 - `progression.md` §Waystations — a rest wakes at morning, noon or midnight.
+- `combat.md` §Weather and the body — crossing the ring is feel only: heat animations for
+  the Fool, Pip panting and seeking shade; no damage, no meter.
 - `characters.md` §XIX. The Sun — Aurel (cheer real and exhausting, a little brother's
   hero worship, underneath an envy of anyone allowed to age), §The 21 Arcana dialogue rule
   (a bound Arcanum never pairs "I" with the personal name until unbinding), §Regional named
@@ -660,7 +738,9 @@ turning at last, day on one side of it and night on the other. MQ19 ends here.
 - `progression.md` §Slot unlock pacing — the Present slot unlocking with the first Trump
   acquired, whichever quest grants it (handled here for the order-independent case).
 - `art-audio.md` — the sunset/first-night sequence is this quest's single largest asset;
-  flagged for a priority pass at script status.
+  flagged for a priority pass at script status. §The world-state is the art direction:
+  at the release the held flags and bunting answer the storm's wind, which was always
+  blowing.
 - `quests/TEMPLATE.md` — script format followed throughout.
 
 ## Open questions
@@ -692,3 +772,16 @@ turning at last, day on one side of it and night on the other. MQ19 ends here.
 - Daybreak's Solar Flare Fortune cost for the order-independent first-Trump tutorial cast
   is TBD at combat tuning (`arcana.md` cost-tier note) — does a first cast here need to be
   discounted or free, as with MQ01's Manifest?
+- **[Resolved 2026-11-26, director]** The eye is clear and dry by the office's power
+  (world.md §Regions), so the duel's hard noon shadow stands on a ruling. The first
+  sunset is a storm sunset with one exception, the unbinding's own: a narrow gap at the
+  western edge (STAGING note). The globe prototype's check found the storm worse for the
+  first two or three days and drifting west, towards the sunset, so the gap is the
+  office's, not the weather's, and no later evening in those days has one.
+- **TBD — the stars in the gap.** Whether the gap lasts into the dusk long enough for the
+  `[If WS_STAR_UNBOUND]` stars to show; it stretches the ruled exception from the sunset
+  into its twilight. If not, the Star/Sun motif's first night waits for the storm to ease.
+- **TBD — the released heart's heat.** At the release the office's hold on the heat goes
+  too, while the ring is still at its held heat and the storm is building. This script
+  plays the first night as warm, wet and close, harming no one (world.md §Regions
+  carries the TBD).

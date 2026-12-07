@@ -41,7 +41,7 @@ its own project only.
 One engine-neutral contract for [`world.md`](world.md) §Time's sky, its time-as-reward
 stages and its background model; each engine's §Time translates it. world.md owns what
 the sky does; this section owns how it is represented and checked. The shape, ruled
-2026-11-23: **an analytic sky, climate tables baked offline and blended live,
+2026-11-23 and amended 2026-11-26: **an analytic sky, a live climate simulation,
 threshold-fired events, seeded weather, tides at named sites, and golden test vectors.**
 
 - **Inputs, and only these.** The clock (world time, with its pauses and encounter
@@ -59,17 +59,28 @@ threshold-fired events, seeded weather, tides at named sites, and golden test ve
   the orbit, and the Moon's the moon's orbit, built through the moon's position at its
   stamp so it does not jump. It is the only time-of-day gate in code; the noon gate
   alone reads the clock's hour (each engine's §Time).
-- **Baked climate tables, blended live.** The climate solver runs **offline** (the
-  build host) and is advisory, never the SSOT: its output is baked into versioned
-  per-region tables of sample points over sky state and season, and the runtime blends
-  them. The bake checks itself against what world.md says of each region's climate (a
-  region the doc says is never scorched is never scorched), and fails on a breach
-  rather than changing canon. Sample counts and table layout: **TBD** at the globe prototype.
-- **Modelled regional state.** Each region carries a small saved state (warmth, snow
-  and ice, wetness) moved toward its blended table values on a fixed, low-frequency
-  world step, for every region whether loaded or not. A rest or a long wait runs every
-  step it covers, in order, with bounded catch-up cost, so a wait gives the same world
-  as playing through it. Step size and response rates: **TBD** at the globe prototype.
+- **A live climate simulation** (director ruling, 2026-11-26, replacing the baked
+  tables of 2026-11-23). The whole globe's climate is simulated while the game runs: a
+  coarse, deterministic energy-and-moisture model of a few thousand cells, stepped on a
+  fixed game-time step (an hour) on a background thread, for every region whether
+  loaded or not. Heat has capacity, so seasons ease into each other and the sea lags
+  the land; the wind comes from the model and carries the moisture, and the sea's currents carry
+  heat (world.md §Hydrology rule; the reduced current model is **TBD** at the currents
+  prototype); a release is a
+  transition the model runs through, never a snap. Fine detail comes from fixed
+  per-place factors baked once from the sculpted terrain (height, rain shadow, valley
+  channelling, coastal breeze), applied on top of the coarse field. A rest or a long
+  wait runs every step it covers, in order, so a wait gives the same world as playing
+  through it. The save holds the model's state (tens of KB). The globe prototype
+  measured about 4 ms a game hour and a whole year's fast-forward in a few seconds
+  (`docs/reviews/2026-11-20-canon-council/concepts/climate-v2-report.md`); engine
+  budgets, step size and grid: **TBD** in each engine.
+- **The model never decides canon.** A test run over the release orders, the seasons
+  and a spread of seeds checks every region against what world.md says of its climate
+  (a region the doc says is never scorched is never scorched) and fails on a breach;
+  the fix is the land or a region's place, never the doc quietly. Biomes are set from a
+  year's statistics per deal and sky state; seasons move only the surface (snow, ice,
+  leaf, thaw).
 - **Climate events.** `ClimateEventDefinition`: ID, region or site, the modelled value
   it watches, threshold and direction, hysteresis, once or recurring, and its aftermath.
   Events are checked at every world step, including the steps a rest covers, and fire in
@@ -86,8 +97,10 @@ threshold-fired events, seeded weather, tides at named sites, and golden test ve
   only once `WS_TOWER_UNBOUND` has fired.
 - **Tide sites.** `TideSiteDefinition`: site, mean level, sun and moon amplitudes, lag,
   the safe range of water levels, and the shore anchors. A site's level is a closed-form
-  function of the sky query, so unloaded sites keep their phase; only loaded sites
-  animate water.
+  function of the sky query, so unloaded sites keep their phase; only loaded shores
+  animate water. Every other shore uses the same function with one small default
+  amplitude (world.md §Time, Tides); a tide raised by a body that does not move against
+  the ground is zero, never a standing bulge.
 - **Rivers: baked flow, live water only near the Fool.** River flow is computed offline
   from the sculpted terrain and baked into versioned flow maps, two sets: before and
   after `WS_TEMPERANCE_UNBOUND`, when the pour finishes and the water reaches the sea
@@ -103,9 +116,10 @@ threshold-fired events, seeded weather, tides at named sites, and golden test ve
   release stamps in, sky-query answers, tide levels and climate-event days out. Each
   engine's port must match them within a stated tolerance, so the sky is checked the
   same way whichever engine ships, and the form and engine choice never blocks it.
-- **Saved values:** the release stamps, each region's modelled state, the climate-event
-  ledger, the witnessed record, the world seed, and the climate-table version (a table
-  version change ships a save migration like any other).
+- **Saved values:** the release stamps, the climate model's state, the climate-event
+  ledger, the witnessed record, the world seed, the climate-model version (a model
+  version change ships a save migration like any other), and the ground's change list
+  (**The world in layers**, below).
 - **Lints.** A quest `requires` naming a stage, season, tide, weather or climate-event
   ID fails validation; so does a time-of-day branch that reads a `WS_*` flag instead of
   the sky query.
@@ -116,6 +130,93 @@ threshold-fired events, seeded weather, tides at named sites, and golden test ve
   an unloaded one end in the same state; each climate event fires exactly once across
   rests, saves and every order; forecast equals weather; every tide level inside its
   safe range; the golden vectors.
+
+## The world in layers (both forms)
+
+What stands round the Fool is never stored whole; it is asked for (director ruling,
+2026-11-26). A stack of layers answers for any place and instant, each reading only the
+layers above it. The loader asks the stack for the ground near the Fool and lets the
+rest go. [`world.md`](world.md) owns what the world is like; this section owns how it is
+built in front of the player, and each engine's §World streaming translates it.
+
+- **1. The sky.** The sky query (above): where the sun and the moon stand, the light
+  band, the local season, eclipses, and the sea's level at any shore. Closed form,
+  any instant.
+- **2. The climate.** The live model (above): per cell, temperature, rain, snow and
+  ice, cloud, wind and ground wetness, stepped hourly; and the deal's biome map, set from
+  a year's statistics per deal and sky state. A cell is far coarser than the ground
+  the Fool sees (its size on the ground follows the globe's radius, below).
+- **3. The local weather.** `(place, instant) →` what the Fool feels and sees there:
+  the surrounding climate cells blended smoothly, adjusted by the baked per-place
+  factors (height, slope and its facing, rain shadow, valley channelling, coastal
+  breeze), then given shape by noise keyed on the world seed, the place and the time
+  (cloud forms, rain bands, gusts, fog banks). It holds no state, so a forecast, the
+  sky over a far ridge and the rain on the Fool's hat read the same answer. The body's
+  weather reactions, the wind in the grass and the clouds and rain the loader draws all
+  read this layer.
+- **4. The ground.** For each tile of land: ground cover, grass (density, height,
+  tint), trees and shrubs (species, place, size), rocks, snow and ice cover, mud and
+  puddles, fallen leaf. A pure function of the baked terrain, the deal's biome map,
+  layers 1–3 and the world seed, so a tile rebuilt after the Fool has been away grows
+  the same tree in the same spot. It runs at two speeds:
+  - *Live:* snow, ice, wetness, puddles, grass tint, leaf and flower follow layer 3 as
+    it changes, blended, never popped.
+  - *Slow:* which trees and shrubs stand where follows the biome map, which moves only
+    when the sky state does (a release). The slow ground changes in steps tied to the
+    aftermath stages (world.md §Time), only on tiles out of the Fool's sight; a wood
+    never changes while watched. How the steps are chosen and staged: **TBD** at the 3D
+    prototype.
+  - *Authored ground wins.* Towns, roads, farms, landmarks, quest places and each
+    Arcanum's site are made by hand in their region and carry masks the ground obeys:
+    nothing grows through a building or across a road, and every route world.md
+    promises stays open whatever grows.
+  - *Saved:* only what play changed on a tile, as a per-tile change list in the save;
+    everything else is recomputed. What play can change on the ground: **TBD** with the
+    systems that change it.
+- **5. The people.** NPCs and animals are placed by their own owners
+  ([`characters.md`](characters.md) for schedules and Callings, [`combat.md`](combat.md)
+  for the Blanks and other families). The weather changes what they do (shelter, a coat,
+  a hurried step), never where canon says they are. Away from the Fool they stay on
+  their schedules as data and are acted out only when near.
+- **6. The loader.** Keeps rings of tiles round the Fool:
+  - *Near:* full detail, collision, physics, live water, people acting.
+  - *Middle:* simpler meshes, instanced; no physics; people as data.
+  - *Far:* merged stand-ins for land, woods and landmarks, and the clouds over them
+    from layer 3.
+  - It loads ahead along the direction and speed of travel (a horse, a sail and the
+    float cover ground fast) and unloads with a margin, so turning on the spot never
+    thrashes. Region borders are not loading seams: region scenes hold the authored
+    ground, and tiles cover the world across them. Ring sizes, tile size and memory:
+    **TBD**, set by profiling like every budget here.
+
+The rules every layer keeps:
+
+- **Down only.** A layer reads the layers above it, never below. Nothing in layers 3–6
+  writes to the climate or the sky; the climate reads only the baked terrain, once.
+- **Deterministic.** The same deal, place and instant give the same answer whatever was
+  loaded before and in whatever order: a tile first seen on day 90 matches one watched
+  since day 1. Seeds are the world seed hashed with place and time, never draws from a
+  shared random stream. Tested like a rest's catch-up: a tile built cold equals the
+  same tile watched through.
+- **Looks, not rules.** Layers 3–6 decide what the world looks and sounds like and how
+  bodies react. They never decide canon, a gate or a number in play
+  ([`combat.md`](combat.md) §Weather and the body); a quest that needs something in a
+  place authors it. The one exception is what canon already has the air and the water
+  carry: the sail, the float, boats and drifting things read the wind and the currents
+  ([`combat.md`](combat.md) §Water), and nothing else does.
+- **Water.** Rivers are baked flow, the sea's level at any shore comes from the sky
+  query (above), and the sea's currents come from the climate model; the loader moves
+  the near water surface and wet line from them. Live water simulation runs only in the
+  near ring.
+- **Precision (3D).** Positions are kept in globe coordinates at double precision and
+  drawn round a floating origin that re-centres on the Fool, so nothing jitters far from
+  where play began.
+- **How big the globe is, and whether its curve shows on the ground: TBD** at the 3D
+  prototype (director call). The travel targets (world.md §Travel on the globe: 1–1.5
+  hours on foot pole to pole) make a globe a few kilometres in radius, with a horizon a
+  couple of hundred metres away on open ground. The curve can be shown truly (a small
+  world, with high ground and the Axis rising over a close horizon, and much less to
+  stream) or the ground drawn flatter than the globe beneath it.
 
 ## The memory of past Fools (both forms)
 
@@ -827,6 +928,11 @@ the world underneath** (both forms, above).
 - `Tarrock.Regions` owns the streaming loader; it queries `RegionDefinition` assets for
   Addressable keys and adjacency, and it is the only system allowed to load/unload
   region scenes.
+- **Tiles across regions.** Inside and across region scenes, the tile loader of
+  **[The world in layers](#the-world-in-layers-both-forms)** streams the ground layer
+  (instanced grass, trees, rocks, snow and wet surfaces) and the far stand-ins; region
+  scenes carry only the authored ground. The tile loader also lives in
+  `Tarrock.Regions`.
 
 ### Save system
 
@@ -860,9 +966,9 @@ the world underneath** (both forms, above).
   rule), stored keyed by NPC ID alongside quest/Renown state. See
   [`design/npc-system.md`](npc-system.md) §Named vs. ambient NPCs.
 - **The clock and the sky:** the clock's day and hour, plus the sky and world-model
-  values listed in **The sky and the world underneath** (release stamps, modelled
-  regional state, the climate-event ledger, the witnessed record, the world seed, the
-  climate-table version).
+  values listed in **The sky and the world underneath** (release stamps, the climate
+  model's state, the climate-event ledger, the witnessed record, the world seed, the
+  climate-model version).
 - **Known unfoldings:** an append-only ID set; a new game starts with the coracle in it
   ([`combat.md`](combat.md) §Unfoldings).
 - **The memory of past Fools:** a profile-level file beside the save slots, never inside

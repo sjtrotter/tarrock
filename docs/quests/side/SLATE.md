@@ -833,17 +833,17 @@ about care disguised as ritual.
 
 ## The Noonlands (XIX. The Sun)
 
-A held golden festival heart in a ring of scorch, under a sun nailed at noon.
+A held golden festival heart in a ring of storm, under a sun nailed at noon.
 `WS_SUN_UNBOUND` brings the first sunset in 300 years.
 
 ### The Canal That Ran Dry
 
-Farmers blame the Noonlands' spreading drought on the Sun's stalled noon burning the land
-dry from above. The truth, findable by walking the region's one irrigation canal to its
-source, is more mundane and more fixable: a collapsed culvert, silted for 300 years, has
-been quietly starving the western fields long before drought became visible anywhere
-else. Clearing it doesn't cure the region's deeper problem, but it does save one farm,
-now, honestly.
+Farmers blame the drowning of the Noonlands' fields on the storm that stands under the
+Sun's stalled noon. For one farm the truth is more mundane and more fixable, and the clue
+is the one dry thing in the wettest country in the world: below his fields at the storm
+ring's outer edge, the drainage canal runs dry. Walk it up to the break and there is a collapsed culvert, silted
+for 300 years, that has been backing the rain up over Thatch's land. Clearing it doesn't
+cure the region's deeper problem, but it does save one farm, now, honestly.
 
 *Key NPC:* Farmer Thatch Corley (canon, `characters.md` §Regional named NPCs).
 
@@ -872,6 +872,32 @@ the enormous, delighted outrage of both competitors.
 *Key NPC:* rival harvest hands Poll and Fenner Straw (canon, `characters.md` §Regional named NPCs).
 
 *Tags:* [pre-unbinding] · themes: — · Calling hook: Harvest hand
+
+### The One Across the Heat
+
+*Proposed ID:* SQ-NOONLANDS-04 (a fourth Noonlands premise, added 2026-11-26 from the
+director's ruling, `docs/reviews/2026-11-20-canon-council/director-rulings-final.md` §M;
+not yet promoted).
+
+At the storm ring's outer edge, a farmer keeps a second cup on the table for someone who
+walked in to the festival on its best day and never came back out. Nobody has crossed the
+heat since the storm closed (`design/world.md` §Regions), and word on the road is that
+the Fool can. They ask the Fool to carry a keepsake in and bring word back, which is the
+player's reason to cross the ring. Inside the eye the one they miss is found, and answers
+as though they parted this morning: *tell them I'll be home by supper*. The ache is what
+the Fool carries back out. The laugh is the reply at the edge: supper has been kept warm
+for three hundred years, and it had better be eaten. `[If WS_SUN_UNBOUND]`: the office's
+hold on the heat is gone, but the ring stays too hot to cross for weeks; the message
+becomes "wait for the cool", and once the land has cooled (a climate event, never a
+flag) the two can walk to each other, with or without the Fool there to see it.
+
+*Key NPC:* the farmer at the edge and the one inside: names **TBD** (proposed — promote to
+`characters.md` §Regional named NPCs before outline). **TBD:** whether the one inside is a
+held member of the festival tableau or someone living in the eye; their relation (lean: a
+sibling); the keepsake; whether a held person can take a thing and keep it; what the Fool
+may choose to carry back. No threat to Pip; no flag beyond `WS_SUN_UNBOUND`.
+
+*Tags:* [either unbinding] · themes: 1, 3 · Calling hook: none
 
 ---
 

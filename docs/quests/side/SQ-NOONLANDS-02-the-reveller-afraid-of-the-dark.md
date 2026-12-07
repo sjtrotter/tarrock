@@ -47,7 +47,12 @@ player's job is company, and the quiet discovery that company is enough.
    `[If WS_STAR_UNBOUND]`: the Mere's returned stars are already waiting overhead, and
    Sunny has a whole sky to be astonished by. `[If NOT WS_STAR_UNBOUND]`: the dark is
    plain and starless, ordinary and enormous — different, equally overwhelming, per the
-   order-independence rule (world.md §Interaction rules).
+   order-independence rule (world.md §Interaction rules). On the first evening both
+   play in the sunset's one gap before the storm closes it (MQ19; whether it lasts long
+   enough for stars is **TBD** there). `[If cloud covers the sky here]` (every evening
+   of the first days after the Sun is stormy, with no gap; later, the rain belt's
+   ordinary weather; world.md §Regions): no stars either way, only warm rain on the
+   festival awnings in the dark, and the dark is no smaller for it.
 5. **The laugh inside the sad.** Sunny yawns for the first time in her life and is
    *outraged* — genuine, funny indignation that her own body would betray her like this.
    The honest beat underneath: she cries a little, not from fear, but from the relief of
@@ -68,7 +73,8 @@ player's job is company, and the quiet discovery that company is enough.
 
 ## Consistency references
 
-- `design/world.md` §The Noonlands, §World-state matrix (`WS_SUN_UNBOUND` — the first
+- `design/world.md` §The Noonlands (the storm breaking up after the Sun; its clouded
+  nights), §World-state matrix (`WS_SUN_UNBOUND` — the first
   sunset and the day/night cycle this quest depends on; `WS_STAR_UNBOUND` order-
   independence), §Interaction rules.
 - `quests/main/MQ19-the-first-sunset.md` — the sunset set-piece and the Star/Sun order

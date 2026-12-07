@@ -60,9 +60,9 @@ truly fair deal is, to this suit-culture, its own quiet form of care.
   earth's yield; measured, transactional speech; the driest jokes in the game) is the
   quest's entire design brief.
 - `design/world.md` §The Noonlands — the golden heart's harvest market (inside the
-  scorch ring, which has aged under the long noon as the heart has not), kept distinct
-  from MQ19's Sun/drought content by focusing on ordinary commerce rather than the
-  region's central crisis.
+  ring of storm, which three hundred years of hot rain have scoured as the held heart
+  has not been), kept distinct from MQ19's Sun/storm content by focusing on ordinary
+  commerce rather than the region's central crisis.
 - `design/world.md` §Hydrology rule — the "wood warped by 300 years of unaging stasis"
   detail is written to be consistent with the broader canon idea that stasis has
   physical, checkable consequences, the same logic the hydrology rule applies to water.

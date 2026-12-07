@@ -634,9 +634,11 @@ single region, are gathered in the final subsection.
 - **Bramble Coss** — a festival organizer for whom the endless festival was the only life
   she knew; she watches the first sunset with open grief rather than joy. MQ19's mourning
   NPC. (MQ19)
-- **Thatch Corley** — a farmer whose drought, blamed on the stalled noon, is really a
-  collapsed culvert silted for 300 years; clearing it saves one farm, honestly, if not the
-  region's deeper trouble. (SLATE — The Canal That Ran Dry)
+- **Thatch Corley** — a farmer at the storm ring's outer edge, the last place anyone
+  lives on the road in, whose drowned fields, blamed on the storm under the stalled noon,
+  are really a collapsed culvert silted for 300 years that backs the rain up over his
+  land; clearing it saves one farm, honestly, if not the region's deeper
+  trouble. (SLATE — The Canal That Ran Dry)
 - **Sunny Loft** — a harvest-hand and festival dancer who has never once experienced night
   and has built her whole joyful self around an endless noon; the first sunset makes her
   the Noonlands' most frightened resident, afraid of the rest it's clearly asking her to

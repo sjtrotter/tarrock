@@ -795,7 +795,7 @@ unfinished, and then the next, and the next.
 **[Worked examples — still-frozen folds (no farewell line; the freeze *is* the statement):]**
 
 > The Noonlands fold under a sun still nailed to noon — the harvest-festival still going,
-> the scorch ring still round the gold, none of it ever allowed to turn. Swept into the
+> the storm still standing round the gold, none of it ever allowed to turn. Swept into the
 > deck mid-cheer.
 
 > The Spire folds still falling — three hundred years of rubble frozen mid-air, and it
