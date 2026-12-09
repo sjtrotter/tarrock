@@ -29,7 +29,7 @@ joke in the region.
    thing that happens again.
 2. **The practice.** Since Death was unbound, Bess has carved practice epitaphs by the
    dozen — her way of making peace with a mortality that was frozen clean out of the world
-   for her entire life until now. (Theme 1: endings as the mercy that makes a life a
+   for three hundred years of her life. (Theme 1: endings as the mercy that makes a life a
    life.)
 3. **Lending a hand.** The Fool helps — hauling stone, or choosing the words for a few
    commissions (a small writing/choice beat), each epitaph a tiny, fond character portrait
@@ -63,7 +63,8 @@ joke in the region.
 ## Consistency references
 
 - `design/world.md` §The Hollows (open land; this quest requires Death; the newly-able-to-die gather here),
-  §Hard and soft gates, §World-state matrix (`WS_DEATH_UNBOUND`).
+  §Hard and soft gates, §World-state matrix (`WS_DEATH_UNBOUND`), §What the Stall holds
+  (the life hold: Bess, like everyone, lived before the Stall and has not aged in it).
 - `design/characters.md` §Regional named NPCs — Bess Corrigan (being promoted in the
   parallel change).
 - `design/narrative.md` §Theme 1, §The Twist (reticence — the Fool's epitaph must never

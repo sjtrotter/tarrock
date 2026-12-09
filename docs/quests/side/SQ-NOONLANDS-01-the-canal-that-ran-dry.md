@@ -20,8 +20,8 @@ ring's outer edge, the last place anyone lives on the road in, it is wrong. This
 Fool (and Pip's nose) notice the one dry thing in the wettest country in the world, the
 lower stretch of the region's one drainage canal, and follow it up against the grain of
 the region's proudest complaint, to find the real culprit is a stone that fell before
-the Stall and was never cleared, because nothing here needs clearing when nothing here
-can change. Clearing it doesn't cure the Noonlands. It saves one farm, now, honestly —
+the Stall and was never cleared, because nobody goes looking for a stone when everyone
+knows it is the sky. Clearing it doesn't cure the Noonlands. It saves one farm, now, honestly —
 which is the whole point.
 
 ## Beats
@@ -40,8 +40,8 @@ which is the whole point.
    is going nowhere because it cannot get past something.
 3. **The find.** At the dry break sits a collapsed culvert, silted solid for three
    hundred years: flooded above, dry below. Pip digs it out. The flood on Thatch's farm
-   was never only the sky; it was a blocked pipe nobody fixed, because in a stopped
-   world a slow problem never gets worse enough to force the shovel.
+   was never only the sky; it was a blocked pipe nobody fixed, because under a storm that
+   never changes, a slow problem never gets worse enough to force the shovel.
 4. **The work.** A short, physical clearing task in hot rain — shift the fallen stone,
    break the silt plug, re-set the channel. The backed-up water pours through and the
    lower canal runs, visibly, for the first time in living memory; the lake on Thatch's
@@ -78,7 +78,9 @@ which is the whole point.
 - `design/world.md` §Regions, the Noonlands — the held golden heart in a ring of storm,
   the drowned fields, the blamed-upon nailed noon, the empty ring and the farms at its
   outer edge; §Climate bands — the storm breaks up after the Sun and its rain
-  settles into a belt.
+  settles into a belt; §Living land — ordinary harvests, the edge's thin crop among
+  them, have come in all through the Stall (only the festival harvest at the heart is
+  held).
 - `design/world.md` §Hydrology rule — waterways begin high, flow down, end somewhere
   real (here the sunward river the storm runs off into); the canal puzzle is built on
   and rewards exactly this rule: a dry channel below a flood means a block between them.

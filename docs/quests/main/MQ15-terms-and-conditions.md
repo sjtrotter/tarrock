@@ -105,7 +105,7 @@ let the Fool pass and mistakes them, warmly, for a prospective signatory.
 
 | The Fool | Chained Resident's response |
 |---|---|
-| What did the chain cost you? | A morning I was never going to use anyway. Woke early my whole life; now I don't. Fair trade. |
+| What did the chain cost you? | My early rising. Up before the first bell my whole life; now I'm not. Fair trade. |
 | Aren't you trapped? | Trapped! [she laughs, kindly, not defensively] Dear, the door's right there. I've simply nowhere I'd rather be. That's not a trap, that's a *home*. |
 | Do you ever miss the sky? *(earnest)* | [a small pause — the one honest beat] ...You know, nobody's asked me that in years. No. No, I don't think I do. Isn't that a strange thing to be sure of. |
 
@@ -354,7 +354,7 @@ underneath a thing that has been running a city on its charm for three hundred y
 has not had to actually fight for any of it in nearly as long.
 
 **OLD NICK LOWRY**
-> Terms concluded. Now the other half of the evening. Do try to make me *work* for it —
+> Terms concluded. Now the other half of the appointment. Do try to make me *work* for it —
 > it's been an age since anyone did, and a body forgets it's a pleasure.
 
 TRANSITION TO CUT SCENE
@@ -402,7 +402,7 @@ without malice, a merchant approving of a customer's taste.
 
 **OLD NICK LOWRY** *(mid-fight, if some clauses signed)*
 > You took the *sensible* ones. Most do. A little comfort, a little edge, nothing you
-> couldn't look at square in the morning. That's the trouble with sensible, though —
+> couldn't look at square when you wake. That's the trouble with sensible, though —
 > [a chain snaps taut] — it leaves a man wondering what you'd have paid if I'd only asked
 > nicer.
 
@@ -450,11 +450,12 @@ one of those cards, in ink, at the desk, and can go back and read where they sai
 ### INT. THE UNDERVAULT: The Falter — GASLIGHT
 
 However the fight ran — earned brutal, bought easy, or somewhere between — it comes to the
-same floor. The Fool lands the telling blow, and something goes out of Old Nick that has
-nothing to do with the wound. He stops. He looks at his own hand as if the chain in it
-were a thing he'd been handed by mistake. Beneath three centuries of charm and terms and
-the smooth green-leather ease of him, a man who has not lost at anything in longer than he
-can remember discovers that he is losing, and does not, at first, recognise the feeling.
+same floor. The Fool lands the telling blow on the office, and something goes out of Old
+Nick that has nothing to do with the blow. He stops. He looks at his own hand as if the
+chain in it were a thing he'd been handed by mistake. Beneath three centuries of charm and
+terms and the smooth green-leather ease of him, a man who has not lost at anything in
+longer than he can remember discovers that he is losing, and does not, at first, recognise
+the feeling.
 
 **OLD NICK LOWRY** *(the falter)*
 > That's — hm. That's not a term I recall drafting. Losing. I'd have priced it differently
@@ -495,7 +496,7 @@ closes a ledger he never expects to reopen.
 > Trump the Fifteenth. Bargain, they'll call it — and they'll be right, it's the honest
 > one, it always was. [If CONFESSED: You know what you're doing to all of us, region by
 > region. You told me nothing and I read it off you at the desk in the first minute —
-> you're the fellow spending down the whole world's chains, one signature at a time. I
+> you're the one spending down the whole world's chains, one signature at a time. I
 > find I don't mind. It's the first deal in three centuries where I could see the whole
 > price up front, and it's *fair*. That's rarer than you'd think. That's nearly holy.]
 > Take it. Both hands — there. A thing given freely. I don't believe I've done one of
@@ -604,7 +605,7 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
 **Freed Resident Random Lines**
 
 > Chain's gone. Just — gone. I keep reaching for it. Thirty years you reach for a thing,
-> your hand doesn't stop overnight.
+> your hand doesn't stop in a day.
 
 > I'm going up. I'm going *up*. Haven't the faintest what's up there any more. That's the
 > frightening bit and it's the good bit and I can't tell them apart yet.
@@ -658,13 +659,19 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
   permanent, unresolved on purpose); §Layout (the Undervault entered by its three descents,
   from the Mirrormarsh, the Gallowwood and the Dim; which one the Gate Stair is: **TBD**);
   §Time (the sky query: the surface light at the stairhead reads `DAY HERE` / `NIGHT HERE`
-  once the Sun turns, and the held hour before).
+  once the Sun turns, and the held hour before); §What the Stall holds (the Devil's tableau
+  is **TBD**, see Open questions; Side by side: the residents' "thirty years" and "decades"
+  are years lived unaged under the chain).
+- `arcana.md` design rule 4 — the telling blow lands on the office, never on the man
+  beneath it; release is the only result.
 - `narrative.md` §Themes 2 (offices eat people; the name returns at unbinding — bound Arcana
   never pair "I" with a personal name, so Old Nick answers to the residents' epithet but says
   "Nick" of himself only at the crack) and 3 (freedom isn't wanted by everyone — Merrow shown,
   not resolved); §Dialogue style guide (Fool lines ≤12 words with one earnest/foolish option;
   one honest beat per comic scene and one laugh per sad; the single Querent wink; storybook
-  register, no modern slang); §Act III tone and the `CONFESSED` variants.
+  register, no modern slang; Time words: the resident counts bells and Old Nick names no
+  hour, since the Sun may still be bound; Addressing the Fool: Nick's CONFESSED line
+  says "the one", not a gendered word); §Act III tone and the `CONFESSED` variants.
 - `npc-system.md` §Bark layers, §Named vs. ambient (ambient Minors read by suit + Court, so
   the gate resident, the singer, and the mother stay unnamed; barks slot into the region's
   layer-3 `WS_DEVIL_UNBOUND` pool).
@@ -706,6 +713,10 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
 - **Does declining all three clauses grant anything beyond Old Nick's respect (and the hardest
   fight)?** Outline recommended the respect *is* the reward; this script keeps that. Confirm
   no material acknowledgment (Renown, Almanack note) is wanted, per tone.
+- **The Devil's tableau.** `world.md` §The Undervault leaves the tableau **TBD** (MQ15): what
+  Old Nick's held act is, how far it reaches, and so which residents are looped in it and
+  which merely live under their contracts (`world.md` §What the Stall holds, Loops). This
+  script names no resident as looped; settle it in `world.md` first.
 - **Borrow-clause scope with partial spreads.** The reversed-Trump clause fires only on
   all-three-signed and only borrows filled Pocket Spread slots. Confirm at combat tuning that
   a Fool arriving with a near-empty spread (legal, given order-independence) still gets a

@@ -20,7 +20,10 @@ personalities live in [`characters.md`](characters.md); their world-state change
    — this is a feature *and* a scope lever.
 4. **Unbinding is release, never death.** The moment always plays the same beats: the
    office cracks → the person's *name* returns → they hand over the Trump themselves.
-   Nobody drops loot.
+   Nobody drops loot. In an encounter the Fool's blows land on the office, never on the
+   person beneath it, and release is the only result. An office creature is never the
+   target (MQ19: the Fool strikes Aurel's shield as he passes, never the pony). The
+   no-harm rule for everyone else: [`combat.md`](combat.md) §Ordinary people.
 5. **Trumps: one card, six expressions.** Each Trump defines a **Past** (passive),
    **Present** (active, costs Fortune), and **Future** (triggered) effect. Slotting a
    card **reversed** strengthens its effect in that slot and attaches its **burden** (one
@@ -33,7 +36,7 @@ personalities live in [`characters.md`](characters.md); their world-state change
    reads and answers live, exactly like any action-game boss pattern.
 7. **Every Arcana is bespoke.** Each boss is a unique character: own design, own
    silhouette, own animation set, sized to their encounter. The medium may change (the
-   form is open, 3D or 2D, `GDD.md` §Theme / Setting / Genre); the bespoke-quality rule does not. Sharing an
+   form is 3D, the 2D form kept as history, `GDD.md` §Theme / Setting / Genre); the bespoke-quality rule does not. Sharing an
    art and animation family is a Blanks-only (mook) strategy
    ([`combat.md`](combat.md)). Where the card is more than one being, the boss is more
    than one character — the Lovers are two full duelists; the Moon's Anti-Fool wears the
@@ -124,7 +127,11 @@ unbind her.
 trigger reveals *you* — nearby enemies aggro instantly.
 
 **Unbinding.** `WS_PRIESTESS_UNBOUND` (world.md): the mist lifts; the world starts
-dreaming again.
+dreaming again; and the press in her cloister prints the first sheet it has held for
+three hundred years (world.md §Regions, the Veil). It prints what was always meant to be
+read. The sealed shelves stay sealed: released, she still keeps secrets, as her third
+task asks the Fool to. Her verb of life is the printed word (world.md, the
+`WS_PRIESTESS_UNBOUND` row).
 
 ## III. The Empress — *abundance with no harvest*
 
@@ -144,7 +151,9 @@ you between phases. It is not a metaphor she enjoys.
 **Reversed burden — *overgrowth*:** everything grows bigger and lingers, and lingering
 growth is indiscriminate — snares and cocoon briars hurt you too if touched.
 
-**Unbinding.** `WS_EMPRESS_UNBOUND` (world.md): harvests complete everywhere.
+**Unbinding.** `WS_EMPRESS_UNBOUND` (world.md): the Bower's held harvest comes in at last.
+Her verb of life is conception: once Death is unbound too, persons can conceive again
+(world.md, the `WS_EMPRESS_UNBOUND` row).
 
 ## IV. The Emperor — *order that cannot amend*
 
@@ -216,7 +225,9 @@ aboard the war-train at full gallop, battle up its length — carriage roofs, ba
 rigging, Blanks in parade armor — to the Charioteer, who fights one-handed because the
 reins are in the other. You do not defeat him. You take the reins, and you *pull*. The
 procession's halt — dust settling, banners folding, three centuries of momentum dying in
-one long skid — is the unbinding.
+one long skid — is the unbinding. The team is two held horses, office creatures
+([`characters.md`](characters.md) §Office creatures). Whether the Triumph mount is one of
+them is **TBD** (MQ07).
 
 **Trump VII — Triumph.**
 | Slot | Upright |
@@ -236,19 +247,22 @@ entirely your decision (overshoot; long skids; comedy and cliffs).
 *sparing* it, forever, without rest. She asks one thing: hold it for me. The encounter
 is a grapple-duel with the lion — holding against its surges, break-away timing, and
 "gentleness prompts" where attacking is the mistake (no stamina: what the fight tracks is
-the lion's calm) — while she watches with empty hands for the first time in 300 years. Damage is not the win condition; calm is.
+the lion's calm; an attack never lands on the lion, an office creature, and only costs
+calm) — while she watches with empty hands for the first time in 300 years. Damage is not the win condition; calm is.
 
 **Trump VIII — Tame.**
 | Slot | Upright |
 |---|---|
-| Past | Beasts everywhere are neutral until provoked. |
+| Past | No beast attacks you first, and prey lets you near. |
 | Present | Grapple a large enemy: wrestle, steer, briefly ride it as a weapon. |
 | Future | At one petal remaining: quiet fury — damage up, staff strikes stagger harder. |
 
 **Reversed burden — *ferocity*:** grapples slam like siege weapons, but the wild smells
-it on you — beast neutrality is suspended while slotted reversed.
+it on you — while slotted reversed, beasts meet you as they did before Strength
+([`combat.md`](combat.md) §Other enemy families).
 
-**Unbinding.** `WS_STRENGTH_UNBOUND` (world.md): the lion becomes a friend of the road.
+**Unbinding.** `WS_STRENGTH_UNBOUND` (world.md): no beast attacks the Fool first, and
+prey lets the Fool near; the lion becomes a friend of the road.
 
 ## IX. The Hermit — *the answer that walked away*
 
@@ -336,7 +350,7 @@ both answers.
 | Slot | Upright |
 |---|---|
 | Past | Feather-fall, always. Fall damage ceases to exist. In the top-down grammar this reads as: no fall damage anywhere, a float off ledges rather than a drop, and drifting across **marked** gaps that cannot otherwise be crossed (`combat.md` §Overturn in 2D); literal at full strength inside side-view sequences (`world.md` §Side-view sequences). In the 3D form it is literal feather-fall and the game's glide (`combat.md` §Traversal, 3D form): no fall damage, and a slow, steerable descent with modest forward drift (drift ratio **TBD** at the prototype). **Traversal headline #2.** |
-| Present | Invert gravity in a bubble for 4s: puzzles, ambushes, juggling Coins-rank bruisers. Literal inside side-view sequences; **its top-down reading is TBD** (`combat.md` §Open questions) — not implemented outside side-view spaces until decided. |
+| Present | Invert gravity in a bubble for 4s: puzzles, ambushes, juggling Coins-rank bruisers. Literal inside side-view sequences; **its top-down reading is TBD** (`combat.md` §Open questions) — not implemented outside side-view spaces until decided. Its 3D reading is **TBD** with the rest of the kit (`combat.md` §Open questions). |
 | Future | Struck while airborne: right yourself instantly with a beat of slow-motion. (2D: "airborne" = floating/drifting under the Past slot or inside a side-view sequence.) |
 
 **Reversed burden — *surrender*:** the bubble grows and holds 8s — and includes you.
@@ -356,22 +370,26 @@ peak among the duels, by design. Mid-fight, between phases, he talks — this is
 canonical confession scene ([`narrative.md`](narrative.md)): what the final card is,
 what the journey means, and that he will not pretend otherwise. He says it kindly,
 with his scythe at rest: *"You are the ending, little Excuse. I am only the door."*
-The player walks into phase two knowing everything.
+The player walks into phase two knowing everything. Death's white horse, an office
+creature ([`characters.md`](characters.md) §Office creatures), is present in the
+Stillmarsh but takes no part in the duel; where it stands and what it does at the
+release are **TBD** (MQ13).
 
 **Trump XIII — Passage.**
 | Slot | Upright |
 |---|---|
 | Past | Blanks you defeat stay ended — they no longer reassemble elsewhere. |
-| Present | Reap: execute any lesser enemy below ⅓ health. |
+| Present | Reap: execute any lesser enemy below ⅓ health. Never lands on a person; on a fog-mask it breaks the mask only ([`combat.md`](combat.md) §Ordinary people). |
 | Future | On death: rise where you fell at 1 petal — *not yet* (once per rest). |
 
 **Reversed burden — *hunger*:** the execute threshold rises to ½ health and Reap
 refunds Fortune — but the scythe must be fed: your maximum petals are reduced by one
 while slotted reversed.
 
-**Unbinding.** `WS_DEATH_UNBOUND` (world.md): **mortality returns**, and with it the
-year: the world goes on round the sun and the seasons turn, because a thing that cannot
-end cannot have an autumn either (world.md §Time). The single largest world change;
+**Unbinding.** `WS_DEATH_UNBOUND` (world.md): **mortality returns** to persons (they age
+and can die again, and held pregnancies come to term: its row), and with it the year:
+the world goes on round the sun and the seasons turn, because a thing that cannot end
+cannot have an autumn either (world.md §Time). The single largest world change;
 activates `CONFESSED` dialogue variants everywhere.
 
 ## XIV. Temperance — *the mixture never poured*
@@ -452,12 +470,13 @@ the weather.
 Blanks don't enter, and the Warden of the Mere pours her waters and simply asks the
 Fool to keep one night's vigil: tend the wish-lights, listen to three pilgrims, sit
 with Pip on the jetty. It is the game exhaling on purpose, placed among the hardest
-regions. The vigil begins only at night at the Mere (always night while the Sun is
-bound; after it, the Warden waits for dark), and the night holds for as long as the vigil
+regions. The Star's one held bird is an office creature
+([`characters.md`](characters.md) §Office creatures; species and perch **TBD**). The
+vigil begins only at night at the Mere (always night while the Sun is bound; after it, the Warden waits for dark), and the night holds for as long as the vigil
 lasts (design rule 9), so no dawn ends it. At vigil's end she gives the Trump freely — the only Arcana unbound by
-kindness alone. (The player *can* attack her. She does not resist, the Trump comes
-anyway, and the Mere's post-unbinding state is permanently dimmer — one bark pool, no
-mechanical punishment. The game just remembers.)
+kindness alone. (The player *can* attack her. She does not resist; the blow lands on the
+office, never on her (design rule 4); the Trump comes anyway, and the Mere's
+post-unbinding state is permanently dimmer — one bark pool, no mechanical punishment. The game just remembers.)
 
 **Trump XVII — Wish.**
 | Slot | Upright |
@@ -483,7 +502,10 @@ water under the Moon, where the boss surfaces: **the Anti-Fool** — your reflec
 carrying your exact current Pocket Spread, casting your own cards reversed — and only at
 the Mirrormarsh's midnight, which is clock noon (the noon gate, design rule 9); the
 release lands at that same midnight. A build-check mirror. At the climax, the real Pip's howl cracks the glamour and the
-glass. Bring the right spread, or fight your favorite one.
+glass. Bring the right spread, or fight your favorite one. The Moon's dog, wolf and
+crayfish are office creatures ([`characters.md`](characters.md) §Office creatures);
+their staging is **TBD** in MQ18, and any link between them and the
+false Pip is **TBD**.
 
 **Trump XVIII — Glamour.**
 | Slot | Upright |
@@ -503,16 +525,20 @@ the moon leaves its place over the marsh and keeps its own changing month (world
 ## XIX. The Sun — *noon, nailed in place*
 
 **Encounter (setpiece).** Aurel — the champion of the Noonlands, a radiant child-knight
-on a white pony, undefeated for 300 years because the sun has never been allowed to set
-on him. He is *delighted* to fight you; it's the first new thing to happen in his whole
+on a white pony (an office creature, never the target, design rule 4), undefeated for
+300 years because the sun has never been allowed to set on him. He is *delighted* to fight you; it's the first new thing to happen in his whole
 long childhood. Sunflower coliseum at permanent high noon: his radiance whites out
 normal telegraphs — **read his shadow, not his body** (the fight's single teaching).
 Joyous, breakneck, and the closest the game comes to a classic duel-with-a-gimmick.
 The lists open only at clock noon (the noon gate, design rule 9), and the clock holds
 through the bout. Unbinding: he finally loses, laughs — and the release lands at exactly
-noon, so the sun starts down from the very noon it held, and he grows up in the light of the first sunset
-in three centuries as it comes down at the clock's own pace. **The trailer moment.** MQ19
-owns the sequence.
+noon, so the sun starts down from the very noon it held, and the first sunset in three
+centuries comes down at the clock's own pace. As it does, Aurel returns to his own age,
+the young man he was when the Stall began: the office kept him the child on the card, and
+this is the office letting go, not the year turning. Afterwards he ages only as everyone
+does, once Death is unbound. The camera pans up to watch the sun begin to move and back
+down as it nears the horizon, and he is older when the dialogue resumes. **The trailer
+moment.** MQ19 owns the sequence.
 
 **Trump XIX — Daybreak.**
 | Slot | Upright |
@@ -529,7 +555,7 @@ days begin everywhere (world.md §Time).
 
 ## XX. Judgement — *the call, unanswered*
 
-**Encounter.** Gated on `WS_DEATH_UNBOUND` — the graves cannot open while nothing can
+**Encounter.** Gated on `WS_DEATH_UNBOUND` — the graves cannot open while no one can
 leave. The Herald waits in the Hollows' amphitheater of open graves: an angel whose
 trumpet raises your fallen enemies mid-fight, on a meter you can see filling. Kill
 order becomes the puzzle; Passage's Reap (deliberate synergy) denies resurrections.

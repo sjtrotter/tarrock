@@ -14,11 +14,12 @@ fires: []
 ## Introduction
 
 A post-unbinding grief piece, available only once the Fool has returned mortality to the
-world (`WS_DEATH_UNBOUND`). One Stillmarsh family, the Hallows, have kept vigil over
-their deathless great-grandmother for generations, taking shifts, sure their patient
-presence somehow eased her endless "nearly dying." Now she can finally die — and does,
-gently, exactly as everyone always said she would. The quest makes no attempt to soften
-what follows. It only makes sure the Fool is present for it, which Old Sallow insists is
+world (`WS_DEATH_UNBOUND`). The Hallows are four living generations of one Stillmarsh
+household, all alive when the Stall began, and the three younger have kept vigil over the
+eldest, their deathless great-grandmother, for three hundred years, taking shifts, sure
+their patient presence somehow eased her endless "nearly dying." Now she can finally die
+— and does, gently, exactly as everyone always said she would. The quest makes no attempt
+to soften what follows. It only makes sure the Fool is present for it, which Old Sallow insists is
 the whole job. It deliberately echoes the register of MQ13's Bettony Marsh beat with a
 different family and a different weight — an echo, not a retread.
 
@@ -26,8 +27,9 @@ different family and a different weight — an echo, not a retread.
 
 1. **The turn.** With mortality returned, the Stillmarsh is quietly emptying (`world.md`
    §World-state matrix). At the Hallows' waterside house, the family's great-grandmother
-   — vigil-kept for three centuries by a rota that has outlived four generations of the
-   people keeping it — dies in her sleep the very night the Fool comes to call.
+   — vigil-kept for three centuries by the three younger generations of her own
+   household, the same faces at the same bedside the whole time — dies in her sleep on
+   the very day the Fool comes to call.
 2. **The prepared and the unprepared.** The Hallows have rehearsed this loss for 300
    years. They discover, to their own astonishment, that no amount of preparation makes
    the actual grief any smaller — the rehearsal was never for this, only for the waiting.
@@ -56,13 +58,20 @@ different family and a different weight — an echo, not a retread.
 
 ## Consistency references
 
-- `world.md` §The Stillmarsh; §World-state matrix (`WS_DEATH_UNBOUND`: mortality returns,
-  scripted-only deaths, funerals as ambient events, Stillmarsh empties over days).
+- `world.md` §The Stillmarsh; §What the Stall holds (side by side: the four Hallow
+  generations were all alive when the Stall began); §World-state matrix
+  (`WS_DEATH_UNBOUND`: mortality returns; named NPCs' deaths stay scripted; ambient elders
+  may die gently and off screen, each followed by a funeral, an ambient event; Stillmarsh
+  empties over days). `npc-system.md` §Ambient lives: the Stillmarsh's waiting pass under
+  that row and MQ13, so the great-grandmother's death is that passing, authored here,
+  not a rationed ambient death; it is not shown (she dies in her sleep).
 - `characters.md` §Recurring named NPCs (Old Sallow — "being present is the whole job"
-  is his register from MQ13); §Pip (constancy; the family's grief never touches Pip).
+  is his register from MQ13); §Regional named NPCs (the Hallow family); §Pip (constancy;
+  the family's grief never touches Pip).
 - `quests/main/MQ13-an-ending.md` §Beats 7, 17 & §Mourning — the Bettony Marsh / Gaffer
   Corlin beat this quest echoes; reviewer confirms this reads as a companion, not a copy
-  (distinct family, generational vigil, the funeral-tea laugh in place of the note).
+  (distinct family, a four-generation household's shared vigil, the funeral-tea laugh in
+  place of the note).
 - `narrative.md` §Themes 1 & 3 (endings are a mercy; freedom hurts someone ordinary —
   shown, not resolved); §Dialogue style guide (melancholy rule; Fool's ≤12-word rule).
 

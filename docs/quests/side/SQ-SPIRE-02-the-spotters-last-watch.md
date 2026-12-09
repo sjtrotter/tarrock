@@ -27,7 +27,7 @@ graces — Theme 3, freedom hurts someone ordinary, made specific.
 1. **The hook.** Harrow Brock (canon, `characters.md` §Regional named NPCs), the Spire's foremost bell-watch veteran, stands in the ruin of his own watch-post,
    still narrating the collapse to tourists who are no longer there. For three hundred years
    he was the region's leading expert on a catastrophe that never finished happening. It has
-   now finished, and taken his subject, his post, and his purpose with it in an afternoon.
+   now finished, and taken his subject, his post, and his purpose with it in an hour.
 2. **The other loss.** Downhill, a family is digging their home out from under the actual
    fallen masonry — the "lightning bell" Harrow tended his whole life warned of a *strike*,
    never a *fall*, and nobody ever thought to warn anyone of the thing that finally happened.
@@ -59,8 +59,10 @@ graces — Theme 3, freedom hurts someone ordinary, made specific.
 
 ## Consistency references
 
-- `world.md` §The Spire; §World-state matrix (`WS_TOWER_UNBOUND`: the fall, debris opening
-  cave routes, thunderstorms joining the weather rotation — the quest's whole premise).
+- `world.md` §The Spire; §World-state matrix (`WS_TOWER_UNBOUND`: the fall, the skyline
+  changing wherever the Spire could be seen, which is only within view distance, debris
+  opening cave routes, thunderstorms joining the weather rotation — the quest's whole
+  premise).
 - `characters.md` §Regional named NPCs — Harrow Brock's entry (canon) is the design brief.
 - `callings.md` §The Callings — Bell-watch ("watch the lightning bell; log strikes";
   "Post-MQ16: storm-spotter for real weather"), the diegetic source of Harrow's new role.

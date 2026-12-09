@@ -57,7 +57,7 @@ for, and discovering that "the one who waits" was the only self you had left.
 ## Consistency references
 
 - `world.md` §World-state matrix (`WS_STAR_UNBOUND`: wish-wells wake world-wide, coin →
-  timed blessing — the quest's trigger); §The Mere (sanctuary region; the region's gentleness).
+  timed blessing — the quest's trigger); §Regions, the Mere (sanctuary region; the region's gentleness).
 - `characters.md` §Regional named NPCs — Thomlin Reeve's entry (canon) is the design brief.
 - `narrative.md` §Themes 2 (offices eat people — "the one who waits" is Thomlin's calcified
   role) and 3 (freedom hurts someone ordinary — the answered wish); §Dialogue style guide
@@ -72,6 +72,6 @@ for, and discovering that "the one who waits" was the only self you had left.
   named, or two distinct pilgrims with a deliberate echo? Flagged for reconciliation before
   either reaches script status — recommend keeping them distinct (Thomlin's wish is forgiveness,
   not a lost spouse) but ensuring the Mere isn't crowded with interchangeable waiting men.
-- Whether the forgiving party is long dead (the letter written before the Stall) or merely
+- Whether the forgiving party died before the Stall (the letter written before it) or is merely
   distant (written recently, delivered by the woken network). The former is cleaner and sadder;
   recommend it. A call for the script pass.

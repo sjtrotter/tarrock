@@ -14,14 +14,14 @@ fires: []
 ## Introduction
 
 Take up the Maw's Shepherd Calling and the player will notice a small accounting problem:
-every night, one goat from the flock — the thirteenth, always the thirteenth — slips away
-to the same crag and cannot be found until morning, when she wanders back pleased with
-herself and entirely unbothered. Following her (Pip beside himself with joy, obviously,
-this being his favorite work in the world) reveals where she goes: right up to the frozen
-tableau of the lion and the woman holding its jaws, closer and calmer than any human dares
-stand. It is the warmest small mystery in the region, and — if Strength is unbound — it
-becomes the Maw's silliest and most heart-warming landmark: a freed lion and a goat who
-were never going to be talked out of each other.
+at the end of every shift, one goat from the flock — the thirteenth, always the thirteenth
+— slips away to the same crag and cannot be found until the next, when she wanders back
+pleased with herself and entirely unbothered. Following her (Pip beside himself with joy,
+obviously, this being his favorite work in the world) reveals where she goes: right up to
+the frozen tableau of the lion and the woman holding its jaws, closer and calmer than any
+human dares stand. It is the warmest small mystery in the region, and — if Strength is
+unbound — it becomes the Maw's silliest and most heart-warming landmark: a freed lion and
+a goat who were never going to be talked out of each other.
 
 ## Beats
 
@@ -44,7 +44,7 @@ were never going to be talked out of each other.
      goat has simply kept her friend, and the two are now inseparable — the lion ambles
      the crags with a goat trotting at his heel and a shepherd's whole flock unbothered.
 4. **The honest beat.** There is no puzzle to solve and no danger to resolve — the goat
-   was never lost, only visiting. The quiet joke of it (a nightly playdate with the most
+   was never lost, only visiting. The quiet joke of it (a standing playdate with the most
    feared thing in the Maw) carries one true note underneath: something in the mountain
    was gentle the whole time, if you were small enough not to know better.
 5. **The laugh.** The head shepherd, told where the thirteenth goat goes, refuses to
@@ -65,8 +65,10 @@ were never going to be talked out of each other.
 ## Consistency references
 
 - `characters.md` §Recurring named NPCs — The Lion of the Maw (frozen in Strength's
-  tableau; becomes a roaming friendly landmark on `WS_STRENGTH_UNBOUND`); §Pip (utterly
-  unbothered, never endangered — his delight is the tone of the whole quest).
+  tableau; becomes a roaming friendly landmark on `WS_STRENGTH_UNBOUND`); §Office
+  creatures (the lion is on the register; the goat is an ordinary beast and is not);
+  §Pip (utterly unbothered, never endangered — his delight is the tone of the whole
+  quest).
 - `callings.md` — the Maw's Shepherd Calling ("herd goats to pasture with Pip; Pip's
   favorite Calling"), the quest's framing and hook.
 - `world.md` §The Maw and §World-state matrix (`WS_STRENGTH_UNBOUND`) — the lion as a

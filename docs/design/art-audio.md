@@ -43,14 +43,15 @@ time for what matters; they are not a poverty plan):
 
 ## Current build: sculpted terrain, stand-in characters (playtest phase)
 
-**Two forms (2026-11-21).** The game's form is open (`GDD.md` §Theme / Setting / Genre:
-a 3D form and a 2D form), so everything in this section — Unity Terrain, sculpted
+**Two forms (2026-11-21; ruled 3D 2026-11-26).** The game's form is 3D (`GDD.md`
+§Theme / Setting / Genre); the 2D form is kept as history, no longer maintained.
+Everything in this section — Unity Terrain, sculpted
 human-scale landforms, 3D stand-in characters — describes the **3D form's** build in
-`unity/`. The visual philosophy above is unchanged and transfers intact to the 2D form: silhouette first, the fill-black test,
+`unity/`. The visual philosophy above is unchanged and transferred intact to the 2D form: silhouette first, the fill-black test,
 the shape-language table, and the materials and costume rules
-([`art-bible.md`](art-bible.md)). Working 2D sprite and animation standards live in
-`godot/art/ART-REQUESTS.md` and `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md`
-until the art lane promotes them into this doc and `art-bible.md`.
+([`art-bible.md`](art-bible.md)). The 2D form's working sprite and animation standards
+stay in `godot/art/ART-REQUESTS.md` and
+`godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md` as history.
 
 **Status (blessed 2026-07-25, superseding the 2026-07-15 hex-diorama call):** the world
 is built as **continuous sculpted terrain at human scale**, authored in-engine; only
@@ -129,9 +130,10 @@ from day one, keyed off its Arcanum's world-state flag (`world.md`'s world-state
   motionless in light) belong to a tableau, never to a whole region. Audio: the
   tableau's own sound is a short loop played without crossfade variation, so a careful
   ear can *hear* that it loops, and it plays over a wind and weather bed that varies and
-  never repeats; the hold is audible against the moving air. Whether living drift
-  (fireflies, blown pollen, falling leaves) waits for the unbound state is **TBD**
-  (`world.md` §What the Stall holds).
+  never repeats; the hold is audible against the moving air. Living drift (fireflies,
+  blown pollen, falling leaves) moves everywhere outside a tableau from the first hour,
+  as the wind does; leaves fall singly until the first autumn (`world.md` §What the
+  Stall holds).
 - **Where held cloth meets the wind.** The held thing does not answer: it keeps its pose
   while the grass and grit around it agree on the wind, and what the wind carries goes
   round it. **TBD** at the greybox: whether a held pose leans along the last wind before
@@ -170,10 +172,12 @@ from day one, keyed off its Arcanum's world-state flag (`world.md`'s world-state
 - **Unbinding gives the tableau to the weather.** The wind was always blowing; the first
   change is the held things answering it: the banner swings round into today's wind, the
   held grass bends, the held pool takes its first ripple. The tableau's loop dissolves
-  into the varied bed, ambience beds gain layered one-shots (birds, distant voices) so
-  the loop point disappears, and NPC posing loosens from tableau-still to naturally
-  idling. Weather does not switch on at an unbinding; it was there all along
-  (thunderstorms still wait for the Tower, `world.md` §The world underneath).
+  into the varied bed, ambience beds gain layered one-shots (distant voices) so
+  the loop point disappears, and the looped people's posing loosens from tableau-still
+  to naturally idling (the rest of the region's people were living already, `world.md`
+  §What the Stall holds, Loops). Weather does not switch on at an unbinding; it was
+  there all along (thunderstorms still wait for the Tower, `world.md` §The world
+  underneath).
 
 Building a region "twice" (bound/unbound) is cheaper than it sounds because the base
 geometry, textures, and rigs are shared — only pose, particle, lighting, and audio state
@@ -285,6 +289,12 @@ with no percentages, no streaks and no list of what was missed.
   aspirational, gated behind the mobile port itself per `GDD.md`'s target platforms:
   **TBD** whether any further accessibility feature must be locked at launch scope to hit M5.
 
+**Stream-safe** is a player setting: with it on, a scene it covers is skipped or played
+as an authored replacement, never blacked out or muffled. What it covers is
+[`narrative.md`](narrative.md) §Dialogue style guide's; how scenes are tagged is
+[`technical.md`](technical.md) §Stream-safe scenes. Its default and its place in the
+menus are **TBD**.
+
 ## Card art
 
 The 22 Major Arcana cards (the Fool included) get full-frame illustrated art — the game's
@@ -337,6 +347,9 @@ production speed): **TBD**, a production decision rather than a design one.
   a distinct seismic event rather than a shared stock sting.
 
 ## VO plan (scoped)
+
+- A voiced line that addresses the Fool by gender (`narrative.md` §Dialogue style guide,
+  Addressing the Fool) is **TBD**: a take per word, or the line avoids the gendered word.
 
 - **The Querent** is fully voiced throughout — the one character whose voice work covers
   every line, since they narrate constantly and their vocal warmth carries the game's

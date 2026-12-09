@@ -57,6 +57,13 @@ Rules:
   ([`../design/world.md`](../design/world.md) §The world underneath); a quest that
   reacts to one writes a variant instead, in plain words against the modelled state
   (`[If snow lies on the terraces: …]`), never against a flag.
+- **What people say about the hour and the season** follows the time-word rule
+  ([`../design/narrative.md`](../design/narrative.md) §Dialogue style guide, Time words):
+  where the sky gives no alternation, nobody names a part of the day by its light.
+- **Words that gender the Fool are address templates**
+  ([`../design/narrative.md`](../design/narrative.md) §Dialogue style guide, Addressing
+  the Fool). Until the string syntax is fixed, a script writes the stopgap
+  `[Address: lad/lass/friend]`: masculine word, feminine word, neutral word.
 - **Memory variants are presentation only.** A scene dressed by the memory of past Fools
   ([`../design/narrative.md`](../design/narrative.md) §Between deals) marks its variants
   `[Memory: pristine]` (a world never played), `[Memory: after a True Shuffle]` and

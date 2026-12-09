@@ -318,7 +318,7 @@ GAMEPLAY
 
 A second stair, tighter and older, climbs the near pillar to a broken belfry where the
 mist thins and its silver is brightest. Here an owl — one of the "small hunters,"
-held perfectly still, mid-swivel of its head — sits over a nest wedged in the rafters.
+a live and wary bird, its head swivelling to follow the Fool — sits over a nest wedged in the rafters.
 The nest is a magpie's midden: bright things an owl has no use for and hoarded anyway.
 A silver thimble. A brass button. A coin gone green. And, torn and half-shredded into
 bedding, a single leaf of an index — the Veil's own lost catalogue-page, the finding
@@ -340,7 +340,7 @@ numbers running off a ragged edge into nothing.
 |---|---|
 | The owl took part of it. This is the rest. | *(she takes the torn leaf; her eyes do not leave the Fool)* Torn, and you say so. A small thing to be honest about. Small things are where it starts, both ways. |
 | This is what the Veil lost. All of it. | *(a pause a half-beat too long)* Is it. Then the Veil has lost less than it feared, or you have found less than you claim. One of those. We shall not settle which today. |
-| Found it. The owl wants it back, though. *(foolish)* | *(the faintest dry breath that is not quite a laugh)* The owl may petition in writing. It has three hundred years and excellent penmanship, for a bird. |
+| Found it. The owl wants it back, though. *(foolish)* | *(the faintest dry breath that is not quite a laugh)* The owl may petition in writing. Owls have nested up there three hundred years; the penmanship is excellent, for a bird. |
 
 [The second line — claiming the torn leaf is whole — is a lie, and silently flips the
 Examination state to **lied**. It is presented as an ordinary, confident answer; nothing

@@ -34,12 +34,12 @@ family or the Fool made kinder for them.
 2. **The climb.** With the lid of dusk lifted (and, by night, stars back to steer by:
    `world.md` §Time), the once-blind high slopes are navigable; the Fool follows the
    family's old landmarks up to where the boy was last seen — and finds, instead of a
-   grave, a tidy path, a mended fence, a life in use.
+   lost man, a tidy path, a mended fence, a life in use.
 3. **The find.** Ansel Corvenna (`characters.md` §Regional named NPCs — promoted in the
-   parallel slate change) is grown old on the mountain and entirely himself here: a home,
-   a craft, a routine of dusk-work he chose and kept. He was never lost. He simply never
-   came back, and let the world call that the same thing because it was easier for
-   everyone, including him.
+   parallel slate change) is still the young man who climbed, three hundred years unaged,
+   and entirely himself here: a home, a craft, a routine of dusk-work he chose and kept.
+   He was never lost. He simply never came back, and let the world call that the same
+   thing because it was easier for everyone, including him.
 4. **The complication.** He is not cruel and not cold. He knows exactly what the family
    below has done with the years — the vigil, the watching trail — and he grieves it. But
    the mountain is where he became someone, and going down would ask him to be the boy
@@ -70,6 +70,8 @@ family or the Fool made kinder for them.
   sky query).
 - `characters.md` §Regional named NPCs — Ansel Corvenna, the "lost" son (promoted in the
   parallel slate change).
+- `world.md` §What the Stall holds (Two holds: the life hold — Ansel has not aged; the
+  mountain changed his life, not his years).
 - `narrative.md` §Themes (2 — the mountain remade the man into someone the old office of
   "the son" no longer fits; 3 — freedom to return is not the same as wanting to, and the
   family pays for that) and §Dialogue style guide (one dry laugh in the sad scene;

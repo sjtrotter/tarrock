@@ -13,20 +13,20 @@ fires: []
 
 ## Introduction
 
-Two elderly relatives of the Betrothed — one from each town — have exchanged letters by
-trained messenger-bird across the canyon for three hundred years, quietly keeping a peace
-their younger kin never managed. Carrying one particularly overdue letter across by hand
-reveals that this correspondence is the real reason the Divide never came to open war
-during the Stall: while the towns glared and the Betrothed froze, two old people kept
-choosing, day after day, to stay in each other's lives across an uncrossable gap. Warm,
-funny, and a little embarrassed to be found out.
+Two elderly relatives of the Betrothed — one from each town — have exchanged letters
+across the canyon for three hundred years, carried by a line of trained messenger-birds,
+quietly keeping a peace their younger kin never managed. Carrying one particularly
+overdue letter across by hand reveals that this correspondence is the real reason the
+Divide never came to open war during the Stall: while the towns glared and the Betrothed
+froze, two old people kept choosing, day after day, to stay in each other's lives across
+an uncrossable gap. Warm, funny, and a little embarrassed to be found out.
 
 ## Beats
 
 1. **The hook.** On the east bank, Aunt Perpetua (characters.md §Regional named NPCs), an
    elder of the Betrothed's kin, presses the Fool a sealed letter and gestures at her
-   fretful, elderly messenger-bird, which will not fly the canyon today. Would the Fool
-   carry this one across by hand to Uncle Osric on the west bank?
+   fretful, elderly messenger-bird, the latest of the line, which will not fly the canyon
+   today. Would the Fool carry this one across by hand to Uncle Osric on the west bank?
 2. **The crossing.** A small errand over the Divide — by ferry pre-unbinding [If
    WS_LOVERS_UNBOUND: across the finished bridge]. Uncle Osric (characters.md §Regional
    named NPCs) receives it, reads it, laughs, weeps a little, and immediately begins a
@@ -76,7 +76,10 @@ warmth); optionally a rose grafting for the long cross-canyon errand — nothing
   Elsbeth/Wystan per `GLOSSARY.md`, unspoken pre-unbinding; the bound Betrothed are never
   named here).
 - `characters.md` §Regional named NPCs — Aunt Perpetua, Uncle Osric (promoted in the
-  parallel change).
+  parallel change), and their line of trained messenger-birds.
+- `world.md` §Living land (birds live, breed and die through the Stall, so the birds
+  are a line, not one bird) and §What the Stall holds (Two holds: the life hold binds
+  persons, and a messenger-bird is not one).
 - `characters.md` §The Minors: suit-cultures — Cups (warmth, blessings) as the pair's
   register.
 - `narrative.md` §Themes (1), §Dialogue style guide (one honest beat inside the comedy;

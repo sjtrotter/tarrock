@@ -86,7 +86,7 @@ TRANSITION TO CUT SCENE
 
 **BRACKEN LOFT**
 > Bracken Loft. I read the wood for folk who can't. Been at it years — longer than
-> anyone living, near enough — because out here your eyes lie to you and I've learned
+> anyone, near enough — because out here your eyes lie to you and I've learned
 > exactly which lies. Up's a suggestion in the Gallowwood. Down's a hobby.
 
 **THE FOOL**
@@ -148,7 +148,7 @@ eleven regions, that letting go of solid handholds ends badly. It does not, here
 **THE QUERENT** *(dry, warm)*
 > You felt that, didn't you. That little argument your hands had with you before they
 > opened. Hold onto it. You've done this once before — off a rather taller edge, first
-> morning I knew you. Turns out it's the whole trick of this place, too.
+> day I knew you. Turns out it's the whole trick of this place, too.
 
 **BRACKEN LOFT**
 > There. Not so bad, letting go, when the wood's the one that's upside down and not you.
@@ -190,7 +190,7 @@ having required no instruction whatsoever and rather enjoying the Fool's difficu
 
 **Pilgrim Random Lines** *(hanging near the paths, seeking the wood's "teaching")*
 
-> Three hundred years he's hung there, serene as sunrise. There's a lesson in it. There
+> Three hundred years he's hung there, serene as a millpond. There's a lesson in it. There
 > has to be a lesson in it.
 
 > I hung upside down a whole day to understand him. Understood only that my head fills
@@ -483,7 +483,7 @@ her ceiling, expression caught precisely between grief and a bark of laughter.
 **THE QUERENT Random Lines** *(world-wide, as his peace spreads into the barks)*
 
 > Feel that? Went out of the wood and just... kept going. The frightened ones, the guilty
-> ones, all across the Spread — a notch calmer tonight, and none of them will know why.
+> ones, all across the Spread — a notch calmer already, and none of them will know why.
 > He does spread, that one. Even done, he spreads.
 
 > Twelve down. And the only one of the lot who was *glad* the whole time. Sit with that a
@@ -524,7 +524,7 @@ way rope pulls everywhere, for everyone.
 
 | The Fool | Bracken Loft's response |
 |---|---|
-| The wood's freer now. That's worth it. *(earnest)* | Aye. It is. I know it is. [he nods, and means it, and it still costs him.] Doesn't make a man less useless to be useless in a *better* world, mind. But — aye. It's worth it. I'll get there. Give me a season. |
+| The wood's freer now. That's worth it. *(earnest)* | Aye. It is. I know it is. [he nods, and means it, and it still costs him.] Doesn't make a man less useless to be useless in a *better* world, mind. But — aye. It's worth it. I'll get there. Give me a year. |
 | Nobody else knows how it used to hang. | [he stops. Something turns over in his face, gently, like the wood did.] ...No. No, they don't, do they. Only me. Everyone who'll ever walk here right-way-up, and *me* — the last man alive who knows it was ever any other way. |
 
 [If CONFESSED — his loss sharpens; the timing turns cruel:]
@@ -597,12 +597,13 @@ is no mechanical fork, only which delighted line plays before the shared unbindi
   hurts someone ordinary — Bracken Loft). §Dialogue style guide — Fool lines ≤12 words with
   one earnest/foolish option; the bound Arcanum never pairs "I" with a personal name (Wendel
   spoken only at the unbinding beat); one honest beat in every glad scene and one laugh in
-  every sad one; the Querent's single fourth-wall wink (used once, in The Righting barks).
-  §Act II — `[If CONFESSED]` variants for key scenes.
+  every sad one; the Querent's single fourth-wall wink (used once, in The Righting barks);
+  Time words — the stalled evening is named in narration only, and no spoken line names a
+  part of the day or a coming season. §Act II — `[If CONFESSED]` variants for key scenes.
 - `callings.md` §The Callings — Rope-checker ("inspect and re-knot canopy lines"; post-MQ12
   right-way-up trail warden); the rope-checker barks and the righting's effect on the trade.
-  §The Querent notices — "Comfortable, little Excuse?" as deliberately the Hanged Man's
-  question (not restated here; MQ12 owns the source line).
+  §Rules of the system, rule 6 (The Querent notices) — "Comfortable, little Excuse?" as
+  deliberately the Hanged Man's question (not restated here; MQ12 owns the source line).
 - `world.md` §World-state matrix (`WS_CHARIOT_UNBOUND`, `WS_HERMIT_UNBOUND`) — the two
   order-independence `[If WS_…]` variants (fast-travel arrival; the un-lost traveler).
 - `progression.md` §The Pocket Spread — Present slot already unlocked (MQ01); Overturn slots

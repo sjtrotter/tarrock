@@ -13,10 +13,10 @@ fires: [WS_WORLD_UNBOUND]
 
 ## Introduction
 
-The Axis has been open since the moment the player landed in the Spread; its column of
-silver light has stood in the northern sky wherever the Fool walked north of the equator,
-climbing higher the nearer they came, with a lone figure dancing at its foot, too far to
-see clearly (`world.md` §Layout). This quest begins the instant the player crosses into
+The Axis has been open since the moment the player landed in the Spread; the glow of
+silver light over it shows like any landmark once the Fool comes within view distance
+(how far is **TBD**), with a lone figure dancing beneath it, too far to see clearly
+(`world.md` §The Spread, §Layout). This quest begins the instant the player crosses into
 the wreath of white stone — at hour two or hour forty, with zero Trumps or all twenty.
 Nothing gates it and nothing stops it but the fight itself: every Arcana still bound lends
 the Dancer their office as a full phase, so what the player walks into scales exactly to
@@ -150,16 +150,17 @@ GAMEPLAY
 
 At the heart of the wreath, on a floor of the same pale stone worn faintly circular by
 three hundred years of the same steps, the Dancer turns. Close, now. Close enough to see
-what the telescope-makers ground four generations of lenses trying to see and never quite
-could: not a symbol, not a rumor — a person. Travel-worn clothes under the wreath's
-silver light, the cut of them not so different from the Fool's own. **[The Dancer's look
-(`narrative.md` §Between deals): in a never-played world, the authored canon Dancer;
-after a finished run, the player's last Fool. Appearance only: the script,
-the voice and the fight are the same either way.]** And at the edge of
-the dance floor, set down long ago and never taken up again, a bindle — a traveler's
-bundle on a quarterstaff, the twin of the one across the Fool's own shoulders — and
-beside it, on the stone, a single white rose, withered to paper, three petals closed and
-long since done opening.
+what the telescope-makers, four generations side by side at one bench, ground three
+hundred years of lenses trying to see and never quite could: not a symbol, not a rumor —
+a person. Travel-worn clothes under the wreath's silver light, the cut of them not so
+different from the Fool's own. **[The Dancer's look (`narrative.md` §Between deals): in
+a never-played world, the authored canon Dancer; after a finished run, the player's last
+Fool, in the body the player chose for them from the authored set (`characters.md` §The
+Fool). Appearance only: the script and the fight are the same either way; whether the
+voice is too is open (see Open questions).]** And at the edge of the dance floor, set
+down long ago and never taken up again, a bindle — a traveler's bundle on a quarterstaff,
+the twin of the one across the Fool's own shoulders — and beside it, on the stone, a
+single white rose, withered to paper, three petals closed and long since done opening.
 
 The Dancer does not stop to speak. They cannot; that is the office, and the office has
 held them since the last Shuffle. But they can talk while they turn, unhurried, in the
@@ -526,9 +527,9 @@ out, all twenty-one regions lit and living and — the game makes the player fee
 before it says it — all of them turned inward, all of them *listening*, toward the one
 still point they have circled since before memory.
 
-**[TBD staging (2026-11-23): on the globe no single vantage shows every region
-(`world.md` §Layout); how this view holds the whole living world is settled at the globe
-prototype.]**
+**[TBD staging (2026-11-23): on the globe no single vantage shows every region, and
+landmarks show only within view distance (`world.md` §The Spread, §Layout); how this
+view holds the whole living world is settled at the globe prototype.]**
 
 The Fool has been able to ask, since the very first edge on the very first cliff: *who
 are you?* The Querent has slid round it every time, for a hundred hours, gently. They do
@@ -878,10 +879,11 @@ Fool's own choosing — no longer stalled by fear, only *held*, on purpose, a li
 - The Axis stays open. The Dancer keeps turning. This quest can be re-entered at any time,
   from anywhere, and THE CHOICE offered again, as many times as the player likes.
 - **[If WS_DEATH_UNBOUND:]** the world is mortal now, and mortality does not pause for a
-  Fool's hesitation. NPCs across the Spread begin, gently and slowly, to age — the "last
-  days" content of Act III (`world.md` §Global states) deepening: festivals become
-  fonder, goodbyes become realer, and the world keeps quietly asking the question it found
-  the courage to ask, without ever once demanding an answer.
+  Fool's hesitation. Persons across the Spread go on aging, gently and slowly, as they
+  have since Death's release (`world.md` §What the Stall holds) — the "last days"
+  content of Act III (`world.md` §Global states) deepening: festivals become fonder,
+  goodbyes become realer, and the world keeps quietly asking the question it found the
+  courage to ask, without ever once demanding an answer.
 - The Refusal is a genuine, playable "not yet," respected in full and punished in no way.
   The credits do not roll. The world simply goes on, mortal and awake and waiting, for as
   long as the player wants to let it.
@@ -899,7 +901,7 @@ on a post-Refusal return is a proposed *abridged* and flagged for sign-off.]**
 |---|---|---|
 | **Turn the card, all twenty unbound** (10a — The True Shuffle) | `WS_WORLD_UNBOUND` | The world is gathered up in unbinding order, each woken region folding with a branch-keyed farewell; the previous Fool is relieved and departs upward; our Fool takes the center; the White Rose blooms; a new deal begins (the same Cliff, a new Fool, Pip already waiting), its dawn styled by the player's first card; beside our Fool's old fire rests the carving they whittled, finished. Our Fool is the next deal's Dancer (`narrative.md` §Between deals). Credits over the Fool's journey theme, **resolved**. |
 | **Turn the card, 1–20 still bound** (10b — The Early Shuffle) | `WS_WORLD_UNBOUND` | The same gathering-up, shorter and harsher and unstyled: woken regions fold with farewells, still-bound regions fold **frozen, mid-gesture**, unfinished; no Reading is read, the Querent stays unrevealed. The deal is still complete: our Fool takes the center and is the next deal's Dancer, and a new deal begins on the same Cliff (plain grey dawn; the carving left half-whittled beside our Fool's old fire). Credits over the Fool's journey theme, **unresolved**. The game does not scold — it shows. |
-| **"Not yet"** (10c — The Refusal) | none | No flag fires. Play continues at the current world state; the Axis stays open and re-enterable, THE CHOICE re-offerable any time; `[If WS_DEATH_UNBOUND]` NPCs begin, gently, to age. No credits. The Refusal is respected, never punished; Act III "last days" content keeps quietly asking. The deal is unfinished, so nothing passes to a next deal. |
+| **"Not yet"** (10c — The Refusal) | none | No flag fires. Play continues at the current world state; the Axis stays open and re-enterable, THE CHOICE re-offerable any time; `[If WS_DEATH_UNBOUND]` persons go on aging, as they have since Death's release. No credits. The Refusal is respected, never punished; Act III "last days" content keeps quietly asking. The deal is unfinished, so nothing passes to a next deal. |
 
 ## Choices & branches
 
@@ -950,22 +952,25 @@ staged.
   Querent unrevealed), §Endings (True Shuffle / Early Shuffle / Refusal — executed here),
   §Premise (the world dealt age by age since the last Shuffle; ages never counted),
   §Between deals (what each ending passes on: the last Fool as the next Dancer, appearance
-  only; the same Cliff; the carving beside the last Fool's fire, finished or
-  half-whittled; the Refusal passes nothing; the memory stays ambient, never spoken),
+  only, in the body the player chose; the same Cliff; the carving beside the last
+  Fool's fire, finished or half-whittled; the Refusal passes nothing; the memory stays ambient, never spoken),
   §Act structure (Act III elegiac summit; the finale as release), §Themes (all four:
   endings are a mercy; offices eat people — the withheld name; freedom hurts someone
   ordinary — the mourning threshold NPC; the Fool is nobody, and the last door opens),
   §Dialogue style guide (Fool ≤12-word / one-earnest-option lines; the melancholy rule —
   the Dancer's dry dancing-humor as the one laugh amid the elegy; the one-wink budget
-  spent solely on the reserved final line).
+  spent solely on the reserved final line; Time words — the recital plays only after the
+  Sun, and its light-words name no present hour).
 - `arcana.md` §XXI. The World (scaling finale, long either way: one full phase per
   still-bound Arcana in card order, each office imbued into the Dancer's own dance and
   never a copy of that Arcana's moves; fully-unbound saves skip to the pure duel; two
   Fools dancing, rhyming MQ13's purity; **no Trump** — the World's card is turned, not
   carried).
-- `world.md` §The Axis (wreath-shaped amphitheater of white stone, the lone dancer, weather
-  never touching it, always open, "the end"), §Hard and soft gates (Axis inner sanctum
-  always open — the finale is a right, not a reward; it scales instead), §Global states
+- `world.md` §Regions, the Axis (wreath-shaped amphitheater of white stone, the lone
+  dancer, always open, "the end"), §The Spread and §Layout (the glow over the Axis, seen
+  like any landmark only within view distance; weather never touching it), §What the
+  Stall holds (persons age once Death is released; Pip never does), §Hard and soft
+  gates (Axis inner sanctum always open — the finale is a right, not a reward; it scales instead), §Global states
   (`ACT_III` "last days"; `CONFESSED`; `READING_ORDER` read aloud here), §World-state
   matrix (`WS_WORLD_UNBOUND` → the Shuffle, per narrative.md §Endings), §The Fool's Reading
   (unbinding order as content; the gathering-up folds in `READING_ORDER`).
@@ -973,8 +978,9 @@ staged.
   narrative.md — this quest owns the Dancer's voice: brief, kind, very tired, drily funny
   about the dancing), §Pip (protection rule — no ending harms Pip; Pip present in every
   ending; the only being the Dancer names aloud; the continuity between deals the game
-  never states — Pip already waiting beside the new Fool), §The Fool (Whittles — the
-  carving our Fool leaves behind), §The Querent (how they talk;
+  never states — Pip already waiting beside the new Fool), §The Fool (Appearance — the
+  authored bodies the Dancer's look is drawn from; Whittles — the carving our Fool leaves
+  behind), §The Querent (how they talk;
   identity owned by narrative.md and revealed only here).
 - `art-audio.md` §Music (the Axis near-silence and the distant, never-resolving dance
   rhythm — resolved for the first time at the yield; the Fool's journey theme resolved over
@@ -1047,3 +1053,9 @@ staged.
   Shuffle, through all twenty ages. Whether the Dancer's "three hundred years" counts only
   the Stall (the overtime past the hour they should have been relieved) or the lines
   change is **TBD** (director call). The lines are unchanged meanwhile.
+- **The Dancer's voice:** the Dancer's look follows the previous Fool's body, chosen from
+  a small authored set (`characters.md` §The Fool; `narrative.md` §Between deals), and the
+  script and the fight never read it. The Dancer's key lines are voiced as an Arcanum's
+  (`art-audio.md` §VO plan). Whether one voice serves every body or the voice follows
+  the body is **TBD**, alongside how many bodies there are. The script is unchanged
+  meanwhile.

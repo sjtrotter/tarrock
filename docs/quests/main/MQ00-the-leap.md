@@ -90,7 +90,7 @@ GAMEPLAY
 
 The Fool crosses the meadow toward a scatter of old fire-rings, each one long cold. Some
 are barely rings at all any more — just a blackened circle in the grass, softened by
-seasons of rain. Others still hold half a lean-to, a bootless boot, a bent tin cup, a
+years of rain. Others still hold half a lean-to, a bootless boot, a bent tin cup, a
 walking-stick standing upright in the turf as if its owner meant to come back for it.
 
 None of the campsites are the same age. Some look merely old; some look older than
@@ -98,7 +98,7 @@ that, if a fire can look old.
 
 **THE QUERENT**
 > Every one of those belonged to somebody who woke up on this meadow, same as you. Some
-> of them stayed a night. Some of them stayed rather longer than that, by the look of it.
+> of them stayed a while. Some of them stayed rather longer than that, by the look of it.
 > All of them left the same way, in the end.
 
 **[Tutorial prompt: interact with a fire-ring to inspect it. No dialogue triggers — this
@@ -161,7 +161,7 @@ set down mid-cut.
 
 | The Fool | The Querent's response |
 |---|---|
-| Who carved this? | Somebody with a knife, a dog, and too long a dawn to fill. That's all I know, and it's more than most keepsakes get. |
+| Who carved this? | Somebody with a knife, a dog, and too many hours to fill. That's all I know, and it's more than most keepsakes get. |
 | Can dogs really walk with every Fool? | So they say. So Pip says, in his way — which is to say, not a word, and every answer you need. |
 | I'll keep it safe. *(earnest)* | Good. That's rarer than you'd think, keeping a small thing safe. Most people save that for the large ones. |
 
@@ -176,9 +176,9 @@ GAMEPLAY
 
 The ground rises to a modest knoll, and on it stands the only tree on the whole plateau
 — bare, black-branched, bark peeling in long dry curls. Everything else on the Cliff is
-green and windblown and entirely, aggressively alive. This one tree is not. It is the
-single dead thing as far as the eye can see, and the meadow does not explain it, and
-nothing grows in its shade.
+green and windblown and entirely, aggressively alive. This one tree is not. It stands
+dead in the middle of all that green, and the meadow does not explain it, and nothing
+grows in its shade.
 
 **[Tutorial prompt: approach the dead tree. No combat, no item — a beat, held for a
 few seconds before the Querent speaks.]**
@@ -189,7 +189,7 @@ few seconds before the Querent speaks.]**
 >
 > This meadow sits outside the proper Reading, little Excuse — off the edge of the
 > Spread, where the cards don't quite reach. Down there, further on than you can see
-> yet, nothing has been allowed to end in three hundred years. Not one thing. That tree's
+> yet, nobody has been allowed to end in three hundred years. Not one soul. That tree's
 > the odd one out. Or perhaps it's the only honest one. I go back and forth.
 
 A beat. Wind in the dead branches, dry as paper.
@@ -317,7 +317,7 @@ labeled, nothing to do here yet but ask questions of the only voice available.
 [All versions pick up here:]
 
 **THE QUERENT**
-> That's rather a lot of honesty for one dawn. I'll dole the rest out as we go —
+> That's rather a lot of honesty for one cliff. I'll dole the rest out as we go —
 > in fairness, so will the world. Go on. Have your look at the edge properly, this time.
 
 ### EXT. THE CLIFF: The Edge of the World — DAWN
@@ -349,10 +349,10 @@ The fall becomes a flight becomes a long, held breath of a skydive down through 
 bright cloud deck and out over the Spread.
 
 **[TBD staging (2026-11-23): what the falling Fool sees is not yet ruled. The Cliff is
-the south pole, so every way off it is north and the Axis lies below the horizon
-(`world.md` §Layout); the old vista of a wheel of regions round the Axis is retired.
-What the flight shows on its way waits on the globe prototype; it ends over the Prestige
-crossroads.]**
+the south pole, so every way off it is north, and the Axis, a glow at the north pole,
+lies beyond view distance (`world.md` §Layout, §The Spread); the old vista of a wheel
+of regions round the Axis is retired. What the flight shows on its way waits on the
+globe prototype; it ends over the Prestige crossroads.]**
 
 **THE QUERENT**
 > There it is. The Spread — the Spire somewhere out there still coming down after three
@@ -384,7 +384,7 @@ picks up at the Prestige's gate.
 
 **THE QUERENT Random Lines**
 
-> Nice morning for it. Whatever "it" turns out to be.
+> Nice weather for it. Whatever "it" turns out to be.
 
 > Go on, poke about. The meadow's patient. I taught it that, more or less.
 
@@ -409,18 +409,25 @@ picks up at the Prestige's gate.
 - `narrative.md` §Between deals — the same Cliff every deal, the last Fool's fire and
   the carving beside it (pristine / True / Early states), Pip's bone, the memory kept
   ambient and never spoken.
-- `world.md` §The Cliff, §Regions — the plateau outside the Spread, the dying tree, the
-  first Waystation, the leap of faith as the exit; the Cliff's wake spots and camp cap.
-  §Layout — the Cliff at the south pole: every way off it is north, the Axis below its
-  horizon; the leap's only landing is the Prestige crossroads.
+- `world.md` §The Cliff, §Regions — the plateau outside the Spread, the dead tree (the
+  only thing on the plateau that visibly dies), no tableau, the first Waystation, the leap
+  of faith as the exit; the Cliff's wake spots and camp cap. §Layout — the Cliff at the
+  south pole: every way off it is north; the leap's only landing is the Prestige
+  crossroads. §The Spread — the Axis a glow, shown like any landmark only within view
+  distance (how far: **TBD**).
+- `world.md` §What the Stall holds (Two holds), §Living land — the life hold binds
+  persons, so the thesis line speaks of souls; beasts and plants outside a tableau have
+  lived and died all through the Stall.
 - `world.md` §Time — the bound sun lying on the Cliff's horizon: one held dawn for the
-  whole quest.
+  whole quest. `narrative.md` §Dialogue style guide (Time words) — so nobody on the Cliff
+  names a part of the day by its light, and no season is spoken of.
 - `characters.md` §The Fool, §Pip, §The Querent — no amnesia, wonder not mystery; Pip's
   unbothered demeanor and the "a white dog walks with every Fool" lore; the Querent's
   speech patterns and epithets; the Fool's whittling at each rest (§The Fool —
   Whittles); Pip's bone (§Pip — Pip remembers).
 - `combat.md` §The Bindle, §Fool's Chance, §Enemies: the Blanks — light string, dodge
-  i-frames, Blank suit/rank tells, card-scatter defeat and reassembly.
+  i-frames, Blank suit/rank tells, card-scatter defeat and reassembly. §Ordinary people
+  (no harm) — Blanks are not persons, so the tutorial fight breaks no rule.
 - `progression.md` §The White Rose, §Waystations, §The Pocket Spread — Rose regrowth at
   rest, Waystation function, Present slot not yet available (no Trump held).
 - `quests/TEMPLATE.md` — script format followed throughout.

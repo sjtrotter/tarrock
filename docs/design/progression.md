@@ -123,11 +123,11 @@ health bar and no heal button; healing *is* the Rose regrowing.
   a plain resource:
   - **Fully regrows at Waystations**, instantly, on rest.
   - **Regrows slowly over time** while the Fool is in a region that has been unbound
-    ("living" / unbound regions only) — the world's own aliveness feeds the Rose.
-  - **Does not regrow at all in still-bound regions.** Stasis means nothing grows,
-    including the Fool's own healing — a small, constant pressure that is *felt*
-    mechanically before it is explained narratively, and one that eases naturally as
-    more of the Spread wakes up over a playthrough.
+    (unbound regions only) — the released office's region feeds the Rose.
+  - **Does not regrow at all in still-bound regions.** The bound office's stasis reaches
+    the Fool's own healing, though the land round it lives — a small, constant pressure
+    that is *felt* mechanically before it is explained narratively, and one that eases
+    naturally as more of the Spread wakes up over a playthrough.
 
 ## Waystations
 
@@ -159,7 +159,8 @@ found, looted, earned through quests and **as wages** at a Calling
   local suit and by relevant **world-states** — a shop's stock and prices are a live
   reflection of the world-state matrix in [`world.md`](world.md), not a static price
   list. (E.g., `WS_EMPEROR_UNBOUND` halves nothing by itself, but food prices halve
-  Spread-wide on `WS_EMPRESS_UNBOUND` — shop pricing simply reads that state.)
+  Spread-wide on `WS_EMPRESS_UNBOUND`, when the Bower's granary opens — shop pricing
+  simply reads that state.)
 - **Passage and horses are bought like anything else:** a seat with a carter, on a ferry
   or on a boat, and a horse at a stable, cost Coins at the local price. Their rules are
   [`combat.md`](combat.md) §Traversal's; working a passage instead of paying is
@@ -194,6 +195,16 @@ and [`world.md`](world.md):
 | Winning a formal duel or contest | Neutral | Renown up (soldierly virtue) | Slight up (spectacle) | Neutral |
 | Striking a sharp bargain | Slight down (feels cold) | Neutral | Neutral | Renown up (shrewdness prized) |
 | Finishing a craft or creative work | Slight up | Neutral | Renown up (craft is the culture) | Slight up (sellable) |
+| Menacing a person | **TBD** | **TBD** | **TBD** | **TBD** |
+| Theft, found out | **TBD** | **TBD** | **TBD** | **TBD** |
+| Breaking someone's work | **TBD** | **TBD** | **TBD** | **TBD** |
+| Cruelty to an animal, witnessed | **TBD** | **TBD** | **TBD** | **TBD** |
+
+The last four rows are choices the no-harm rule leaves open ([`combat.md`](combat.md)
+§Ordinary people). Who remembers them, and how word spreads, is
+[`npc-system.md`](npc-system.md) §Menace and the watch. Each suit reads them by its own
+values, as with every row above, so they do not make Renown a morality meter. Their
+per-suit values, and whether standing can fall below Stranger, are **TBD**.
 
 Renown also trickles in from honest work at a Calling — paid per shift and capped, by
 [`callings.md`](callings.md) §Shifts, wages, and the day.

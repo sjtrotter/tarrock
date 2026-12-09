@@ -26,7 +26,7 @@ local kind, which is exactly why they're allowed into the room where it's argued
 
 1. **The hook.** In the once-cursed district, Della Quill (canon, `characters.md` §Regional named NPCs), the elder who has kept
    the district's spirit for three centuries, tends the "Bad Luck Book" — a communal
-   ledger of everyone's disasters, read aloud on the worst evenings so the whole street
+   ledger of everyone's disasters, read aloud on the worst days so the whole street
    can laugh at misfortune together. She's proud of what shared calamity built: shared
    pantries, shared roofs, nobody ever cursed alone.
 2. **The complication.** Since `WS_FORTUNE_UNBOUND`, one resident's luck has genuinely
@@ -47,7 +47,7 @@ local kind, which is exactly why they're allowed into the room where it's argued
    a purpose the way Clerk Pettibone grieves a queue — the office of "the elder who holds
    the cursed street together" is dissolving under her. The laugh: she resolves to keep
    the Bad Luck Book going anyway, now recording good luck too, "so we've something to be
-   smug about of an evening." The ache stays: some neighbors will drift once no one's roof
+   smug about over supper." The ache stays: some neighbors will drift once no one's roof
    depends on the next roof's kindness.
 6. **Closing beat.** The district's greeting barks and its aid-rituals persist, soften,
    or thin out per the meeting's outcome. Della keeps her Book. No `WS_*` flag is set, and
@@ -68,7 +68,9 @@ local kind, which is exactly why they're allowed into the room where it's argued
 - `narrative.md` §Themes 2 (offices eat people: Della's role exists only because the curse
   did) and 3 (freedom isn't wanted by everyone; do not resolve the loss — show it).
 - `narrative.md` §Dialogue style guide — melancholy rule applied to the meeting; Fool
-  lines ≤ 12 words with an earnest option throughout.
+  lines ≤ 12 words with an earnest option throughout; Time words (the quest may play while
+  the Sun is bound, so nobody names an evening: Della's Book is read on the worst days
+  and her joke is "over supper").
 - `progression.md` §Renown — modest Renown only; a genuinely selfless brokering reads as
   hospitality (Cups up); no gear, no Trumps.
 

@@ -18,7 +18,7 @@ war-train still marching a triumph three centuries after its war ended — banne
 white, trumpets dented past tune, momentum long since curdled past the point of meaning
 anything. Nothing on this road stops, which is the whole problem: the procession never
 arrives, and no one marching it remembers what it won. To unbind the Chariot the Fool must
-catch the galloping column on foot (no horse born could keep pace with it — the Chariot
+catch the galloping column on foot (no ordinary horse could keep pace with it — the Chariot
 itself is the game's first summonable mount), leap aboard from a toll-fort's gate-arm, and
 fight the length of it along carriage roofs and banner rigging to the Charioteer at the
 head. He cannot be beaten with the Bindle: he fights one-handed because the reins are in the
@@ -41,8 +41,10 @@ GAMEPLAY
 The road the Fool steps onto is wider than any road has a right to be — a raised stone
 causeway, four wagons abreast, curving away in both directions until the curve becomes a
 ring and the ring becomes a rumour of distance. To the inward side, far off and centred on
-everything, a column of silver light stands high in the sky: the Axis, which the whole
-causeway exists to circle and never reach.
+everything, lies the Axis, which the whole causeway exists to circle and never reach.
+
+**[If the Axis lies within view distance of this stretch of road: a silver glow shows far
+off to the inward side, over the Axis.]**
 
 And on the road, always on the road, there is dust. A long banner of it, kicked up by
 something moving fast and moving away, circling the Axis exactly as it has for three hundred
@@ -60,7 +62,7 @@ toll-fort, upstream of the dust.]**
 > anyone thought to ask it where it was going. Mind the dust. There's a whole army inside
 > it, and it is very much not stopping to say hello.
 
-### EXT. THE LONGROAD: Pike's Toll-Fort — DAY
+### EXT. THE LONGROAD: Pike's Toll-Fort — DUSK
 
 GAMEPLAY
 
@@ -115,7 +117,7 @@ END CUT SCENE
 |---|---|
 | Does the parade ever stop? | Stop? Never. Arrive? Never. It goes round. That's the whole of it — round, and round, and mind the wheels. |
 | Who's at the front of it? | The General. The Charioteer. Rides at the head with the reins in his fist and never once looks back to see if we're still there. We're still there. |
-| How do I get aboard? | On foot, poor devil. Nothing on this road is faster than the column — no horse born could catch it — so you'd have to catch its tail and leap. Off the gate-arm's your best shot. |
+| How do I get aboard? | On foot, poor devil. Nothing on this road is faster than the column — no ordinary horse could catch it — so you'd have to catch its tail and leap. Off the gate-arm's your best shot. |
 | Sit down. The war can wait. *(earnest)* | *(a long pause)* Can it. Nobody's ever told me it could. I might just — no. Next lap. I'll rest properly next lap. We always say that, don't we. |
 | Race you to the front. *(foolish)* | *(almost, almost a laugh)* Race the parade. Gods turn your card, you're mad as a Cliff-dropper. ...Go on, then. Somebody ought to, before we all forget we had legs of our own. |
 
@@ -243,8 +245,9 @@ GAMEPLAY
 The head of the train is a high open chariot-platform, more throne than driver's box, and on
 it stands THE CHARIOTEER: tall in tarnished ceremonial armour, a laurel gone black on his
 brow, one gauntleted fist wrapped white-knuckled in a great fistful of reins that run
-forward into the dust to a team the Fool cannot see. His other hand holds a cavalry sabre,
-loose and expert and entirely unbothered.
+forward into the dust to a team the Fool cannot see: the Chariot's two horses, held at the
+gallop as long as he has. His other hand holds a cavalry sabre, loose and expert and
+entirely unbothered.
 
 He hears the Fool come up the last carriage. He does not turn his head — the reins do not
 permit it — but he speaks, forward, into the wind, in a voice built for carrying down a mile
@@ -276,9 +279,9 @@ simply keeps the reins where they are.
 > finish, and there is no finish. There's only the road, and the road goes round.
 
 The Fool lands the blow that should end it — a full committed strike, clean through the
-Charioteer's guard — and it changes nothing. The man rocks, recovers, and drives forward
-another stride, sabre back up, entirely undefeated, because a sabre was never the thing
-holding this together.
+Charioteer's guard to ring on the office's tarnished armour — and it changes nothing. The
+man rocks, recovers, and drives forward another stride, sabre back up, entirely undefeated,
+because a sabre was never the thing holding this together.
 
 **[Beat: the realization. The rein-fist glows to the Fool's eye — the White Rose stirs
 toward it — the one thing on the whole train that isn't moving relative to itself. The
@@ -452,7 +455,7 @@ GAMEPLAY
 A little way round the ring stands a roadside inn — long, low, and built wrong, the player
 slowly realises: built to serve a road going *past*, not a road going anywhere. Its whole
 front is a serving-counter open to the causeway, a hundred tin cups on hooks, a great cold
-range built to feed a marching band every single evening at the same hour on the same lap,
+range built to feed a marching band every single day at the same hour on the same lap,
 forever.
 
 WIDOW TALLOW stands behind the counter with a ladle in her hand and nothing in the pot,
@@ -461,9 +464,9 @@ has never done before.
 
 **WIDOW TALLOW Random Lines** *(repeatable; pick one at random)*
 
-> Every evening for three hundred years the band came past at the same bar of the same
-> tune, and I had a hundred cups poured and waiting. They never stopped to drink them. But
-> they came *past*. You could set your grief by it.
+> Every day for three hundred years, on the same bell, the band came past at the same bar
+> of the same tune, and I had a hundred cups poured and waiting. They never stopped to
+> drink them. But they came *past*. You could set your grief by it.
 
 > There'll be caravans, they tell me. New trade, new faces, coin that doesn't march in a
 > circle. And I'm glad of it, I am. It's only — it isn't *them*. It'll never again be them.
@@ -589,8 +592,8 @@ Longroad is a road again.
 > know what to do about beautiful. Nobody drilled us for beautiful.
 
 **Caravan-Master Random Lines**
-> Waited at that junction since before my great-grandfather, or I would have if I aged.
-> Road's ours now. First honest cargo the Longroad's carried since the world stuck.
+> Waited at that junction long enough to be my own great-grandfather, if I'd aged a day
+> of it. Road's ours now. First honest cargo the Longroad's carried since the world stuck.
 
 > [If WS_TROUPE_TRAVELING: Sharing the causeway with a carnival wagon, would you credit it.
 > Fellow up front's juggling while he drives. Show me a finer sign the road's alive.]
@@ -614,12 +617,22 @@ Longroad is a road again.
 - `arcana.md` §VII. The Chariot — the moving-vehicle setpiece (board at the gallop, fight
   forward along roofs and banner rigging, Charioteer fights one-handed), the "take the reins
   and pull" unbinding, the halt-as-unbinding, encounter tier L, Trump VII's three slots and
-  the reversed *momentum* burden.
-- `world.md` §The Longroad — ring-causeway, eternal procession, toll-forts, roadside inns,
-  the Waystation network; the region as the world's traffic spine and mid-game unlock.
+  the reversed *momentum* burden; the team is two held horses, office creatures. Design
+  rule 4: the Fool's blows land on the office, never on Cassian or the horses.
+- `world.md` §Regions, The Longroad (VII) — ring-causeway, eternal procession, toll-forts,
+  roadside inns, the Waystation network; the tableau is the procession, marching and never
+  arriving. §Layout — the region as the world's traffic spine and mid-game unlock.
 - `world.md` §World-state matrix (`WS_CHARIOT_UNBOUND`) — procession ends, Waystation fast
   travel activates, Chariot mount granted, safe trade route with caravans spawning.
-  §Layout, the Axis — a column of silver light, high in the sky from the Longroad.
+- `world.md` §Layout, the Axis, and §The Spread — a glow over the Axis, not a beam, shown
+  like any landmark only within view distance (how far: **TBD**); hence the Longroad's
+  sighting is a variant.
+- `world.md` §What the Stall holds (Two holds, Side by side, Loops) — the marchers and Pike
+  are looped as people of the act; the caravan drivers waited unaged at the junction.
+- `characters.md` §Office creatures — the Chariot's two horses; never harmed, never the
+  target; whether the Triumph mount is one of them is **TBD** (Open questions).
+- `combat.md` §Ordinary people (no harm) — the encounter's blows land on the office; the
+  Blanks on the roofs are not persons.
 - `combat.md` §Passage, §Horses — slow passage and horses exist before MQ07 (horses are
   built after the 3D prototype); none is faster than the Chariot, and its mount is the
   first that comes when summoned anywhere: the turning point stands.
@@ -632,7 +645,9 @@ Longroad is a road again.
 - `narrative.md` §Themes (1 — endings are a mercy; 2 — offices eat people, name returns;
   3 — freedom hurts someone ordinary: Widow Tallow, unresolved), §Act II, §Dialogue style
   guide (Fool ≤ 12 words with earnest/foolish; one Querent wink; one honest beat per comic
-  scene, one laugh per sad scene; storybook British, cardspeak), §`CONFESSED` variants.
+  scene, one laugh per sad scene; storybook British, cardspeak; Time words: no spoken
+  part of the day by its light while the Sun may be bound); `CONFESSED` variants per §Act II
+  and `world.md` §Global states.
 - `npc-system.md` §Bark layers — pre-/post-unbinding bark pools keyed to `WS_CHARIOT_UNBOUND`
   (layer 3), named-NPC memory for Pike, ambient marcher/caravan/keeper pools.
 - `callings.md` §The Longroad — Waystation keeper Calling (sweep, refill lanterns, greet
@@ -664,3 +679,11 @@ Longroad is a road again.
   regions (`[If several regions unbound…]`, `[If WS_TROUPE_TRAVELING…]`). Confirm the region
   road-open logic and which cross-links are worth authoring here versus in `world.md`'s
   order-independence pass.
+- **TBD — the Chariot's horses and the Triumph mount.** The team is the Chariot's two held
+  horses, office creatures (`characters.md` §Office creatures). Whether the mount Trump VII
+  summons is one of them, or both, is **TBD**, and so is what the two horses do at the halt
+  and after the release. The script does not stage them beyond the unseen team; it must not
+  show either horse harmed or made the target.
+- **TBD — the Axis sighting.** Whether the glow over the Axis is within view distance of
+  any stretch of the Longroad waits on view distance (`world.md` §The Spread). The opening
+  scene carries the sighting as a variant until then.

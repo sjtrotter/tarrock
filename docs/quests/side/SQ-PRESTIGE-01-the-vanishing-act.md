@@ -69,7 +69,7 @@ TRANSITION TO CUT SCENE
 > My brother Wyn built half this cabinet with me. Best hands in the Prestige.
 
 **BRAM**
-> One night he says he'll do the vanish himself. Crowd loved him for it.
+> One show he says he'll do the vanish himself. Crowd loved him for it.
 
 **BRAM**
 > Mirror shut. Never opened. I've run this same trick since, waiting for the reveal.
@@ -78,7 +78,7 @@ TRANSITION TO CUT SCENE
 > How long ago was that?
 
 **BRAM**
-> Three hundred years, near enough. The very night the whole world learned to stand
+> Three hundred years, near enough. The very hour the whole world learned to stand
 > still with me.
 
 **BRAM**
@@ -91,7 +91,7 @@ END CUT SCENE
 | The Fool | Bram's response |
 |---|---|
 | What was Wyn like? | "Quick hands, quicker tongue. Hated staying anywhere past its welcome." |
-| Did you ever look for him? | "Every night, from right here. Never once thought to look *behind* the mirrors." |
+| Did you ever look for him? | "Every show, from right here. Never once thought to look *behind* the mirrors." |
 | I'll go and look, if you'll let me. | "Bless you for the offer. I've long since stopped hoping. Go on, then." |
 
 **If the Fool asked "Did you ever look for him?":**
@@ -184,7 +184,7 @@ man sitting very still, listening. He flinches as the Fool's light finds him.
 | The Fool | Wyn's response |
 |---|---|
 | Why didn't you just leave? | "Leave to where? The whole Spread was mid-trick too, by then." |
-| Do you still love your brother? | "Every night. That's rather the whole problem, isn't it." |
+| Do you still love your brother? | "Every show. That's rather the whole problem, isn't it." |
 | You should tell him yourself. | "Should. Yes. 'Should' has done a great deal of hiding for me." |
 
 [All versions pick up here:] Wyn presses the unopened letter back toward the Fool's hand.
@@ -193,12 +193,12 @@ man sitting very still, listening. He flinches as the Fool's light finds him.
 
 | Choice | Consequence |
 |---|---|
-| Give the letter to Bram | Bram reads it that night, alone, and weeps — then keeps performing the same vanish, but now leaves a second stool by the cabinet "for whoever's listening." Barks shift to hopeful waiting rather than grief. |
+| Give the letter to Bram | Bram reads it after the show, alone, and weeps — then keeps performing the same vanish, but now leaves a second stool by the cabinet "for whoever's listening." Barks shift to hopeful waiting rather than grief. |
 | Return it to Wyn, unread | Wyn keeps his secret and his hiding place; thanks the Fool quietly and presses a carved wooden top into their hand — "Wyn's, mind, not mine to give twice." Bram never learns more than what the Fool chooses to say aloud. |
 | Press Wyn to deliver it himself | Wyn goes still a long moment, then steps past the Fool toward the front of house. Epilogue bark: Bram, mid-patter, sees a familiar face in the audience's mirror and drops every prop he's holding. |
 
-[If WS_MAGICIAN_UNBOUND: whichever choice is made, Wyn must leave the nook that same
-night regardless — the crates are loaded by morning. "Return it unread" becomes Wyn
+[If WS_MAGICIAN_UNBOUND: whichever choice is made, Wyn must leave the nook at once
+regardless — the crates are loaded before the next bell. "Return it unread" becomes Wyn
 vanishing into the packing-up carnival itself rather than staying hidden; "deliver it
 himself" plays the same reunion, only rushed, luggage already half-loaded around them.]
 
@@ -211,7 +211,7 @@ enough of long, quiet years. Pushing further into the mirrors draws a voice, uns
 > Please. Whatever you think you've found back here — leave it be. Leave *me* be.
 
 The voice does not return, however the Fool answers. Wyn stays hidden; nothing further
-can be found behind that glass tonight.
+can be found behind that glass this visit.
 
 [If WS_MAGICIAN_UNBOUND: the voice is thinner, hurried. "They're taking the mirrors,
 friend. I don't know where a man hides once his hiding place is in a crate."]
@@ -226,7 +226,7 @@ Returning to Bram with only the tally-marked plank as proof still lands.
 > Then he's not gone. Not gone. I can hold onto that. I can.
 
 Bram's future greeting lines soften from grief toward a stubborn, unresolved hope; he
-leaves the cabinet door unlatched every night from here on, just in case.
+leaves the cabinet door unlatched after every show from here on, just in case.
 
 [All subsets end here:]
 
@@ -244,7 +244,8 @@ leaves the cabinet door unlatched every night from here on, just in case.
   Stall in miniature; the letter is the "ending" that mercy finally allows.
 - `narrative.md` §Dialogue style guide — Fool lines kept ≤ 12 words with an earnest
   option in every choice table; the Querent's single fourth-wall wink is spent on the
-  mirror line and not repeated.
+  mirror line and not repeated; Time words (the Prestige may play while the Sun is bound,
+  so spoken lines count by shows and bells, never nights or mornings).
 - `design/world.md` §The Prestige and §World-state matrix (`WS_MAGICIAN_UNBOUND`) —
   packing-up variant follows MQ01's stated timeline ("carnival packs up over in-game
   days").

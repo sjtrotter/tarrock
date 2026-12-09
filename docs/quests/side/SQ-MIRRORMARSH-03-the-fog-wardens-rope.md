@@ -37,8 +37,9 @@ thing has to be able to fray a little to still be alive.
    the one spot her hands know blind. The superstition is a story wrapped around a real, practical,
    quietly moving thing.
 4. **The honest beat.** Pressed gently, Nettle admits the knot is older than her tenure — she
-   inherited the rope, and the flaw, from the warden who taught her, and re-frays it by hand year
-   on year rather than lose the one part of the line that was tied by someone she loved. Care,
+   inherited the rope, and the flaw, from the warden who taught her and died before the Stall,
+   and re-frays it by hand year on year rather than lose the one part of the line that was
+   tied by someone she loved. Care,
    dressed up as superstition, so she never has to say the tender thing outright.
 5. **The laugh.** She is mortified to have been drawn into saying it, and covers immediately: the
    marsh is *needy*, that's all, and if the Fool tells anyone she got sentimental over a bit of
@@ -62,7 +63,8 @@ thing has to be able to fray a little to still be alive.
 
 - `world.md` §Regions, the Mirrormarsh (the fog over mirror-ice; the rope-line as the safe edge; the true-light
   hard gate that still guards the interior beyond the rope, noted in the Introduction so this
-  quest stays gate-legal); §Hard and soft gates.
+  quest stays gate-legal); §Hard and soft gates; §What the Stall holds, Side by side (the
+  warden who taught her died before the Stall).
 - `characters.md` §Regional named NPCs — Nettle Vance's entry (canon) is the design brief.
 - `callings.md` §The Callings — Fog-warden ("walk the rope-line; guide the lost out";
   "Post-MQ18: guide them home instead"), Nettle's role and the source of the closing variant.

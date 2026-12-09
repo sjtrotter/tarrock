@@ -1,8 +1,9 @@
 # Combat — SSOT
 
 Owns: the player combat kit, enemy design (the Blanks and other families), encounter and
-boss-fight philosophy, difficulty modes, and accessibility; and the Fool's traversal
-verbs, water craft, passage and riding (§Traversal) and the Bindle's unfoldings. Routes,
+boss-fight philosophy, difficulty modes, and accessibility; the no-harm rule for persons
+(§Ordinary people); and the Fool's traversal verbs, water craft, passage and riding
+(§Traversal) and the Bindle's unfoldings. Routes,
 rivers and travel times belong to [`world.md`](world.md). Trump power *content* (what
 each Arcana's Present/Past/Future effects actually do) belongs to
 [`arcana.md`](arcana.md) — this doc only covers how Fortune is earned and spent in a
@@ -12,11 +13,12 @@ fight. The equip system (staff heads, Rose graftings, respec) belongs to
 ## Philosophy
 
 Tarrock is **real-time action combat — never turn-based** — readable and deliberate:
-Fable's rhythm, not a character-action mash. The game's form is open (`GDD.md` §Theme /
-Setting / Genre: a 3D form and a 2D form, the same design translated for each). The
-combat rules below are written for the 2D form — oblique top-down, side-view sequences as
-punctuation — and do not change inside a side-view sequence; their 3D translation is
-**TBD** except where this doc states it (§Traversal, 3D form). (Boss docs sometimes
+Fable's rhythm, not a character-action mash. The game's form is 3D (director ruling,
+2026-11-26; `GDD.md` §Theme / Setting / Genre); the 2D form is kept as history, no longer
+maintained. The combat rules below were written for the 2D form — oblique top-down,
+side-view sequences as punctuation — and do not change inside a side-view sequence. They
+stand as the design until their 3D translation, which is **TBD** except where this doc
+states it (§Traversal, 3D form; **Open questions**). (Boss docs sometimes
 describe an enemy's "rota," "beat," or "bell" — those are telegraphed real-time attack
 rhythms the player reads and answers live, not turn-taking.)
 Every enemy telegraphs before it commits; every player action
@@ -70,10 +72,11 @@ provision they already carry without knowing it.
 | Unfolding | The knot | What answers it |
 |---|---|---|
 | **Lantern** | Pull the knot's tail; the sack cinches into a lamp and the staff is its pole — the Fool, for a moment, a small Hermit. The light is the bag itself. | Anything that wants a flame: the dark (the Undervault, wherever it is night here by the sky query (`world.md` §Time), the ground at the Fool's feet on the Dim), unlit wicks and braziers, and whatever a region declares burnable — a dry thicket, a cobweb, a seal of wax. The burnable list is each region's to author and is **TBD** per greybox. |
-| **Rod** | The sack shrinks to a bobber; the cord string-ifies off the staff's tip; the Fool fly-casts with the staff itself. | Any water's edge. A bound region's water does not bite; its fish arrive with its unbinding. **TBD:** why free water has no biting fish while its region is bound sits with `world.md` §What the Stall holds' living-drift TBD. |
+| **Rod** | The sack shrinks to a bobber; the cord string-ifies off the staff's tip; the Fool fly-casts with the staff itself. | Any water's edge. Fish bite in free water wherever fish live (`world.md` §Living land). Whether water held in a tableau can be fished is **TBD** with that tableau's extent (`world.md` §What the Stall holds). |
 | **Coracle** | Known from the start, the one knot the Fool never has to learn. The sack opens into a round, one-person hull; the staff is the paddle. | Any water the Fool can reach: paddle across a lake, cross a river, go upstream against its current (§Traversal, Water). |
 | **Float** | The sack becomes a float the Fool rides hands-free; Pip rides on it too. How the knot is learned is **TBD** (lean: learned like the other knots). | Moving water: it drifts wherever the current goes, with no paddle and no way upstream (§Traversal, Water). |
 | **Sail** | A learned knot, rigged on the coracle. How the Bindle makes mast and cloth is **TBD** at the prototype. | The real wind (`world.md` §What the Stall holds). A coracle runs downwind only: a round hull has no keel (§Traversal, Water). |
+| **Sky-lantern** | A learned knot: the sack becomes a sky-lantern that lifts the Fool. How the Bindle makes it, and how the knot is learned, are **TBD**. | The real wind (`world.md` §What the Stall holds). Capped: it rises to about 200–250 m above where it was launched (the exact cap is **TBD** at the prototype), hangs, then sinks, drifting on the wind all the while. With the Hanged Man's feather-fall (Overturn, Past slot: [`arcana.md`](arcana.md) §XII) the Fool can glide down from it. It never reaches the Cliff ([`world.md`](world.md) §Layout), and the Mirrormarsh refuses it as it refuses every route ([`world.md`](world.md) §Hard and soft gates). |
 | Further unfoldings | **TBD.** A pipe is the leading candidate (busking in squares; Renown to Wands by the craft deed, `progression.md` §Renown); one region-specific find is wanted. | |
 
 Rules:
@@ -136,11 +139,12 @@ Focus is what separates *traveling* from *fighting*:
 
 ## Traversal
 
-The game's form is open (`GDD.md` §Theme / Setting / Genre), so traversal is written for
-both forms. One rule holds in both: **every region and every main quest stays reachable
-on foot with the starting kit; traversal verbs buy shortcuts and secrets, never keys.**
+Traversal was written for both forms while the game's form was open; the form is 3D
+(director ruling, 2026-11-26; `GDD.md` §Theme / Setting / Genre), and the 2D form below
+is kept as history. One rule holds in both: **every region and every main quest stays
+reachable on foot with the starting kit; traversal verbs buy shortcuts and secrets, never keys.**
 Hard gates are only the diegetic few in [`world.md`](world.md) §Hard and soft gates.
-Travel is meant to take real time; the travel-time targets and where passage runs are
+Travel is meant to take real time; travel times, speeds and where passage runs are
 [`world.md`](world.md)'s (§Travel on the globe). Water, passage, horses, and weather and the body hold in both
 forms and follow the two form sections. The Fool's wake is not a verb: it changes no
 traversal and plays no part in a fight ([`world.md`](world.md) §The Fool's wake).
@@ -196,14 +200,18 @@ climbing, not swimming, not anything else; the game has no stamina mechanics.
   - Bloom's Present vine (`arcana.md` §III) extends climbing at marked surfaces.
   - **No free-climb.** The old reason stands: free-climb dissolves every geographic
     soft-gate in `world.md`.
+  - *Under review (2026-11-27):* the director wants free climbing, so the player can
+    go anywhere; it is not ruled, and until it is, this rule stands (**Open
+    questions**).
 - **Swimming.** Surface swimming is a base verb from the start: slow, and no combat in
   water. Diving happens only at marked dive sites (the Mere's, under the ice at its
   spring, is one); breath is short and never grows. The Confluence delta caves stay
   gated — physically underwater until MQ14 finishes the pour and the delta drains
   (`world.md` §Hard and soft gates). The rest of the water kit is §Water.
 - **Gliding.** The Hanged Man's feather-fall (Trump XII Overturn, Past slot) is the 3D
-  glide; the effect is owned by [`arcana.md`](arcana.md) §XII. Whether the Bindle gets any
-  air form is **TBD** (see **Open questions**).
+  glide; the effect is owned by [`arcana.md`](arcana.md) §XII. The Bindle's air form is
+  the **sky-lantern** (§Unfoldings): capped, it lifts the Fool and drifts on the wind,
+  and the glide carries on down from it.
 - **Scripted climbs stay set-pieces.** The Emperor colossus and the Spire ascent are
   authored sequences; in the 3D form the `world.md` §Side-view sequences list plays as
   authored-camera set-pieces.
@@ -318,16 +326,18 @@ Pip, the Fool's dog, fights alongside the player via a **radial command wheel**:
 
 Pip cannot die. If reduced to zero health he yelps, retreats out of the fight, shakes it
 off, and returns after a short cooldown. This is not a difficulty concession — it is
-canon: nothing in the Spread can truly end before `WS_DEATH_UNBOUND` (see
-[`world.md`](world.md) §World-state matrix), and Pip is no exception. Pip's
-invulnerability needs no in-fiction excuse after that state fires either; he is simply
-the one creature the Reading never intended to lose.
+canon: no person in the Spread can die before `WS_DEATH_UNBOUND` (see
+[`world.md`](world.md) §What the Stall holds), and Pip, who was never dealt into the
+Spread, never can ([`characters.md`](characters.md) §Pip). Pip's invulnerability needs
+no in-fiction excuse after that state fires either; he is simply the one creature the
+Reading never intended to lose. Pip's commands never take a person as their target
+(§Ordinary people).
 
 ## Defeat (the Fool at zero petals)
 
 Owns the player's defeat loop (decided with the director, 2026-07-23). The Fool cannot
-die, and the reason is the same one that protects Pip: **nothing in the Spread can truly
-end before `WS_DEATH_UNBOUND` — and the Fool, the world's own ending, can be delayed but
+die, and the reason is the same one that protects Pip: **no person in the Spread can die
+before `WS_DEATH_UNBOUND` — and the Fool, the world's own ending, can be delayed but
 never spent even after it.** The Reading protects its last card-turner. Defeat therefore
 plays as the world's rule, not a videogame convention:
 
@@ -371,13 +381,48 @@ roughly once per sustained fight against a real threat (a Knight, a King, a boss
 never so often that casting becomes the whole fight, never so rarely that the Pocket
 Spread feels irrelevant in combat.
 
+## Ordinary people (no harm)
+
+**Nobody can be hurt or killed by the Fool** (director rulings, 2026-12-02 to
+2026-12-07). The rule covers
+**persons**: people and office creatures ([`GLOSSARY.md`](../GLOSSARY.md); the register
+is [`characters.md`](characters.md) §Office creatures). It holds before and after
+`WS_DEATH_UNBOUND`: a mortal world does not make a Fool who kills.
+
+- **A swing at a person turns aside.** No blow, thrown thing or push of the Fool's hurts
+  a person, and Pip's commands never take one as their target.
+- **No Trump effect lands on a person.** Casting one at them is brandishing.
+- **Brandishing** (raising the staff at people, or casting at them) makes them cower,
+  back off, shout or flee, each by their suit and rank: how each reacts is
+  [`npc-system.md`](npc-system.md)'s (§Menace and the watch).
+- **Menacing is a deed.** It carries rumour, per-suit Renown and the watch
+  ([`npc-system.md`](npc-system.md) §Menace and the watch,
+  [`progression.md`](progression.md) §Renown).
+- **Theft and breaking things stay** as the player's choices, with Renown costs
+  ([`progression.md`](progression.md) §Renown). Cruelty to an animal is a witnessed
+  deed with Renown costs too.
+- **Generated person-on-person events stay non-violent**
+  ([`npc-system.md`](npc-system.md) §Menace and the watch).
+
+**Not breaches.** Four things look like harm and are not:
+
+1. **An Arcanum's encounter.** The blows land on the office, never on the person beneath
+   it or on an office creature ([`arcana.md`](arcana.md) design rule 4).
+2. **Fog-masks**, before `WS_MOON_UNBOUND`: the staff breaks the mask, and the lost
+   person beneath sinks back into the fog unhurt (§Other enemy families).
+3. **Blanks** are not persons (§Enemies: the Blanks).
+4. **A formal bout or contest** a person has accepted is fought to the touch and hurts
+   nobody ([`progression.md`](progression.md) §Renown: winning one is a deed).
+
+Any other swing at a person turns aside.
+
 ## Enemies: the Blanks
 
 The standard enemy is the **Blank** — a humanoid soldier-figure with a blank oval face,
 one of the casualties of the Stall. Blanks are not literal walking cards: each *bears*
 a card whose face went blank — worn as a tabard or heraldic plate carrying its suit and
 rank — and the card, not the body, is what the Stall keeps re-arming. The body is a
-vessel the card raises; the metaphor stays a metaphor. One base art and animation family carries every suit and rank, keeping the
+vessel the card raises, not a person (§Ordinary people); the metaphor stays a metaphor. One base art and animation family carries every suit and rank, keeping the
 whole game's enemy roster simple and legible by design, not by budget necessity (see
 [`GDD.md`](../GDD.md) §Iteration clause).
 
@@ -406,7 +451,7 @@ still govern behavior. See [`world.md`](world.md) §Regions for region flavor.
 
 **A defeated Blank slumps and fades while the card it bore flutters free — drifting off
 to raise a new bearer elsewhere later** —
-consistent with the rule that nothing truly ends before `WS_DEATH_UNBOUND`. This is
+the Stall holds the card, and nothing ends that hold before `WS_DEATH_UNBOUND`. This is
 presented as a visible, storybook-melancholy effect (a body relieved of duty and a card
 still on the clock — never gore, never a "death" animation), not hidden. After
 `WS_DEATH_UNBOUND` fires, Death's Trump grants the means to end the *card itself*, which
@@ -418,16 +463,22 @@ by [`arcana.md`](arcana.md).
 Two smaller enemy families exist outside the Blanks, both tied to specific regions and
 world-states — see [`world.md`](world.md) for the regions themselves:
 
-- **Beasts** — the wildlife of the Maw and other wild spaces. Hostile by default; calmed
-  to neutral-until-provoked world-wide once `WS_STRENGTH_UNBOUND` fires.
+- **Beasts** — the wildlife of the Maw and other wild spaces: real beasts, living as
+  `world.md` §Living land says. Before `WS_STRENGTH_UNBOUND`, predators, boar, bulls and
+  mothers with young fight the Fool, and most beasts flee; once it fires, no beast
+  attacks the Fool first, and prey lets the Fool near. They are not persons, though
+  cruelty to one is a deed (§Ordinary people). Whether and how the Fool hunts is **TBD**
+  (`world.md` §Living land).
 - **Fog-masks** — the "monsters" of the Mirrormarsh. Revealed as lost people wearing the
   fog's illusions once `WS_MOON_UNBOUND` fires, at which point they lose their ambush
   advantage world-wide. Before that state, they read and fight as their masks, not as
-  the people beneath — the reveal is a world-state event, not a combat-time twist.
+  the people beneath — the reveal is a world-state event, not a combat-time twist. Until
+  then the Fool's blows land on the mask, never the person (§Ordinary people).
 
-Both families are intentionally small rosters — one or two art families each, reskinned
-by region — for the same reason as the Blanks: craft and legibility, not budget (see
-[`GDD.md`](../GDD.md) §Iteration clause).
+Both families are intentionally small rosters, reskinned by region, for the same reason
+as the Blanks: craft and legibility, not budget (see [`GDD.md`](../GDD.md) §Iteration
+clause). The Fog-masks have one or two art families; how many the beasts need follows
+the species list (`world.md` §Living land, **TBD**).
 
 ## Boss philosophy
 
@@ -498,14 +549,20 @@ restated here.
   that drags enemies to its center, a lift that sets up the stagger launcher's window)
   are **undecided**. It is resolved here, in this doc — never by whatever an
   implementation happens to do first. Until it is decided, no code implements the Present
-  slot of Overturn outside a side-view sequence.
+  slot of Overturn outside a side-view sequence. This is the 2D form's question (history);
+  the bubble's reading in the 3D form is **TBD** with the rest of the kit.
 - **Whether Trial mode adds any mechanic beyond tighter numbers** — see
   **Difficulty modes** above; a decision for the combat-prototype milestone.
 - **The learned-skill acquisition model** — see **Focus**; settled in
   [`progression.md`](progression.md) before any skill is gated.
-- **3D form: does the Bindle get any air form?** Feather-fall is the 3D glide
-  (§Traversal, 3D form). The 2026-11-20 canon council advised against a Bindle air form;
-  the director has not ruled.
+- **3D form: does the Bindle get any air form?** **Answered (director ruling,
+  2026-11-27):** the sky-lantern, capped, with feather-fall's glide down from it
+  (§Unfoldings; §Traversal, 3D form). Still **TBD**: how its knot is learned; and, at
+  the prototype, its exact cap, where Pip goes while the Fool is aloft, and what a hit
+  or the staff's snap-back does in the air (§Unfoldings rules).
+- **3D form: free climbing (under review, 2026-11-27).** The director wants free
+  climbing, so the player can actually go anywhere. It is not ruled; until it is, the
+  material rule stands as written (§Traversal, 3D form).
 - **3D form: mantle height and aerial attacks.** The mantle's exact height (about one to
   one-and-a-half body heights) is set at the prototype; whether the jump carries any
   aerial attacks is undecided.

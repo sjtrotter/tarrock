@@ -1,7 +1,8 @@
 # Characters — SSOT
 
 Owns: character bibles — the Fool, Pip, the Querent (public-facing behavior only), the
-21 Arcana as characters, the Minor suit-cultures, the Courts, and recurring named NPCs.
+21 Arcana as characters, the register of office creatures, the Minor suit-cultures, the
+Courts, and recurring named NPCs.
 The Querent's identity and the rules of what they know are owned by
 [`narrative.md`](narrative.md) §The Querent — this document only covers how the Querent
 sounds and behaves. Per-boss fight design, Trumps, and world-change consequences of each
@@ -15,13 +16,15 @@ The player character. Card 0, the unnumbered card, formally titled **the Excuse*
 one card that belongs to no position and may be played at any time, which is the in-world
 reason the Fool alone can walk the whole Spread (see `GLOSSARY.md`).
 
-- **Appearance:** player-customizable, to a scope still open (the **TBD** below).
+- **Appearance:** the player chooses the Fool's gender from a small set of authored
+  bodies on one shared skeleton; there is no full character creator. **TBD:** how many
+  bodies; whether anything else of the look (face, hair) is chosen with the body; and
+  whether the body can be changed mid-journey.
   Outfits are cosmetic only; none grant stats or gate content, so a player's Fool can
   look as the player likes, within that scope, without ever touching balance. Concept direction sits inside the storybook-painterly pillar (see
-  `art-audio.md`), not photoreal. **TBD:** the scope of customisation is still open
-  (full body, face and hair, or an authored Fool with cosmetic outfits). It also decides
-  what the player's last Fool hands on as the next deal's Dancer, which is appearance
-  only (`narrative.md` §Between deals).
+  `art-audio.md`), not photoreal. The player's last Fool hands their look on to the
+  next deal's Dancer, appearance only (`narrative.md` §Between deals). A line that
+  genders the Fool is an address template (`narrative.md` §Dialogue style guide).
 - **Voice:** the Fool never has spoken monologue. All Fool "speech" is dialogue-choice
   text, per line ≤ 12 words, and every choice set includes one earnest or foolish option
   wherever the scene allows one — per `narrative.md`, that option is the character's soul.
@@ -74,6 +77,11 @@ entry covers Pip as a character.
 - **Pip remembers.** On the Cliff he digs up a bone he buried himself last deal (MQ00
   owns the scene): a comic beat whose honest beat is that the dog remembers what the Fool
   can't. Shown once, never explained (`narrative.md` §Between deals).
+- **On the register, never held.** Pip is the dog on the Fool's card, so he is listed
+  among the office creatures (§Office creatures) and is a person. But the life hold does not bind
+  him: he was never dealt into the Spread, and no Shuffle gathers him (`narrative.md`
+  §Between deals). He did not age before the Stall, has not aged in it, and never begins
+  to, Death or no Death.
 - **No wake of his own.** The air the current Fool stirs is the Fool's alone; Pip moves
   things only by touch, as any body does (`world.md` §The Fool's wake).
 - **The one fear:** Pip is afraid of exactly one thing in the world — the Mirrormarsh. He
@@ -217,11 +225,13 @@ own bound-state dialogue. Boss fight structure, arenas, and Trumps are owned by
   entirely knowable in the fight or the dialogue; deliberately the most unreliable Arcanum
   in the game to write. Regards the Fool as one more shape to mislead, until it can't.
 - **XIX. The Sun — Aurel.** Traditional meaning: joy, vitality, radiant success. A
-  child-knight who has never been allowed to grow up, forever young, forever victorious,
-  forever noon — a virtue with no evening to rest into. Aurel's cheer is real and
+  child-knight, kept by the office as the child on the card for three hundred years,
+  forever young, forever victorious, forever noon — a virtue with no evening to rest into.
+  When the Sun is released he returns to his own age, the young man he was when the Stall
+  began (`arcana.md` §XIX). Aurel's cheer is real and
   exhausting in equal measure; three centuries of being everyone's golden favorite has
   left no room to simply be tired. Regards the Fool with a little brother's hero worship,
-  and, underneath, envy of anyone who's allowed to age.
+  and, underneath, envy of anyone who was let grow up.
 - **XX. Judgement — Clemency.** Traditional meaning: reckoning, awakening, a call
   answered. Presides over the Hollows, waiting three centuries to call souls that have
   nowhere to go, an angel with a trumpet and no one able to rise yet. Solemn, patient,
@@ -229,9 +239,39 @@ own bound-state dialogue. Boss fight structure, arenas, and Trumps are owned by
   the one who will finally let the call mean something.
 - **XXI. The World.** Traditional meaning: completion, wholeness, the end of one cycle
   and the seed of the next. The still, silver dancer at the Axis, present from the first
-  hour of the game and the light column at the north pole (world.md §The Spread), is the final Arcanum and the final fight.
+  hour of the game under the glow over the north pole (world.md §The Spread), is the final Arcanum and the final fight.
   This entry deliberately stops here — identity, motive, and the full weight of who is
   dancing at the world's center belong entirely to `narrative.md` §The Twist and §Endings.
+
+## Office creatures
+
+The register of office creatures (director rulings, 2026-12-05 to 2026-12-07). An office
+creature is a creature drawn on a Major's card or the Fool's. Every one is a **person**, as people are: the life
+hold binds it (Pip aside), the Fool can never harm it (`world.md` §What the Stall holds,
+`combat.md` §Ordinary people), and in an Arcanum's encounter it is never the target
+(`arcana.md` design rule 4). This register is the whole list of office creatures: a
+creature joins it only by being added here first.
+
+| Creature | Card | Notes |
+|---|---|---|
+| **Pip** | The Fool (0) | On the register, but not held and never ageing (§Pip). |
+| **The Lion of the Maw** | VIII. Strength | Held in Strength's tableau, his jaws in her hands (§Recurring named NPCs). |
+| **Aurel's white pony** | XIX. The Sun | Aurel's mount in the lists (`arcana.md` §XIX). Whether it changes when Aurel returns to his own age is **TBD** (MQ19). |
+| **The Chariot's two horses** | VII. The Chariot | The team that draws the war-train (`arcana.md` §VII). Whether the Triumph mount is one of them is **TBD** (MQ07). |
+| **Death's white horse** | XIII. Death | Present in the Stillmarsh, not in the duel. Where it stands, and what it does at the release, are **TBD** (MQ13). |
+| **The Star's bird** | XVII. The Star | One bird, the only bird on the register. Its species and perch are **TBD**. |
+| **The Moon's dog** | XVIII. The Moon | Staging **TBD** (MQ18). Any link to the false Pip is **TBD**. |
+| **The Moon's wolf** | XVIII. The Moon | Staging **TBD** (MQ18). |
+| **The Moon's crayfish** | XVIII. The Moon | Staging **TBD** (MQ18). |
+
+**Not on the register.** The beasts on the Wheel's and the World's cards are carvings,
+not creatures. No Minor-card animal is on the register. Any other beast, bird or fish is not a
+person, even one held in a tableau as a thing of the act (`world.md` §What the Stall
+holds).
+
+**After the release.** Each office creature leaves its tableau when its own office is
+released, and once Death is unbound it ages as persons do (Pip never does). Lifespans
+and offspring are **TBD**; no line may call any of them the last of its kind.
 
 ## The Minors: suit-cultures
 
@@ -269,12 +309,18 @@ suit-culture, and, separately, the elite tier of the standard enemy roster (the
 **Blanks**, blank-faced humanoid soldiers bearing cards of suit and rank; full stats and behavior owned
 by `combat.md`).
 
+**The Courts are the lords** (director ruling, 2026-12-05). Kings and Queens are lords of
+estates or govern towns, Knights have land in return for service, and Pages serve in a
+Court household. Most people have no Court rank at all. Land and tenure, and what an
+unbinding changes there, are [`world.md`](world.md) §How people live's. How the Courts
+stand to the Arcana is **TBD**.
+
 | Rank | Social role | Typical age/temperament |
 |---|---|---|
-| **Page** | Messenger, apprentice, child of the house | Young, eager, underestimated |
-| **Knight** | Wanderer, duelist, sworn protector; the horse-folk | Restless, code-bound, often far from home |
-| **Queen** | Local ruler, the suit's felt authority | Settled, exacting, the one people actually petition |
-| **King** | Local ruler, the suit's formal authority | Ceremonial, slower to bend, the one people formally petition |
+| **Page** | Serves a Court household: messenger, apprentice, child of the house | Young, eager, underestimated |
+| **Knight** | Has land in return for service; wanderer, duelist, sworn protector; the horse-folk | Restless, code-bound, often far from home |
+| **Queen** | Lord of an estate or governor of a town; the suit's felt authority | Settled, exacting, the one people actually petition |
+| **King** | Lord of an estate or governor of a town; the suit's formal authority | Ceremonial, slower to bend, the one people formally petition |
 
 **Knights are the horse-folk**, in every suit: the cards' Knights are the mounted court,
 and the Spread's horse culture is theirs (horse rules: `combat.md` §Horses).
@@ -283,7 +329,7 @@ Every named Court NPC should read as a person first and a rank second — a Page
 is a specific overexcited teenager before they are "a Page." The enemy Blanks that share
 these rank names are explicitly *not* these people — they are what a suit's faceless
 soldiery looks like when the Stall has worn away everything but the office — a blank
-face and a borne card where a person used to be;
+face and a borne card where a person used to be. Blanks are not persons (`GLOSSARY.md`);
 see `combat.md` for how the two never overlap on screen.
 
 ## Recurring named NPCs
@@ -317,9 +363,11 @@ three sentences is enough to brief a quest writer.
     and people — across the suit-cultures against their will. Seeds a side quest tracking
     down what, and who, he sold.
 - **The Lion of the Maw** — a beast, not a talker, but a recurring landmark character:
-  the lion held frozen in Strength's tableau. Once `WS_STRENGTH_UNBOUND` fires, he becomes
-  a roaming, friendly landmark across the region (`world.md`) — the game's clearest single
-  image of what freedom looks like for something that was never political about it.
+  the lion held frozen in Strength's tableau. He is an office creature (§Office
+  creatures), so a person, whom the Fool can never harm. Once `WS_STRENGTH_UNBOUND`
+  fires, he becomes a roaming, friendly landmark across the region (`world.md`) — the
+  game's clearest single image of what freedom looks like for something that was never
+  political about it.
 - **Old Sallow** — the Stillmarsh's ferry-keeper, who has been "nearly done dying" for
   300 years and knows it better than anyone. Wry, unhurried, and the closest thing the
   Stillmarsh has to a host; central to the Stillmarsh's region content around MQ13 (owned
@@ -379,14 +427,17 @@ single region, are gathered in the final subsection.
   decades out of pure devotion, convinced it was working. (MQ03)
 - **Tibb Wren** — a farmhand who has convinced himself that finishing one single row
   before the wheat regrows will break the Bower's curse; he knows he is wrong and races
-  the tide every morning anyway. (SLATE — The Uncut Row)
-- **Coraline Ashe** — an apiarist tending a hive whose bees have not swarmed, foraged, or
-  changed their comb in 300 years, and who has built a loving theory of "patient bees"
-  rather than admit what she suspects. (SLATE — The Hive That Never Swarms)
-- **Marchpane Boll** — a Coins-culture grain broker who has run the Bower's "famine" as a
-  private fiefdom for 300 years, quietly wealthy off a scarcity that was only stasis. Not
-  quite a villain — he's kept households fed who'd otherwise have starved on principle,
-  and knows exactly how thin that excuse has worn. (SLATE — The Hoarder's Ledger)
+  the tide every turn anyway. (SLATE — The Uncut Row)
+- **Coraline Ashe** — an apiarist tending skeps that stand inside the Bower's tableau,
+  held as things of its act (`world.md` §Regions, the Bower), whose bees have not
+  swarmed, foraged, or changed their comb in 300 years, and who has built a loving theory
+  of "patient bees" rather than admit what she suspects. (SLATE — The Hive That Never
+  Swarms)
+- **Marchpane Boll** — a Coins-culture grain broker who has run the Bower's famine as a
+  private fiefdom for 300 years, quietly wealthy off the dear bread of the held harvest
+  (`world.md` §Regions, the Bower). Not quite a villain — he's kept households fed who'd
+  otherwise have gone hungry on principle, and knows exactly how thin that excuse has
+  worn. (SLATE — The Hoarder's Ledger)
 
 ### The Bastion
 
@@ -406,8 +457,8 @@ single region, are gathered in the final subsection.
 
 ### The Chantry
 
-- **Chorister Linnet** — a young singer who has never known a hymn besides the one, and
-  quietly hopes for another. (MQ05)
+- **Chorister Linnet** — a young singer who has sung no hymn besides the one for three
+  hundred years, and quietly hopes for another. (MQ05)
 - **Brother Tolliver** — an elder chorister who has structured his entire life around the
   one certain hour; new songs mean the schedule he built his faith on is gone, and he
   isn't sure what to pray by instead. (MQ05)
@@ -426,16 +477,19 @@ single region, are gathered in the final subsection.
 ### The Divide
 
 - **Ferryman Pell** — the Divide's neutral gossip and go-between, ferrying both towns'
-  business for longer than either town's living memory reaches. (MQ06)
-- **Cutwright Fenn** — an amateur bridge-builder, latest of three generations who have
-  tried to finish the Divide's unfinished bridge by hand, always failing at the exact
-  plank the Stall left half-nailed. (SLATE — The Bridge That Almost Was)
+  business since before the Stall. (MQ06)
+- **Old Cutwright Fenn** — an amateur bridge-builder who, with his son and grandson at
+  the ropes beside him, has tried for three hundred years to finish the Divide's
+  unfinished bridge by hand, always failing at the exact plank the Stall left
+  half-nailed. He stopped counting the tries long ago. (SLATE — The Bridge That Almost
+  Was)
 - **Sculley Marsh** — a ferry hand who has rowed the gossip-ferry so long he knows every
   household's business on both banks; the canyon's true bridge, left idle and quietly
   bereft once the stone one completes. (SLATE — The Ferryman's Gossip)
 - **Aunt Perpetua (east bank) and Uncle Osric (west bank)** — two elderly relatives of the
-  Betrothed who have exchanged letters by messenger-bird across the canyon for 300 years,
-  quietly keeping a peace their younger kin couldn't manage.
+  Betrothed who have exchanged letters across the canyon for 300 years, carried by a
+  line of trained messenger-birds, quietly keeping a peace their younger kin couldn't
+  manage.
   (SLATE — The Letters That Cross Anyway)
 
 ### The Longroad
@@ -449,20 +503,23 @@ single region, are gathered in the final subsection.
   the procession halts he must learn, late in a long life, how to talk to someone who
   isn't obliged to stop and listen. (SLATE — The Toll-Keeper Left Behind)
 - **Fitch Yarrow** — a procession drummer who has played the same triumphal march for 300
-  years and secretly composes new music at night, terrified of what it means to want
-  something the procession doesn't allow. (SLATE — The Marching Band's Last Tune)
+  years and secretly composes new music in his turns off the march, terrified of what it
+  means to want something the procession doesn't allow. (SLATE — The Marching Band's Last
+  Tune)
 
 ### The Maw
 
-- **Coz Yarrow** — a hide-hunter working the border camps whose livelihood is culling; a
-  Maw where beasts go neutral until provoked leaves him with a spear and no reason to
-  carry it. (MQ08)
+- **Coz Yarrow** — a hide-hunter working the border camps whose livelihood is culling;
+  when Strength is unbound and the Maw's hunts change from cull to rescue (the
+  `WS_STRENGTH_UNBOUND` row in `world.md`, its hunting clause **TBD**), he is left with a
+  spear and no reason to carry it. (MQ08)
 - **Herder Sask Combe** — a herder who first tells the Fool the Maw's proudest myth, that
   its high river is "born of the mountain's own will"; the truth is a modest spring
   exactly where gravity says it should be. (SLATE — The Spring No One's Found)
 - **Wren Astley** — a hunter who has built her whole reputation and self-regard on being
-  the Maw's finest, trophies floor to ceiling; when the wild goes neutral she must decide
-  whether she was ever anything besides the wall. (SLATE — The Trophy Hunter's Empty Wall)
+  the Maw's finest, trophies floor to ceiling; when Strength is unbound and the Maw's
+  hunts change from cull to rescue, she must decide whether she was ever anything besides
+  the wall. (SLATE — The Trophy Hunter's Empty Wall)
 
 ### The Dim
 
@@ -528,26 +585,33 @@ single region, are gathered in the final subsection.
 
 ### The Stillmarsh
 
-- **Bettony Marsh** — a woman keeping a years-long vigil over her deathless grandfather;
-  MQ13's mourning NPC. (MQ13)
+- **Bettony Marsh** — a woman keeping a three-century vigil over her deathless
+  grandfather, in turns with her living mother, whom she calls only Mam; MQ13's mourning
+  NPC. (MQ13)
 - **Gaffer Corlin** — Bettony's grandfather, deathless and bedridden for three centuries;
-  his death is the game's first concrete demonstration of `WS_DEATH_UNBOUND`'s weight.
+  his death is the game's most personal demonstration of `WS_DEATH_UNBOUND`'s weight.
   (MQ13)
 - **Tarn Loach** — Old Sallow's young ferryman's mate, who privately records in a
   battered book the name of every soul who has waited at the ferry landing and not yet
   passed, for no purpose except that somebody ought to remember they were here.
   (SLATE — The Lantern Ledger)
-- **The Hallow family** — generations of vigil-keepers who have taken shifts over their
-  great-grandmother for 300 years; when she finally, gently dies, they discover no amount
-  of preparation makes the grief smaller. (SLATE — The Family That Waited Right)
-- **Corse Millbank** — a widower tending a candle for his wife that has burned unconsumed
-  since the night before the Stall; he knows exactly what it means and tends it anyway,
-  with a dry running joke about the tallow merchant's lost business.
+- **The Hallow family** — four living generations of one household, every one of them
+  alive when the Stall began (`world.md` §What the Stall holds, side by side): the three
+  younger have taken turns over the eldest, a great-grandmother, for 300 years; when she
+  finally, gently dies, they discover no amount of preparation makes the grief smaller.
+  (SLATE — The Family That Waited Right)
+- **Corse Millbank** — a husband whose wife lies among the Stillmarsh's waiting. She
+  asked him not to watch, so he lives just outside the marsh, his window across the
+  reeds, and tends a candle in it for her that has burned unconsumed since the night
+  before the Stall: a subject of Death's tableau (`world.md` §Regions, the Stillmarsh).
+  He knows exactly what it means and tends it anyway, with a dry running joke about the
+  tallow merchant's lost business.
   (SLATE — The Candle That Won't Gutter)
 - **Gammer Thist and Old Barrow** — two of the vigil-house's waiting "dying," carrying a
   three-century wager over which of them goes first, laid the night before the Stall for
-  a loaf of bread neither baker is alive to bake. The vigil-house's honest laugh and its
-  honest weight; the wager settles, gently, on the first day mortality returns. (MQ13)
+  a loaf of bread neither baker can bake, since both lie among the waiting too. The
+  vigil-house's honest laugh and its honest weight; the wager settles, gently, on the
+  first day mortality returns. (MQ13)
 
 ### The Confluence
 
@@ -639,7 +703,7 @@ single region, are gathered in the final subsection.
   are really a collapsed culvert silted for 300 years that backs the rain up over his
   land; clearing it saves one farm, honestly, if not the region's deeper
   trouble. (SLATE — The Canal That Ran Dry)
-- **Sunny Loft** — a harvest-hand and festival dancer who has never once experienced night
+- **Sunny Loft** — a harvest-hand and festival dancer who has forgotten what night is
   and has built her whole joyful self around an endless noon; the first sunset makes her
   the Noonlands' most frightened resident, afraid of the rest it's clearly asking her to
   take. (SLATE — The Reveller Afraid of the Dark)
@@ -665,9 +729,9 @@ single region, are gathered in the final subsection.
 
 ### The Axis
 
-- **The Loach family** — lens-grinders across four generations, building ever-better
-  spyglasses to see the Dancer at the Axis's center clearly, gently wrong about what the
-  answer will turn out to be. (SLATE — The Telescope-Makers)
+- **The Loach family** — four living generations of lens-grinders at one bench, building
+  ever-better spyglasses for three hundred years to see the Dancer at the Axis's center
+  clearly, gently wrong about what the answer will turn out to be. (SLATE — The Telescope-Makers)
 - **Corvin Rathe** — a rim-watcher who has stood at the outermost edge of the Axis
   approach for as long as anyone remembers, never once stepping closer, afraid of what it
   will mean if the dancing ever stops; he asks only to be told, gently, what it looked

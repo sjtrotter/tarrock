@@ -63,7 +63,9 @@ happens when the player closes that window early.
 
 - `design/world.md` §The Hollows (fills with the long-overdue after Death, empties after
   Judgement), §Hard and soft gates (Death→Judgement), §World-state matrix
-  (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`).
+  (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`), §What the Stall holds (the life hold:
+  nobody died while Death was bound, so the long-overdue have waited, unageing, since the
+  Stall).
 - `quests/main/MQ20-the-last-trumpet.md` §beat 11 (the goodbye wave that closes every
   "waiting" sidequest — this quest is one of them) and its Open question surveying how
   many such threads exist; this quest should be registered in that survey.

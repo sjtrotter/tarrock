@@ -60,6 +60,7 @@ doesn't. Tie descriptions to world-state variants where they differ:>
 [If WS_<FLAG>: <how this space differs>]
 [If DAY HERE: <…>] / [If NIGHT HERE: <…>]  (day and night read the sky query, never a flag; README.md §Frontmatter schema)
 [Memory: pristine | after a True Shuffle | after an Early Shuffle] <how this space is dressed>  (presentation only; README.md)
+[Address: lad/lass/friend]  (inside a spoken line, wherever a word genders the Fool; README.md)
 
 <CHARACTER> approaches the Fool.
 

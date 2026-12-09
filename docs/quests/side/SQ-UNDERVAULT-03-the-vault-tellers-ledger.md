@@ -38,7 +38,7 @@ worn completely lightly.
    Devil present to land. The Fool's lines stay short — "Do you ever miss the sun?" /
    "Your handwriting is lovely, at least." (≤12 words, one earnest option).
 4. **The honest beat.** The ledger itself is the ache: Prosper's life's work records
-   deposits that will never be withdrawn, because in the Undervault nothing ends and
+   deposits that will never be withdrawn, because in the Undervault no one ends and
    nothing leaves. His immaculate, beloved book is a record of things that will never
    move — and he is proud of it, rightly, and that pride is the saddest thing in it.
    Theme 1 inverted: a man who has never been offered an ending and cannot miss what he
@@ -69,7 +69,9 @@ being, now, entirely voluntary.
   on purpose"); §Rules of the system (the world starting to treat the Fool as the role;
   the Querent's light needling at comfort — which this quest may lean on for one aside).
 - `world.md` §The Undervault ("every resident signed for their chains… very happy,
-  thanks"; the only region with no sky); §World-state matrix (`WS_DEVIL_UNBOUND`).
+  thanks"; the only region with no sky); §World-state matrix (`WS_DEVIL_UNBOUND`);
+  §What the Stall holds (the life hold: while Death is bound no person ends; beat 4's
+  "no one ends" claims no more than that).
 - `characters.md` §XV. The Devil (the seduction of chosen comfort, made mundane and
   human here — the quest touches the *argument*, never the Arcanum); §The Minors (Coins:
   measured, transactional, "the driest jokes in the game").

@@ -97,7 +97,7 @@ TRANSITION TO CUT SCENE
 **DEUCE HALLOWAY**
 > Nobody *can*. You're born your side of the gutter and you die your side of it, except
 > nobody here does the dying part either. The lucky can't lose. The cursed can't win. And
-> me, I walk it both ways every morning, and I'll tell you the truth I don't tell the
+> me, I walk it both ways every shift, and I'll tell you the truth I don't tell the
 > paying customers —
 >
 > — it stopped being funny about two hundred and ninety years ago. A joke you can't get out
@@ -107,7 +107,7 @@ He nods up at the vast, motionless Wheel.
 
 **DEUCE HALLOWAY**
 > That's the heart of it up there. Turn *that*, and maybe a cursed man catches a good
-> morning for once. Maybe a lucky one learns what a bad one costs. Access is down through
+> turn for once. Maybe a lucky one learns what a bad one costs. Access is down through
 > the tunnels, cursed side. But you'll want to see both halves first, or you won't
 > understand what you're breaking.
 
@@ -117,7 +117,7 @@ END CUT SCENE
 
 | The Fool | Deuce's response |
 |---|---|
-| Which half is better off? | Ask me on a full stomach and I'll say the lucky. Ask me at three in the morning and I'll say the cursed — at least they've got each other. Luck's a lonely thing to have guaranteed. |
+| Which half is better off? | Ask me on a full stomach and I'll say the lucky. Ask me hungry and sleepless and I'll say the cursed — at least they've got each other. Luck's a lonely thing to have guaranteed. |
 | Why doesn't the Wheel turn? | Same reason the sun won't set two regions over. Somebody up there stopped playing and called it winning. A wheel that can't turn isn't luck, friend. It's a verdict with a paint job. |
 | Can I really change it? | You're the first thing to walk in here that the odds don't have a number for. So — maybe. That's more "maybe" than this town's seen in three centuries. |
 | Show me the lucky side. *(foolish)* | 'Course you want the lucky side first. Everyone does. Go on — go win a bit. See how long it takes to feel wrong. |
@@ -200,7 +200,7 @@ what it does to you, not against it.]**
 The cursed-siders, though — they are the warmest people the Fool has met since the Cliff.
 They shout warnings a half-second before each disaster, catch each other's dropped baskets,
 and laugh, genuinely, every time the street does its worst. DELLA QUILL, an elder mending a
-neighbour's roof that will surely leak again by morning, waves the Fool past a sign about to
+neighbour's roof that will surely leak again before long, waves the Fool past a sign about to
 fall. *(Walk-on: Della's district and its "Bad Luck Book" are SQ-WHEELHOUSE-01.)*
 
 **DELLA QUILL**
@@ -215,7 +215,7 @@ fall. *(Walk-on: Della's district and its "Bad Luck Book" are SQ-WHEELHOUSE-01.)
 > Three hundred years of the roof leaking and I still put the bucket out hoping. That's not
 > stupidity, that's *manners*.
 
-> They say the wheel might turn. Won't believe it till a good morning happens to *me*. But
+> They say the wheel might turn. Won't believe it till a good turn happens to *me*. But
 > it'd be nice. It'd be very nice.
 
 The tunnel mouth waits at the cursed street's dead end: a black iron door in the base of the
@@ -251,7 +251,7 @@ TRANSITION TO CUT SCENE
 > Let me be plain, because I am always plain about money and never about anything else.
 > Everything I have — this carriage, my house, my *name* — is built on that wheel staying
 > exactly where it is. A rigged game where I hold every winning number. Turn it, and my
-> fortune has to survive an honest morning for the first time in three centuries. It won't.
+> fortune has to survive an honest throw for the first time in three centuries. It won't.
 > *I* won't.
 
 **THE FOOL**
@@ -502,7 +502,7 @@ She holds up the die. Her hand is not quite steady.
 
 She rolls it, once, against the cobbles — and then can't bear to look, and turns away before it
 settles, and walks back toward a lucky house that is, from today on, only as lucky as
-the next honest morning allows.
+the next honest throw allows.
 
 END CUT SCENE
 
@@ -512,7 +512,7 @@ GAMEPLAY
 
 Across the gutter-line, the opposite. As the districts' fortunes begin to trade on the Wheel's
 new schedule, the cursed side gets its first good turn in three hundred years — and pours into
-the street to meet it. A signboard stays *up.* A roof, mended that morning, does not leak.
+the street to meet it. A signboard stays *up.* A roof, mended that same day, does not leak.
 Someone wins a hand of cards fair and honest and simply cannot stop laughing. The whole
 district spills out cheering, loud enough to drown out any dread drifting over from the gilded
 half — at least for now.
@@ -522,7 +522,7 @@ dance in a street that isn't trying to kill them, and shakes her head, grinning.
 
 **DELLA QUILL**
 > Three hundred years I've written down every rotten thing that happened on this street so we
-> could laugh at it together of an evening. *(she opens the Book to a fresh page)* Suppose I'd
+> could laugh at it together round the fire. *(she opens the Book to a fresh page)* Suppose I'd
 > best start a second column. Good luck's going to need writing down too, now — else who'd
 > believe us.
 
@@ -530,12 +530,12 @@ dance in a street that isn't trying to kill them, and shakes her head, grinning.
 
 > It stayed UP! The sign stayed UP! Get everyone, get *everyone*, the sign stayed up!
 
-> First good morning of my whole life and I'm three hundred years old for it. Better late,
+> First good turn of my whole life and I'm three hundred years old for it. Better late,
 > better late, better anything than never.
 
 > [If CONFESSED: someone in the dancing crowd calls out, only half joking —] Here — if the
 > world's really winding down like they say, how many good turns have we got left, then? ...Ah,
-> never mind. Enough for tonight. Tonight's enough.
+> never mind. Enough for now. Now's enough.
 
 Deuce Halloway leans on his broom at the drifting gutter-line, watching both halves at once, and
 for the first time in nearly three hundred years, something at the corner of his weary mouth
@@ -543,7 +543,7 @@ looks a great deal like it might, given a moment, become a smile.
 
 **DEUCE HALLOWAY**
 > Well. There's a first. Two crowds on one street and I can't tell you which of 'em's the lucky
-> one tonight. *(he sets the broom aside)* Reckon I'll leave the line unswept a while. See where
+> one this turn. *(he sets the broom aside)* Reckon I'll leave the line unswept a while. See where
 > it wanders. Been a long time since I didn't know how a thing was going to land.
 
 The road on out of the Wheelhouse lies open, and every street behind the Fool is turning.
@@ -552,7 +552,7 @@ The road on out of the Wheelhouse lies open, and every street behind the Fool is
 
 **Lucky-Sider Random Lines**
 
-> Lost a hand of cards this morning. First time ever. Cried a bit, then wanted to play again
+> Lost a hand of cards just now. First time ever. Cried a bit, then wanted to play again
 > straight off. Is that — is that normal? Is that what you all *feel?*
 
 > The fountain ran short today. I stood and watched it like it was a miracle. Suppose it was.
@@ -595,6 +595,8 @@ SQ-WHEELHOUSE-02.)*
   begin cycling; world-wide periodic fortune weather.
 - `world.md` §Time (the sky query) — the aftermath's hour is the Wheelhouse's own: its held
   hour while the Sun is bound, `[If DAY HERE]` / `[If NIGHT HERE]` once it turns.
+- `world.md` §What the Stall holds — the Wheelhouse's tableau is **TBD** there (MQ10);
+  Loops (only the people in or bound up with a tableau keep their part of its act).
 - `characters.md` §X. Wheel of Fortune (Penny Farthing; she/her) — genial, theatrical,
   quietly aware that a wheel that cannot turn is a verdict not luck; delights in the Fool as the
   first unpredictable variable in 300 years. §Regional named NPCs — The Wheelhouse: Deuce
@@ -604,8 +606,9 @@ SQ-WHEELHOUSE-02.)*
   2 (offices eat people; Penny's name returns at the unbinding), 3 (freedom hurts someone
   ordinary — Fettle), 4 (the Fool is nobody, hence the unpriceable variable); §Dialogue style
   guide (storybook British; Fool lines ≤ 12 words with an earnest/foolish option; bound Arcana
-  never pair "I" with a personal name; one Querent wink per quest; melancholy rule); §Act II
-  (`CONFESSED` variants).
+  never pair "I" with a personal name; one Querent wink per quest; melancholy rule; Time
+  words: while the Sun is bound nobody names a part of the day by its light, so the
+  Wheelhouse counts shifts, turns and throws); §Act II (`CONFESSED` variants).
 - `npc-system.md` §Bark layers — Wheelhouse bark pools authored here (layer-1 quest-scripted and
   layer-3 `WS_FORTUNE_UNBOUND` deltas for both districts); the "NPCs are aware" pillar drives the
   pre/post-turn split and the rumor-preceded arrival variant.

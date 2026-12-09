@@ -25,11 +25,12 @@ crown-roses feeding her living throne while it defends itself, and let daylight 
 garden that has been strangling on its own love since the Stall. Two soft choices colour
 the road — whether to share food with the hungry family, and whether to heed the
 orchardman's warning or press past it — but neither gates the fight, and both are
-NPC-level only. On completion the world's harvests finally come in and the Fool receives
-**Trump III (Bloom)**, handed over personally, mid-fuss. Because MQ03 requires nothing
-(`requires: []`), it may be a player's first region or their fifth; where another
-world-state changes a scene the script carries the variant, and every key scene carries an
-`[If CONFESSED]` variant for players who have already heard Death's confession.
+NPC-level only. On completion the Bower's held harvest finally comes in, the Spread's
+granary opens, and the Fool receives **Trump III (Bloom)**, handed over personally,
+mid-fuss. Because MQ03 requires nothing (`requires: []`), it may be a player's first region
+or their fifth; where another world-state changes a scene the script carries the variant,
+and every key scene carries an `[If CONFESSED]` variant for players who have already heard
+Death's confession.
 
 ---
 
@@ -90,8 +91,8 @@ Opens the conversation at the stall.
 > Mind, we've nothing to sell you and no leave to give it away. But you're very welcome to
 > look.
 
-> Grand harvest we're not having this year. Same as every year. Consistency's worth
-> something, my old dad used to say, before he starved of it.
+> Grand harvest we're not having, again. Three hundred years running. Consistency's worth
+> something, my old dad used to say, before he stopped finding it funny.
 
 > [If CONFESSED: We've heard about you, friend. The one who turns the cards loose. If it's
 > all the same to you — turn ours soon. The children have got the theory of bread down
@@ -173,13 +174,13 @@ still fruiting from the wound. Sap runs down the bark in slow amber ropes. And i
 of it, on a three-legged stool that has worn its own hollow into the ground, sits GAFFER
 NETTLE — an old, old orchardman, hands like knots of applewood, a pair of long shears across
 his knees, trimming briars off a bough with the unhurried certainty of a man who has done
-exactly this every day for longer than anyone alive.
+exactly this every day for sixty years.
 
 Approaches Gaffer Nettle.
 
 **GAFFER NETTLE Random Lines** *(repeatable greeting; pick one at random)*
 
-> Mind the sap. And mind the stool — she made it grow up under me one afternoon, kind as you
+> Mind the sap. And mind the stool — she made it grow up under me one day, kind as you
 > please, so I'd never have to fetch my own seat again. Can't rightly leave it now. Roots.
 
 > Come to see the Lady, have you. They always have. Sit a while first. Nothing in this garden
@@ -187,7 +188,7 @@ Approaches Gaffer Nettle.
 
 > [If CONFESSED: I've heard what you are, young'un. The one that ends things. I'll not stop
 > you — I couldn't — but I'll tell you now, I mean to keep these shears going for as long as
-> there's a garden left to prune. A man ought to have a thing to do of a morning.]
+> there's a garden left to prune. A man ought to have a thing to do when he wakes.]
 
 TRANSITION TO CUT SCENE
 
@@ -201,11 +202,11 @@ TRANSITION TO CUT SCENE
 
 **GAFFER NETTLE**
 > Aye, and you'll reach it, and you'll get some fool notion in your head about *fixing* her,
-> and it'll break your heart and hers besides. I've pruned these briars sixty years, boy.
-> Sixty years, every day, and look — [he gestures at the drowning orchard, the split boughs,
-> the endless weeping fruit] — look how *well* it's going. She doesn't take kindly to help.
-> Trust an old hand. The most a body can do for the Lady is trim a little and love her and
-> let her be.
+> and it'll break your heart and hers besides. I've pruned these briars sixty years,
+> [Address: lad/lass/friend]. Sixty years, every day, and look — [he gestures at the drowning
+> orchard, the split boughs, the endless weeping fruit] — look how *well* it's going. She
+> doesn't take kindly to help. Trust an old hand. The most a body can do for the Lady is trim
+> a little and love her and let her be.
 
 END CUT SCENE
 
@@ -250,10 +251,10 @@ canopy as ever — nothing here ends.]**
 > Tribute for the Lady. Always more tribute. She does so love a full bowl. I forget, now, what
 > we did before the bowls.
 
-> Don't wake me, there's a dear. It's such a *soft* afternoon. It's always such a soft
-> afternoon.
+> Don't wake me, there's a dear. It's such a *soft* hour. It's always such a soft
+> hour.
 
-> [If CONFESSED: They say when you've done your business at the Throne the afternoon ends.
+> [If CONFESSED: They say when you've done your business at the Throne this light ends.
 > Ends. Imagine that. I can't. I've been trying for a hundred years and I can't.]
 
 The path opens, at its end, onto light of a wholly different kind.
@@ -309,7 +310,8 @@ GAMEPLAY
 she cannot. The *Throne* fights: lash-vines whip from the bramble on a readable rhythm,
 pollen-drunk Blanks haul themselves up from the roots as adds, and the whole bower is roofed
 in a strangling canopy that keeps the arena dim. The win condition is pruning, not damage to
-the Empress: sever the great **crown-roses** that feed the Throne. Each crown-rose cut collapses
+the Empress (the blows land on the office, never on the woman beneath it: `arcana.md` design
+rule 4): sever the great **crown-roses** that feed the Throne. Each crown-rose cut collapses
 a section of the choking canopy overhead, and real light floods that quarter of the arena —
 the ground the Fool fights on visibly changes with the brightening, hazards and cover shifting
 as the garden opens. She does not defend herself. She defends the garden.]**
@@ -452,7 +454,7 @@ Gaffer Nettle stands in the middle of the falling fruit, shears in one hand, and
 them. There is nothing left to prune. The briars he tended for sixty years are simply gone.
 
 **GAFFER NETTLE** *(mourning; he is not angry, which is worse)*
-> Well. There it is. Sixty years of mornings, and now the trees do it themselves and don't
+> Well. There it is. Sixty years at it, every day, and now the trees do it themselves and don't
 > want me. [he turns the shears over in his hands] Funny thing about a job you never asked
 > whether it needed doing. You find out all at once, on a Tuesday, that it didn't. And you're
 > left holding the shears. [a dry, wet laugh] Don't mind me, young'un. It's a good thing you've
@@ -488,7 +490,7 @@ allowed to let a thing be finished.
 
 > [If CONFESSED: We know what your road does, in the end. We've heard. This harvest here — it's
 > not one that comes forever now, is it. It'll want *bringing in*, and sowing again, and
-> watching over, like harvests did before the world stopped playing safe. [steady] Good. Let it
+> watching over, like every harvest outside this garden always has. [steady] Good. Let it
 > cost something. Bread that can't run out was never really bread. Thank you, friend. Truly.]
 
 ### CUT SCENE — leaving the Bower
@@ -498,9 +500,9 @@ moment before speaking, fond and unhurried.
 
 **THE QUERENT**
 > Three hundred years she held all that up so nobody would ever have to say goodbye to a
-> summer. And it took a stranger with a dog and a borrowed billhook to show her that a garden
-> only means anything *because* it ends — that you have to let the apples fall to get another
-> spring. [a pause] You've been doing that all along, you know. Pruning. The whole Spread,
+> single apple. And it took a stranger with a dog and a borrowed billhook to show her that a
+> garden only means anything *because* it ends — that you have to let the apples fall to get
+> another tree. [a pause] You've been doing that all along, you know. Pruning. The whole Spread,
 > card by card, one careful cut at a time — and I've been standing just off the edge of every
 > one of them, holding the shears steady while you learn the weight. *(the one wink — warm,
 > direct, and gone as fast as it comes)* Don't look at me like that. Somebody has to hold the
@@ -517,7 +519,7 @@ falling harvest — cut, this time, and staying cut. MQ03 ends here.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Quest completion (Empress unbound) | `WS_EMPRESS_UNBOUND` | Harvests complete across the Spread; food prices halve (systemic, owned by economy design); the Bower's stranglevines recede, opening its interior groves and the tribute-path; the famine sidequests resolve, and SQ-BOWER-03 ("The Hoarder's Ledger") becomes available. The Fool receives **Trump III (Bloom)**. |
+| Quest completion (Empress unbound) | `WS_EMPRESS_UNBOUND` | The Bower's held harvest comes in and the granary opens: food prices halve across the Spread (systemic, owned by economy design); the Bower's stranglevines recede, opening its interior groves and the tribute-path; the Bower's famine sidequests resolve, and SQ-BOWER-03 ("The Hoarder's Ledger") becomes available. Her verb of life, conception among persons, waits on `WS_DEATH_UNBOUND` too, in either order (full effects: [`world.md`](../../design/world.md) §World-state matrix, the `WS_EMPRESS_UNBOUND` row). The Fool receives **Trump III (Bloom)**. |
 | Player shares food with the hungry family | *(none — NPC-level memory only)* | The Coins stallholder's later barks and the closing beat soften; a standing debt-of-honour is spoken, not mechanized. No `WS_*` flag; no other quest reads it. |
 | Player heeds / presses past Gaffer Nettle | *(none — NPC-level memory only)* | Changes the Empress's opening line at the Throne and a small approach-time difference. No `WS_*` flag; the fight is identical either way. |
 
@@ -535,16 +537,27 @@ falling harvest — cut, this time, and staying cut. MQ03 ends here.
   the driest jokes in the game) — the roadside family's voice. §The Fool, §Pip, §The Querent —
   Fool voiced by choice (≤12 words, earnest/foolish option), Pip unbothered, the never-self-name
   rule for bound Arcana and the one-wink rule.
-- `world.md` §The Bower — overripe abundance as horror-lite; wheat to the horizon that may never
-  be cut; the abundance-as-famine irony. §World-state matrix (`WS_EMPRESS_UNBOUND`) — exact world
-  effects staged above. §Regions — the Bower as an entry region. §Time — the Bower's golden-haze pall, lifted by
+- `world.md` §Regions (the Bower) — overripe abundance as horror-lite; wheat to the horizon that
+  may never be cut; the abundance-as-famine irony; the Bower as the Spread's granary, bread dear
+  for three hundred years; its tableau (the uncut harvest, the bowed boughs, and Coraline's skeps,
+  off-screen here). §Living land — only the Bower's and the Noonlands' harvests were held;
+  ordinary harvests everywhere else have come in all along (the stallholder's `[If CONFESSED]`
+  line). §What the Stall holds — the tableau and the two holds; only those in or bound up with
+  the act are looped (the tribute-path's slow-eyed hands). §World-state matrix
+  (`WS_EMPRESS_UNBOUND`) — exact world effects staged above, including the conception clause that
+  waits on `WS_DEATH_UNBOUND`. §Intended difficulty bands — the Bower as an entry region.
+  §Time — the Bower's golden-haze pall, lifted by
   `WS_EMPRESS_UNBOUND`; the compass this line once cited is retired (globe ruling, 2026-11-20);
   the sky query (the night variant at the Throne, the light after the pall lifts).
 - `narrative.md` §Themes (1: endings are a mercy, the frozen world is the villain and the Empress
   is not; 2: offices eat people — her name returns; 3: every unbinding hurts someone ordinary —
   Gaffer Nettle, shown not resolved). §Act I tone (playful, joyous unbinding) and §Act II
   `CONFESSED` variants. §Dialogue style guide — storybook British, the melancholy rule (every sad
-  scene one laugh, every comic scene one honest beat), the one Querent wink.
+  scene one laugh, every comic scene one honest beat), the one Querent wink; Time words (no spoken
+  part of the day by its light before the Sun, no season as present before Death: the lines here
+  count days and years); Addressing the Fool (Gaffer Nettle's address template).
+- `combat.md` §Ordinary people (no harm) — the pruning fight's blows land on the office, never on
+  Damson; the pollen-drunk Blanks are not persons.
 - `callings.md` §The Callings (Farmhand) — pre-MQ03 rows/paths regrow behind you (the swallowed-
   lane traversal plays that futility); post-`WS_EMPRESS_UNBOUND` real harvests, staged in the
   aftermath and closing beats.

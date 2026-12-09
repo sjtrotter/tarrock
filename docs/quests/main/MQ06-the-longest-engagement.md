@@ -110,8 +110,8 @@ END CUT SCENE
 | The Fool | Ferryman Pell's response |
 |---|---|
 | Whose fault was it, really? | Ah, now. Ask the east and it's the west's for wanting the wedding in their fine cold hall. Ask the west and it's the east's pride. Ask me and it's nobody's, which is why it's lasted. |
-| Why not just finish the bridge? | Oh, they've tried. Old Cutwright Fenn's crew tries every day of their lives, three generations of them, and they stick on the same plank every time. Bridge isn't waiting on carpentry, friend. It's waiting on a *choice*. |
-| Does no one cross at all? | Only me, and only two old ones's letters — an aunt on this bank and an uncle on that, been writing across the gap since before the freeze. Kept the peace their young folk couldn't. Don't tell either town I said so. |
+| Why not just finish the bridge? | Oh, they've tried. Old Cutwright Fenn tries every day of his life, his son and grandson on the ropes beside him, and they stick on the same plank every time. Bridge isn't waiting on carpentry, friend. It's waiting on a *choice*. |
+| Does no one cross at all? | Only me, and two old ones' letters, by bird — an aunt on this bank and an uncle on that, been writing across the gap since before the freeze. Kept the peace their young folk couldn't. Don't tell either town I said so. |
 | Can the two just marry anywhere? *(earnest)* | Bless you for asking it plain. No. It has to be somewhere, and somewhere means a bank, and a bank means a town wins and a town loses. That's the whole knot, said kindly. |
 
 **If the Fool asked "Whose fault was it, really?":**
@@ -220,8 +220,8 @@ vessel out again. Ready. Always ready.
 > Gods turn your card, stranger. Mind the garlands — dry as they are, they're the only
 > promise we've kept.
 
-> My grandmother sewed that bunting. Her grandmother, I should say. Nobody living
-> remembers sewing it, and all of us remember why.
+> My grandmother sewed that bunting. She'll tell you so. She's told us every day for
+> three hundred years, and all of us remember why.
 
 > The bell'll ring for the wedding. That's the arrangement. Silent till the wedding.
 > *(quieter)* I'd like to hear a bell before I go. Any bell.
@@ -246,7 +246,7 @@ empty floor. It has been swept, and stood empty, for three hundred years.
 elder.]**
 
 An ELDER OF THE GROOM'S HOUSE — upright, dry, a ledger of the ceremony's every
-arrangement still open on a lectern, its ink not faded because nothing here is allowed to
+arrangement still open on a lectern, its ink kept fresh because nobody here will let it
 fade — meets the Fool at the threshold with a formal, weary bow.
 
 TRANSITION TO CUT SCENE
@@ -261,10 +261,10 @@ TRANSITION TO CUT SCENE
 > Tell me the west's side.
 
 **ELDER OF THE GROOM'S HOUSE**
-> This hall was raised for it. Stone on stone, generation on generation, every one of them
-> building toward the single day their line would host the joining of the two towns. That
-> is not pride, whatever the east calls it. That is three hundred years of *purpose*, cut
-> off one plank short of the door.
+> This hall was raised for it. Our dead laid the footings; every one of us living has laid
+> a stone since, grandsire beside grandson, building toward the single day our line would
+> host the joining of the two towns. That is not pride, whatever the east calls it. That is
+> three hundred years of *purpose*, cut off one plank short of the door.
 >
 > If the wedding goes east, this hall is a monument to a party that never came. Our dead
 > built a promise, and the promise was hosted somewhere else. What is a lineage that never
@@ -301,8 +301,8 @@ the same page. The arrangements wait. Everything here waits.
 
 **West Townsfolk Random Lines**
 
-> Swept the hall this morning. Sweep it every morning. A floor that clean and never danced
-> on — it's a strange thing to be proud of, and I am.
+> Swept the hall when I woke. Sweep it every time I wake. A floor that clean and never
+> danced on — it's a strange thing to be proud of, and I am.
 
 > The east has the sea and the sorrow. We've the stone and the standing. Let them keep
 > their pretty grief; we've a wedding to be *ready* for.
@@ -322,12 +322,11 @@ GAMEPLAY
 
 The way to the bridge's end is no way at all — no finished path leads there any more than a
 finished bridge does. The Fool reaches it by a rope-and-scaffold traverse rigged over the
-gorge: Cutwright Fenn's work, generations of it, ladders and guy-ropes and swaying planks
-lashed to the half-span, every rung a small refusal to give up.
+gorge: Cutwright Fenn's work, three centuries of it, ladders and guy-ropes and swaying
+planks lashed to the half-span, every rung a small refusal to give up.
 
-A tally is carved into the scaffold's main post — hundreds of scratches, a lifetime of
-attempts, the newest ink-fresh. The last legible mark reads *same plank, gods turn its
-card.*
+One line is carved into the scaffold's main post, worn soft by three hundred years of
+hands: *same plank, gods turn its card.* Nobody here keeps count of the tries any more.
 
 **[Tutorial prompt: cross the rope-and-scaffold traverse to the bridge's broken end —
 timed balance and grip, no combat.]**
@@ -399,10 +398,10 @@ Send Pip with Harry to pin one Betrothed's attention east while the Fool works t
 Pip's herding is the one thing on the span that can hold one of them still, for a moment.
 
 And it works — for a moment. Each time the Fool pulls the two out of true, the mirror
-cracks, a real blow lands, one of them staggers, actually *hurt* — and then, always, both
-turn back toward the gap and toward each other and re-mirror, closing the sync, healing the
-break, because the only alternative to mirroring the other is *choosing* the other, and
-that they will not do.
+cracks, a real blow lands on the office, one of them staggers, the office actually *shaken*
+— and then, always, both turn back toward the gap and toward each other and re-mirror,
+closing the sync, healing the break, because the only alternative to mirroring the other
+is *choosing* the other, and that they will not do.
 
 **THE BETROTHED (both)** *(mid-fight, over the mirrored blows)*
 > You cannot separate what refuses to be separated. Pull us apart and we will only reach
@@ -424,7 +423,7 @@ that is almost relief and almost terror. And then they close it. Again.
 
 The fight settles into the truth of itself: no blow will win it. However well the Fool
 fights, the two only re-mirror, and the span comes to a standstill — Fool and Betrothed
-and dog, all held, exactly as everything on this canyon has been held for three centuries.
+and dog, all held, exactly as the pair of them have been held for three centuries.
 The Bindle cannot finish this. Only the question can.
 
 **THE QUERENT** *(gently, as the standstill holds)*
@@ -584,21 +583,21 @@ while both towns sleep, with a sound like a lock turning.
 **[Tutorial prompt: the finished bridge is now the way between the towns. Cross it to
 continue.]**
 
-At the western foot of the new span stands CUTWRIGHT FENN, staring at a finished bridge he
-spent his whole life failing to build. He has his chisel out. He is not sure what to do with
-it.
+At the western foot of the new span stands OLD CUTWRIGHT FENN, his son and grandson at his
+elbows, staring at a finished bridge the three of them spent three hundred years failing to
+build. He has his chisel out. He is not sure what to do with it.
 
-**CUTWRIGHT FENN**
-> Done overnight. By a *wedding*. Three generations of us and the same cursed plank, and it
-> goes and finishes itself while I sleep, on account of two people finally making up their
-> minds.
+**OLD CUTWRIGHT FENN**
+> Done in one sleep. By a *wedding*. Three generations of us and the same cursed plank, and
+> it goes and finishes itself while I snore, on account of two people finally making up
+> their minds.
 >
 > *(he looks a long moment across the span, then huffs a laugh)* Well. A finished bridge is
 > a finished bridge, however it got finished. First Fenn to walk it. That'll do. That'll do
 > nicely.
 
-He crosses to the far bank — the first of his line to reach it — and carves one last word
-into the new stone rail, beneath three generations of tally scratches: *done.*
+He crosses to the far bank — the first of his line to reach it, his son and grandson a step
+behind — and carves one word into the new stone rail: *done.*
 
 Beyond him the two towns are already becoming one thing, and the two things they are
 becoming are not the same:
@@ -613,7 +612,7 @@ packing to cross the bridge and live where the town is going, because there is n
 on this side to be host of.
 
 **[If WS_DIVIDE_WESTMARRIED:]** The west's great hall throws open every door, its swept floor
-dancing at last, the ceremony three centuries of a lineage was built to hold finally held.
+dancing at last, the ceremony a whole house spent three centuries readying for finally held.
 Toasts carry across the gorge. And across the finished bridge, the east's sea-facing chapel
 stands dark; its bell, saved all this time for a wedding, will never now be rung, and the
 town lets it go silent for good. On the chapel step an east family sits with their bags
@@ -700,7 +699,7 @@ open across the finished span.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Betrothed unbound (standstill + THE CHOICE, either bank) | `WS_LOVERS_UNBOUND` | The Divide is bridged: the two half-spans complete overnight; Cutwright Fenn's cursed plank finally seats; ferry traffic is replaced by bridge traffic; the Fool receives Trump VI (Union), handed over by both Betrothed together. (If Union is the player's first Trump, the Pocket Spread's Present slot unlocks here.) |
+| Betrothed unbound (standstill + THE CHOICE, either bank) | `WS_LOVERS_UNBOUND` | The Divide is bridged: the two half-spans complete while the towns sleep; Cutwright Fenn's cursed plank finally seats; ferry traffic is replaced by bridge traffic; the Fool receives Trump VI (Union), handed over by both Betrothed together. (If Union is the player's first Trump, the Pocket Spread's Present slot unlocks here.) |
 | Player chooses the east bank | `WS_DIVIDE_EASTMARRIED` | The bride keeps her home; the sea-facing chapel rings its long-saved bell and pilgrims return; the west's ancestral hall closes for good on an empty floor and a west family packs to cross. The towns unite around the east chapel. |
 | Player chooses the west bank | `WS_DIVIDE_WESTMARRIED` | The groom's house hosts the ceremony its lineage was built for; the west hall dances at last; the east's chapel bell falls permanently silent and an east family watches its lost pilgrim-trade cross overhead. The towns unite around the west hall. |
 
@@ -714,9 +713,17 @@ whichever town loses the wedding still loses the future it built its whole ident
 - `arcana.md` §VI. The Lovers — the mirrored-pair fight (unharmable while mirrored; the fight
   is separation the Betrothed keep undoing; damage cannot win), the standstill producing THE
   CHOICE, the answer as killing blow, Trump VI (Union) slots, the unbinding beats. Canon;
-  staged, not altered.
-- `world.md` §The Divide — two towns glaring across an unfinished bridge and unsealed
-  engagement, the gossiping ferry culture; "romantic, ridiculous, quietly sad."
+  staged, not altered. Design rule 4 — the Fool's blows in the fight land on the office,
+  never on Elsbeth or Wystan beneath it; `combat.md` §Ordinary people (no harm) for everyone
+  else on the canyon.
+- `world.md` §Regions, the Divide — two towns glaring across an unfinished bridge and
+  unsealed engagement, the gossiping ferry culture; "romantic, ridiculous, quietly sad."
+  Its tableau is **TBD** (see Open questions).
+- `world.md` §What the Stall holds — Side by side (Old Cutwright Fenn, his son and his
+  grandson on the ropes together; the grandmother who sewed the bunting still alive; the
+  west house's living generations laying stone beside each other; the two towns' dead were
+  dead before the Stall), Loops (the Betrothed are in the act; not everyone on the canyon
+  is looped).
 - `combat.md` §Passage, §Water; `callings.md` §Working your passage — Pell's ferry as
   paid or worked passage after the first crossing, never a key.
 - `world.md` §World-state matrix (`WS_LOVERS_UNBOUND`, branch flags `WS_DIVIDE_EASTMARRIED` /
@@ -729,21 +736,24 @@ whichever town loses the wedding still loses the future it built its whole ident
   "exquisite cowardice"; the "unwelcome witness" framing; names never used bound, returning
   together at the unbinding.
 - `characters.md` §Regional named NPCs (The Divide) — Ferryman Pell (canon; the neutral
-  gossip and the quest's mourner); Cutwright Fenn (SQ-DIVIDE-01, natural reuse in the
-  aftermath); the two letter-writing elders (Aunt Perpetua / Uncle Osric, SQ-DIVIDE-03)
-  referenced only in Pell's gossip, not staged, to avoid contradicting their side quest.
+  gossip and the quest's mourner); Old Cutwright Fenn, the eldest, with his unnamed son and
+  grandson, who stopped counting his tries (SQ-DIVIDE-01, natural reuse in the aftermath);
+  the two letter-writing elders (Aunt Perpetua / Uncle Osric, SQ-DIVIDE-03), whose letters
+  go by a line of trained messenger-birds, referenced only in Pell's gossip, not staged, to
+  avoid contradicting their side quest.
 - `characters.md` §The Minors: suit-cultures — Cups (feeling, hospitality, blessings, quick
   to weep) as the east town's register.
 - `narrative.md` §Themes (1: endings are a mercy; 3: freedom isn't wanted by everyone —
   both towns' mourning; 4: the Fool belongs nowhere, which is why only the Fool can say the
   word), §Dialogue style guide (Fool lines ≤ 12 words with one earnest/foolish option; one
   honest beat per comic scene, one laugh per sad scene; storybook British; the one Querent
-  wink, spent at the standstill), §Act II (`CONFESSED` variants).
+  wink, spent at the standstill; Time words — MQ06 may play while the Sun is bound, so no
+  spoken line names a part of the day by its light), §Act II (`CONFESSED` variants).
 - `npc-system.md` §Bark layers — the pre- and post-unbinding bark sets are layer-3
   world-state pools keyed to `WS_LOVERS_UNBOUND` and the branch flags; the `[If CONFESSED]`
   lines are layer-4.
-- `callings.md` §The Divide (Ferry hand → bridge tollkeeper post-MQ06) — Pell's mourning
-  and his mooted toll-house are the Calling's world-state successor.
+- `callings.md` §The Callings, the Divide's row (Ferry hand → bridge tollkeeper post-MQ06)
+  — Pell's mourning and his mooted toll-house are the Calling's world-state successor.
 - `progression.md` §The Pocket Spread — Present-slot unlock only if Union is the first Trump
   held (order-independence).
 - `quests/TEMPLATE.md` — script format followed throughout.
@@ -773,3 +783,9 @@ whichever town loses the wedding still loses the future it built its whole ident
   before either reaches `implemented`.
 - Exact Fortune cost and tuning of Union's Present (Tether) effect is TBD at combat tuning
   per `arcana.md`; not decided here.
+- **The Divide's tableau is TBD** (`world.md` §Regions, the Divide). This script stages only
+  the Betrothed mid-reach as held. What else the act holds (the two half-spans, Fenn's
+  half-nailed plank; the bunting answers the wind, so it is not), and whether Old Cutwright
+  Fenn and his son and grandson are looped (bound up with the act, failing at the same
+  plank) or only living constrained lives around it, waits on `world.md`. Whether the
+  Betrothed's held finery greys and thins in the act is open with it.

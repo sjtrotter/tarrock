@@ -1,7 +1,8 @@
 # Narrative — SSOT
 
 Owns: story, themes, act structure, the twist, endings, what passes between deals (the
-memory of past Fools), the Querent mystery, dialogue style. Character detail lives in [`characters.md`](characters.md); per-boss story beats
+memory of past Fools), the Querent mystery, dialogue style (with the time words, the
+address templates and what adult matter is shown). Character detail lives in [`characters.md`](characters.md); per-boss story beats
 live in [`arcana.md`](arcana.md); quest-level scripting lives in `../quests/`.
 
 ## Premise
@@ -16,7 +17,7 @@ This world was dealt after the last Shuffle, age by age, one Arcanum to an age �
 ages, and how long any of them lasted is never stated. Three hundred years ago, the
 Reading stalled one card from the end. The final card — The World — was never turned. Since the Stall, the 21 Arcana have been locked in position,
 and their virtues have calcified into tyrannies: the Sun cannot set, the Emperor's law
-cannot amend, the Lovers cannot choose, and Death cannot end anything at all. The land
+cannot amend, the Lovers cannot choose, and Death cannot end anyone at all. The land
 lives in a golden, airless *pause*.
 
 **TBD (director call):** real wind (2026-11-23, [`world.md`](world.md) §What the Stall
@@ -159,7 +160,7 @@ same.
    that the True Shuffle does, except that the carving is left half-whittled (§Between
    deals). Legendary for challenge runners, melancholy on purpose.
 3. **The Refusal** (at the final choice, walk away): the game continues; the world stays
-   alive at whatever state it has reached — mortal, and aging, only if Death has been unbound. The Axis stays open.
+   alive at whatever state it has reached — its persons mortal, and aging, only if Death has been unbound. The Axis stays open.
    This is not a fail state — it is a genuine, playable "not yet," and the Querent
    respects it. The credits roll only on a Shuffle ending. The deal is not finished, so
    the Refusal passes nothing on; a Shuffle taken later from the same journey does.
@@ -175,7 +176,8 @@ Excuse is never taken with the trick — it goes back to the hand that played it
 - **One World, and it is the last Fool.** Only the most recent finished journey passes
   on. The player's last Fool becomes the next deal's Dancer — **appearance only**; the
   fight is unchanged ([`arcana.md`](arcana.md) §XXI) and the name stays withheld (MQ21).
-  What "appearance" carries waits on the Fool's customisation scope, which is
+  "Appearance" is the body the player chose for that Fool, from the authored set
+  ([`characters.md`](characters.md) §The Fool); what else of their look it carries is
   **TBD** ([`characters.md`](characters.md) §The Fool).
 - **The Cliff is the same place every deal.** Each new deal wakes the Fool at one of a
   few authored wake spots on it, and the last Fool's fire — the one they woke beside —
@@ -238,3 +240,34 @@ Every quest should touch at least one; MQ quests should touch the first.
 - **Card language:** common folk swear and bless by the deck ("by the Deal," "gods turn
   your card," "he's a few pips short of a suit"). Build the lexicon in quest docs; add
   recurring coinages to the glossary.
+- **Time words.** This governs what people say. Where the sky gives no alternation
+  (anywhere before `WS_SUN_UNBOUND`; the Stillmarsh before `WS_DEATH_UNBOUND`), nobody
+  names a part of the day by its light: night, tonight, overnight, nightly, morning,
+  evening, dawn, afternoon, sunrise. "Day" and "year" as counts of the clock stay
+  ("three days' walk"); people keep the clock by bells and clocks
+  ([`world.md`](world.md) §How people live). Vigils and rotas count turns ("till I
+  tire"). Speaking of night as lost or forgotten is allowed. Before `WS_DEATH_UNBOUND`
+  nobody speaks of a season as present or coming. Docs and narration keep the names of
+  held light (held noon, candle-dusk); interface words (rest wake times, Days Lived,
+  shifts) are untouched. A line that plays where the sky alternates (after
+  `WS_SUN_UNBOUND`; in the Stillmarsh, after `WS_DEATH_UNBOUND` too) and names a part of
+  the day gets day and night variants from the sky query ([`world.md`](world.md) §Time), written
+  `[If DAY HERE: …]` / `[If NIGHT HERE: …]` as
+  [`../quests/README.md`](../quests/README.md) defines them.
+- **Addressing the Fool.** The player chooses the Fool's gender
+  ([`characters.md`](characters.md) §The Fool), so a word that genders the Fool is an
+  **address template**: "son", "lad", "boy", "sir", and kin and age words such as
+  "grandfather" when they are aimed at the Fool. The template gives a word for each
+  gender the line has one for and ends with a neutral word that any other gender takes
+  ("friend", "stranger"; never a modern one). Words that speak *of* the Fool (he, she, his, her)
+  follow the same rule; whether pronouns are chosen apart from the body is **TBD**.
+  Only words about the Fool are templated: "Good lad" to Pip, or a grandfather calling
+  his granddaughter "girl", stay as written. The string syntax is **TBD**
+  ([`technical.md`](technical.md) §Localization). Until it is fixed, scripts write the
+  address as a stopgap in brackets, masculine word first, feminine second, neutral word
+  last: `[Address: lad/lass/friend]`. A line may give the neutral word alone. How a
+  voiced line carries a template is **TBD** ([`art-audio.md`](art-audio.md) §VO plan).
+- **Adult matter.** The Spread is a grown-up world and its themes may be mature, up to
+  the rating ceiling ([`../GDD.md`](../GDD.md) §Target Platforms), but nothing explicit
+  is shown. The **stream-safe** setting skips a scene or plays an authored replacement;
+  it never blacks out or muffles. Which scenes it covers is **TBD**. How scenes are tagged: [`technical.md`](technical.md) §Stream-safe scenes.

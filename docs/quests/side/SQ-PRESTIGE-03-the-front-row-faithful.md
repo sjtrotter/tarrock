@@ -31,7 +31,7 @@ instead. The ache is real. So is the stubborn, funny way she eventually stands u
    heart. She is warm, dry, and unmistakably *choosing* to be here, in a tent where no one
    else chose anything.
 2. **The Tuesday that never came.** Asked why this seat, Mags deflects into her one
-   treasured story: the night, centuries ago, she is *certain* she caught the Bataleur
+   treasured story: the showing, centuries ago, she is *certain* she caught the Bataleur
    nearly laughing — a crack in the perfect trick, a Tuesday the show never repeated.
    The laugh in the scene: she has argued herself hoarse about it with neighbours who
    cannot remember their own names. The honest beat underneath: she is afraid to ask what

@@ -16,7 +16,7 @@ fires: []
 This quest opens only after the Moon is unbound (`WS_MOON_UNBOUND`), when the Mirrormarsh's
 fog lifts and its "monsters" are revealed as lost people — a region-wide happy ending the
 quest exists to complicate honestly. A family that has searched the fog for a missing
-relative for generations, braced for either a reunion or a grave, gets neither: the Fool
+relative for three hundred years, braced for either a reunion or a broken man, gets neither: the Fool
 finds him alive, well, and wholly unwilling to be rescued. Inside the marsh's fog he built
 an entire new life and a self he prefers, and the rescue everyone else calls a happy ending
 is, to him, the loss of everything he made. The Fool carries his answer back — not the one
@@ -26,8 +26,8 @@ shadow. Theme 3, exactly.
 ## Beats
 
 1. **The hook.** With the fog gone, a family (unnamed walk-ons) arrives to claim their
-   long-lost relative at last — certain, after all this time, that they are coming to grieve
-   a body or to save a broken man. They ask the Fool, who knows the cleared marsh, to help
+   long-lost relative at last — certain, after all this time, that they are coming to save
+   a broken man. They ask the Fool, who knows the cleared marsh, to help
    find him.
 2. **The finding.** The Fool finds Corin Vesk (canon, `characters.md` §Regional named NPCs) — not broken, not lost, not a monster. In the years the fog hid him
    he built a whole life out here: a self stripped of the name and the debts and the family
@@ -58,7 +58,9 @@ shadow. Theme 3, exactly.
 ## Consistency references
 
 - `world.md` §World-state matrix (`WS_MOON_UNBOUND`: fog lifts, "monsters" revealed as lost
-  people, a town un-curses — the quest's trigger and setting); §The Mirrormarsh.
+  people, a town un-curses — the quest's trigger and setting); §Regions, the Mirrormarsh;
+  §What the Stall holds, Side by side (nobody has died since the Stall, so the family
+  searched three centuries for a living man, never a grave).
 - `characters.md` §Regional named NPCs — Corin Vesk's entry (canon) is the design brief.
 - `narrative.md` §Theme 3 (freedom isn't wanted by everyone; every unbinding hurts someone
   ordinary — show them, don't resolve them — this quest's entire mandate); §Dialogue style

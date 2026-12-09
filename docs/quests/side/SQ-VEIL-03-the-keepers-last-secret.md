@@ -18,23 +18,25 @@ drawer — never saying what is inside it, the withholding the entire shape of h
 Then the Fool unbinds the High Priestess, the Veil's mist lifts, and every hidden door in
 the cloister becomes visible to anyone who walks past — including Marrow's drawer, which
 now opens itself in the open, its secret simply *there* to be read. And the secret is
-small: old love letters between two archivists dead for centuries, a modest tenderness
-kept behind lock and vow. Marrow is not angry that it is out. She is grieving a purpose.
-The quest finds her on the far side of the only job she ever had, learning what a keeper
-is once there is nothing left to keep. This quest is available only after MQ02 ("Between
+small: old love letters between two archivists who died before the Stall, a modest
+tenderness kept behind lock and vow. Marrow is not angry that it is out. She is grieving
+a purpose. The quest finds her on the far side of the only job she ever had, learning what
+a keeper is once there is nothing left to keep. This quest is available only after MQ02 ("Between
 the Pillars").
 
 ## Beats
 
-1. **The hook.** With the mist gone (`WS_PRIESTESS_UNBOUND`), the cloister's sealed doors
-   and drawers stand open the length of the stacks. The Fool finds Sister Marrow (canon, `characters.md` §Regional named NPCs) standing before
+1. **The hook.** With the mist gone (`WS_PRIESTESS_UNBOUND`), the cloister's hidden doors
+   and drawers stand in plain sight the length of the stacks (the sealed shelves stay
+   sealed). The Fool finds Sister Marrow (canon, `characters.md` §Regional named NPCs) standing before
    one such drawer — hers — that has swung open of its own accord, its contents plain to
    every passing eye for the first time in three centuries. She is not reading them. She
    is just looking at the open drawer.
-2. **The secret.** The drawer holds a bundle of love letters: two archivists, long dead,
-   who wrote to each other in the margins of the work and never once said it aloud. That is
-   all. No prophecy, no danger, no forbidden knowledge — a private, ordinary sweetness that
-   Marrow was set to guard so long ago she has outlived everyone who knew why it mattered.
+2. **The secret.** The drawer holds a bundle of love letters: two archivists, dead
+   before the Stall, who wrote to each other in the margins of the work and never once
+   said it aloud. That is all. No prophecy, no danger, no forbidden knowledge — a private,
+   ordinary sweetness that Marrow was set to guard so long ago that everyone who knew why
+   it mattered has forgotten.
 3. **The complication.** Marrow's whole self is the keeping. Ask her about the letters and
    she can tell you nothing of the lovers — she never read them; reading was never the job.
    *Guarding* was. Now the mist that made her necessary is gone, the drawer keeps itself
@@ -64,7 +66,10 @@ the Pillars").
   Marrow's whole domain.
 - `design/world.md` §World-state matrix (`WS_PRIESTESS_UNBOUND`) — the mist lifting and
   hidden doors becoming visible to all, the exact event that opens Marrow's drawer; this
-  quest hard-requires that flag.
+  quest hard-requires that flag. The sealed shelves stay sealed (`design/arcana.md` §II,
+  Unbinding): only what was hidden is revealed.
+- `design/world.md` §What the Stall holds (Side by side) — the lovers died before the
+  Stall; nobody has died since.
 - `design/characters.md` §Regional named NPCs — Sister Marrow (canon), the archivist
   nun this quest promotes.
 - `design/characters.md` §II. The High Priestess — the Veil's culture of withholding

@@ -125,8 +125,8 @@ artist ran a grunge pass.
 Stall holds) is three hundred years old and *frozen* — polished by the same hands on
 the same spots, no fresh scuffs, its dust hanging in the light rather than settling
 (motes rule, `art-audio.md` §The world-state is the art direction). Outside the
-tableau, three hundred years of real weather have weathered the land as they would
-anywhere. Unbound regions may finally accumulate *new*
+tableau, three hundred years of real weather, and the lives lived round it, have worn
+the land as they would anywhere. A released tableau may finally accumulate *new*
 wear: fresh mud, dropped petals, yesterday's cart ruts. Weathering state is part of
 the bound/unbound art swap, not a static texture fact.
 
@@ -202,22 +202,25 @@ name. Canonical exemplars (personalities owned by `characters.md`):
 The body also answers the weather: cold, heat and wind show in posture, gait and idle,
 never in speed or a number (the reactions: `combat.md` §Weather and the body).
 
-Bound NPCs pose tableau-still; unbound regions loosen into natural idling — the
-posing state is half the world-change read (`art-audio.md` §The world-state is the
-art direction). Boss animation sets are budgeted per Arcana in `arcana.md`.
+Looped NPCs pose tableau-still (`world.md` §What the Stall holds, Loops); the rest of a
+bound region's people live and move as people do, and at the release the looped loosen
+into natural idling — the posing state is half the world-change read (`art-audio.md`
+§The world-state is the art direction). Boss animation sets are budgeted per Arcana in
+`arcana.md`.
 
 ---
 
 ## Production standards
 
-**Two forms (2026-11-21).** The game's form is open (`GDD.md` §Theme / Setting / Genre:
-a 3D form and a 2D form), so the benchmark *procedures* below — render-at-camera-distance,
+**Two forms (2026-11-21; ruled 3D 2026-11-26).** The game's form is 3D (`GDD.md`
+§Theme / Setting / Genre); the 2D form is kept as history, no longer maintained. The
+benchmark *procedures* below — render-at-camera-distance,
 Blender/Unity scale contracts, Humanoid-compatible rigs — belong to the 3D form. Their
-*intent* transfers intact and also gates work in the 2D form: silhouette first, the fill-black test read at gameplay
+*intent* transferred intact and also gated work in the 2D form: silhouette first, the fill-black test read at gameplay
 size, clarity over detail, and the shape-language, materials, and costume rules above.
-The 2D form's sprite and animation standards, which stand in for the procedures, are being worked out in
-`godot/art/ART-REQUESTS.md` and `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md`,
-and get promoted into this section by the art lane as they settle.
+The 2D form's sprite and animation standards, which stood in for the procedures, stay in
+`godot/art/ART-REQUESTS.md` and `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md`
+as history.
 
 ### Pose families and held things (2D)
 

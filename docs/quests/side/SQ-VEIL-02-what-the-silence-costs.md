@@ -43,10 +43,10 @@ test.
    different sort of nun than she took vows to be. The comedy is real — she keeps trying to
    apologise, in a whisper, and stopping herself, in a louder whisper.
 4. **The ache and the laugh.** The Fool can reassure her, argue the vow's spirit (a
-   warning that saves a life is surely what any real silence is *for*), or simply keep her
-   company while she works it through. The honest beat under the farce: she confesses she
-   is not sorry, and that not being sorry frightens her more than the speaking did. No one
-   ever tested the exception, and now she is it.
+   warning that spares someone harm is surely what any real silence is *for*), or simply
+   keep her company while she works it through. The honest beat under the farce: she
+   confesses she is not sorry, and that not being sorry frightens her more than the
+   speaking did. No one ever tested the exception, and now she is it.
 5. **Closing beat.** Nothing world-scale turns on the outcome. Aveline's future barks
    shift at NPC level — a shade more willing to break hush for something that matters, or
    drawn back tighter into it, depending on how the Fool met her. The shelf stays cleared.

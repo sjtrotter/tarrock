@@ -74,7 +74,8 @@ man finally deciding, on purpose, to climb out. (See Open questions on offerabil
 - `characters.md` §XV. The Devil — Old Nick Lowry ("a contract-keeper who never lies,
   because the terms were always in plain print, and that is the whole horror of him");
   §The Fool (never sarcastic by default; earnest option never cut) and the bound-Arcanum
-  "never says 'I' with a personal name" rule (`narrative.md` §The 21 Arcana / §Dialogue).
+  "never says 'I' with a personal name" rule (`characters.md` §The 21 Arcana;
+  `narrative.md` §Themes 2).
 - `quests/main/MQ15-terms-and-conditions.md` §Beats 4, 6, 11 — the fine-print puzzle and
   Old Nick's honest-negotiation register this quest echoes without unbinding him; the
   personal-name beat is reserved to MQ15.

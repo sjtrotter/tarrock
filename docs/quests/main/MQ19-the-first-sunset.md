@@ -25,8 +25,8 @@ long childhood — the Fool is the first *new* thing he has met in three centuri
 quest is built to be the game's trailer moment. Its fight teaches one clean lesson —
 Aurel's own radiance whites out his body's tells, so **read his shadow on the sand, not
 his body** — and its aftermath is the largest scripted set-piece in the main line: the
-first sunset in three hundred years, playing out in real, visible time while Aurel grows
-up inside it, while the storm that has stood round the festival for three centuries
+first sunset in three hundred years, playing out in real, visible time while Aurel, off
+camera, is given back his own age inside it, while the storm that has stood round the festival for three centuries
 closes in and parts, just once, low in the west, to let the sunset be seen. The lists open only at clock noon and the clock holds through
 the bout (the noon gate, world.md §Time), so the Sun is let go at exactly noon and the afternoon,
 the sunset and the first night follow at the clock's ordinary pace. Because MQ19 has no `requires`, it can arrive early or late in the Fool's
@@ -154,7 +154,7 @@ END CUT SCENE
 
 | The Fool | Bramble's response |
 |---|---|
-| Even you? | Me least of all. I've a festival to run. I'll run it till the poles rot. [quietly] I wouldn't know what to do with an evening if you handed me one wrapped in ribbon. |
+| Even you? | Me least of all. I've a festival to run. I'll run it till the poles rot. [quietly] I've forgotten what a night's for. Hand me one wrapped in ribbon and I'd not know what to do with it. |
 
 [All versions pick up here:]
 
@@ -175,7 +175,7 @@ resolve her — she is Sunny Loft, SQ-NOONLANDS-02's)*
 > Come dance! No, I never stop, why would I stop, there's nothing to stop *for* — the
 > song just goes round and I go round with it and it's *lovely*.
 
-> Tired? [genuine bafflement] I don't — I don't think I've ever been that. Is it nice?
+> Tired? [genuine bafflement] I don't — I can't remember ever being that. Is it nice?
 > It sounds like it might be nice. Or awful. Come dance, I don't want to think about it.
 
 **Festival-goer Random Lines**
@@ -183,7 +183,7 @@ resolve her — she is Sunny Loft, SQ-NOONLANDS-02's)*
 > *long* life.
 
 > [If CONFESSED: They say you end things where you go. Odd sort of guest. Still — hot
-> work, standing about forever. Some of us wouldn't mind an evening to sit down in.]
+> work, standing about forever. Some of us wouldn't mind a night back, to sit down in.]
 
 ### EXT. THE NOONLANDS: The Sunflower Coliseum, The Challenge Gate — HIGH NOON
 
@@ -309,8 +309,8 @@ somewhere impossible.
 
 **AUREL**
 > You've been *everywhere*, haven't you. I can tell. You've got that look — like you've
-> seen sundown and rivers running and things that *finish*. [wistful, quick] I've never
-> seen a thing finish. Not once. I win, and it's tomorrow, and it's this again, and I
+> seen sundown and rivers running and things that *finish*. [wistful, quick] I've not
+> seen a thing finish here in three hundred years. Not once. I win, and it's tomorrow, and it's this again, and I
 > win.
 
 **THE FOOL**
@@ -327,8 +327,8 @@ same as the rest of him.
 
 **AUREL**
 > [If CONFESSED: They told me what you are. The one who turns us loose, card by card —
-> the one who's going to end the whole lovely thing in the end. I thought about it all
-> morning. And do you know what I decided? *Good.* Come and beat me. Come and be the
+> the one who's going to end the whole lovely thing in the end. I've thought of nothing
+> else since. And do you know what I decided? *Good.* Come and beat me. Come and be the
 > first new thing that was ever allowed to happen to me. Even if it's the last.]
 >
 > Best of the day to you, challenger. Let's have the finest bout this old ring's ever
@@ -342,8 +342,8 @@ END CUT SCENE
 |---|---|
 | Why do you fight so happily? | Because it's the only thing that's *mine* to do! Everyone else stands about being lovely. I get to move. Wouldn't you be happy? |
 | What happens if you finally lose? | I don't know! [genuine wonder] That's the whole thrilling bit. Nobody's ever shown me. Maybe you will. Oh, I do hope you will. |
-| Aren't you tired? *(earnest)* | [the light flickers, just once] ...People keep asking me that today. I don't know how to be it. I've never had an evening to try. Come on — before I go and *think* about it. |
-| You're only a child. | [delighted] I'm three hundred and something! I'm the *oldest* child there has ever been. Now put your staff up, grandfather, and mind my pony. |
+| Aren't you tired? *(earnest)* | [the light flickers, just once] ...People keep asking me that today. I don't know how to be it. I've forgotten what nights were for. Come on — before I go and *think* about it. |
+| You're only a child. | [delighted] I'm three hundred and something! I'm the *oldest* child there has ever been. Now put your staff up, [Address: grandfather/grandmother/elder], and mind my pony. |
 
 **If the Fool asked "Aren't you tired?":**
 
@@ -365,11 +365,13 @@ GAMEPLAY — SETPIECE DUEL
 and his lance — the player cannot read his attacks by watching him. The pony-and-rider
 shadow on the sand — kept small and tight by the nailed noon — is the honest tell. Read
 the shadow to know which side he strikes from, when he rears, when he charges. Fool's
-Chance rewards a dodge timed off the shadow-tell, not the glare.]**
+Chance rewards a dodge timed off the shadow-tell, not the glare. Every blow the Fool lands
+falls on the office, on Aurel's shield and guard, never on Aurel himself and never on the
+pony, an office creature (`arcana.md` design rule 4; `combat.md` §Ordinary people).]**
 
 **Phase one — the passes.** Aurel charges on the white pony end to end, lance levelled,
 radiance blazing so the lance-point is invisible — but the shadow shows the lance's angle a
-half-beat before it lands. Dodge the pass by the shadow; strike the pony's flank as it
+half-beat before it lands. Dodge the pass by the shadow; strike Aurel's shield as he
 thunders by to stagger the charge. He wheels, whoops, and comes again, faster, laughing
 the whole time.
 
@@ -377,7 +379,8 @@ the whole time.
 > You're *reading* me! Nobody reads me! Oh, this is the best one, this is the best bout
 > there's ever — mind the lance! Ha! You minded the lance! *Marvellous!*
 
-**Phase two — on foot.** At half health the pony bows out of the ring of its own accord —
+**Phase two — on foot.** Halfway through the bout (the office's measure; the pony is never
+struck and has none), the pony bows out of the ring of its own accord, unhurt —
 a neat, deliberate little bow — and Aurel fights dismounted, quicksilver, a blazing child
 with a sword, flurrying faster than the eye can hold. His body is pure glare now; only the
 small hard shadow at his feet tells the truth of each cut. Land the counters off the
@@ -388,7 +391,7 @@ shadow.
 > here's ever coming back for a second show, spend it all on *me!*
 
 The Fool times the final counter off Aurel's shadow — reads the one honest thing in all
-that light — and lands it clean. Aurel's blade spins away across the sand. He sits down,
+that light — and lands it clean on his guard. Aurel's blade spins away across the sand. He sits down,
 hard, in the middle of the ring, plate ringing, and for one long held second the whole
 Coliseum of ten thousand flowers and three hundred years of crowd does not make a sound.
 
@@ -430,18 +433,23 @@ thousand mouths and has never once been allowed to claim as his own.
 > say.] ...*I'm* Aurel. That's — that's me. I'm Aurel, and I *lost,* and the sun is going
 > *down.*
 
+The camera leaves him sitting in the sand and pans up, past the sunflower wall, to watch
+the sun begin to move (STAGING — Aurel's own age, below).
+
 END CUT SCENE
 
 ### EXT. THE NOONLANDS: The Sunflower Coliseum, The Ring — THE FIRST SUNSET *(set-piece)*
 
 GAMEPLAY
 
-**[The trailer sequence. Play it in real, visible time — no fade, no cut over the change.
+**[The trailer sequence. Play it in real, visible time — no fade, no cut over the sky's
+change (Aurel's own change is kept off camera, STAGING below).
 The clock runs on from 12:00 at its ordinary rate, no faster: noon to sundown here is
 about six clock hours, some six real minutes. Whether the clock runs during the sunset's
 cut scenes is **TBD**: technical.md §Time lists menus, dialogue and the Spread as what
 pauses it, not cut scenes. The player keeps control and can walk the ring while it
-happens; nothing attacks. This is the single largest lighting/art beat in the main-quest line — flag `art-audio.md` for a
+happens; nothing attacks. How that open play sits with the camera's ruled pan up to the
+sun and back down near the horizon is **TBD** (STAGING below). This is the single largest lighting/art beat in the main-quest line — flag `art-audio.md` for a
 priority pass.]**
 
 **[STAGING — the storm and the sunset (world.md §Regions; director ruling 2026-11-26).
@@ -470,22 +478,29 @@ and the sun comes down into it and shines in under the storm. The rain falling o
 Coliseum lights up gold, then amber; behind the Fool, in the east, a rainbow stands over
 the rain; and every shadow in the whole vast Coliseum comes back at once, long, across
 the sand, wet and shining, in step: the benches, the gate-arch, the Fool, Pip, and Aurel
-most of all — Aurel, who casts a longer and longer shadow across the ring, the first long
-shadow he has ever thrown in his life, reaching out ahead of him toward the rainbow and
-the darkening east.
+most of all — Aurel, who casts a long shadow across the ring, the first long shadow he
+has thrown in three hundred years, reaching out ahead of him toward the rainbow and the
+darkening east.
 
 The ten thousand sunflowers of the arena wall begin, all together, with a sound like a
 long slow sigh, to *turn* — tracking the sun down toward the horizon, doing at last the
 one thing a sunflower is for and has been forbidden for three centuries: following the
 light as it goes.
 
-And in the amber light, sitting in the middle of the ring, Aurel grows up.
+And as the sun nears the horizon the camera comes back down out of the sky to the middle
+of the ring, and in the amber light Aurel is older.
 
-**[Aurel's aging, staged tenderly — a relief, never a loss, never body-horror. As the
-light goes long and gold across him, the child-knight lengthens into a young man: taller,
-the round face going lean and open, the armour that fit a boy now sitting easy on a man's
-shoulders. Pace it to the sunset itself, so the growing-up and the sundown are one motion.
-He watches his own hands change in the amber light with plain, delighted astonishment.]**
+**[STAGING — Aurel's own age (`arcana.md` §XIX; `characters.md` §XIX. The Sun — Aurel).
+The release gives him back his own age, the young man he was when the Stall began: the
+office kept him the child on the card, and this is the office letting go, not the year
+turning. Afterwards he ages only as everyone does, once Death is unbound
+(`world.md` §What the Stall holds, the life hold). The change is never shown: the camera
+pans up to watch the sun begin to move (end of the release cut scene), and as the sun
+nears the horizon it pans back down and he is older, taller, the round face gone lean and
+open, the armour that fit a child now sitting easy on a young man's shoulders. The
+dialogue resumes there. A relief, never a loss, never body-horror. He looks at his own
+hands in the amber light with plain, delighted astonishment. Whether his pony changes
+with him is **TBD** (Open questions).]**
 
 The crowd, silent since the final blow, finds its voice — not a cheer at first, but a
 sound with no name, three hundred years of people watching the sky do a thing they had all
@@ -499,7 +514,7 @@ CUT SCENE
 
 **AUREL**
 > Look at that. Look how *long* I am. [he laughs, wet-eyed, wholly happy] I've been noon
-> my whole life. I never got to be evening. Nobody ever let the day finish so I could
+> three hundred years. I never got to be evening. Nobody ever let the day finish so I could
 > find out what came after being the best of it.
 
 He turns to the Fool, and for the first time he does not look up at them — he meets them
@@ -507,8 +522,9 @@ level, young man to fellow traveller.
 
 **AUREL**
 > Thank you for beating me. Truly. It's the kindest thing anyone's done for me in three
-> hundred years, and I've been done nothing but kindnesses. [grinning] Turns out growing
-> up only takes an evening. You just need someone brave enough to let the sun go down.
+> hundred years, and I've been done nothing but kindnesses. [grinning] Turns out getting
+> my own age back only takes an evening. You just need someone brave enough to let the
+> sun go down.
 
 He reaches up — a young man's reach now, easy — and takes something out of the last of the
 gold light overhead the way another man might pick an apple: a single card, warm to the
@@ -563,8 +579,8 @@ order-motif: the Star gave the sky its lights; the Sun, tonight, gives them some
 to shine.]**
 
 **[If NOT WS_STAR_UNBOUND: the gap darkens to a plain, starless strip of night before the
-storm closes it — an ordinary dark, and no less overwhelming for it. Nobody here has seen
-the difference between empty dark and starred dark, so nobody mourns what isn't there
+storm closes it — an ordinary dark, and no less overwhelming for it. Nobody here
+remembers the difference between empty dark and starred dark, so nobody mourns what isn't there
 yet. The dark alone is the wonder. Consistent with the order-independence rule (world.md
 §Interaction rules); the Star's lights arrive whenever MQ17 is done.]**
 
@@ -592,7 +608,7 @@ here; let her fear stand unanswered.)*
 
 **THE QUERENT Random Lines** *(idle, first night)*
 > Wet, isn't it. First rain on this festival in three hundred years. Go on, stand in it —
-> the night's new to everyone here but me.
+> they've all forgotten what a night is, here. I haven't.
 
 ### EXT. THE NOONLANDS: The West Fields, The Festival's Edge — THE FIRST NIGHT
 
@@ -611,8 +627,8 @@ before the Fool arrives.]**
 
 **BRAMBLE COSS**
 > Thirty-one seasons. Three hundred years. I know every flag on every pole and the words
-> to the reel and where every soul sits to watch it. [she gestures at the dark] I do not
-> know one single thing about *this.* What's it *for*, an evening? What does a person even
+> to the reel and where every soul sits to watch it. [she gestures at the dark] I don't
+> remember one single thing about *this.* What's it *for*, an evening? What does a person even
 > — what do you *do*, when the day's allowed to stop?
 
 **THE FOOL**

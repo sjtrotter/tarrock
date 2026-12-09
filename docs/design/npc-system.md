@@ -1,7 +1,9 @@
 # NPC System — SSOT
 
 Owns: the system that makes the ambient population feel lively, dialogue-rich, and
-aware — bark layering, named-NPC memory, rumor propagation, and daily-life scheduling.
+aware — bark layering, named-NPC memory, rumor propagation, how people meet the Fool's
+menace and what deeds they remember, and the people simulation: how ordinary people
+spend their days, age, are born and die, and how many there are.
 `characters.md` owns *who* NPCs are (the Fool, Pip, the Arcana, suit-cultures, Courts,
 recurring named NPCs); this document owns *how* the population behaves and talks around
 them. World-state facts, the world-state matrix, `READING_ORDER`, and act thresholds are
@@ -49,8 +51,8 @@ Notes on the ordering:
   is specifically true right now"; layers 5–7 are forms of "who is this NPC, in
   general." The pillar is enforced by putting world-awareness *above* identity in
   priority — a world-state bark should interrupt a generic greeting, never the reverse.
-- **Within layer 5, role-recognition is asked before the Renown-tier greeting**: "morning,
-  librarian" outranks "welcome, stranger" — but never a world-state or act line. That is
+- **Within layer 5, role-recognition is asked before the Renown-tier greeting**: "back at
+  the shelves, librarian" outranks "welcome, stranger" — but never a world-state or act line. That is
   the placement `callings.md` asks for (above Renown greetings, below world-state barks)
   without a layer of its own: a role is a kind of standing. Role lines are gated on
   shifts worked at that Calling or on wearing its outfit off-duty; the thresholds are
@@ -84,9 +86,9 @@ Notes on the ordering:
 | | Named NPCs | Ambient Minors |
 |---|---|---|
 | Who | `characters.md` recurring cast + quest-promoted NPCs (an ambient Minor a quest gives a name and arc to) | The rest of the population |
-| Memory | Persistent, per-NPC: a small flag set recording notable dealings with the Fool (helped/wronged them, quest outcomes that touched them, whether they've met the Fool at all) | None per-individual; share suit/region pools |
+| Memory | Persistent, per-NPC: a small flag set recording notable dealings with the Fool (helped/wronged them, quest outcomes that touched them, whether they've met the Fool at all) | Only the deeds they suffered or saw (§Menace and the watch); otherwise none per-individual; share suit/region pools |
 | Dialogue | Full interactive choice-dialogue, quest template format (`quests/TEMPLATE.md`'s Choice Dialog blocks) | Bark-only — no dialogue trees |
-| Identity read | By name and characterization | By **visible suit + Court rank** (dress, insignia, bearing per `characters.md`'s suit-culture and Courts tables) — the crowd reads as a structured society, not palette-swapped extras, even with no name attached |
+| Identity read | By name and characterization | By **visible suit, and Court rank where they have one** (dress, insignia, bearing per `characters.md`'s suit-culture and Courts tables) — the crowd reads as a structured society, not palette-swapped extras, even with no name attached |
 
 A named NPC's memory flags feed layer 1–2 barks the same way quest state does: "you're
 the one who [did the thing]" is a layer-1-adjacent line gated on the NPC's own flag set,
@@ -123,8 +125,9 @@ has passed through, in a few authored beats (new work, a wedding, a changed hous
 death the owning quest scripts) that come due at a release's aftermath stages, days 3,
 15 and 40 after it (`world.md` §Time as reward). A beat happens whether or not the Fool
 is there, and the next meeting reads it through the before/after and witnessed-or-heard
-memory. This is not an aging simulation: deaths stay scripted, and no named NPC's thread
-is lost because the Fool was away; a beat that ends a life leaves the thread somewhere
+memory. A named NPC's death stays scripted by its owning quest (ambient people's ageing
+and deaths are §Ambient lives'), and no named NPC's thread is lost because the Fool was
+away; a beat that ends a life leaves the thread somewhere
 to go on (a grave to visit, a relative, a letter). How many NPCs carry beats, and whether
 a beat counts from Death's release or from the release of the NPC's own region, are
 **TBD**.
@@ -146,39 +149,123 @@ than teleporting:
 3. Rumor lines slot into **layer 3** (they are a `WS_*`-fired pool like any other) —
    they are not a separate layer, just a delayed-activation delta on the same mechanism.
 
-## Daily life: light schedules, not a sim
+## Menace and the watch
 
-NPCs run **anchor-point schedules**, not a full behavioral simulation. Explicitly not a
-Radiant-AI-style sim, and deliberately so: a full sim generates emergent noise that
-*fights* authored awareness — an NPC wandering somewhere unscripted can't be standing
-where their aware line lands. Light schedules keep every moment intentional, which is
-what the pillar actually needs:
+The Fool can never hurt a person ([`combat.md`](combat.md) §Ordinary people), but can
+frighten one, rob one, or break their work. This section owns how people meet that and
+what they remember of it.
 
-- Every scheduled NPC has a small set of anchor points — **home**, **work**, **a
-  gathering place** (market, tavern, chapel, whatever fits the region) — and moves
-  between them on a simple time-of-day loop once `WS_SUN_UNBOUND` hands the sun to the
-  clock and gives the world a day/night cycle to schedule against (`world.md` §Time).
-  Schedules read the *sky query at the NPC's place*, not the clock: before that flag a
-  bound region's held hour is the only hour its NPCs know, and after it each place keeps
-  its own hour.
-- **Bound regions hold their routines.** Per `world.md` §What the Stall holds (the office
-  holds its act; the air moves around it) and `art-audio.md`'s bound/unbound rule,
-  bound-region NPCs hold tableau-still routines — the same few anchor visits on a short,
-  unvarying loop — while the wind and weather move around them. The held routine **is**
-  the fiction; a bound region whose NPCs bustle naturally would contradict the region's
-  own art direction. (Whether their cloth is held or answers the wind is **TBD** in
-  `world.md`.)
-- **Unbound regions gain schedule variety**, keyed to the world-state matrix: festivals
-  (`WS_HIEROPHANT_UNBOUND` weddings, Act III "last days" content per `narrative.md`),
-  funerals (`WS_DEATH_UNBOUND` onward), markets and caravans (`WS_CHARIOT_UNBOUND` trade
-  traffic), petty-crime events (`WS_EMPEROR_UNBOUND`). Each is an anchor-schedule
-  variant plus its bark pool delta, not a new simulation layer.
+- **Brandishing.** A person the Fool raises the staff at, or casts a Trump at, cowers,
+  backs off, shouts or flees, each by their suit and rank. Which reaction each suit and
+  rank gives is **TBD**; it is written from the suit-culture and Courts tables in
+  [`characters.md`](characters.md).
+- **Deeds.** Menacing a person, a theft that is found out, breaking someone's work, and
+  cruelty to an animal that someone sees are **deeds**. The person wronged and anyone
+  who saw it remember the deed: who did it, what, and when. A theft nobody saw counts
+  once it is found out. Whether a looped person keeps a deed once the loop comes round
+  again is **TBD**. For a named NPC the deed is one more dealing their memory
+  already keeps (§Named vs. ambient NPCs). How long a deed is remembered, and whether
+  amends clear it, are **TBD**.
+- **Rumour.** A deed travels as rumour from the people who saw it (§"The world talks
+  about you"); a deed nobody saw goes nowhere. How far and how fast it travels, and
+  which bark layer carries deed lines, are **TBD**.
+- **Renown.** Each deed moves per-suit Renown ([`progression.md`](progression.md)
+  §Renown; the values are **TBD**).
+- **The watch.** Menacing brings the watch. The watch never fights the Fool and never
+  hurts anyone, and no generated person-on-person event is violent: the people
+  simulation never makes one person hurt another. What the watch does instead, and which
+  places keep one, are **TBD** (candidates, none ruled: it follows the Fool, warns them,
+  sees them out of town, or shuts a gate to them for a clock day).
+
+## Daily life: real lives
+
+Ordinary people live real lives, kept by **the people simulation** (director rulings,
+2026-12-02, narrowed 2026-12-05 and 2026-12-07). Lives return two ways: an unbinding
+frees its region's people, and each Arcanum freed adds a verb of life worldwide
+([`world.md`](world.md) §World-state matrix, where a verb of life is defined). Until
+then:
+
+- **The looped hold their routines.** Only the people in a tableau or bound up with it
+  are looped ([`world.md`](world.md) §What the Stall holds, Loops). They hold
+  tableau-still routines, their part of the held act on a short, unvarying loop, while
+  the wind and weather move around them. The held routine **is** the fiction. A player
+  who has learned to recognise a loop can tip people off to seek the office holding it;
+  what that does in play is **TBD**.
+- **Everyone else lives a constrained life.** The rest of a bound region's people live
+  around the held act: they work, eat, trade, tend their beasts, travel and keep house,
+  as people have all through the Stall, and pass on what they learn by word of mouth (a
+  remedy among it: [`world.md`](world.md) §How people live). The Stall constrains them (the life hold, the
+  held hour, the act they live round); it does not stop them.
+- **How a life is planned is TBD** at the village prototype: what the people simulation
+  keeps for each person and household, and how a day is paced under a held hour, before
+  the Sun gives it light to follow. The parts of a day that follow the light (time
+  bands) read the *sky query at the person's place*, never the clock, and exist only
+  once `WS_SUN_UNBOUND` has fired; after it each place keeps its own hour
+  ([`world.md`](world.md) §Time).
+- **Authored awareness wins.** The old rule's reason stands: emergent noise must never
+  fight authored awareness, because a person wandering somewhere unscripted can't be
+  standing where their aware line lands. Every person keeps **anchors** (home, work, a
+  gathering place: market, tavern, chapel, whatever fits the region), and where a quest,
+  a named NPC's life beat or an aware line needs a person, the authored placement wins
+  over the simulation.
+- **Releases change lives the simulation already runs**, keyed to the world-state
+  matrix: festivals (`WS_HIEROPHANT_UNBOUND` weddings, Act III "last days" content per
+  `narrative.md`), funerals (§Ambient lives), caravans on the Longroad (`WS_CHARIOT_UNBOUND`
+  trade traffic), petty-crime events (`WS_EMPEROR_UNBOUND`). Each is a change to lives
+  plus its bark pool delta. Whether a worldwide verb reaches the unlooped people of a
+  region still held is **TBD** ([`world.md`](world.md) §World-state matrix).
 - **People talk aboard a passage** (`combat.md` §Passage): carters, ferry hands and
   fellow passengers have something to say on the way; which pool their lines draw on is
   **TBD**.
-- Schedules are content data (see `technical.md`'s `NPCProfile`), authored per region
-  alongside that region's bark pools — this doc fixes the *shape* (anchors + time bands),
-  not the per-region content.
+- Who each person is and where their anchors stand are definition data (see
+  `technical.md`'s `NPCProfile`); what their life has come to is saved state
+  (`technical.md` §Save system). This doc fixes the *shape* of a life, not the
+  per-region content.
+
+**Superseded 2026-12-02 (kept for the record).** Until then this section ruled "light
+schedules, not a sim": NPCs ran anchor-point schedules on a simple time-of-day loop that
+began only once `WS_SUN_UNBOUND` gave the world a day to schedule against, every
+bound-region NPC held a tableau-still routine, and unbound regions gained schedule
+variety as anchor-schedule variants, "not a new simulation layer". Its reason was that a
+full, Radiant-AI-style sim generates emergent noise that fights authored awareness. The
+director reversed the rule on 2026-12-02 (real lives) and narrowed who is looped on
+2026-12-05; the reason stands, above.
+
+## Ambient lives (ageing, births and deaths)
+
+While Death is bound no person ages, is born or dies ([`world.md`](world.md) §What the
+Stall holds: the life hold, side by side). Once `WS_DEATH_UNBOUND` has fired (its row in
+the world-state matrix):
+
+- **Ageing.** Persons age again, office creatures as persons do
+  ([`characters.md`](characters.md) §Office creatures); Pip never does. Whether a person still
+  in a bound office's tableau ages before that office's release is **TBD** (Aurel does
+  not: `arcana.md` §XIX). How fast anyone visibly ages is **TBD**.
+- **Births.** Pregnancies held since the Stall come to term. New conceptions among
+  persons need `WS_EMPRESS_UNBOUND` as well, in either order (the Empress's verb of
+  life). Gestation and the birth rate are **TBD**. No birth is shown: the scene cuts
+  before it.
+- **One birth story.** The game tells one woman's story of a birth, warmly: never body
+  horror, never a joke at her expense. Her name, her region and the quest that tells it
+  are **TBD**.
+- **Named deaths** stay scripted by their owning quests (§Named vs. ambient NPCs, Life
+  beats).
+- **Ambient elders may die**, gently and off screen, for the Fool to discover later. Apart
+  from the Stillmarsh's waiting, whose passing is the `WS_DEATH_UNBOUND` row's and
+  MQ13's, no other ambient person dies, and no ambient elder's death plays in front of
+  the player. Each is
+  followed by a funeral, an ambient event, and leaves its aftermath to find
+  ([`world.md`](world.md) §Time as reward). Deaths are rationed; the ration is **TBD**.
+  Whether inheritance resumes is **TBD**.
+- The village prototype's deaths are not yet elder-only and off screen; this section
+  wins over it.
+
+## Population
+
+The Spread starts with **10,000 people** (director ruling, 2026-12-03), and the people
+simulation is stress-tested at **20,000** ([`technical.md`](technical.md) §Testing
+(Godot), §Testing). How they are spread across regions and settlements is **TBD** at the
+greybox.
 
 ## Dialogue volume and pool-size targets
 
@@ -218,7 +305,7 @@ manufacture a line that breaks it.
 An "aware" line is never exposition and never a status readout. It references what's
 changed **sideways, in-character** — the way a person actually talks about their own
 transformed world, not the way a patch-notes summary would. See `world.md` §The Fool's
-Reading for the register ("first true night we ever had, and not one star in it. Got
+Reading for the register ("first true night in three hundred years, and not one star in it. Got
 them later, mind." — not "Sun unbound before Star detected"). Per `narrative.md`'s tone
 bar: dry, warm, storybook-British, never the game winking through an NPC's mouth. A bark
 that could be mistaken for a tooltip has failed, regardless of how "aware" it is.
@@ -226,7 +313,8 @@ that could be mistaken for a tooltip has failed, regardless of how "aware" it is
 ## Consistency note
 
 This document owns the **system**: the seven layers, their evaluation order, the
-named/ambient split, rumor propagation, and schedule shape. It owns **no line of
+named/ambient split, rumor propagation, and the shape of the people simulation (daily
+life, ambient lives, population). It owns **no line of
 dialogue and no specific pool**. Bark content is authored per-region in each region's
 quest and side-quest docs (as bark-set sections, per `quests/TEMPLATE.md`), and,
 eventually, in a dedicated `barks/` content folder once volume outgrows quest docs.

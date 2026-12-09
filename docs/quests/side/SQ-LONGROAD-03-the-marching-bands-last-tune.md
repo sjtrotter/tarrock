@@ -13,14 +13,14 @@ fires: []
 
 ## Introduction
 
-Fitch Yarrow has drummed the same triumphal march for three hundred years, and every
-night, when the fort lamps are low, he composes new music he is terrified to be caught
-wanting. The procession does not allow wanting; it only allows marching. The player can
-meet Fitch before the Chariot is unbound — a man hiding a secret so gentle it embarrasses
-him — or after, when the march has finally stopped and Fitch stands at a newly-quiet
-Waystation with a drum, a tune of his own, and no permission left to refuse him. Either
-way the quest is about the smallest, most enormous act of freedom in the game: playing
-one thing nobody ordered you to play.
+Fitch Yarrow has drummed the same triumphal march for three hundred years, and in his
+turns off the march, when the fort lamps are low, he composes new music he is terrified to
+be caught wanting. The procession does not allow wanting; it only allows marching. The
+player can meet Fitch before the Chariot is unbound — a man hiding a secret so gentle it
+embarrasses him — or after, when the march has finally stopped and Fitch stands at a
+newly-quiet Waystation with a drum, a tune of his own, and no permission left to refuse
+him. Either way the quest is about the smallest, most enormous act of freedom in the game:
+playing one thing nobody ordered you to play.
 
 ## Beats
 
@@ -33,8 +33,8 @@ one thing nobody ordered you to play.
    wanting more is a kind of desertion. He'll play the Fool a bar of the new thing, once,
    quiet, then stop as if scalded.
    - `[If not WS_CHARIOT_UNBOUND]` The procession still marches; Fitch composes only at
-     the fort at night, and the quest is coaxing him to admit the tune exists at all —
-     to *one* listener, off the road, where the cadence can't hear him.
+     the fort in his turns off the march, and the quest is coaxing him to admit the tune
+     exists at all — to *one* listener, off the road, where the cadence can't hear him.
    - `[If WS_CHARIOT_UNBOUND]` The march has halted; Fitch stands among the dispersing
      musicians holding a freedom he doesn't know how to spend, and the quest is coaxing
      him to actually play the new tune out loud, now that nothing forbids it.

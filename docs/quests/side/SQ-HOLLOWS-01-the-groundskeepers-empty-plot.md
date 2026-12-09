@@ -65,7 +65,9 @@ grave.
 ## Consistency references
 
 - `design/world.md` §The Hollows (open land; fills after Death; blooms after MQ20), §Hard and soft
-  gates (Death→Judgement), §World-state matrix (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`).
+  gates (Death→Judgement), §World-state matrix (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`),
+  §What the Stall holds (the life hold: nobody died while Death was bound, so anyone buried
+  in the Hollows before MQ13 was gone before the Stall).
 - `quests/main/MQ20-the-last-trumpet.md` — the bloom, the goodbye wave, and the always-
   confessed baseline this quest sits downstream of.
 - `design/characters.md` §Regional named NPCs — Yew Halloway (being promoted in the

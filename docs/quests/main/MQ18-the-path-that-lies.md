@@ -178,7 +178,7 @@ then takes it back, because past the fog-line the rope is one more thing that li
 
 GAMEPLAY
 
-A low wayside shrine stands on the last patch of dry ground, half-drowned in reed and
+A low wayside shrine stands on the last patch of dry ground, half-drowned in dead reed and
 mist — the Mirrormarsh's Waystation, and the final honest rest before the fog. The White
 Rose stirs near the basin, petals unfolding.
 
@@ -216,9 +216,9 @@ Try again and it loops again, the geometry politely refusing, until the player l
 fetch a true light. Nettle, each loop, says only:
 
 > **NETTLE VANCE** *(gate-loop bark)*
-> Back already. You've no light, is why. Fog'll do that all night — it's not toying with
-> you, it just hasn't decided you're real yet. Come back with the hermit's lantern, a wish,
-> or a bit of sun you can carry.
+> Back already. You've no light, is why. Fog'll do that till your boots wear through — it's
+> not toying with you, it just hasn't decided you're real yet. Come back with the hermit's
+> lantern, a wish, or a bit of sun you can carry.
 
 **[GATE CHECK — true light carried:]** The fog does not part so much as *admit* the Fool.
 A real path resolves underfoot, wet and dark and singular, and holds.
@@ -311,15 +311,18 @@ all the time there is.
 the reveal. Shaped by dread, not gore. They ambush from mimicry — standing as a signpost, a
 waiting traveler, a second copy of the Fool — and gain a first-strike bonus that a raised
 true light strips away (the light shows the borrowed face for what it is a beat before it
-moves). Fight them as unsettling, sorrowful enemies; they read as wrong, never as gross.
-Post-`WS_MOON_UNBOUND`, illusion-type enemies lose this ambush bonus world-wide.]**
+moves). Fight them as unsettling, sorrowful enemies; they read as wrong, never as gross. The
+staff lands on the mask, never the person: a broken mask sinks back into the fog, and the
+lost person beneath it goes with it, unhurt (combat.md §Ordinary people, §Other enemy
+families). Post-`WS_MOON_UNBOUND`, illusion-type enemies lose this ambush bonus world-wide.]**
 
 **THE QUERENT** *(low)*
 > Don't look too long at the faces. Nettle's monsters, these — and Nettle's right about
-> what they're made of, though I'd not say so where they can hear. Put them down gently as
-> you can. You'll understand why before this night's out, and you'll wish you'd been gentler.
+> what they're made of, though I'd not say so where they can hear. Break the masks as gently
+> as you can — only the masks. You'll understand why before we're through, and you'll be glad
+> you were gentle.
 
-The fog-masks fall without cards, without confetti, without the tidy reassembly of a
+The fog-masks break without cards, without confetti, without the tidy reassembly of a
 Blank — they simply sink back into the fog they were wearing, faces last, and the reeds go
 quiet, and something about the quiet is worse than the fight was.
 
@@ -571,13 +574,14 @@ next, it does in ordinary time.]**
 
 The fog does not blow away. It *thins* — the way a lie thins when nobody's left keeping it
 — and the Mirrormarsh resolves, for the first time in three hundred years, into simply a
-marsh: reed-beds and honest black ice `[once the Sun's thaw has opened the marsh: dark
+marsh: dead reed-beds and honest black ice `[once the Sun's thaw has opened the marsh: dark
 honest water]` under a plain midnight sky, unremarkable, real. Overhead the Moon, let go,
 has begun to slide from its place, its red already paling. Where the fog-masks stood are
 people. Ordinary, blinking, hollow-cheeked people, wearing their own
 faces now, loose no longer, looking at their own hands as if to check whose they are.
 
-**[World change: `WS_MOON_UNBOUND`. Fog lifts region-wide; the "monsters" are revealed as
+**[World change: `WS_MOON_UNBOUND`. The moon is let go and begins its own cycle (world.md
+§World-state matrix, §Time). Fog lifts region-wide; the "monsters" are revealed as
 lost people; the border town un-curses; illusion-type enemies lose their ambush bonus
 world-wide. The Mirrormarsh becomes navigable without true light. SQ-MIRRORMARSH-02 and
 the post-MQ18 variants of SQ-MIRRORMARSH-01 and -03 open on this flag.]**
@@ -695,7 +699,7 @@ only thing resolved in the whole clearing.
 
 **Cartographer's Bark — Rue Aldous** *(at her cottage, ringed by contradictory old maps)*
 
-> Fog's gone and now the wretched place maps itself in an afternoon. Twelve years I fought
+> Fog's gone and now the wretched place maps itself in one sitting. Twelve years I fought
 > it. Twelve. Don't you dare look smug on my behalf.
 
 ---
@@ -704,7 +708,7 @@ only thing resolved in the whole clearing.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Luned unbound (Anti-Fool defeated + climax + unbinding cutscene; the release lands at the Mirrormarsh's midnight, clock noon) | `WS_MOON_UNBOUND` | The Mirrormarsh fog lifts region-wide; the marsh becomes navigable without true light; its "monsters" are revealed as lost people and the border town un-curses; illusion-type enemies lose their ambush bonus world-wide (combat.md); the Fool receives Trump XVIII (Glamour); Pip enters the Mirrormarsh for the first time. Opens SQ-MIRRORMARSH-02 and the post-MQ18 variants of SQ-MIRRORMARSH-01 and -03. |
+| Luned unbound (Anti-Fool defeated + climax + unbinding cutscene; the release lands at the Mirrormarsh's midnight, clock noon) | `WS_MOON_UNBOUND` | The moon is let go from where it hangs and begins its own cycle (world.md §World-state matrix, §Time); the Mirrormarsh fog lifts region-wide; the marsh becomes navigable without true light; its "monsters" are revealed as lost people and the border town un-curses; illusion-type enemies lose their ambush bonus world-wide (combat.md); the Fool receives Trump XVIII (Glamour); Pip enters the Mirrormarsh for the first time. Opens SQ-MIRRORMARSH-02 and the post-MQ18 variants of SQ-MIRRORMARSH-01 and -03. |
 
 MQ18 does not branch: there is no player choice that sets a mutually exclusive world-state.
 Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
@@ -720,7 +724,9 @@ Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
 - `characters.md` §Pip — the one fear (the Mirrormarsh), the protection rule and this
   quest's exclusive ownership of the false-Pip beat; Pip never performs concern, never
   leads anxiously, waits to be needed, gives one polite thump — the tells are drawn from
-  here; Pip cannot be harmed and no dog is harmed on screen. §XVIII. The Moon — Luned,
+  here; Pip cannot be harmed and no dog is harmed on screen. §Office creatures — Pip on the
+  register but never held; the Moon's dog, wolf and crayfish, staging TBD here (Open
+  questions). §XVIII. The Moon — Luned,
   deliberately the most unreliable Arcanum, never entirely knowable, never self-naming
   until unbinding. §Regional named NPCs (Mirrormarsh) — Nettle Vance (fog-warden), Rue
   Aldous (cartographer bark), Ivy Ashby (MQ18's mourner).
@@ -728,20 +734,25 @@ Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
   the locked-door message; §Regions, the Mirrormarsh — the night side's far point under the
   red moon, a marsh frozen to mirror-ice where paths, lights, faces and the thin ice lie, its
   fog spring steam made to lie (its pall, §Time), the ice the cold's (it opens with the Sun's
-  thaw, §Climate bands, never the Moon's release), "monsters" as lost people; §World-state
+  thaw, §Climate bands, never the Moon's release), "monsters" as lost people, the reed beds
+  dead and frozen since the Stall (§Living land: the night side grows nothing); §What the
+  Stall holds — the tableau (the black glass water) and the life hold; §World-state
   matrix — `WS_MOON_UNBOUND` results, and the three true-light source flags (`WS_HERMIT_UNBOUND`, `WS_STAR_UNBOUND`, `WS_SUN_UNBOUND`),
   read as the Trump carried, never the sky; §Time — the noon gate and the clock hold (the
   reflection rises only at the Mirrormarsh's midnight, clock noon; the release lands
   there).
 - `progression.md` §Waystations — a rest wakes at morning, noon or midnight.
 - `combat.md` §Pip — the command wheel (Seek greyed out in Pip's absence); the Anti-Fool
-  wearing the player's rig; illusion-type ambush bonus removed on unbinding.
+  wearing the player's rig; illusion-type ambush bonus removed on unbinding. §Ordinary
+  people (no harm) and §Other enemy families — before `WS_MOON_UNBOUND` the staff breaks a
+  fog-mask and the lost person beneath sinks back into the fog unhurt.
 - `narrative.md` §Dialogue style guide — Fool lines ≤ 12 words with one earnest/foolish
   option; the single Querent wink (spent at the Anti-Fool reveal, "whoever's had the wheel
   this whole long journey" / "anyone watching"); every sad scene one laugh (Rue's water
   bark, Ivy's dry "before breakfast"), every comic scene one honest beat; bound Arcana
-  never pair "I" with a name; §Theme 2 (offices eat people — Luned's name returns), §Theme
-  3 (freedom isn't wanted by everyone — Ivy, unresolved); §Act II `[If CONFESSED]` variants
+  never pair "I" with a name; Time words (no spoken night, morning, afternoon and the rest
+  while the Sun is bound, which any of this quest's lines may play under); §Theme 2
+  (offices eat people — Luned's name returns), §Theme 3 (freedom isn't wanted by everyone — Ivy, unresolved); §Act II `[If CONFESSED]` variants
   (`WS_DEATH_UNBOUND`).
 - `callings.md` §The Callings — Fog-warden (Nettle: walk the rope-line, guide the lost out;
   post-MQ18, guide them home instead).
@@ -782,5 +793,11 @@ Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
   she refuses *nothing* and rejects *no one*, she simply isn't ready to re-shoulder a name —
   where Corin actively refuses his family. The differentiation is written; the two beats'
   spacing/gating relative to each other remains SQ-02's call, not resolved here.
+- **The Moon's dog, wolf and crayfish (TBD).** The three creatures on the Moon's card are
+  office creatures (`characters.md` §Office creatures), so they are persons and the Fool
+  can never harm them. Where they stand, what they do in the fog and at the black glass,
+  and what becomes of them at the release are **TBD**; this script stages none of them.
+  Whether any of them is linked to the false Pip is **TBD** too and is not ruled; the
+  false-Pip beat stays as written until it is.
 - **Border-settlement naming.** The fog-line settlement is left unnamed to avoid inventing
   canon; if world.md or a future side quest names it, this script should adopt the name.

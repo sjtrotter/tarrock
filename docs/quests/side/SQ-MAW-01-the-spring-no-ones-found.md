@@ -35,11 +35,12 @@ that reading with the quiet satisfaction of a mystery that was never supernatura
    — the Fool reads the course the way the region's whole hydrology is built to be read:
    downhill has a top. Pip catches the cold, mineral scent of the source on the wind and
    leads where sight fails.
-   - `[If not WS_STRENGTH_UNBOUND]` The high crags are wild and hostile; the climb is as
-     much about avoiding provoking the Maw's beasts as about the route.
-   - `[If WS_STRENGTH_UNBOUND]` The beasts are neutral-until-provoked; the ascent becomes
-     purely about reading the rock, and the lion may amble past, indifferent, on his own
-     rounds.
+   - `[If not WS_STRENGTH_UNBOUND]` The high crags are wild: the Maw's predators, boar and
+     mothers with young will fight the Fool, and most beasts flee, so the climb is as much
+     about giving the dangerous ones a wide berth as about the route.
+   - `[If WS_STRENGTH_UNBOUND]` No beast attacks the Fool first now, and prey lets the Fool
+     near; the ascent becomes purely about reading the rock, and the lion may amble past,
+     indifferent, on his own rounds.
 3. **The false crest.** A ledge where lesser climbers turned back, marked with an old
    cairn and a hunter's scratched claim that "there's nothing above this." There is. The
    cairn is the exact height of the myth.
@@ -66,9 +67,14 @@ that reading with the quiet satisfaction of a mystery that was never supernatura
 - `world.md` §Hydrology rule — rivers begin at credible sources, flow downhill, end
   somewhere real; the Maw's high ground is named there as a legitimate river source, which
   is the entire factual backbone of this quest.
-- `world.md` §The Maw — savage limestone highlands, vertical crags, hunting culture.
-- `world.md` §World-state matrix (`WS_STRENGTH_UNBOUND`) — beasts neutral-until-provoked,
-  used only to color the climb's `[If WS_…]` variants (this quest is order-independent).
+- `world.md` §The Maw — savage limestone highlands, vertical crags, hunting culture;
+  §Living land — the Maw's beasts are real beasts, and people have hunted all through the
+  Stall.
+- `world.md` §World-state matrix (`WS_STRENGTH_UNBOUND`) and `combat.md` §Other enemy
+  families — before Strength, predators, boar, bulls and mothers with young fight the Fool
+  and most beasts flee; after it, no beast attacks the Fool first and prey lets the Fool
+  near. Used only to color the climb's `[If WS_…]` variants (this quest is
+  order-independent).
 - `characters.md` §Regional named NPCs — Herder Sask Combe (promoted in the parallel slate
   change); §Pip (his nose as a wayfinding tool, per the character bible).
 - `narrative.md` §Themes (1 — the world was never as stopped as it looked) and §Dialogue

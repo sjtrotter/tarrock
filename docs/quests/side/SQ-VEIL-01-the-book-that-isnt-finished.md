@@ -18,12 +18,11 @@ decades of quiet faith on a single shelved volume he is certain proves the Readi
 never end. The player does not come looking for his book — they come hunting a *different*
 lost text, following Pip's nose down aisles no one has walked in three centuries — and
 stumble across Cray's proof by accident. The truth of it is gentler and sadder than any
-prophecy: the book is simply *unfinished*. Its ink runs out mid-sentence, exactly as
-everything else in the Veil does, and the man has mistaken a paralysis for a promise. The
-quest's whole difficulty is not the finding but the telling — because Cray does not want
-the thing pointed out to him kindly, or cruelly, or at all. He wants it left alone. A
-quiet puzzle about a library that has confused its own stopped clock for the shape of
-eternity.
+prophecy: the book is simply *unfinished*. Its ink runs out mid-sentence, as so much in
+the Veil does, and the man has mistaken a paralysis for a promise. The quest's whole
+difficulty is not the finding but the telling — because Cray does not want the thing
+pointed out to him kindly, or cruelly, or at all. He wants it left alone. A quiet puzzle
+about a library that has confused its own stopped clock for the shape of eternity.
 
 ## Beats
 
@@ -38,8 +37,8 @@ eternity.
    recites his favourite passage from memory, and it is genuinely beautiful.
 3. **The complication.** Cross-checking against the index the Fool actually came for makes
    the plain thing plain: the book has no ending because it was never finished. The ink
-   simply stops mid-sentence — the author caught by the Stall like everyone else, quill
-   still on the page. What Cray reads as "proof the story cannot end" is a story that was
+   simply stops mid-sentence — the author stopped by the Stall, the last line never
+   written. What Cray reads as "proof the story cannot end" is a story that was
    interrupted, the same wound the whole Veil is nursing, bound in calf and shelved.
 4. **The ache and the laugh.** The quest's real puzzle is what the Fool does with this.
    Cray, it turns out, half-knows already — he has simply never let anyone finish the
@@ -64,6 +63,9 @@ eternity.
 
 - `design/world.md` §The Veil — the cloister-library of sealed shelves and archivists in
   perpetual moonlit hush; the stealth-and-riddle flavor the fetch-thread rides.
+- `design/world.md` §What the Stall holds (Side by side; Loops) — nobody has died since
+  the Stall, so the book's author is alive somewhere; not everyone in the Veil is
+  looped. §How people live — progress resumes as completion once an office is unbound.
 - `design/characters.md` §Regional named NPCs — Brother Fenwick Cray (canon), the
   under-librarian this quest promotes.
 - `design/characters.md` §II. The High Priestess — the Veil's culture of withholding and
@@ -83,6 +85,11 @@ eternity.
   Veil; the Under-librarian Calling is lay work). Cray is lay staff.
 - If played after `WS_PRIESTESS_UNBOUND` (mist lifted, hidden doors visible), does the
   book quietly gain its missing final sentence — a "living world" grace note — or does it
-  stay unfinished forever as the truer image? Recommend it stays unfinished.
+  stay unfinished forever as the truer image? Recommend it stays unfinished in this quest.
+  Note: the author was stopped by the Stall and nobody has died since, so the author is
+  alive somewhere, and once an office is unbound people can finish what the Stall left
+  half-done (`world.md` §How people live). Who and where the author is, whether they are
+  among the Veil's looped (its tableau beyond the press is **TBD**, MQ02), and whether
+  they ever finish the book are open.
 - Whether the lost index-text the Fool came for should tie into another Veil quest or the
   Scattered Deck hunt, or stay local flavor.

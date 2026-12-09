@@ -46,7 +46,7 @@ in three hundred years. The hush is unlike anywhere else in the Spread — not t
 breath of the Prestige or the frozen roar of the Spire, but something older and gentler,
 the quiet of a house where someone is sleeping and everyone has agreed to let them.
 
-[**TBD** staging (`world.md` §The Stillmarsh): whether this unrippled water is held
+[**TBD** staging (`world.md` §Regions, the Stillmarsh): whether this unrippled water is held
 marsh-wide or only at the vigil surfaces (the landing, the lanes' still pools, the
 candle-ring). If only there, the open water between them ripples when the wind crosses
 it; the candles never do.]
@@ -160,7 +160,7 @@ dog who is used to it, and keeps walking.
 
 > Don't mind us. We're only waiting. We're rather good at it by now.
 
-> [If WS_SUN_UNBOUND and NIGHT HERE: First night I've felt the cold of in three hundred
+> [If WS_SUN_UNBOUND and NIGHT HERE: First cold I've felt in three hundred
 > years. Do you know, I think I *missed* being cold. Funny thing to miss.]
 
 ### INT. THE STILLMARSH: Mortimer's Hearth — TIMELESS DUSK
@@ -255,7 +255,8 @@ A knot of the more sprightly "dying" wave the Fool over the moment they clock th
 > and — how long, Barrow?
 
 **OLD BARROW**
-> Long enough that the stakes are a loaf of bread neither baker's alive to bake.
+> Long enough that the stakes are a loaf of bread, and both bakers are three beds down,
+> waiting with us.
 
 **GAMMER THIST**
 > Longest game of nerves in the whole Spread, and the old goat still won't blink. *(a
@@ -283,11 +284,12 @@ and the room quiets, and the honest weight of the place settles back over it.
 
 [All versions pick up here:]
 
-Out one window, across the reeds, a single candle burns in a distant sill and does not
-gutter — CORSE MILLBANK'S window, his wife among the waiting, a whole small story tended
-in one unspent flame. Somewhere else, a family's several generations trade a vigil-rota by
-the door — the Hallows, keeping a watch that has outlived four sets of the people keeping
-it. The Stillmarsh is full of these. The Fool cannot fix a single one of them. That is not
+Out one window, across the reeds and just beyond the marsh's edge, a single candle burns
+in a distant sill and does not gutter — CORSE MILLBANK'S window. His wife lies among the
+waiting and asked him not to watch, so he keeps the candle instead: a whole small story
+tended in one unspent flame. Somewhere else, four living generations of one family trade
+a vigil-rota by the door — the Hallows, the same faces keeping the same watch for three
+hundred years. The Stillmarsh is full of these. The Fool cannot fix a single one of them. That is not
 what the Fool has come to do.
 
 ### EXT. THE STILLMARSH: The Ferryman's Errand — TIMELESS DUSK
@@ -328,9 +330,9 @@ his eyes for a while.
 GAMEPLAY
 
 The last house before the heart of the marsh has its door open and its lamp trimmed low.
-Inside, a woman sits at a bedside she has plainly not left in longer than is reasonable —
+Inside, a woman sits at a bedside she has plainly kept for longer than is reasonable —
 BETTONY MARSH, hollow-eyed and upright and utterly devoted, holding the hand of the old
-man in the bed. GAFFER CORLIN is deathless and bedridden and worn to almost nothing, a
+man in the bed, while her mother dozes in the corner chair, her turn done. GAFFER CORLIN is deathless and bedridden and worn to almost nothing, a
 whisper of a man, but his eyes are open and sharp and dry as flint when they find the Fool.
 
 **BETTONY MARSH**
@@ -353,8 +355,8 @@ locked shut for three hundred years.
 
 | The Fool | Bettony's / Gaffer Corlin's response |
 |---|---|
-| How long have you kept this vigil? | *(Bettony)* Since before I knew it was one. My mother sat here, and hers. I don't remember choosing it. You don't choose the ones you love — you just don't leave. |
-| Is he in pain? | *(Gaffer Corlin)* Pain? No, lad. Worse than pain. *Boredom.* Do you know how long three hundred years is when you're too tired to sit up and too stubborn to stop? Don't answer. You'll find out soon enough, if you botch this. |
+| How long have you kept this vigil? | *(Bettony)* Since before I knew it was one. Mam sits till she nods off, then I sit till I do. Three hundred years of turns. I don't remember choosing it. You don't choose the ones you love — you just don't leave. |
+| Is he in pain? | *(Gaffer Corlin)* Pain? No, [Address: lad/lass/friend]. Worse than pain. *Boredom.* Do you know how long three hundred years is when you're too tired to sit up and too stubborn to stop? Don't answer. You'll find out soon enough, if you botch this. |
 | You've held on so long. Both of you. *(earnest)* | *(Bettony, and it costs her)* ...I know. I know we have. Everyone keeps looking at me like I ought to be glad you're here. And I am. I *am.* It's only — when it comes, it'll be him gone. Glad and gone are a hard pair to hold at once. |
 
 [All versions pick up here:]
@@ -450,7 +452,8 @@ ever for, well, and for the last time.
 
 **[Combat note: this is the difficulty peak among the game's duels, by design (`arcana.md`
 §XIII). It is tuned to be beaten clean, on skill, with no gimmick to exploit and none
-needed — the fairest hard fight in the Spread.]**
+needed — the fairest hard fight in the Spread. The Fool's blows land on the office, never
+on the man beneath it, and release is the only result (`arcana.md` design rule 4).]**
 
 At half health, Mortimer steps back out of measure, plants the scythe butt-down in the wet
 sand, and rests one hand atop it — not staggered, not hurt, simply choosing to stop. The
@@ -581,14 +584,14 @@ asks the single thing he asks.
 > Don't waste it.
 
 That is all. Not *use it well*, not *avenge me*, not *remember me* — nobody drops loot in
-the Stillmarsh, and nobody dies here today; he is *released*, and he asks only that the mercy
+the Stillmarsh, and nobody is killed here; he is *released*, and he asks only that the mercy
 he could never give be spent on purpose. He lets go. He gets to his feet — steady, whole,
 unhurried in a way that is suddenly *choice* rather than office — and looks out at the
 lantern lanes he has kept for three centuries with the face of a man about to finally,
 finally go home.
 
 **[The Pocket Spread's Present slot (open since MQ01) now holds Trump XIII — Passage. Slot
-it to try Reap: execute a lesser enemy below a third of its health. Its Past effect —
+it to try Reap: execute a lesser enemy below a third of its health (never a person). Its Past effect —
 Blanks you defeat stay ended, no longer reassembling elsewhere — and its Future — rise once
 where you fell at one petal, *not yet* — come slotted with it.]**
 
@@ -605,12 +608,15 @@ window who has watched the crossing for three hundred years, and her watching si
 gently, ends, and the ones who love her close her eyes, and it is the first true ending the
 Stillmarsh has held since before the Stall, and it is *right.*
 
-**[Tutorial/world note: WS_DEATH_UNBOUND fires here. Mortality returns to the whole Spread,
-and the year with it: the world goes on round the sun from its equinox, spring in the north
+**[Tutorial/world note: WS_DEATH_UNBOUND fires here. Mortality returns to persons across
+the Spread, and the year with it: the world goes on round the sun from its equinox, spring in the north
 and autumn in the south — so autumn here — and the seasons turn every seven days (a year
 of twenty-eight, `world.md` §Time). The global CONFESSED state activates; the Hollows fill
 and MQ20 becomes available. The Stillmarsh's candle-dusk pall lifts (`world.md` §Time,
-Palls). Deaths in the world are scripted, never a systemic aging sim — `world.md`.]**
+Palls). Persons age again and held pregnancies come to term. Here the waiting pass; named
+NPCs' deaths stay scripted; elsewhere ambient elders may die gently and off screen,
+rationed, each followed by a funeral (`world.md` §World-state matrix; `npc-system.md`
+§Ambient lives).]**
 
 The vigil-house is already changing when the Fool passes it. Gammer Thist waves from her
 bed, alight with mischief, jabbing a thumb at Old Barrow across the aisle.
@@ -638,17 +644,17 @@ without drama, one light at a time. The lantern lanes thin. The vigil-houses go 
 by room. And into the emptied hush come two things the marsh has not held in three hundred
 years: funerals, and seasons.
 
-The funerals are the world's first, and they are nothing like the dread the word carries —
+The funerals are the first the world has seen since the Stall, and they are nothing like the dread the word carries —
 modest, communal, more like a barn-raising than a horror: neighbours carrying a neighbour
 out along the causeways by lantern-light, a few plain words at the water's edge, a cup
-passed, a name said aloud and let go. And around it all, for the first time in living
-memory, the *season turns* — a real chill coming into the reeds, the first leaves the marsh
-willows have dropped since before the Stall going gold and letting go and drifting down onto
-the still black water, which is, at last, allowed to carry them away.
+passed, a name said aloud and let go. And around it all, for the first time in three
+hundred years, the *season turns* — a real chill coming into the reeds, the marsh willows'
+leaves going gold together, as they have not since before the Stall, and letting go and
+drifting down onto the still black water, which is, at last, allowed to carry them away.
 
 **Mourning-Marsh Random Lines** *(ambient; the changing region)*
 
-> We buried Sedge Fenner this morning. First grave dug in the Stillmarsh in three hundred
+> We buried Sedge Fenner today. First grave dug in the Stillmarsh in three hundred
 > years. Hard work, digging. Good work. Honest work. We'd forgotten.
 
 > Cold's come in. Proper cold, the kind with an end to it — autumn, they're calling it,
@@ -675,7 +681,7 @@ TRANSITION TO CUT SCENE
 ### CUT SCENE — THE MOURNING
 
 **BETTONY MARSH**
-> He went in his sleep. Three nights back. Just — went. Gentle as you like, the way I
+> He went in his sleep. Three days back. Just — went. Gentle as you like, the way I
 > always swore to him he would, if he'd only hold on till you came. *(her voice is
 > perfectly steady, which is the worst of it)* And he held on. He held on a hundred years
 > past sense, because I asked him to. And then you came, and he didn't have to any more,
@@ -694,7 +700,7 @@ of the thing.
 
 She turns to the made bed, and on the pillow, tucked where she'd not find it until the
 sheets were changed, is a folded scrap of paper in a shaky, deliberate hand — Gaffer
-Corlin's, written some patient night against exactly this morning. She has plainly already
+Corlin's, written in some patient hour of the long dusk against exactly this day. She has plainly already
 read it a hundred times. She unfolds it and reads it out anyway, because she cannot stop.
 
 **BETTONY MARSH** *(reading)*
@@ -702,7 +708,7 @@ read it a hundred times. She unfolds it and reads it out anyway, because she can
 
 And it does what he meant it to do — it breaks her heart open in the good way and not the
 bad one, the laugh arriving through the tears and carrying half of them off with it, the dry
-old man getting the last word from three nights dead and using it to make her *laugh* at his
+old man getting the last word from three days dead and using it to make her *laugh* at his
 own funeral because he loved her and knew exactly, exactly how she loved. She holds the two
 feelings, both of them, and the game lets her, and does not tidy them into one.
 
@@ -736,7 +742,7 @@ TRANSITION TO CUT SCENE
 > Good strange. The best strange there is.
 
 He looks out over the water, at the two lanterns doubling in it, at the leaves the willows
-have finally been allowed to drop.
+have finally let go together.
 
 **OLD SALLOW**
 > I've been nearly done dying for three hundred years, friend. And do you know — now that
@@ -764,7 +770,7 @@ END CUT SCENE
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Quest completion (Mortimer unbound) | `WS_DEATH_UNBOUND` | **Mortality returns** across the Spread. The year returns: the world goes on round the sun from the equinox it stopped at, northern spring and southern autumn, and the seasons begin cycling (`world.md` §Time; the Stillmarsh, south of the equator, gets its first autumn); the Stillmarsh's candle-dusk pall lifts; NPCs can die (scripted only — no systemic aging sim); the Stillmarsh empties over in-game days; funerals appear as ambient events (modest, communal); the Hollows fill — the waiting gather — and `MQ20` becomes available. The Fool receives Trump XIII — Passage. Also activates the global `CONFESSED` state (`world.md` §Global states), turning on post-confession dialogue variants **world-wide** — every region from MQ02 on now knows what the Fool's journey is. |
+| Quest completion (Mortimer unbound) | `WS_DEATH_UNBOUND` | **Mortality returns** to persons across the Spread: they age again (office creatures as persons do, Pip never), and pregnancies held since the Stall come to term (new conceptions wait on the Empress too). The year returns: the world goes on round the sun from the equinox it stopped at, northern spring and southern autumn, and the seasons begin cycling (`world.md` §Time; the Stillmarsh, south of the equator, gets its first autumn); the Stillmarsh's candle-dusk pall lifts; the Stillmarsh's waiting pass and it empties over in-game days; named NPCs' deaths stay scripted; elsewhere ambient elders may die gently and off screen, rationed, each followed by a funeral (`world.md` §World-state matrix; `npc-system.md` §Ambient lives); funerals appear as ambient events (modest, communal); the Hollows fill — the waiting gather — and `MQ20` becomes available. The Fool receives Trump XIII — Passage. Also activates the global `CONFESSED` state (`world.md` §Global states), turning on post-confession dialogue variants **world-wide** — every region from MQ02 on now knows what the Fool's journey is. |
 
 ## Choices & branches
 
@@ -795,12 +801,13 @@ those variants point back to.
   keeper, "nearly done dying" for three centuries; takes no coin for the crossing; gets the
   quest's final beat and its final line, "No rush, mind. I've waited this long."
 - **Bettony Marsh** (canon, `characters.md` §Regional named NPCs) — this quest's mourning
-  NPC, keeping a generational vigil over her deathless grandfather; left holding relief and
+  NPC, keeping a three-century vigil over her deathless grandfather in turns with her
+  living mother, Mam; left holding relief and
   grief at once, refused a resolution into either.
 - **Gaffer Corlin** (canon, `characters.md` §Regional named NPCs) — Bettony's grandfather,
   deathless and bedridden for three centuries; dry to the last. His gentle death days after
   the unbinding, and his posthumous note — "Took you all long enough." — are the game's
-  first concrete demonstration of `WS_DEATH_UNBOUND`'s weight.
+  most personal demonstration of `WS_DEATH_UNBOUND`'s weight.
 - **Tarn Loach** (canon, `characters.md` §Regional named NPCs) — Old Sallow's young
   ferryman's mate; hands the Fool the lantern for the ferryman's errand (the doorway to the
   Stillmarsh Calling). His name-ledger is his own side-quest (`SQ-STILLMARSH-01`); this

@@ -13,21 +13,21 @@ fires: []
 
 ## Introduction
 
-At the edge of the Axis approach, a family of lens-grinders has spent four generations
-building ever-finer spyglasses, all aimed inward at the lone figure dancing at the still
-center — certain that if they could only resolve the Dancer a little more clearly, they'd
-finally understand *something*. The Fool helps them grind their best lens yet, and then
-does the one hard, kind thing the quest is built around: says nothing. The Fool alone, of
-everyone in the Spread, could tell the Loaches what their answer will turn out to be. It
-isn't kind to, yet. This quest observes the Dancer from exactly as far away as its NPCs
-do, and never one step closer.
+At the edge of the Axis approach, a family of lens-grinders, four living generations at
+one bench, has spent three hundred years building ever-finer spyglasses, all aimed inward
+at the lone figure dancing at the still center — certain that if they could only resolve
+the Dancer a little more clearly, they'd finally understand *something*. The Fool helps
+them grind their best lens yet, and then does the one hard, kind thing the quest is built
+around: says nothing. The Fool alone, of everyone in the Spread, could tell the Loaches
+what their answer will turn out to be. It isn't kind to, yet. This quest observes the
+Dancer from exactly as far away as its NPCs do, and never one step closer.
 
 ## Beats
 
 1. **The hook.** The Loach family's workshop on the Axis rim (characters.md §Regional
-   named NPCs), cluttered with four generations of spyglasses all pointed at the center.
-   The current elder wants the Fool's help gathering the last thing needed for the finest
-   lens the family has ever attempted.
+   named NPCs), cluttered with three centuries of spyglasses all pointed at the center,
+   four generations of Loaches at one bench. The eldest Loach wants the Fool's help
+   gathering the last thing needed for the finest lens the family has ever attempted.
 2. **The work.** A modest fetch-and-grind errand along the approach — a truer sand, a
    cleaner polish. As they work, the youngest Loach explains the family faith: that seeing
    the Dancer clearly would answer a question they've never quite been able to name. They
@@ -36,17 +36,17 @@ do, and never one step closer.
    And it is still just a figure, dancing, under the wreath of white stone: nearer, not
    *known*. The family is moved and unsatisfied in the same breath.
 4. **The reticence beat.** The scene hands the Fool the obvious moment — the Fool, who
-   will one day walk right up to that figure, could end four generations of wondering with
-   a sentence — and the quest's spine is that the Fool declines it. `[Fool options are
-   limited to gentle wonder or deflection; none reveals the Dancer's nature or that the
-   watching ends when the Fool's journey does. Earnest — "It's beautiful. Keep looking."
-   / foolish — "Sharper than my own eyes, that." Both ≤ 12 words.]` (Theme 1, held at
-   arm's length: the answer these hopeful people are chasing is the world's own ending,
-   and the Fool lets them keep the question a while longer.)
-5. **The ache and the laugh.** The honest ache: four generations, and the answer was never
-   going to be a better lens. The laugh: the elder cheerfully allows that the spyglasses
-   are, at least, unmatched for spotting weather rolling in and neighbors coming up the
-   road — so it's hardly been wasted craft.
+   will one day walk right up to that figure, could end four living generations of
+   wondering with a sentence — and the quest's spine is that the Fool declines it.
+   `[Fool options are limited to gentle wonder or deflection; none reveals the Dancer's
+   nature or that the watching ends when the Fool's journey does. Earnest — "It's
+   beautiful. Keep looking." / foolish — "Sharper than my own eyes, that." Both ≤ 12
+   words.]` (Theme 1, held at arm's length: the answer these hopeful people are chasing
+   is the world's own ending, and the Fool lets them keep the question a while longer.)
+5. **The ache and the laugh.** The honest ache: four generations at one bench, three
+   hundred years, and the answer was never going to be a better lens. The laugh: the eldest
+   cheerfully allows that the spyglasses are, at least, unmatched for spotting weather
+   rolling in and neighbors coming up the road — so it's hardly been wasted craft.
 6. **`[If CONFESSED]`.** Once the Fool knows the truth, the not-telling stops being mere
    tact and becomes plain mercy — the Fool now knows exactly what clearer sight would cost
    these people. Played entirely in the withholding; no dialogue option is added that
@@ -68,9 +68,10 @@ do, and never one step closer.
   not reveal the Dancer's identity or that finishing ends the world), §Themes 1, §Act
   structure (`[If CONFESSED]`), §Dialogue style guide (Fool lines ≤ 12 words with an
   earnest option; the melancholy rule).
-- `design/world.md` §The Axis (always open; the column of silver light in the northern
-  sky, below the horizon south of the equator; the lone dancing figure at its foot, too
-  far to see clearly), §Hard and soft gates (Axis always open).
+- `design/world.md` §The Axis (always open; the glow over the Axis, seen like any
+  landmark only within view distance, §The Spread; the lone dancing figure under it, too
+  far to see clearly), §Hard and soft gates (Axis always open), §What the Stall holds
+  (Side by side: the four generations have been alive together since the Stall).
 - `design/characters.md` §XXI The World (the entry deliberately withholds — this quest
   preserves that reticence), §Regional named NPCs — the Loach family (being promoted in
   the parallel change); §Pip.

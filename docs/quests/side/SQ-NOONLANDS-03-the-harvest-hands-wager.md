@@ -29,9 +29,9 @@ never allowed to break.
    has been level "as long as we've kept count" — said without a flicker of noticing what
    that means.
 2. **The stasis tell.** Watch a few rounds and the pattern is plain: every measure comes
-   out equal, because in the Noonlands nothing is permitted to resolve. Their eternal tie
-   is the frozen world in miniature, carried lightly, as a running gag two friends have
-   built a friendship on.
+   out equal, because nothing in the Sun's held festival is permitted to resolve. Their
+   eternal tie is the frozen world in miniature, carried lightly, as a running gag two
+   friends have built a friendship on.
 3. **The Fool joins in.** A short sheaf-toss game (the Harvest hand Calling loop, or a
    bespoke variant) — the Fool competes, or coaches one of them, learning the toss.
 4. **The break.** One honestly-thrown sheaf — the Fool's own, or one the Fool helps a
@@ -62,9 +62,12 @@ never allowed to break.
 
 ## Consistency references
 
-- `design/world.md` §The Noonlands — the endless harvest festival as the region's joyful
-  surface, held clear and dry in the middle of the storm by its office (the eye); once
+- `design/world.md` §Regions, the Noonlands — the endless harvest festival as the
+  region's joyful surface, held clear and dry in the middle of the storm by its office (the eye); once
   the Sun turns, the rain reaches the heart and the held harvest is brought in;
+  §Living land (the festival harvest is one of only two held harvests, the Sun's);
+  §What the Stall holds, Loops (the tie is a loop inside the festival's tableau; the
+  Fool's help does not finish the held act);
   §World-state matrix
   (`WS_SUN_UNBOUND` — real days returning retires the eternal-tie premise).
 - `design/characters.md` §Regional named NPCs — Poll and Fenner Straw (being promoted in
@@ -81,6 +84,11 @@ never allowed to break.
   slightly gamier one-off variant with a visible tally? (Recommend reusing the Calling
   loop to keep scope down.)
 - Reward tuning — a content-pass decision.
+- **TBD:** before the Sun, does the Fool's broken tie stand, or does the loop level the
+  score again on the next round while the office still holds the festival, so that only
+  after `WS_SUN_UNBOUND` does a running score persist? (`world.md` §What the Stall holds,
+  Loops: help does not finish the held act; a review seat asked for the reset.) The
+  beats above assume the break stands; a call for the script pass.
 - *Physics check (2026-11-26, draft):* the sheaves are the held harvest's, cut on the
   festival ground inside the tableau, so before the Sun they need no growing weather;
   nothing grows in the empty ring, and at its outer edge only heat-hardy crops scrape by

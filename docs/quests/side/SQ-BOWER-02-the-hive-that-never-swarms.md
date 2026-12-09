@@ -14,13 +14,15 @@ fires: []
 ## Introduction
 
 Among the Bower's weeping orchards, an apiarist named Coraline Ashe keeps a hive she is
-very proud of and quietly, deeply uneasy about. Her bees have not swarmed, foraged
-further afield, or changed a single cell of their comb in three hundred years — perfect,
-static, and faintly, unmistakably *wrong*. Rather than say aloud what she suspects, she
-has built a loving little theory around them: her bees are simply *patient*. The player
-can help her tend the hive and, gently, help her stop needing the theory. And if the
-Empress is unbound, the quest pays off in the messiest, happiest scene the Bower has —
-three centuries of held-still bees deciding, all at once, to go absolutely everywhere.
+very proud of and quietly, deeply uneasy about. Her skeps stand inside the Bower's
+tableau, held as things of the Empress's fertility act like the bowed boughs and the
+uncut wheat, and her bees have not swarmed, foraged further afield, or changed a single
+cell of their comb in three hundred years — perfect, static, and faintly, unmistakably
+*wrong*. Rather than say aloud what she suspects, she has built a loving little theory
+around them: her bees are simply *patient*. The player can help her tend the hive and,
+gently, help her stop needing the theory. And if the Empress is unbound, the quest pays
+off in the messiest, happiest scene the Bower has — three centuries of held-still bees
+deciding, all at once, to go absolutely everywhere.
 
 ## Beats
 
@@ -31,11 +33,12 @@ three centuries of held-still bees deciding, all at once, to go absolutely every
 2. **The wrongness.** Helping her work the hive (a gentle, no-combat tending stretch,
    Pip kept respectfully clear) shows the Fool what Coraline will not name: the comb is
    identical cell to cell, the same bees on the same flowers, no brood, no growth, no
-   change — a colony frozen exactly like the garden around it. It is beautiful and it is a
-   held breath (theme 1). The bees are not patient. They are *stopped*.
+   change — a colony held in the Empress's act exactly like the boughs around it, while
+   ordinary colonies beyond the tableau swarm and die as bees do. It is beautiful and it
+   is a held breath (theme 1). The bees are not patient. They are *stopped*.
 3. **The complication.** Pressed even gently, Coraline defends the theory harder, because
    the theory is kinder than the truth: patient bees are a wonder; stopped bees are a
-   grief she tends every morning with smoke and sugar-water. She has kept one experimental
+   grief she tends, turn after turn, with smoke and sugar-water. She has kept one experimental
    skep-box sealed for years — the one hive she has never quite dared to properly wake —
    because as long as it is closed, she never has to find out.
 4. **The ache and the laugh.** The Fool can help her open the experimental box, argue her
@@ -60,11 +63,15 @@ three centuries of held-still bees deciding, all at once, to go absolutely every
 ## Consistency references
 
 - `design/world.md` §The Bower — the overripe, unharvested garden and its faintly-wrong
-  stillness; Coraline's hive is that stasis at the scale of a single colony.
-- `design/world.md` §World-state matrix (`WS_EMPRESS_UNBOUND`) — harvests and the Bower's
-  abundance finally moving, the event the post-unbinding swarm beat (5) rides on.
-- `design/characters.md` §Regional named NPCs — Coraline Ashe (canon), the apiarist
-  this quest promotes.
+  stillness; its tableau names Coraline's skeps as things of the fertility act, so her
+  hive is that stasis at the scale of a single colony.
+- `design/world.md` §What the Stall holds (Two holds) — a beast in an office's act is held
+  until its unbinding, then lives and dies as its kind does; §Living land — bees outside
+  a tableau have lived as normal through the Stall.
+- `design/world.md` §World-state matrix (`WS_EMPRESS_UNBOUND`) — the Bower's held harvest
+  coming in and its tableau let go, the event the post-unbinding swarm beat (5) rides on.
+- `design/characters.md` §Regional named NPCs (§The Bower) — Coraline Ashe (canon), the
+  apiarist this quest promotes.
 - `design/characters.md` §III. The Empress — the region's abundance-as-suffocation
   character (the Empress herself does not appear here).
 - `design/narrative.md` §Themes (1, "endings are a mercy; a thing that cannot change

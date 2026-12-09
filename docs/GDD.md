@@ -20,17 +20,16 @@ this document links to them rather than restating them.
 - **Theme:** Endings are a mercy. A world that cannot end cannot live.
 - **Setting:** The Spread — a storybook-medieval land that is literally a stalled tarot
   reading. Each region grew around one Major Arcana card; the common folk are the Minor
-  Arcana. Nothing has truly ended here for 300 years.
+  Arcana. Nobody has truly ended here for 300 years, and no office has finished its work.
 - **Genre:** Storybook action-adventure. Open-world, boss-driven, single-player.
-- **Form (open; director ruling 2026-11-21):** the game's dimension is not yet chosen.
-  Two forms are documented side by side, and the same design is translated for each:
+- **Form: 3D (director ruling 2026-11-26).** The form left open on 2026-11-21 is 3D.
+  The 2D form is no longer maintained; its material is kept as history, not purged:
   - **3D form** — third-person.
-  - **2D form** — oblique top-down in the *A Link to the Past* tradition: isometric
-    composition as flavor, side-view sequences as punctuation (record:
+  - **2D form** (history) — oblique top-down in the *A Link to the Past* tradition:
+    isometric composition as flavor, side-view sequences as punctuation (record:
     [`final-claude-2d.md`](final-claude-2d.md) §3).
 
-  The globe prototype decides. Engine status:
-  [`design/technical.md`](design/technical.md) §Engine status.
+  Engine status: [`design/technical.md`](design/technical.md) §Engine status.
 
 ### Core Gameplay Mechanics (Brief)
 
@@ -57,6 +56,16 @@ this document links to them rather than restating them.
 3. Mobile (aspirational far-future port; nothing in the design may *require* it, but UI
    and control schemes should avoid decisions that would make it impossible).
 
+**Low-end target:** the game must run well on a laptop with an Intel integrated GPU
+(director, 2026-11-27); how: [`design/technical.md`](design/technical.md) §Performance
+guardrails.
+
+**Rating ceiling: ESRB M / PEGI 18** (director, 2026-12-06). The themes may be mature;
+nothing explicit is shown, and a stream-safe setting skips or replaces scenes. What is
+shown and what the setting covers: [`design/narrative.md`](design/narrative.md)
+§Dialogue style guide; how it works: [`design/technical.md`](design/technical.md)
+§Stream-safe scenes.
+
 ### Monetization
 
 - **Premium, one-time purchase.** No microtransactions, no ads, no season pass.
@@ -65,19 +74,20 @@ this document links to them rather than restating them.
 ### Project Scope
 
 - **v1 scope:** a complete game — all 22 regions, all 21 Arcana, all three endings —
-  in whichever form the globe prototype picks (§Theme / Setting / Genre). The 2D v1
-  decision of 2026-08-11 is reopened by the 2026-11-21 ruling; its reasoning, perspective
-  audit, and amendment list stay recorded in [`final-claude-2d.md`](final-claude-2d.md)
+  in the 3D form (§Theme / Setting / Genre). The 2D v1 decision of 2026-08-11 was
+  reopened by the 2026-11-21 ruling and set aside for 3D on 2026-11-26; its reasoning,
+  perspective audit, and amendment list stay recorded in [`final-claude-2d.md`](final-claude-2d.md)
   (a report, not canon).
 - **Team & staffing model:** one human creative director, with Claude Fable as design
   lead and validator, delegating implementation to Opus- and Sonnet-level agents (never
   Haiku). Planning and validation happen at the top level; execution fans out. The
   binding constraint is therefore **iteration count and coherence, not headcount or
   asset budget** — we have time, and we iterate until it's polished.
-- **Playtime target:** 12–20 hours main journey in the 2D form
-  ([`final-claude-2d.md`](final-claude-2d.md) §1); the earlier 20–30 h figure was the
-  3D-scale estimate. Which applies waits on the form. The completionist figure is
-  **TBD** until the v1 side-quest subset is fixed.
+- **Playtime target:** **TBD.** The 2D form's figure was 12–20 hours main journey
+  ([`final-claude-2d.md`](final-claude-2d.md) §1) and the earlier 3D-scale estimate was
+  20–30 h; with the form now 3D, the target waits on travel times, which wait on the
+  world's size ([`design/world.md`](design/world.md) §Travel on the globe). The
+  completionist figure is **TBD** until the v1 side-quest subset is fixed.
 - **Build order (sequence, not a poverty plan — ship value at every rung):**
   1. **Vertical slice:** the Cliff + the Prestige — MQ00, MQ01, one side quest, core
      combat, Pocket Spread with 1 Trump, one world-state change firing end-to-end.
@@ -120,12 +130,12 @@ journey.
 
 ### Project Description (Brief)
 
-Tarrock is an open-world action-adventure (3D or 2D: the form is open) in which the player, as the
+Tarrock is an open-world action-adventure (3D; the 2D form is kept as history) in which the player, as the
 Fool of the tarot, must defeat ("unbind") the other 21 Major Arcana. The world is a stalled tarot
-reading: the final card was never turned, so nothing — sunsets, verdicts, harvests, deaths —
-has been able to end for three centuries. Each Arcana rules a region shaped by their card,
-and each unbinding permanently transforms the world: the first sunset in 300 years, a
-frozen tower finally falling, mortality returning to the deathless.
+reading: the final card was never turned, so no office has been able to finish its work —
+a sunset, a verdict, a harvest, a death — for three centuries. Each Arcana rules a region
+shaped by their card, and each unbinding permanently transforms the world: the first
+sunset in 300 years, a frozen tower finally falling, mortality returning to the deathless.
 
 Every Arcana unbound before The World yields their Trump, slotted into the Fool's three-card Pocket
 Spread — Past, Present, or Future, upright or reversed — so one card yields six distinct
@@ -194,10 +204,12 @@ Summaries only — each links to its SSOT.
    [`design/arcana.md`](design/arcana.md)
 4. **Open-world traversal** — the Hanged Man's feather-fall (Overturn, per
    [`design/arcana.md`](design/arcana.md) §XII), the Chariot mount, and gravity inversion
-   inside its marked spaces open the map in layers. In the 2D form elevation reads on the
-   ground plane (no climbing verb) and the viewpoint turns to profile only in the
-   side-view sequences listed in [`design/world.md`](design/world.md); in the 3D form the
-   Fool jumps, mantles, climbs what was built or grown, and swims. In both, true cliffs
+   inside its marked spaces open the map in layers. In the 3D form the Fool jumps,
+   mantles, climbs what was built or grown (a rule under review), swims, and rises on the
+   Bindle's sky-lantern to glide down with the feather-fall; in the 2D form (history)
+   elevation read on the ground plane (no climbing verb) and the viewpoint turned to
+   profile only in the side-view sequences listed in
+   [`design/world.md`](design/world.md). In both, true cliffs
    refuse and every region stays reachable on foot. Rivers run and carry what floats, the
    Bindle's coracle takes to the water from the start, and between walking and the
    Chariot sit slow passage (carters, ferries, boats) and horses.
@@ -211,8 +223,8 @@ Summaries only — each links to its SSOT.
    paid in Coins and a trickle of Renown, never gear; the world starts calling you by
    the job. → [`design/callings.md`](design/callings.md)
 7. **Unfoldings and the day** — the Bindle unfolds into the Fool's own few tools (a
-   lantern, a rod, a coracle known from the start, a float, a sail), usable anywhere once
-   known; a twenty-four-minute in-game day runs from the first step, and the sun joins it
+   lantern, a rod, a coracle known from the start, a float, a sail, a sky-lantern),
+   usable anywhere once known; a twenty-four-minute in-game day runs from the first step, and the sun joins it
    only when XIX is unbound.
    → [`design/combat.md`](design/combat.md) §Unfoldings,
    [`design/world.md`](design/world.md) §Time
@@ -240,11 +252,11 @@ Summaries only — each links to its SSOT.
   × 4 ranks (palette/prop variants — the *only* place enemy art is shared); **21 fully
   bespoke Arcana** — unique design, silhouette, and animation set each, sized to their
   encounter, and more than one character where the card demands it (the Lovers are two
-  duelists; the Moon's Anti-Fool deliberately wears the player's own sprite set); 22
+  duelists; the Moon's Anti-Fool deliberately wears the player's own art set); 22
   region kits built from a shared medieval-storybook kit + per-region signature props;
-  the Chariot mount. Production standards for the 2D art itself are being set in
-  `godot/art/ART-REQUESTS.md` and promoted into
-  [`design/art-bible.md`](design/art-bible.md) as they settle.
+  the Chariot mount. Production standards live in
+  [`design/art-bible.md`](design/art-bible.md); the 2D form's working standards in
+  `godot/art/ART-REQUESTS.md` are kept as history, no longer maintained.
 - **Sound:** region ambiences in two states (bound/unbound — the audio *is* the world
   change half the time); combat foley; Pip; 22 Arcana leitmotifs over one journey theme.
 - **Code:** see [`design/technical.md`](design/technical.md) — data-driven cards,
