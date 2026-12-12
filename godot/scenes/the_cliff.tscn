@@ -1,0 +1,268 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/the_cliff.gd" id="1_cliff"]
+[ext_resource type="Script" path="res://scripts/cliff_ground.gd" id="2_ground"]
+[ext_resource type="Script" path="res://scripts/grass_field.gd" id="19_grass"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/dead-campfire.png" id="5_dead_campfire"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/fool-bindle.png" id="6_bindle"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/old-fire-ring.png" id="7_fire_ring"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/lean-to.png" id="8_lean_to"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/disturbed-earth.png" id="9_earth"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/old-boot.png" id="10_boot"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/bent-cup.png" id="11_cup"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/walking-stick.png" id="12_stick"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/dead-tree.png" id="13_tree"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/standing-stone-left.png" id="14_stone_left"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/standing-stone-right.png" id="15_stone_right"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/waystation.png" id="16_waystation"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/offering-bowl.png" id="17_bowl"]
+[ext_resource type="Texture2D" path="res://art/game-ready-sprites-v1/frames/environment/props/cliff-lip.png" id="18_cliff_lip"]
+[ext_resource type="Script" path="res://systems/core/interactable.gd" id="20_interactable"]
+[ext_resource type="Script" path="res://systems/enemies/nodes/encounter.gd" id="21_encounter"]
+[ext_resource type="Script" path="res://systems/enemies/encounter_spawn.gd" id="22_spawn"]
+[ext_resource type="Script" path="res://systems/pip/nodes/seekable.gd" id="23_seekable"]
+[ext_resource type="Script" path="res://systems/regions/nodes/waystation.gd" id="24_waystation"]
+
+[sub_resource type="Resource" id="Ambush_Cups"]
+script = ExtResource("22_spawn")
+enemy_id = &"BLANK_CUPS_TWO"
+offset = Vector2(10, -130)
+facing = Vector2(0.96, 0.29)
+
+[sub_resource type="Resource" id="Ambush_Swords"]
+script = ExtResource("22_spawn")
+enemy_id = &"BLANK_SWORDS_TWO"
+offset = Vector2(95, 25)
+facing = Vector2(0.96, 0.29)
+
+[sub_resource type="Resource" id="Ambush_Wands"]
+script = ExtResource("22_spawn")
+enemy_id = &"BLANK_WANDS_TWO"
+offset = Vector2(-70, 115)
+facing = Vector2(0.96, 0.29)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_leap"]
+radius = 150.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trigger"]
+radius = 90.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tree"]
+radius = 220.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_edge"]
+radius = 110.0
+
+[node name="TheCliff" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_cliff")
+region_id = &"CLIFF"
+camera_limits = Rect2(200, -100, 4700, 3600)
+
+[node name="CloudSea" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Base" type="ColorRect" parent="CloudSea"]
+offset_left = -500.0
+offset_top = -800.0
+offset_right = 5500.0
+offset_bottom = 4200.0
+mouse_filter = 2
+color = Color(0.93, 0.88, 0.78, 1)
+
+[node name="BankFar" type="Polygon2D" parent="CloudSea"]
+polygon = PackedVector2Array(-500, 200, 150, -30, 850, 90, 1600, -140, 2500, 60, 3500, -120, 4400, 110, 5500, 280, 5500, 900, -500, 900)
+color = Color(0.88, 0.83, 0.74, 1)
+
+[node name="BankNorth" type="Polygon2D" parent="CloudSea"]
+polygon = PackedVector2Array(-500, 650, 200, 430, 900, 610, 1600, 350, 2400, 530, 3300, 320, 4300, 560, 5500, 440, 5500, 1050, -500, 1050)
+color = Color(0.96, 0.93, 0.86, 1)
+
+[node name="BankSouth" type="Polygon2D" parent="CloudSea"]
+polygon = PackedVector2Array(-500, 2500, 250, 2260, 1000, 2440, 1750, 2180, 2600, 2390, 3500, 2150, 4550, 2430, 5500, 2320, 5500, 4200, -500, 4200)
+color = Color(0.97, 0.9, 0.76, 1)
+
+[node name="BankNear" type="Polygon2D" parent="CloudSea"]
+polygon = PackedVector2Array(-500, 3050, 200, 2860, 950, 3100, 1750, 2820, 2600, 3040, 3500, 2780, 4550, 2980, 5500, 2840, 5500, 4200, -500, 4200)
+color = Color(0.9, 0.86, 0.8, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+script = ExtResource("2_ground")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="DeadCampfire" type="Sprite2D" parent="World/Props"]
+position = Vector2(3750, 2500)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_dead_campfire")
+offset = Vector2(0, -98)
+
+[node name="Bindle" type="Sprite2D" parent="World/Props"]
+position = Vector2(3660, 2470)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_bindle")
+offset = Vector2(0, -122)
+
+[node name="CampA_Ring" type="Sprite2D" parent="World/Props"]
+position = Vector2(2950, 2150)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("7_fire_ring")
+offset = Vector2(0, -101)
+
+[node name="CampA_LeanTo" type="Sprite2D" parent="World/Props"]
+position = Vector2(2820, 2060)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_lean_to")
+offset = Vector2(0, -116)
+
+[node name="CampA_Earth" type="Sprite2D" parent="World/Props"]
+position = Vector2(3090, 2230)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("9_earth")
+offset = Vector2(0, -78)
+
+[node name="CampB_Ring" type="Sprite2D" parent="World/Props"]
+position = Vector2(2600, 1900)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_fire_ring")
+offset = Vector2(0, -101)
+
+[node name="CampB_Boot" type="Sprite2D" parent="World/Props"]
+position = Vector2(2680, 1955)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("10_boot")
+offset = Vector2(0, -160)
+
+[node name="CampB_Cup" type="Sprite2D" parent="World/Props"]
+position = Vector2(2530, 1940)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("11_cup")
+offset = Vector2(0, -92)
+
+[node name="CampC_Ring" type="Sprite2D" parent="World/Props"]
+position = Vector2(3250, 1800)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_fire_ring")
+offset = Vector2(0, -101)
+
+[node name="CampC_Stick" type="Sprite2D" parent="World/Props"]
+position = Vector2(3320, 1760)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_stick")
+offset = Vector2(0, -125)
+
+[node name="DeadTree" type="Sprite2D" parent="World/Props"]
+position = Vector2(2250, 1250)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("13_tree")
+offset = Vector2(0, -110)
+
+[node name="StandingStoneLeft" type="Sprite2D" parent="World/Props"]
+position = Vector2(1570, 1339)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("14_stone_left")
+offset = Vector2(0, -104)
+
+[node name="StandingStoneRight" type="Sprite2D" parent="World/Props"]
+position = Vector2(1740, 1141)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("15_stone_right")
+offset = Vector2(0, -107)
+
+[node name="Waystation" type="Sprite2D" parent="World/Props"]
+position = Vector2(1430, 1000)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("16_waystation")
+offset = Vector2(0, -119)
+
+[node name="OfferingBowl" type="Sprite2D" parent="World/Props"]
+position = Vector2(1500, 1070)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("17_bowl")
+offset = Vector2(0, -84)
+
+[node name="CliffLip" type="Sprite2D" parent="World/Props"]
+position = Vector2(1100, 600)
+texture = ExtResource("18_cliff_lip")
+offset = Vector2(0, -89)
+
+[node name="TallGrass" type="Node2D" parent="World"]
+y_sort_enabled = true
+script = ExtResource("19_grass")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="DEFAULT" type="Marker2D" parent="Markers"]
+position = Vector2(3820, 2560)
+
+[node name="WAYSTATION_CLIFF" type="Area2D" parent="Markers"]
+position = Vector2(1430, 1000)
+script = ExtResource("24_waystation")
+event = &"MQ00_RESTED"
+one_shot = false
+waystation_id = &"WAYSTATION_CLIFF"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Markers/WAYSTATION_CLIFF"]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="LeapPoint" type="Area2D" parent="."]
+position = Vector2(1150, 650)
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeapPoint"]
+shape = SubResource("CircleShape2D_leap")
+
+[node name="Encounters" type="Node2D" parent="World"]
+
+[node name="WaystationAmbush" type="Node2D" parent="World/Encounters"]
+position = Vector2(1655, 1240)
+script = ExtResource("21_encounter")
+trigger_radius = 200.0
+quest_event_on_cleared = &"MQ00_AMBUSH_CLEARED"
+respawns_on_rest = false
+spawns = Array[ExtResource("22_spawn")]([SubResource("Ambush_Cups"), SubResource("Ambush_Swords"), SubResource("Ambush_Wands")])
+
+[node name="Seekables" type="Node2D" parent="World"]
+
+[node name="DisturbedEarth" type="Area2D" parent="World/Seekables"]
+position = Vector2(3090, 2230)
+script = ExtResource("23_seekable")
+reward_event = &"MQ00_KEEPSAKE_FOUND"
+one_shot = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Seekables/DisturbedEarth"]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="QuestTriggers" type="Node2D" parent="World"]
+
+[node name="BindleTrigger" type="Area2D" parent="World/QuestTriggers"]
+position = Vector2(3660, 2470)
+script = ExtResource("20_interactable")
+event = &"MQ00_BINDLE_TAKEN"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/QuestTriggers/BindleTrigger"]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="DeadTreeApproach" type="Area2D" parent="World/QuestTriggers"]
+position = Vector2(2250, 1250)
+script = ExtResource("20_interactable")
+event = &"MQ00_DEAD_TREE_SEEN"
+one_shot = false
+on_approach = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/QuestTriggers/DeadTreeApproach"]
+shape = SubResource("CircleShape2D_tree")
+
+[node name="CliffEdgeApproach" type="Area2D" parent="World/QuestTriggers"]
+position = Vector2(1280, 800)
+script = ExtResource("20_interactable")
+event = &"MQ00_EDGE_REACHED"
+one_shot = false
+on_approach = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/QuestTriggers/CliffEdgeApproach"]
+shape = SubResource("CircleShape2D_edge")

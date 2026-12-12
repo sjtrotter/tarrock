@@ -1,0 +1,231 @@
+{
+  "source": "art/game-ready-sprites-v1/frames/fool/directions/east.png",
+  "crop": [
+    42,
+    22,
+    213,
+    456
+  ],
+  "crop_size": [
+    171,
+    434
+  ],
+  "origin": [
+    80.0,
+    431.0
+  ],
+  "figure_height_px": 434,
+  "note": "baked by tools/spike/build_cutout_parts.py - placement measured against the still, transform baked into the art, so sprites are drawn at unit scale and zero rest rotation",
+  "parts": {
+    "head": {
+      "file": "head.png",
+      "size": [
+        93,
+        132
+      ],
+      "offset": [
+        -60.2,
+        -99.88
+      ],
+      "rig_position": [
+        23.0,
+        -331.0
+      ]
+    },
+    "torso": {
+      "file": "torso.png",
+      "size": [
+        103,
+        194
+      ],
+      "offset": [
+        -56.49,
+        -42.51
+      ],
+      "rig_position": [
+        15.0,
+        -306.0
+      ]
+    },
+    "arm_upper": {
+      "file": "arm_upper.png",
+      "size": [
+        70,
+        117
+      ],
+      "offset": [
+        -16.74,
+        -5.38
+      ],
+      "rig_position": [
+        9.0,
+        -313.0
+      ]
+    },
+    "arm_lower": {
+      "file": "arm_lower.png",
+      "size": [
+        64,
+        67
+      ],
+      "offset": [
+        -12.26,
+        -59.59
+      ],
+      "rig_position": [
+        20.0,
+        -228.0
+      ]
+    },
+    "arm_far_upper": {
+      "file": "arm_far_upper.png",
+      "size": [
+        46,
+        105
+      ],
+      "offset": [
+        -23.2,
+        -8.8
+      ],
+      "rig_position": [
+        3.0,
+        -315.0
+      ]
+    },
+    "arm_far_lower": {
+      "file": "arm_far_lower.png",
+      "size": [
+        39,
+        70
+      ],
+      "offset": [
+        -9.75,
+        -5.0
+      ],
+      "rig_position": [
+        11.0,
+        -233.0
+      ]
+    },
+    "leg_near_thigh": {
+      "file": "leg_near_thigh.png",
+      "size": [
+        53,
+        90
+      ],
+      "offset": [
+        -28.38,
+        -22.58
+      ],
+      "rig_position": [
+        18.0,
+        -169.0
+      ]
+    },
+    "leg_near_shin": {
+      "file": "leg_near_shin.png",
+      "size": [
+        83,
+        108
+      ],
+      "offset": [
+        -37.92,
+        -3.0
+      ],
+      "rig_position": [
+        18.0,
+        -100.0
+      ]
+    },
+    "leg_far_thigh": {
+      "file": "leg_far_thigh.png",
+      "size": [
+        47,
+        83
+      ],
+      "offset": [
+        -19.32,
+        -20.96
+      ],
+      "rig_position": [
+        -14.0,
+        -169.0
+      ]
+    },
+    "leg_far_shin": {
+      "file": "leg_far_shin.png",
+      "size": [
+        68,
+        101
+      ],
+      "offset": [
+        -23.34,
+        -16.0
+      ],
+      "rig_position": [
+        -14.0,
+        -100.0
+      ]
+    },
+    "knee_cap_near": {
+      "file": "knee_cap_near.png",
+      "size": [
+        39,
+        40
+      ],
+      "offset": [
+        -21.83,
+        -14.51
+      ],
+      "rig_position": [
+        18.0,
+        -100.0
+      ]
+    },
+    "knee_cap_far": {
+      "file": "knee_cap_far.png",
+      "size": [
+        36,
+        38
+      ],
+      "offset": [
+        -15.77,
+        -32.71
+      ],
+      "rig_position": [
+        -14.0,
+        -100.0
+      ]
+    },
+    "bag": {
+      "file": "bag.png",
+      "size": [
+        69,
+        132
+      ],
+      "offset": [
+        -42.77,
+        -34.34
+      ],
+      "rig_position": [
+        -36.0,
+        -365.0
+      ]
+    },
+    "stick": {
+      "file": "stick.png",
+      "size": [
+        136,
+        182
+      ],
+      "offset": [
+        -93.73,
+        -122.3
+      ],
+      "rig_position": [
+        53.0,
+        -271.0
+      ]
+    }
+  }
+}
