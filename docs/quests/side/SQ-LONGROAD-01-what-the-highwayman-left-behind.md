@@ -68,6 +68,8 @@ redemption stay honestly his own to earn or fail, not the Fool's to declare for 
   bad actors, "each seeds a later side quest," which this outline consumes.
 - `world.md` §The Longroad — ring-causeway, milestones, and its role as the road the
   Stillmarsh-bound pilgrims travel.
+- `world.md` §What the Stall holds (Two holds; Side by side) — no person has died since the
+  Stall, which bears on the robbed father (see Open questions).
 - `narrative.md` §Themes (2 — the "highwayman" is a role the Stall ate the man into) and
   §Dialogue style guide (one honest beat in the comedy; unresolved-on-purpose ending).
 - `progression.md` §Renown — restitution rewarded as Coins standing, not loot.
@@ -82,3 +84,10 @@ redemption stay honestly his own to earn or fail, not the Fool's to declare for 
 - Should the returned keepsake carry a small tangible reward (a rose grafting held by the
   family as thanks), or stay Renown-only? Recommend Renown-only unless a grafting source
   is wanted here at content-pass.
+- **TBD: when Vale robbed, and the father.** If the robbery predates the Stall (his trial
+  frozen, like the Widow Culpepper's), the father may be long dead and the grief old,
+  but `world.md` §The Stillmarsh says only that the dying have gathered there *since*
+  the Stall, not whether it drew dying pilgrims before. If the robbery fell in the Stall,
+  the life hold means the father did not die of it: he is among the Stillmarsh's waiting
+  (until `WS_DEATH_UNBOUND`), and "a father's last purse" must fit that.
+  `characters.md` (Gorrister Vale) should say which before script status.

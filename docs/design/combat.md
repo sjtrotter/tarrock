@@ -330,8 +330,8 @@ canon: no person in the Spread can die before `WS_DEATH_UNBOUND` (see
 [`world.md`](world.md) §What the Stall holds), and Pip, who was never dealt into the
 Spread, never can ([`characters.md`](characters.md) §Pip). Pip's invulnerability needs
 no in-fiction excuse after that state fires either; he is simply the one creature the
-Reading never intended to lose. Pip's commands never take a person as their target
-(§Ordinary people).
+Reading never intended to lose. Outside an Arcanum's encounter, Pip's commands never
+take a person as their target (§Ordinary people).
 
 ## Defeat (the Fool at zero petals)
 
@@ -390,8 +390,10 @@ is [`characters.md`](characters.md) §Office creatures). It holds before and aft
 `WS_DEATH_UNBOUND`: a mortal world does not make a Fool who kills.
 
 - **A swing at a person turns aside.** No blow, thrown thing or push of the Fool's hurts
-  a person, and Pip's commands never take one as their target.
-- **No Trump effect lands on a person.** Casting one at them is brandishing.
+  a person, and outside an Arcanum's encounter Pip's commands never take one as their
+  target.
+- **No Trump effect lands on a person** outside an Arcanum's encounter. Casting one at
+  them is brandishing.
 - **Brandishing** (raising the staff at people, or casting at them) makes them cower,
   back off, shout or flee, each by their suit and rank: how each reacts is
   [`npc-system.md`](npc-system.md)'s (§Menace and the watch).
@@ -406,8 +408,8 @@ is [`characters.md`](characters.md) §Office creatures). It holds before and aft
 
 **Not breaches.** Four things look like harm and are not:
 
-1. **An Arcanum's encounter.** The blows land on the office, never on the person beneath
-   it or on an office creature ([`arcana.md`](arcana.md) design rule 4).
+1. **An Arcanum's encounter.** The Fool's blows, Trump effects and Pip's commands all take
+   the office, never the person beneath it or an office creature ([`arcana.md`](arcana.md) design rule 4).
 2. **Fog-masks**, before `WS_MOON_UNBOUND`: the staff breaks the mask, and the lost
    person beneath sinks back into the fog unhurt (§Other enemy families).
 3. **Blanks** are not persons (§Enemies: the Blanks).

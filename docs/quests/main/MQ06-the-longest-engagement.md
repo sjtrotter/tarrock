@@ -423,8 +423,8 @@ that is almost relief and almost terror. And then they close it. Again.
 
 The fight settles into the truth of itself: no blow will win it. However well the Fool
 fights, the two only re-mirror, and the span comes to a standstill — Fool and Betrothed
-and dog, all held, exactly as the pair of them have been held for three centuries.
-The Bindle cannot finish this. Only the question can.
+and dog, all stopped where they stand, exactly as the pair of them have been held for
+three centuries. The Bindle cannot finish this. Only the question can.
 
 **THE QUERENT** *(gently, as the standstill holds)*
 > There. Feel that? That's the fight ending without being won. Some knots don't cut,
@@ -458,7 +458,7 @@ whole work is that they ache equally.]
 
 | Choice | Consequence |
 |---|---|
-| **"The wedding happens here. On the east bank."** | `WS_LOVERS_UNBOUND`, `WS_DIVIDE_EASTMARRIED`. The bride keeps her home; the sea-facing chapel, blessed by generations of the east's own dead, finally rings its bell. But the groom leaves his family seat, his title, and his line behind entirely to be married on another town's floor — and the west loses the wedding it spent three hundred years being *built* to host. Its ancestral hall stays swept and empty for good; its dead built a promise that was kept somewhere else. |
+| **"The wedding happens here. On the east bank."** | `WS_LOVERS_UNBOUND`, `WS_DIVIDE_EASTMARRIED`. The bride keeps her home; the sea-facing chapel, blessed by generations of the east's own dead, finally rings its bell. But the groom leaves his family seat, his title, and his line behind entirely to be married on another town's floor — and the west loses the wedding it spent three hundred years *waiting* to host. Its ancestral hall stays swept and empty for good; its dead built a promise that was kept somewhere else. |
 | **"The wedding happens there. On the west bank."** | `WS_LOVERS_UNBOUND`, `WS_DIVIDE_WESTMARRIED`. The groom's house finally hosts the ceremony its whole lineage was raised around; the west's long vigil ends, at last, on its own floor. But the bride leaves her home and her sea; her family's chapel falls permanently silent, its bell never rung; and the east — the poorer town, counting on the wedding's pilgrims and trade — loses the one future it had left to wait for. |
 
 **If the Fool chooses the east bank** *(`WS_DIVIDE_EASTMARRIED`)*:
@@ -619,10 +619,10 @@ town lets it go silent for good. On the chapel step an east family sits with the
 packed, watching the pilgrims who used to come for a wedding by the sea take the new bridge
 straight over their heads to the celebrations on the far side.
 
-Elsbeth and Wystan, married and mortal and holding hands, walk the finished bridge together
-— toward whichever bank is now their home, and away from whichever one is not. Neither of
-them looks back at the empty hall or the silent chapel. They have looked back enough for one
-lifetime.
+Elsbeth and Wystan, married and themselves again and holding hands, walk the finished
+bridge together — toward whichever bank is now their home, and away from whichever one is
+not. Neither of them looks back at the empty hall or the silent chapel. They have looked
+back enough for one lifetime.
 
 ### EXT. THE DIVIDE: The Old Ferry Landing — DAYS LATER
 
@@ -731,7 +731,7 @@ whichever town loses the wedding still loses the future it built its whole ident
   ferry replaced by bridge traffic.
 - `world.md` §Interaction rules — order-independence (MQ06 `requires: []`, so it may be the
   first unbinding; nothing here assumes a prior Trump); the `[If WS_HIEROPHANT_UNBOUND]`
-  variants handle the weddings-resume state without depending on it.
+  variants handle the weddings state without depending on it.
 - `characters.md` §VI. The Lovers — Elsbeth (east) and Wystan (west); devotion turned
   "exquisite cowardice"; the "unwelcome witness" framing; names never used bound, returning
   together at the unbinding.

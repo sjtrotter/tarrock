@@ -13,8 +13,8 @@ fires: []
 
 ## Introduction
 
-Deep in the Veil's sealed stacks, an under-librarian named Brother Fenwick Cray has built
-decades of quiet faith on a single shelved volume he is certain proves the Reading can
+Deep in the Veil's stacks, an under-librarian named Brother Fenwick Cray has built
+decades of quiet faith on a single volume, kept on the under-librarians' own working shelf outside the wax, that he is certain proves the Reading can
 never end. The player does not come looking for his book — they come hunting a *different*
 lost text, following Pip's nose down aisles no one has walked in three centuries — and
 stumble across Cray's proof by accident. The truth of it is gentler and sadder than any
@@ -26,7 +26,7 @@ about a library that has confused its own stopped clock for the shape of eternit
 
 ## Beats
 
-1. **The hook.** The Fool is tracing a lost index-text through the sealed stacks (a
+1. **The hook.** The Fool is tracing a lost index-text through the stacks (a
    fetch-thread of Pip's Seek and careful, hush-bound movement past dozing archivists, in
    the Veil's stealth-and-riddle register). Brother Fenwick Cray (canon, `characters.md` §Regional named NPCs), an under-librarian who has
    made this aisle his life, offers to help — for the price of the Fool hearing him out
@@ -89,7 +89,7 @@ about a library that has confused its own stopped clock for the shape of eternit
   Note: the author was stopped by the Stall and nobody has died since, so the author is
   alive somewhere, and once an office is unbound people can finish what the Stall left
   half-done (`world.md` §How people live). Who and where the author is, whether they are
-  among the Veil's looped (its tableau beyond the press is **TBD**, MQ02), and whether
+  among the Veil's looped (its tableau beyond the press and the wax over the common stacks is **TBD**, MQ02), and whether
   they ever finish the book are open.
 - Whether the lost index-text the Fool came for should tie into another Veil quest or the
   Scattered Deck hunt, or stay local flavor.

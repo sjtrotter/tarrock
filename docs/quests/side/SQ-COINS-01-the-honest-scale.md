@@ -27,8 +27,8 @@ truly fair deal is, to this suit-culture, its own quiet form of care.
    grave seriousness Coins culture reserves for fairness itself — no shouting, just cold,
    precise, increasingly personal accounting.
 2. **The complication.** Neither is cheating. The scale itself has drifted, imperceptibly,
-   over 300 years of stasis — a hairline warp in wood that's never once been re-seasoned
-   because nothing in the Noonlands' golden heart has been allowed to age naturally. Both
+   over 300 years — a hairline warp in wood that's never once been re-seasoned, because nobody
+   at the market thinks to mend what has always been there. Both
    merchants have been unconsciously "correcting" for a fault they never identified, which
    is why their figures never quite agree.
 3. **The investigation.** The Fool can borrow calibration weights from a Confluence
@@ -63,9 +63,12 @@ truly fair deal is, to this suit-culture, its own quiet form of care.
   ring of storm, which three hundred years of hot rain have scoured as the held heart
   has not been), kept distinct from MQ19's Sun/storm content by focusing on ordinary
   commerce rather than the region's central crisis.
-- `design/world.md` §Hydrology rule — the "wood warped by 300 years of unaging stasis"
-  detail is written to be consistent with the broader canon idea that stasis has
-  physical, checkable consequences, the same logic the hydrology rule applies to water.
+- `design/world.md` §Hydrology rule — the "wood warped over 300 years" detail is written
+  to be consistent with the broader canon idea that stasis has physical, checkable
+  consequences, the same logic the hydrology rule applies to water; §What the Stall holds
+  (Two holds) — a thing in an office's act is held unchanged until its unbinding, and
+  anything outside the act ages as its kind does, so a scale that warped stands outside
+  the Sun's act (see Open questions).
 - `narrative.md` §Dialogue style guide — the driest-jokes register applied throughout;
   melancholy rule satisfied by the quiet relief beat under the closing argument.
 
@@ -75,3 +78,10 @@ truly fair deal is, to this suit-culture, its own quiet form of care.
   Coins-heavy markets (Wheelhouse, Undervault), or stay local to the Noonlands?
 - Whether the recalibrated scale should be a discoverable, interactable prop afterward
   (flavor-only — no mechanical function) as a small piece of environmental storytelling.
+- **TBD: the market and the Sun's tableau.** The Noonlands' tableau is "the golden heart,
+  the festival and its harvest" (`world.md` §The Noonlands), and a thing held in an act
+  cannot warp (`world.md` §What the Stall holds, Two holds). Where the harvest market
+  stands relative to that act (and whether its merchants are looped), and what grain it
+  trades while the festival harvest is held and nobody crosses the storm ring between
+  the edge and the eye, are not settled in `world.md`; pin them there before script
+  status.

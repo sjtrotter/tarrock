@@ -201,7 +201,7 @@ Spread's granary, until MQ03; and the Noonlands' festival harvest, the Sun's, un
 - **Hunting.** People have hunted all through the Stall. Whether and how the Fool hunts
   (a free verb, or a Calling) is **TBD**.
 - **Beasts and the Fool.** How beasts meet the Fool, before Strength and after, is
-  [`combat.md`](combat.md) §Other enemy families'; cruelty to an animal is a deed
+  [`combat.md`](combat.md) §Other enemy families; cruelty to an animal is a deed
   ([`combat.md`](combat.md) §Ordinary people).
 - **Herds** are kept as records, and single beasts are drawn from them only near the Fool
   ([`technical.md`](technical.md) §The world in layers).
@@ -434,7 +434,10 @@ settled with the region's quest. Every tableau's extent is **TBD** at its greybo
   **TBD:** whether the office's light shows as a moon of its own over the pillars or
   only as lit mist; how the moon-dial task (MQ02) reads under it. *Tableau:* the
   cloister's printing press, built and set, its first sheet held for three hundred years
-  (its release prints it: the `WS_PRIESTESS_UNBOUND` row); the rest is **TBD** (MQ02).
+  (its release prints it: the `WS_PRIESTESS_UNBOUND` row), and the skin of grey wax over
+  the common stacks, a thing of the act (knowledge that stopped teaching): it cracks at
+  the release and those books can be read again. The sealed shelves, the world's secrets,
+  are not the tableau's and stay sealed. The rest is **TBD** (MQ02).
 - **The Bower (III):** A garden gone glorious and wrong — orchards so heavy the boughs
   weep, wheat to the horizon that may never be cut. Overripe abundance as horror-lite.
   It stands in the living band, never scorched: the Empress's abundance must be real, so
@@ -608,7 +611,7 @@ people of a region whose own office is still bound. How people spend their days:
 | `WS_PRIESTESS_UNBOUND` | MQ02 | The Veil's mist lifts world-wide: hidden doors become visible to all players (not just Trump users); NPCs begin dreaming (new bark pool everywhere). The press in the Veil's cloister prints its first sheet, held since the Stall: it prints what was always meant to be read, and the sealed shelves stay sealed. Her verb of life is the printed word: printed sheets, almanacs and reading aloud spread worldwide, and remedies with them, faster than word of mouth alone (§How people live). |
 | `WS_EMPRESS_UNBOUND` | MQ03 | The Bower's held harvest comes in and the granary opens: food prices halve across the Spread (§Regions, the Bower); Bower stranglevines recede opening its interior; the Bower's famine sidequests resolve. Her verb of life is conception among persons: once `WS_DEATH_UNBOUND` has also fired, in either order, persons can conceive again ([`npc-system.md`](npc-system.md) §Ambient lives). |
 | `WS_EMPEROR_UNBOUND` | MQ04 | Bastion gates open; curfew barks replaced; **petty crime returns** (new ambient crime events world-wide — freedom has texture). |
-| `WS_HIEROPHANT_UNBOUND` | MQ05 | The bells fall silent, then ring *new* songs; weddings/festivals resume as ambient events in every settled region. |
+| `WS_HIEROPHANT_UNBOUND` | MQ05 | The bells fall silent, then ring *new* songs; the Chantry's weddings no longer wait on a sacred hour that never comes, and weddings and festivals become common ambient events in every settled region (its verb of life: §Verbs of life, above). |
 | `WS_LOVERS_UNBOUND` | MQ06 | The Divide is bridged; towns unite per MQ06 choice (`WS_DIVIDE_EASTMARRIED` / `WS_DIVIDE_WESTMARRIED`); ferry replaced by bridge traffic. |
 | `WS_DIVIDE_EASTMARRIED` | MQ06 (branch; exclusive with `WS_DIVIDE_WESTMARRIED`) | The wedding is held on the east bank: the sea-chapel's bell rings; the groom leaves the west's family seat; the west's hall stays swept and empty. |
 | `WS_DIVIDE_WESTMARRIED` | MQ06 (branch; exclusive with `WS_DIVIDE_EASTMARRIED`) | The wedding is held in the west's hall: the bride leaves her home and sea; the east's chapel falls silent and the east loses its pilgrim future. |

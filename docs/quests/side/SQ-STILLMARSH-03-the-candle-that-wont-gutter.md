@@ -55,7 +55,9 @@ never grim.
 **[If WS_DEATH_UNBOUND: …]** — If the Fool unbinds Death after meeting Corse, the candle
 finally gutters — its first honest guttering in three hundred years. Corse does not
 grieve any louder for it; he simply watches it go out and thanks the Fool for having sat
-with him *before* it did. The tallow merchant, absurdly and unbidden, brings him a fresh
+with him *before* it did. (The candle goes out at the release, as the tableau lets go;
+his wife's own passing is hers, in the days the Stillmarsh empties, and stays off
+screen.) The tallow merchant, absurdly and unbidden, brings him a fresh
 unlit candle — "for when you're ready" — and the two of them stand in the smell of cold
 wax, not arguing, for once. The laugh inside the ending.
 

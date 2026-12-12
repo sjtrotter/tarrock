@@ -35,7 +35,7 @@ unbound while Tibb is mid-row, the ending waits for him in a shape he chooses hi
    reach the end. The game lets the player *feel* that before anyone says it.
 3. **The complication.** Between runs, Tibb admits the thing that makes him more than a
    joke: he stopped believing in the theory decades ago. He keeps at it because a man
-   racing a tide at least has something to *do* with his hours, and the alternative — 
+   racing a tide at least has something to *do* with his hours, and the alternative —
    standing still in a garden that will not let anything be finished — is worse. The
    earnest uselessness is a choice, not a delusion (theme 1).
 4. **The ache and the laugh.** The Fool can throw everything into one more genuine

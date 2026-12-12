@@ -598,9 +598,9 @@ Mixer's-apprentice Calling shifts to orders that can be *finished* (`callings.md
 
 **DELPHINE MARCHETTI Random Lines** *(post-unbinding)*
 
-> I finished four orders before noon. *Finished* them. Poured out, corked, done, next. I
-> nearly wept over the first cork. You'll want an elixir for the road — on me, for the
-> steering.
+> I finished four orders before the second bell. *Finished* them. Poured out, corked, done,
+> next. I nearly wept over the first cork. You'll want an elixir for the road — on me, for
+> the steering.
 
 > Turns out the whole guild knew how to temper all along. They just weren't *allowed* to
 > pour anything out. Three hundred years of held breath and it was only ever a rule.
@@ -681,8 +681,8 @@ ends here; the Confluence is finished, and the road turns on.
   grief shown, not resolved), §Dialogue style guide (Fool lines ≤12 words with one
   earnest/foolish option; bound Arcana never pair "I" with a personal name; the single
   Querent wink held for the closing beat; every comic scene one honest beat, every sad scene
-  one laugh; Time words: Elgin counts working days, stones and bells, never mornings, since
-  the Sun may still be bound; Addressing the Fool: Elgin's address is a template), §Act II
+  one laugh; Time words: Elgin and Delphine count working days, stones and bells, never
+  mornings or noon, since the Sun may still be bound; Addressing the Fool: Elgin's address is a template), §Act II
   `CONFESSED` variants.
 - `callings.md` — Mixer's apprentice (pour-and-temper repeating orders; post-MQ14 orders can
   be finished), the doorway Delphine's craft sits in.

@@ -22,7 +22,7 @@ personalities live in [`characters.md`](characters.md); their world-state change
    office cracks → the person's *name* returns → they hand over the Trump themselves.
    Nobody drops loot. In an encounter the Fool's blows land on the office, never on the
    person beneath it, and release is the only result. An office creature is never the
-   target (MQ19: the Fool strikes Aurel's shield as he passes, never the pony). The
+   target of a blow or a Trump effect (MQ19: the Fool strikes Aurel's shield as he passes, never the pony). The
    no-harm rule for everyone else: [`combat.md`](combat.md) §Ordinary people.
 5. **Trumps: one card, six expressions.** Each Trump defines a **Past** (passive),
    **Present** (active, costs Fortune), and **Future** (triggered) effect. Slotting a
@@ -129,7 +129,8 @@ trigger reveals *you* — nearby enemies aggro instantly.
 **Unbinding.** `WS_PRIESTESS_UNBOUND` (world.md): the mist lifts; the world starts
 dreaming again; and the press in her cloister prints the first sheet it has held for
 three hundred years (world.md §Regions, the Veil). It prints what was always meant to be
-read. The sealed shelves stay sealed: released, she still keeps secrets, as her third
+read, and the wax over the common stacks cracks so those books teach again. The sealed
+shelves stay sealed: released, she still keeps secrets, as her third
 task asks the Fool to. Her verb of life is the printed word (world.md, the
 `WS_PRIESTESS_UNBOUND` row).
 
@@ -431,7 +432,7 @@ horror. The fight itself: chains, the gilded pit's tiers, and your own choices.
 **Trump XV — Bargain.**
 | Slot | Upright |
 |---|---|
-| Past | Fine-print stock at every shop: potent goods with their costs printed honestly. |
+| Past | Fine-print stock at every shop: potent goods with their costs written out honestly. |
 | Present | Chain-tether: bind an enemy — yank fliers down, drag runners back, anchor bruisers. |
 | Future | When Fortune empties: instant full refill + one stacking curse (until rest). |
 

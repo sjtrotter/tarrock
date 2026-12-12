@@ -30,7 +30,7 @@ a mean thing out loud so you can be done with it.
 2. **The confession.** Three hundred years ago, in a fit of sisterly spite over something
    tiny, she dropped a wish into the Mere *against* her sister — small, mean, the kind of thing
    you'd never say sober. She forgave her sister within the week. The wish, however, is still
-   down there, paused with everything else, and Betsy has spent three centuries mortified that
+   down there, paused with every other wish in the Mere, and Betsy has spent three centuries mortified that
    it might one day wake up and come true on a grudge she no longer holds.
 3. **The request.** She begs the Fool to help her retract it before the wells can ever stir.
    (Pre-unbinding: the wishes are safely paused, so the whole errand is harmless — which she

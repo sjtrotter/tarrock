@@ -26,11 +26,13 @@ a goat who were never going to be talked out of each other.
 ## Beats
 
 1. **The hook.** While herding for the Shepherd Calling (`callings.md`; Pip's favorite,
-   canon), the Fool keeps losing the same goat at dusk. The other herders shrug — she
-   always comes back, so who's counting? Pip is counting. Pip has opinions about the
-   thirteenth goat.
+   canon), the Fool keeps losing the same goat at the end of each shift. The other herders
+   shrug — she always comes back, so who's counting? Pip is counting. Pip has opinions
+   about the thirteenth goat.
+   - `[If WS_SUN_UNBOUND]` She keeps to the light now, by the sky query here (`world.md`
+     §Time): gone as it goes, back with it.
    - Fool (earnest): "One's missing. I'll find her." / (foolish): "Twelve's a fine number."
-2. **The follow.** Tracking the goat up a dusk crag — Pip leading, delighted, tail like a
+2. **The follow.** Tracking the goat up a shadowed crag — Pip leading, delighted, tail like a
    metronome — to a ledge no shepherd bothers with. The route is a gentle traversal read,
    no combat: the goat knows a safe path and the player learns it by watching her take it.
 3. **The find.** The goat has been visiting the frozen tableau — the woman holding the
@@ -74,7 +76,9 @@ a goat who were never going to be talked out of each other.
 - `world.md` §The Maw and §World-state matrix (`WS_STRENGTH_UNBOUND`) — the lion as a
   roaming friendly landmark after unbinding; the frozen tableau before.
 - `narrative.md` §Themes (1 — a gentleness that was there under the stasis all along) and
-  §Dialogue style guide (every comic scene one honest beat; Fool lines ≤ 12 words).
+  §Dialogue style guide (every comic scene one honest beat; Fool lines ≤ 12 words; Time
+  words: before the Sun the Maw has no dusk to slip off at, so the goat keeps to the
+  Calling's shifts, and to the light only once `WS_SUN_UNBOUND` has fired).
 - `progression.md` §Renown / cosmetics — Wands Renown or a cosmetic outfit flourish as the
   only rewards.
 

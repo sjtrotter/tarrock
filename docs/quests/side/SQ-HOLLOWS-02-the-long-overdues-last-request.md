@@ -29,8 +29,8 @@ happens when the player closes that window early.
    already decades late when the world stopped.
 2. **The errand.** The person she wronged waits here too — another of the long-overdue, an
    unnamed soul a few terraces down, findable by the marker Petronella can only describe,
-   never approach. Three hundred years within sight of each other and she still can't
-   cross the ground between. The Fool carries the message, or brings the two together.
+   never approach. Three hundred years of waiting, and now a few terraces apart, and she
+   still can't cross the ground between. The Fool carries the message, or brings the two together.
 3. **The delivery.** Soul to soul, the apology lands. Not a grand absolution — a small,
    plain, earned acknowledgment between two people who have had far too long to think
    about it. (Theme 1: the ending is made a mercy by being *finished properly* first.)

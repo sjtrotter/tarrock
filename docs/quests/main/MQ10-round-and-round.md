@@ -118,7 +118,7 @@ END CUT SCENE
 | The Fool | Deuce's response |
 |---|---|
 | Which half is better off? | Ask me on a full stomach and I'll say the lucky. Ask me hungry and sleepless and I'll say the cursed — at least they've got each other. Luck's a lonely thing to have guaranteed. |
-| Why doesn't the Wheel turn? | Same reason the sun won't set two regions over. Somebody up there stopped playing and called it winning. A wheel that can't turn isn't luck, friend. It's a verdict with a paint job. |
+| Why doesn't the Wheel turn? | Same reason the sun won't set two regions over. [If WS_SUN_UNBOUND: Same reason the sun sat out three hundred years before it was dealt back in.] Somebody up there stopped playing and called it winning. A wheel that can't turn isn't luck, friend. It's a verdict with a paint job. |
 | Can I really change it? | You're the first thing to walk in here that the odds don't have a number for. So — maybe. That's more "maybe" than this town's seen in three centuries. |
 | Show me the lucky side. *(foolish)* | 'Course you want the lucky side first. Everyone does. Go on — go win a bit. See how long it takes to feel wrong. |
 

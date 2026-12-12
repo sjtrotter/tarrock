@@ -20,7 +20,7 @@ burning on his round, counted and re-counted, in the quiet certainty that the nu
 invited along for a single round, expecting a lamplighting errand, and instead walks a man
 slowly toward the thing he has spent decades not-quite-admitting: the counting was never
 about the number. It is the Dim's gentlest small quest — one old fellow, one dark
-mountain, one companionable evening, and a truth set down as lightly as a lamp.
+mountain, one companionable round, and a truth set down as lightly as a lamp.
 
 ## Beats
 
@@ -33,11 +33,11 @@ mountain, one companionable evening, and a truth set down as lightly as a lamp.
      help."
 2. **The round.** Walking the route lamp by lamp through the permanent dusk, the Fool
    lighting or re-trimming as Wick counts aloud — a slow, companionable rhythm, no combat,
-   the region's whole mood in one evening's work.
+   the region's whole mood in one round's work.
 3. **The complication.** As the count climbs, Wick's certainty frays: a lamp gutters, then
    another catches, and the number he wants keeps sliding away by ones. He's chased it for
    decades; he lets the Fool see, for the first time, how much he's staked on a sum that
-   was never going to balance in a world that cannot change.
+   was never going to balance in a world that would not let him finish it.
 4. **The turn.** Somewhere past the last lamp, Wick stops counting — not because it came
    out even, but because, saying the numbers aloud to another person for once, he hears
    himself and knows. The even total was never the point. The point was the round, the
@@ -47,7 +47,7 @@ mountain, one companionable evening, and a truth set down as lightly as a lamp.
    "ruined his figures for a week" — the honest beat and the laugh in the same breath.
 6. **Closing beat.** Wick keeps walking the round — he always will — but the muttered
    counting eases out of his barks, replaced by talk. A Cups Renown gain (for the company
-   more than the work) or a cosmetic lamplighter's flourish may reward the evening.
+   more than the work) or a cosmetic lamplighter's flourish may reward the round.
    - `[If WS_HERMIT_UNBOUND]` If the Hermit is later unbound, Wick's round shortens as
      fewer lamps are needed (`callings.md`); he tells the Fool, dry, that at least now the
      count comes out lower — and that he doesn't count it anymore anyway.
@@ -56,7 +56,7 @@ mountain, one companionable evening, and a truth set down as lightly as a lamp.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Round completed | none — NPC-level only | Wick's barks lose the muttered count and gain conversation; a Cups Renown gain or cosmetic lamplighter's flourish may reward the evening. No `WS_*` flag is set. |
+| Round completed | none — NPC-level only | Wick's barks lose the muttered count and gain conversation; a Cups Renown gain or cosmetic lamplighter's flourish may reward the round. No `WS_*` flag is set. |
 
 ## Consistency references
 

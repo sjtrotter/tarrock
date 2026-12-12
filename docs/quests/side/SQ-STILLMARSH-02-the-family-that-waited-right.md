@@ -85,4 +85,8 @@ different family and a different weight — an echo, not a retread.
   most, per `progression.md`. The witnessing is the point; confirm.
 - Trigger timing: fixed number of in-game days after `WS_DEATH_UNBOUND`, or fired on the
   Fool's next visit to the Stillmarsh? (Mirrors MQ13's own open question about Gaffer
-  Corlin's death — resolve both the same way for consistency.)
+  Corlin's death — resolve both the same way for consistency.) **TBD.** Two review seats
+  (round 16) proposed that her death be an authored event on the clock, not caused by the
+  Fool's arrival, and that a Fool who comes later finds the house already at its wake
+  (beat 5). Beat 1's "on the very day the Fool comes to call" stands until this is
+  settled.

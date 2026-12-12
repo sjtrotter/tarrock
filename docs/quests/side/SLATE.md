@@ -92,7 +92,7 @@ lifts the mist and makes hidden doors visible to everyone.
 Under-librarian Brother Fenwick Cray has built decades of quiet faith around one shelved
 volume he's convinced predicts the Reading can never end. Hunting a different lost text
 with Pip's nose, the Fool finds Cray's book is simply unfinished — the ink runs out
-mid-sentence, exactly as everything else in the Veil does. Cray doesn't want this pointed
+mid-sentence, as so much in the Veil does. Cray doesn't want this pointed
 out kindly or cruelly; he wants it left alone. A gentle puzzle about a library that has
 mistaken its own paralysis for prophecy.
 
@@ -117,7 +117,8 @@ worships withholding. A small, dry comedy about the one exception nobody ever te
 Sister Marrow has guarded one particular drawer, and only that drawer, for 300 years —
 she has never said what's inside, and the withholding is the entire shape of her days.
 When `WS_PRIESTESS_UNBOUND` fires and hidden doors become visible to all, her drawer
-opens itself in front of anyone who walks past, and the secret (something genuinely
+stands revealed in front of anyone who walks past (it was hidden, never sealed), and once
+it is opened the secret (something genuinely
 modest — old love letters between two archivists dead since before the Stall) is simply
 there to be read. She isn't angry. She's grieving a purpose, and doesn't yet know what a
 keeper is once there's nothing left to keep.
@@ -140,7 +141,8 @@ regrows behind him will break the Bower's whole curse. He is wrong, and he knows
 wrong, and he does it every turn anyway, timing his strokes like a man racing a tide
 he's never once beaten. Helping him try is earnest and useless, which is rather the
 point. [If WS_EMPRESS_UNBOUND: the row he was cutting when the Bower's harvest finally
-comes in stays half-cut forever, by his own request — a monument, not a failure.]
+comes in stays half-cut, roped off by his own request and left to stand until it falls
+as wheat does — a monument, not a failure.]
 
 *Key NPC:* Tibb Wren, farmhand (canon, `characters.md` §Regional named NPCs).
 
@@ -199,7 +201,7 @@ it genuinely comforting — a life with no decisions in it, to him, is a kind of
 When `WS_EMPEROR_UNBOUND` fires and stamping starts requiring judgment for the first
 time, Pell is handed his first real discretionary case, and it is quietly the most
 frightening moment of his life. The Fool can talk him through it, or simply stand by
-while he manages alone — either way, a small, unglamorous act of becoming a person.
+while he manages alone — either way, a small, unglamorous act of becoming his own man.
 
 *Key NPC:* Pell Ashgrove, junior clerk (canon, `characters.md` §Regional named NPCs).
 
@@ -382,7 +384,7 @@ per the region's own dry, hard-won grace.
 
 ### The Thirteenth Goat
 
-At the end of every herding turn, one goat from the Shepherd Calling's flock slips away
+At the end of every herding shift, one goat from the Shepherd Calling's flock slips away
 to the same crag and can't be found until the next one starts. Following her (Pip
 delighted, obviously) reveals she's been visiting the frozen tableau of the lion and the
 woman holding its jaws — closer to it, unbothered, than any human dares get.
@@ -536,7 +538,7 @@ spreads the Hanged Man's peace into the world's barks.
 Hermit-adjacent pilgrim Fenwick Sorrel has spent 300 years trying to strike up a real
 conversation with the Hanged Man, convinced there's a profound teaching he's simply not
 patient enough to receive yet. He isn't wrong that patience is the lesson; he's wrong
-that it's a lesson meant for him alone. A whimsical, gently comedy about seeking
+that it's a lesson meant for him alone. A whimsical, gentle comedy about seeking
 enlightenment from someone who's just having a very long nap.
 
 *Key NPC:* Fenwick Sorrel, seeker (canon, `characters.md` §Regional named NPCs).
@@ -670,7 +672,7 @@ some walk back down.
 
 Gambler Fessy Dunmore signed a Devil's bargain generations ago for a run of good luck and
 now wants desperately out, convinced there must be a loophole in Old Nick's scrupulously
-honest contract. There is — the terms were always in plain print — but finding it means
+honest contract. There is — the terms were always written out in full — but finding it means
 actually reading the whole thing, which nobody, including Fessy, ever has. A dry caper
 that plays the Devil's honesty as the joke it always is.
 
@@ -877,7 +879,10 @@ through that first sunset turns out to be enough.
 A running, good-natured sheaf-toss rivalry between two harvest hands has apparently been
 tied, exactly, every single day for 300 years — an impossibility neither will admit
 noticing. The Fool's arrival, and one honestly-thrown sheaf, finally breaks the tie, to
-the enormous, delighted outrage of both competitors.
+the enormous, delighted outrage of both competitors. [**TBD:** the tie is a loop inside
+the Sun's festival tableau, and help does not finish a held act (`design/world.md` §What
+the Stall holds, Loops); whether the break stands before `WS_SUN_UNBOUND` or the score
+levels again next round is undecided, as in SQ-NOONLANDS-03.]
 
 *Key NPC:* rival harvest hands Poll and Fenner Straw (canon, `characters.md` §Regional named NPCs).
 

@@ -84,3 +84,8 @@ Dancer from exactly as far away as its NPCs do, and never one step closer.
 - The Fool's dialogue set needs a human-level authoring pass at script status to guarantee
   no option — confessed or not — reveals the Dancer's nature. This is the quest's single
   load-bearing constraint.
+- **Spyglasses: TBD (director).** They date from about 1608, later than the Spread's
+  storybook late-medieval period (`world.md` §How people live). Whether they stay is the
+  director's call, pending
+  (`docs/reviews/2026-11-20-canon-council/director-rulings-final.md` §U.19); canon
+  wording is unchanged meanwhile, so the Loaches keep their spyglasses.

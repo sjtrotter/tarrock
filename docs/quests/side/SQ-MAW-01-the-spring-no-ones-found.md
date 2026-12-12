@@ -44,7 +44,7 @@ that reading with the quiet satisfaction of a mystery that was never supernatura
 3. **The false crest.** A ledge where lesser climbers turned back, marked with an old
    cairn and a hunter's scratched claim that "there's nothing above this." There is. The
    cairn is the exact height of the myth.
-4. **The find.** Above the last scramble **[the way up follows `combat.md` §Traversal: slopes, mantles and scrambles over broken limestone in the 3D form, never a free-climb on sheer living rock; a ground-plane route in the 2D form]**: a plain spring welling from the limestone,
+4. **The find.** Above the last scramble **[the way up follows `combat.md` §Traversal, 3D form: slopes, mantles and scrambles over broken limestone, never a free-climb on sheer living rock (the material rule, under review while free climbing is undecided)]**: a plain spring welling from the limestone,
    feeding the whole "sourceless" river, precisely where geology insists it must. No
    miracle, no will of the mountain — just water, doing what water does, in a world that
    only *looked* stopped.
@@ -90,3 +90,6 @@ that reading with the quiet satisfaction of a mystery that was never supernatura
   source wanted this high in the Maw at content-pass? Defer to content-design.
 - Does Sask Combe recur as a Shepherd-Calling contact in the Maw (overlapping SQ-MAW-03's
   flock), or stay scoped to this quest? Recommend a light recurrence, not a dependency.
+- **TBD — free climbing.** The director wants free climbing; it is not ruled, and the
+  material rule stands meanwhile (`combat.md` §Traversal, 3D form; Open questions). Beat
+  4's route and the false crest are written to that rule and are revisited if it changes.

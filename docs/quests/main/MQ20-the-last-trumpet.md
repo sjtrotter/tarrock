@@ -766,8 +766,11 @@ END CUT SCENE
   dark, never high day, polar light **TBD**; the sky query behind `NIGHT HERE`), §Climate
   bands (once Death turns the year the high latitudes' winters bring snow, the Hollows'
   terraces under it), §The Hollows tableau (**TBD** whether the trimmed grass is held,
-  staged at the approach), §Global states (`CONFESSED` at MQ13; `ACT_II`/`ACT_III`
-  scaling of the wave).
+  staged at the approach), §What the Stall holds (the life hold: nobody died during the
+  Stall, so the shrines keep the dead of before it; see Open questions on the waiting),
+  §Global states (`CONFESSED` at MQ13; `ACT_II`/`ACT_III` scaling of the wave).
+- `combat.md` §Ordinary people (no-harm covers persons; whether the restless are persons
+  is **TBD**, see Open questions).
 - `characters.md` §XX. Judgement — Clemency (solemn, patient, the grief of a duty
   perpetually almost-done; the freed name, spoken only at the unbinding beat; the
   never-self-name rule while bound). §Regional named NPCs, The Hollows — Fennimore Ashgrove
@@ -805,7 +808,22 @@ END CUT SCENE
   at this stone" (§The Terraced Approach cut scene), and SQ-HOLLOWS-02 has two souls in sight
   of each other for that long, yet before Death the terraces are empty of gathered souls.
   Where did these souls wait before MQ13 — and does the gather bring them here, or were
-  they here all along in some form? Unresolved.
+  they here all along in some form? Unresolved. Two rulings bound the answer: the life
+  hold means nobody died during the Stall, so any soul that has waited three hundred
+  years died before it (`world.md` §What the Stall holds, side by side); and deaths since
+  Death's release are ambient elders' only, rationed and off screen, each with a funeral
+  (`world.md` §World-state matrix, `WS_DEATH_UNBOUND`), so the thousands on the terraces
+  cannot all be people who died since MQ13. Who the waiting are is `world.md` §The
+  Hollows' to say (**TBD**); the lines are unchanged meanwhile.
+- **The restless and the no-harm rule (TBD, `combat.md` §Ordinary people).** The Fool
+  fights the restless spirits on the terraces and the amphitheater floor, and Reap ends
+  them outright. No-harm covers persons, and the four "not breaches" (an Arcanum's
+  office, fog-masks, Blanks, an accepted bout) do not name the dead. The waiting and the
+  restless are one kind (Fennimore, a named ghost, reads as a person), so whether the
+  restless are persons, and if so what the Fool's blows and Reap do to them (send them
+  back into the grave unhurt, as a fog-mask's wearer sinks back into the fog?), is
+  `combat.md`'s to rule, with the Herald's encounter in `arcana.md` §XX. The encounter is
+  unchanged meanwhile.
 - **2D systems record to update.** `docs/gauntlet-systems/STATUS.md` records a 2D region-edge
   gate on `WS_DEATH_UNBOUND` for the Hollows; under the 2026-11-21 ruling that edge gate is
   wrong and the gate belongs on this quest's start. Not changed here.

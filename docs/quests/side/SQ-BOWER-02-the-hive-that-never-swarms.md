@@ -43,13 +43,13 @@ deciding, all at once, to go absolutely everywhere.
    because as long as it is closed, she never has to find out.
 4. **The ache and the laugh.** The Fool can help her open the experimental box, argue her
    gently past the theory, or simply agree the bees are lovely and leave her the comfort.
-   The laugh: Coraline has, over three centuries, developed extremely firm views on bee
-   temperament that no living beekeeper could possibly confirm. The honest beat: she admits
-   she has been afraid, all this time, that waking them would prove they were never really
-   hers to keep — only the Stall's.
+   The laugh: Coraline has, over three centuries, developed extremely firm views on the
+   temperament of bees that never swarm, which no beekeeper whose bees do could possibly
+   confirm. The honest beat: she admits she has been afraid, all this time, that waking
+   them would prove they were never really hers to keep — only the Stall's.
 5. **[If WS_EMPRESS_UNBOUND] Everywhere at once.** Once the Empress is unbound and the
    Bower's abundance finally *moves*, Coraline's colony erupts into the region's giddiest
-   moment — three hundred years of pent-up bees swarming, foraging, splitting, going every
+   moment — a colony held three hundred years swarming, foraging, splitting, going every
    which way in a joyous chaos she chases around the orchard half-laughing, half-weeping,
    entirely undone. The garden, at last, is alive enough to be a nuisance. She has never
    been happier to be stung.

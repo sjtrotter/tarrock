@@ -111,7 +111,7 @@ whose whole job, for three centuries, has been making strangers welcome.
 > A new face! Oh, and just in time — you've come on the very best day of the year. It's
 > always the very best day of the year, that's the wonderful thing.
 
-> Welcome, welcome. Mind the west fields, they're a touch damp this season — well. This
+> Welcome, welcome. Mind the west fields, they're a touch damp this week — well. This
 > *year*. Well. It'll clear. It always used to clear.
 
 > [If CONFESSED: You'll be the one going card to card, then. Word came down the road
@@ -123,7 +123,7 @@ TRANSITION TO CUT SCENE
 ### CUT SCENE
 
 **BRAMBLE COSS**
-> Bramble Coss — steward of the harvest festival, thirty-one seasons running. [She
+> Bramble Coss — steward of the harvest festival, thirty-one festivals running. [She
 > laughs, and it doesn't quite reach.] Give or take three hundred years. You lose count
 > after the first few, if you're sensible, and I have always been terribly sensible.
 
@@ -552,7 +552,10 @@ below are written in the order the evening is expected to go (whether the cut sc
 the clock is **TBD**, above), and the gameplay between them plays in whatever light the
 hour has reached. A Fool who lingers in the ring meets Bramble and the grain road in full dark; their twilight
 lines ("the last violet", "the last of the light") need full-dark readings — **TBD** at
-the staging pass.]**
+the staging pass. A Fool who leaves the Noonlands before meeting Bramble and comes back
+by day would need `[If DAY HERE]` readings of her scene and of the first-night barks
+(narrative.md §Dialogue style guide, Time words), or those beats lapse with the night:
+**TBD** (Open questions).]**
 
 The amber goes to violet in the gap, the violet to a deep and unfamiliar blue, and the
 sun slides under the western fields and is, for the first time in three hundred years,
@@ -626,7 +629,7 @@ before the Fool arrives.]**
 ### CUT SCENE
 
 **BRAMBLE COSS**
-> Thirty-one seasons. Three hundred years. I know every flag on every pole and the words
+> Thirty-one festivals. Three hundred years. I know every flag on every pole and the words
 > to the reel and where every soul sits to watch it. [she gestures at the dark] I don't
 > remember one single thing about *this.* What's it *for*, an evening? What does a person even
 > — what do you *do*, when the day's allowed to stop?
@@ -715,7 +718,7 @@ them is turning at last, day on one side of it and night on the other. MQ19 ends
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Aurel unbound (duel won; the release lands at exactly clock noon and the sunset plays on from it) | `WS_SUN_UNBOUND` | The first sunset in 300 years plays as a set-piece, while the same turning brings the night side its first dawn; days begin everywhere, each place at its own hour (the sky query, world.md §Time); nocturnal content unlocks wherever night comes; the office's clear eye and its hold on the heat end, and the storm closes over the heart, parting only once, in a narrow gap at its western edge for the first sunset (STAGING note above); it is worse for two or three days, eases after about eleven, and settles into the belt round the world's middle, while the Noonlands cool over weeks (world.md §Regions; climate events, §The world underneath); that changes how the storm sidequests read, never whether they can be finished: each is resolvable as its own `requires` says (SQ-NOONLANDS-01 before the Sun too; SQ-NOONLANDS-02 opens in the new evening, SQ-NOONLANDS-03 reframes as the held harvest is brought in); the Fool receives Trump XIX (Daybreak). If it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
+| Aurel unbound (duel won; the release lands at exactly clock noon and the sunset plays on from it) | `WS_SUN_UNBOUND` | The first sunset in 300 years plays as a set-piece, while the same turning brings the night side its first dawn; days begin everywhere, each place at its own hour (the sky query, world.md §Time); nocturnal content unlocks wherever night comes; the office's clear eye and its hold on the heat end, and the storm closes over the heart, parting only once, in a narrow gap at its western edge for the first sunset (STAGING note above); it is worse for two or three days, eases after about eleven, and settles into the belt round the world's middle, while the Noonlands cool over weeks (world.md §Regions; climate events, §The world underneath); that changes how the storm sidequests read, never whether they can be finished: each is resolvable as its own `requires` says (SQ-NOONLANDS-01 before the Sun too; SQ-NOONLANDS-02 opens in the new evening, SQ-NOONLANDS-03 reframes as the held harvest is brought in); the festival's harvest, held for three hundred years as a thing of the Sun's tableau, can at last be brought in, in the rain, in the days after (world.md §Living land, §Regions); Aurel returns to his own age, the young man he was when the Stall began (arcana.md §XIX); the Fool receives Trump XIX (Daybreak). If it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
 | First night, with the Star already unbound | reads `WS_STAR_UNBOUND` (set by MQ17) | The Mere's returned stars, which require night *here* to be seen (the night side has had them since MQ17), show over the Noonlands in the sunset's gap before the storm closes it (TBD: whether the gap lasts long enough), and in full once the storm eases — the order-motif's second half. |
 
 ## Consistency references
@@ -723,21 +726,30 @@ them is turning at last, day on one side of it and night on the other. MQ19 ends
 - `arcana.md` §XIX. The Sun — the setpiece framing ("the trailer moment"), the
   radiant child-knight on a white pony, the read-his-shadow-not-his-body teaching as the
   fight's single lesson, the sunflower coliseum at permanent high noon, the loss-then-laugh
-  beat, Trump XIX (Daybreak) and its slots, the growing-up-in-the-first-sunset unbinding.
+  beat, Trump XIX (Daybreak) and its slots, Aurel's return to his own age at the first
+  sunset (the camera's pan up to the sun and back down; the office letting go, not the
+  year turning); design rule 4 (the blows land on the office; the pony, an office
+  creature, is never the target).
 - `world.md` §Regions, the Noonlands (the flagship world-change region; a held golden
   festival heart in a ring of storm; the eye, clear and dry by the office's power; the
   office's hold on the heat, the empty ring and the people at its outer edge; the storm
   closing over the heart at the release, its one gap at the first sunset, then building
   and easing into a belt, §Climate bands; the storm never thundering before
-  `WS_TOWER_UNBOUND`, §The world underneath, Weather), §World-state matrix (`WS_SUN_UNBOUND` effects; `WS_STAR_UNBOUND` requiring
+  `WS_TOWER_UNBOUND`, §The world underneath, Weather), §Living land (the festival harvest,
+  one of only two held harvests, a thing of the Sun's tableau, brought in, in the rain,
+  after the release), §What the Stall holds (the tableau and the life hold), §World-state matrix (`WS_SUN_UNBOUND` effects; `WS_STAR_UNBOUND` requiring
   night), §Interaction rules (order-independence for the Star/Sun night pair), §Time (the
   noon gate: the lists open only at clock noon, the clock holds through the bout, the
   release lands at 12:00 and the sunset follows in ordinary time).
 - `progression.md` §Waystations — a rest wakes at morning, noon or midnight.
 - `combat.md` §Weather and the body — crossing the ring is feel only: heat animations for
-  the Fool, Pip panting and seeking shade; no damage, no meter.
-- `characters.md` §XIX. The Sun — Aurel (cheer real and exhausting, a little brother's
-  hero worship, underneath an envy of anyone allowed to age), §The 21 Arcana dialogue rule
+  the Fool, Pip panting and seeking shade; no damage, no meter. §Ordinary people (no harm)
+  — the duel is an Arcanum's encounter, not a breach: the blows land on the office, never
+  on Aurel or the pony; the qualifying bouts are Blanks, not persons.
+- `characters.md` §XIX. The Sun — Aurel (kept the card's child by the office, returning
+  to his own age at the release; cheer real and exhausting, a little brother's hero
+  worship, underneath an envy of anyone who was let grow up); §Office creatures (Aurel's
+  white pony; whether it changes is TBD here), §The 21 Arcana dialogue rule
   (a bound Arcanum never pairs "I" with the personal name until unbinding), §Regional named
   NPCs — The Noonlands: Bramble Coss (MQ19's mourner), with Thatch Corley, Sunny Loft, and
   Poll and Fenner Straw seeded only, as their side quests own them.
@@ -745,7 +757,9 @@ them is turning at last, day on one side of it and night on the other. MQ19 ends
   returns; freedom isn't wanted by everyone — Bramble's grief, shown not resolved), §Act II
   `CONFESSED` variants, §Dialogue style guide (Fool lines ≤ 12 words with an earnest option;
   the one Querent wink, spent on wonder; every sad scene owns one laugh, every comic one an
-  honest beat).
+  honest beat; Time words: before the release nobody names night or evening except as
+  forgotten, and no season is spoken of as present; Addressing the Fool: Aurel's
+  "grandfather" joke is an address template).
 - `npc-system.md` §Bark layers, §rumor propagation — the region-wide first-sunset montage
   carried as a layer-3 world-state bark keyed to `WS_SUN_UNBOUND`, not a set of scripted
   scenes.
@@ -770,9 +784,24 @@ them is turning at last, day on one side of it and night on the other. MQ19 ends
   `art-audio.md` — the note assumes every region with a sky registers its own change at
   its own hour (dusk, first dawn, or the polar sun), which may be a significant
   lighting-system cost.
-- Aurel's aging needs an art-direction call: a smooth morph paced to the sunset, a series
-  of discrete stages, or a single cut under cover of the light going long? Tone note holds:
-  nothing that reads as loss.
+- **[Resolved 2026-12-02/07, director and lead]** Aurel's change is never shown on
+  screen: the camera pans up to watch the sun begin to move and back down as it nears the
+  horizon, and he is older when the dialogue resumes; he returns to his own age, the young
+  man he was when the Stall began, and afterwards ages only as everyone does, once Death is
+  unbound (`arcana.md` §XIX; STAGING note). This retires the morph/stages/cut question.
+  Tone note holds: nothing that reads as loss.
+- **TBD — the camera pan and open play.** The sunset plays in real time with the player in
+  control, but the ruled staging moves the camera up to the sun and back down near the
+  horizon. Whether the pan is a short cut scene at each end with open play between, or
+  holds through the whole descent, is for the staging pass.
+- **TBD — Aurel's pony** (`characters.md` §Office creatures). Whether the white pony
+  changes when Aurel returns to his own age is not ruled; the lead's working call is that
+  it is unchanged (a young man on a small pony). It has left the ring by the sunset
+  (phase two), so this script needs no change either way until the director rules.
+- **TBD — the first-night beats by day.** If the Fool leaves before Bramble's aftermath
+  scene and returns when it is day in the Noonlands, does her scene (and the first-night
+  bark pools) play with `[If DAY HERE]` readings, or lapse with the first night? Either
+  way the scene sets no flag; `WS_SUN_UNBOUND` fired at the release.
 - Should the qualifying-bout ladder be skippable for returning players or higher-Renown
   saves, given it is a soft gate rather than a hard one?
 - The shadow-reading tutorial is delivered here by an **unnamed** device (a squire's
@@ -782,8 +811,8 @@ them is turning at last, day on one side of it and night on the other. MQ19 ends
 - **TBD — when Aurel hands over Daybreak.** The release now lands at noon and the sunset
   runs about six real minutes of open play before the handover at sundown, so a Fool can
   walk out of the ring before the Trump is given. Two council seats lean toward moving the
-  personal handover into the noon release, with Aurel's growing-up and the sunset as its
-  aftermath; the director has not ruled. Until then the handover stays at sundown as
+  personal handover into the noon release, with Aurel's return to his own age and the
+  sunset as its aftermath; the director has not ruled. Until then the handover stays at sundown as
   written.
 - Daybreak's Solar Flare Fortune cost for the order-independent first-Trump tutorial cast
   is TBD at combat tuning (`arcana.md` cost-tier note) — does a first cast here need to be

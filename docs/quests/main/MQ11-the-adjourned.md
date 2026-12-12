@@ -120,7 +120,7 @@ crossword clue he cannot get.
 **CLERK PETTIBONE**
 > To *see* her. Yes. People do ask. Now — under whose docket, in what matter, and holding
 > which place in which queue? Because I have kept every queue in this Assize in perfect
-> order for three hundred years, young — [he squints] — young *whatever-you-are, and I
+> order for three hundred years, young — [he squints] — young *whatever-you-are,* and I
 > have never once lost a file, and I do not intend to begin with you.
 
 END CUT SCENE
@@ -646,6 +646,11 @@ open — and this time, when a case ends, it stays ended. MQ11 concludes here.
   the outline. Confirm this satisfies the side quests' need to own their own reveals, or
   decide whether any of the three should be cut from MQ11 entirely and introduced fresh in
   their own quests.
+- **The Assize's tableau** (`world.md` §Regions, the Assize: **TBD** (MQ11); §What the
+  Stall holds, Loops). The script implies the held act is the adjournment itself (the
+  level scales, the silent verdict-bells), but which of the waiting are looped in it and
+  which live constrained lives around it is not decided here (the knitters, the ladder
+  disputants, Pettibone). **TBD** in the owner doc first, then here.
 - **The minor disputants.** The ladder-dispute petitioners are written as unnamed ambient
   types (First/Second Petitioner) to avoid inventing canon. If the Arbitrate dispute-event
   system later wants a named recurring test-case dispute, one of these may need promoting

@@ -27,8 +27,9 @@ story.
 
 1. **The hook.** In a gilded, quietly crumbling townhouse built entirely on IOUs, Pryce
    (canon, `characters.md` §Regional named NPCs)
-   receives the Fool in a state of elegant panic. Word travels of unbindings elsewhere and
-   of a Wheel that might spin; his creditors — all lucky-siders too, who never once pressed
+   receives the Fool in a state of elegant panic. Word travels of a Wheel that might spin
+   `[If READING_ORDER is not empty: and of unbindings elsewhere, which makes it sound
+   less like a joke]`; his creditors — all lucky-siders too, who never once pressed
    because everyone assumed luck simply held — are beginning to do sums.
 2. **The complication.** Settling means one of two humiliations Pryce can barely face: a
    genuine reckoning, selling down absurd luxuries that (being lucky) keep landing him
@@ -68,6 +69,9 @@ story.
   so the oldest loan on the tab is measured against the Stall, not against families.
 - `world.md` §World-state matrix (`WS_FORTUNE_UNBOUND`) — the coming change Pryce dreads;
   the `[If WS_FORTUNE_UNBOUND already]` coda handles the player who unbinds first.
+- `world.md` §Global states (`READING_ORDER`, queryable by quest variants) — beat 1's
+  rumour of unbindings elsewhere plays only once some Arcanum is unbound, so the hook
+  holds in any play order, the Wheelhouse first included.
 - `characters.md` §The Minors: suit-cultures — Coins row informs the creditor culture and
   Pryce's own gilded patter (a bad Coins man is still a Coins man).
 - `narrative.md` §Themes 1 (endings are a mercy; a thing that cannot lose was never truly

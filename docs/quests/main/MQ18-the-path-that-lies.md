@@ -718,7 +718,8 @@ Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
 - `arcana.md` §XVIII. The Moon — the Anti-Fool as the player's reflection carrying their
   exact current Pocket Spread reversed; the hard-gate on true light; Pip's refusal and the
   false-Pip who leads; the real Pip's howl cracking the glamour and the glass; the black
-  glass water arena under the fixed Moon; Trump XVIII (Glamour) slots and reversed burden;
+  glass water arena under the fixed Moon; the Moon's dog, wolf and crayfish as office
+  creatures, their staging this quest's and TBD (Open questions); Trump XVIII (Glamour) slots and reversed burden;
   §Cross-Trump synergy notes (the three true lights; the self-balancing build-check).
   §Bespoke-boss rule 7 — the Anti-Fool wears the player's rig by design.
 - `characters.md` §Pip — the one fear (the Mirrormarsh), the protection rule and this
@@ -797,6 +798,9 @@ Ivy Ashby's scene resolves nothing by design (Theme 3) and sets no flag.
   office creatures (`characters.md` §Office creatures), so they are persons and the Fool
   can never harm them. Where they stand, what they do in the fog and at the black glass,
   and what becomes of them at the release are **TBD**; this script stages none of them.
+  (One council seat suggested "at the black glass" in round 16; §U.3 left it unruled.)
+  However they are staged, they are never a target in the Anti-Fool fight (`arcana.md`
+  design rule 4).
   Whether any of them is linked to the false Pip is **TBD** too and is not ruled; the
   false-Pip beat stays as written until it is.
 - **Border-settlement naming.** The fog-line settlement is left unnamed to avoid inventing

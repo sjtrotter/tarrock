@@ -17,7 +17,7 @@ A post-unbinding comedy with an ache under it, available once the Fool has drain
 delta (`WS_TEMPERANCE_UNBOUND`). Osgood Fenn built a genuinely respected career mediating
 the endless dispute over the Confluence's half-finished bridge — a role that required real
 tact, precisely because the bridge could never, structurally, be finished. Then physics
-finished it in an afternoon, and Osgood's entire profession, along with a rather large
+finished it at a stroke, and Osgood's entire profession, along with a rather large
 sense of his own importance, evaporated with the receding water. The quest lets the Fool
 watch a self-important man discover he was an office all along, and — gently — find the
 smaller, truer, *endable* work that was hiding underneath it. Distinct from MQ14's Elgin
@@ -29,7 +29,7 @@ Thatch, who mourns the *stone*; Osgood mourns the *dispute*.
    stands complete — the two banks joined by dry stone, scaffolding three centuries
    weathered and suddenly pointless. Travelers walk across without a second thought.
 2. **The redundant broker.** Osgood Fenn (canon, `characters.md` §Regional named NPCs), the
-   celebrated bridge-broker, is out of a career overnight. His standing, his fees, his
+   celebrated bridge-broker, is out of a career all at once. His standing, his fees, his
    whole considerable self-regard rested on the bridge remaining an unsolvable problem —
    and it has been solved by weather.
 3. **Denial (the comedy).** Osgood refuses the obvious. He convenes a mediation summit no

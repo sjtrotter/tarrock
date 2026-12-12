@@ -636,3 +636,13 @@ nobody is hurt; raising the staff at the camp-hands is brandishing, a deed
   is the lynx the hunter bark already named, the cull-trap holds a young bear, and Coz trades
   in "cats, bear". Whether a trapped bear sold for hides and meat fits "each one known" waits
   on that list.
+- **TBD — beasts and people.** Some lines speak of beasts harming people: Coz's "the ground
+  bites as often as the beasts do", the lion that would "eat the puller and then her", the
+  loosed bear "twice as like to gore some fool on the passes"; and bound Strength's "watch it
+  eat the border camps?". Canon rules only how beasts meet the Fool (`combat.md` §Other enemy
+  families: before Strength, predators, boar, bulls and mothers with young fight the Fool, and
+  most beasts flee). Whether beasts attack other people, and what a wound does to a person the
+  life hold keeps from dying (`world.md` §What the Stall holds), are **TBD**, waiting on the
+  director's ruling on beast behaviour and the Fool's hunting. The lion is an office creature
+  and a person, so whether it could ever harm anyone belongs to the same **TBD**. Until then
+  these lines stand as the speakers' fears, and no scene shows a person hurt by a beast.

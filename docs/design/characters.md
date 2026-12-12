@@ -204,7 +204,7 @@ own bound-state dialogue. Boss fight structure, arenas, and Trumps are owned by
   what the mixture needed.
 - **XV. The Devil — Old Nick Lowry.** Traditional meaning: bondage, temptation, the chains
   we choose. Charming, funny, and awful in exactly that order — a contract-keeper who
-  never lies, because the terms were always in plain print, and that is the whole horror
+  never lies, because the terms were always written out in full, and that is the whole horror
   of him. He runs the Undervault as a gilded, consensual pit and genuinely cannot
   understand why anyone would want out of a deal they signed. Regards the Fool as a mark
   worth respecting, and offers them a deal anyway.
@@ -401,7 +401,7 @@ single region, are gathered in the final subsection.
 - **Bram** — the stagehand who runs the House of Mirrors' Vanishing Box, performing a vanish
   that never quite finishes. (SQ-PRESTIGE-01)
 - **Wyn** — Bram's brother, who built half the cabinet with him; quick hands, quicker
-  tongue, and hidden in the mirror-maze since the night of the Stall. (SQ-PRESTIGE-01)
+  tongue, and hidden in the mirror-maze since the Stall. (SQ-PRESTIGE-01)
 
 ### The Veil
 
@@ -417,8 +417,8 @@ single region, are gathered in the final subsection.
   Fool a warning, then looks horrified at her own voice; she must now sit with having
   spoken at all, in a cloister that worships withholding. (SLATE — What the Silence Costs)
 - **Sister Marrow** — an archivist-nun who has guarded one particular drawer, and only
-  that drawer, for 300 years. When the Veil opens, the drawer opens with it, the secret
-  inside turns out modest, and she is left grieving a purpose with nothing left to keep.
+  that drawer, for 300 years. When the Veil's mist lifts, the drawer stands revealed (it
+  was hidden, never sealed) and anyone may open it; the secret inside turns out modest, and she is left grieving a purpose with nothing left to keep.
   (SLATE — The Keeper's Last Secret)
 
 ### The Bower
@@ -636,7 +636,7 @@ single region, are gathered in the final subsection.
   mourning NPC and the face of `world.md`'s "some walk back down" note. (MQ15)
 - **Fessy Dunmore** — a gambler who signed a Devil's bargain generations ago and now wants
   desperately out, sure there's a loophole in Old Nick's scrupulously honest contract;
-  there is — the terms were always in plain print — but finding it means actually reading
+  there is — the terms were always written out in full — but finding it means actually reading
   the whole thing. (SLATE — Old Nick's Fine Print)
 - **Wend Corrigan** — the freed son who, three days after the chains fall, quietly walks
   back down into the pit, unable to bear a life without the comfort his contract promised;
@@ -696,7 +696,7 @@ single region, are gathered in the final subsection.
 ### The Noonlands
 
 - **Bramble Coss** — a festival organizer for whom the endless festival was the only life
-  she knew; she watches the first sunset with open grief rather than joy. MQ19's mourning
+  she remembers; she watches the first sunset with open grief rather than joy. MQ19's mourning
   NPC. (MQ19)
 - **Thatch Corley** — a farmer at the storm ring's outer edge, the last place anyone
   lives on the road in, whose drowned fields, blamed on the storm under the stalled noon,
@@ -770,7 +770,7 @@ single region, are gathered in the final subsection.
   (SQ-WANDS-01)
 - **Grissom Tuppen** — a Coins merchant who has accused a rival of weighting the market's
   shared grain-scale, with the grave seriousness his suit reserves for fairness; neither
-  is cheating, the scale itself having warped over 300 years of stasis.
+  is cheating, the scale itself having warped over 300 years of use.
   (SQ-COINS-01)
 - **Marchpane Fell** — the rival Coins merchant in the same grain-scale dispute, equally
   certain and equally honest; both have been unconsciously "correcting" for a fault

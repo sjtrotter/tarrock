@@ -1,0 +1,5 @@
+# Sweep report SQ-LONGROAD-03..SQ-WHEELHOUSE-03 (condensed by lead)
+- 16 earlier-edited files verified complete; 9 untouched files clean.
+- Edits: MAW-01:47 (drop 2D clause; 3D material climb rule "under review"), :93–95 free-climb TBD; MAW-03:29, :32–33 [If WS_SUN_UNBOUND] variant, :35, :79–81; PRESTIGE-01:23 "the very hour"; SPREAD-02:43 "calling for the dying"; SWORDS-01:47 "first bell", :70–72, :80–83 TBD Knight rank vs holding; STILLMARSH-02:88–92 trigger TBD; STILLMARSH-03:58–60 candle out at release, wife's passing later off screen; UNDERVAULT-01:100–106 print-before-press TBD; VEIL-03 drawer revealed not opened (hidden, never sealed) :20–22, :31–38, :44, :67–68, :72–74, :93–96; WHEELHOUSE-03:30–32 [If READING_ORDER is not empty], :72–74.
+Owner-doc requests: characters.md:419–422 Marrow drawer "stands revealed"; characters.md:404 Wyn "since the Stall"; print before press (characters Fessy, MQ15, SQ-UNDERVAULT-01); characters.md Courts: knight rank/holding; gaslit only in world.md:426, art-audio.md:195.
+Concerns: Prestige band TBD vs NIGHT sluglines; SQ-MERE-01:56–58 seep runs freer vs "Stall stops no water"; NOONLANDS-03 tie-break vs Loops.

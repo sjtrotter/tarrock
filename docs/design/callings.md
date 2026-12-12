@@ -135,7 +135,7 @@ The Shepherd is the one role that is not a loop node: it herds with Pip, and whi
 Pip's commands that is belongs to [`combat.md`](combat.md) §Pip (**TBD** there); it ships
 when Pip's commands do.
 
-## The Callings (at least one per region, a few across the Spread; drafts — tune at content pass)
+## The Callings (at least one per region but the Axis, a few across the Spread; drafts — tune at content pass)
 
 | Region | Calling | The loop | Notes / world-state |
 |---|---|---|---|

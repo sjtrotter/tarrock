@@ -20,7 +20,7 @@ Prestige that isn't the one trying to kill you, friend") and a quieter aside tha
 stagehand who runs it hasn't smiled backstage in longer than anyone can say. The player
 finds Bram mid-routine, patter worn thin as old velvet, performing a vanish that never
 quite finishes. What the Fool uncovers backstage — with Pip's nose for hidden things —
-is a three-hundred-year-old goodbye that got stuck the very night the whole world did. This quest may
+is a three-hundred-year-old goodbye that got stuck the very hour the whole world did. This quest may
 be played before or after MQ01 ("The Greatest Trick"); if the Magician is already unbound,
 the Prestige is packing up around this scene, and the mirror-maze Wyn has hidden in for
 so long is quite literally being carried away in crates. Both timings are written below.
@@ -193,7 +193,7 @@ man sitting very still, listening. He flinches as the Fool's light finds him.
 
 | Choice | Consequence |
 |---|---|
-| Give the letter to Bram | Bram reads it after the show, alone, and weeps — then keeps performing the same vanish, but now leaves a second stool by the cabinet "for whoever's listening." Barks shift to hopeful waiting rather than grief. |
+| Give the letter to Bram | Bram reads it between shows, alone, and weeps — then keeps performing the same vanish, but now leaves a second stool by the cabinet "for whoever's listening." Barks shift to hopeful waiting rather than grief. |
 | Return it to Wyn, unread | Wyn keeps his secret and his hiding place; thanks the Fool quietly and presses a carved wooden top into their hand — "Wyn's, mind, not mine to give twice." Bram never learns more than what the Fool chooses to say aloud. |
 | Press Wyn to deliver it himself | Wyn goes still a long moment, then steps past the Fool toward the front of house. Epilogue bark: Bram, mid-patter, sees a familiar face in the audience's mirror and drops every prop he's holding. |
 
@@ -226,7 +226,7 @@ Returning to Bram with only the tally-marked plank as proof still lands.
 > Then he's not gone. Not gone. I can hold onto that. I can.
 
 Bram's future greeting lines soften from grief toward a stubborn, unresolved hope; he
-leaves the cabinet door unlatched after every show from here on, just in case.
+leaves the cabinet door unlatched between shows from here on, just in case.
 
 [All subsets end here:]
 

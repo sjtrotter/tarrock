@@ -26,13 +26,13 @@ test.
 
 ## Beats
 
-1. **The hook.** Moving through the sealed stacks in the Veil's hush, the Fool is stopped
+1. **The hook.** Moving through the stacks in the Veil's hush, the Fool is stopped
    by Sister Aveline (canon, `characters.md` §Regional named NPCs), who breaks three centuries of vow with a single hurried whisper: do not
    open the shelf in the north transept. Then her hands fly to her mouth and she goes
    rigid, appalled, as though the sound is still hanging in the air where anyone might see
    it.
 2. **The warning proves out.** The Fool investigates the north transept and finds Aveline
-   was right: the flagged shelf is genuinely unsafe — a wax-sealed run of overloaded
+   was right: the flagged shelf is genuinely unsafe — an overloaded run of
    stacks primed to come down, or a trapped reliquary drawer, or a book gone to spore.
    A modest hazard, cleared with care (light traversal / Pip's Seek, no boss), that would
    plainly have hurt someone had she said nothing. She was correct to speak, which somehow

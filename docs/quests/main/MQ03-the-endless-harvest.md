@@ -251,8 +251,7 @@ canopy as ever — nothing here ends.]**
 > Tribute for the Lady. Always more tribute. She does so love a full bowl. I forget, now, what
 > we did before the bowls.
 
-> Don't wake me, there's a dear. It's such a *soft* hour. It's always such a soft
-> hour.
+> Don't wake me, there's a dear. It's such a *soft* hour. It's always such a soft hour.
 
 > [If CONFESSED: They say when you've done your business at the Throne this light ends.
 > Ends. Imagine that. I can't. I've been trying for a hundred years and I can't.]
@@ -454,8 +453,8 @@ Gaffer Nettle stands in the middle of the falling fruit, shears in one hand, and
 them. There is nothing left to prune. The briars he tended for sixty years are simply gone.
 
 **GAFFER NETTLE** *(mourning; he is not angry, which is worse)*
-> Well. There it is. Sixty years at it, every day, and now the trees do it themselves and don't
-> want me. [he turns the shears over in his hands] Funny thing about a job you never asked
+> Well. There it is. Sixty years at it, every day, and now the trees do it themselves and
+> don't want me. [he turns the shears over in his hands] Funny thing about a job you never asked
 > whether it needed doing. You find out all at once, on a Tuesday, that it didn't. And you're
 > left holding the shears. [a dry, wet laugh] Don't mind me, young'un. It's a good thing you've
 > done. It's a *good* thing. I'll want a day or two to remember what my hands are for otherwise,

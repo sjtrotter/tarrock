@@ -222,3 +222,32 @@ Sweep findings to carry forward: MQ10:121 "the sun won't set two regions over" l
 drawer "opens with" the Veil vs the sealed shelves staying sealed; SQ-WHEELHOUSE-03:30
 assumes an earlier unbinding; MQ08 beasts-harming-people lines wait on a ruling; the
 Undervault's "printed" contract before the press (§U.19 style anachronism).
+
+## Quest sweeps finished (2026-12-11, after the WIP commit)
+
+The lead ran the remaining sweeps directly, without an orchestrator: ten parallel writers on
+disjoint files, briefed by `sweep-brief-r16b.md`. Every quest file was checked: earlier
+edits verified line by line and finished, the four untouched main quests (MQ04, MQ05,
+MQ16, MQ20) swept in full, and the §U.8 time-word grep judged hit by hit across all
+quests. Each writer's change rows, TBDs, owner-doc requests and departures are in
+`sweep-reports-r16b/` (one file per writer, condensed by the lead).
+
+### Lead fixes to owner docs and quests
+
+| unit | file | ruling | what changed |
+|---|---|---|---|
+| L | world.md §Regions, the Veil | §U.18, §T.8 | Tableau adds the grey wax over the common stacks (a thing of the act: it cracks at the release and those books teach again); the sealed shelves, the world's secrets, are not the tableau's and stay sealed |
+| L | arcana.md §II Unbinding | §U.18 | The wax over the common stacks cracks; the sealed shelves stay sealed |
+| L | MQ02 :325, :736, :783, Open questions | §U.18 | "sealed wing" → "lost wing" (it is the lost catalogue's wing, not a sealed shelf); wax TBD marked resolved |
+| L | characters.md Sister Marrow; SLATE Keeper's Last Secret; SQ-VEIL-03 Open questions | §U.18 | The drawer stands revealed (hidden, never sealed) and anyone may open it; pending-change note removed |
+| L | characters.md §XV, Fessy Dunmore; arcana.md §XV Past; SLATE Old Nick's Fine Print; SQ-UNDERVAULT-01; MQ15 | §T.8, §U.18 | Contracts are written out by hand in full, since the press prints nothing before `WS_PRIESTESS_UNBOUND`; "fine print"/"small print" kept as idioms; the two TBDs marked resolved |
+| L | world.md matrix, `WS_HIEROPHANT_UNBOUND` | §U.6 | Weddings and festivals no longer wait on the sacred hour and become common ambient events (never a ban before) |
+| L | characters.md Grissom Tuppen | §U.1 | Scale warped over "300 years of use", not "of stasis" |
+| L | characters.md Wyn | §U.8 | "since the night of the Stall" → "since the Stall" |
+| L | MQ19 :126, :632 | §U.8, world.md §Time (a season is 7 days) | Bramble: "thirty-one seasons" → "thirty-one festivals" |
+| L | SLATE :540 | typo | "gently comedy" → "gentle comedy" |
+
+Lead decisions on writers' flags: MQ21:784–786 farewell scoping kept (it reconciles the
+file with itself and with narrative.md §Endings); MQ13:641 "when either baker's reborn"
+kept (both bakers are among the waiting; it reads as "never"); MQ07 Pike's Toll-Fort back
+to DAY kept. Questions that need the director went to GitHub issues (see the commit).

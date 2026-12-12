@@ -15,7 +15,7 @@ fires: []
 
 Wren Astley built her whole self out of being the Maw's finest hunter — a lodge with
 trophies floor to ceiling, a wall of proof that she is the best there has ever been at one
-hard thing. Then Strength was unbound, the Maw's hunts turned from cull to rescue, and the
+hard thing. Then Strength was unbound, the Maw's hunts turned from cull to rescue (that clause waits on the hunting **TBD**), and the
 one hard thing stopped meaning what it meant. The player meets a woman standing in front
 of her own wall, deciding whether she was ever anything besides it. This quest does not
 let the Fool answer that for her. In keeping with the Maw's dry, hard-won grace, it stays

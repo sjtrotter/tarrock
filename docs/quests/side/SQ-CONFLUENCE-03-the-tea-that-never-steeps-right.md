@@ -27,7 +27,7 @@ without borrowing its fight.
 1. **The hook.** Comfrey Cross (canon, `characters.md` §Regional named NPCs) has chased one
    flawless cup since the night before the Stall, and every single attempt is snatched
    away at the perfect moment: a mixer bursts in mid-argument, a half-finished delivery
-   arrives, the water itself hesitates in the kettle. She needs a conspirator.
+   arrives. She needs a conspirator.
 2. **The plan.** Thirty uninterrupted seconds is the whole objective. The Fool clears the
    shop of would-be interrupters, muffles the door-bell, and learns to time the pour
    between the delta's alternating scald-mist and frost-spray bands (a light nod to

@@ -44,8 +44,8 @@ disciplined act, not the lesser one.
 4. **The ache and the laugh.** If Isolde loses outright, she takes it with real
    discipline — no tears, just a request to be taught the argument properly next time,
    which Ser Steel, visibly moved, agrees to on the spot (the ache: pride costs her
-   something real; the laugh: his idea of "properly" starts at dawn, tomorrow, in the
-   rain, because Swords culture never once considers comfort part of the lesson).
+   something real; the laugh: his idea of "properly" starts at first bell, tomorrow, in
+   the rain, because Swords culture never once considers comfort part of the lesson).
 5. **Closing beat.** Isolde becomes Ser Steel's pupil rather than his rival — a small
    promotion of the theme that Swords honor is won through discipline sustained, not a
    single contest decided.
@@ -67,7 +67,9 @@ disciplined act, not the lesser one.
   quest deliberately avoids duplicating MQ04's law-and-Edicts content, staying at the
   level of garrison and Court custom instead.
 - `narrative.md` §Dialogue style guide — earnest Fool option present in every choice;
-  Isolde's discipline-under-loss beat satisfies the melancholy rule's "one honest beat."
+  Isolde's discipline-under-loss beat satisfies the melancholy rule's "one honest beat";
+  Time words (the quest may play while the Sun is bound, so Ser Steel's lesson starts at
+  first bell, never at dawn; `world.md` §How people live: the clock is kept by bells).
 
 ## Open questions
 
@@ -75,3 +77,7 @@ disciplined act, not the lesser one.
   Bastion lore (relevant to other Swords/Bastion side quests), or kept local to this one?
 - Whether Ser Barrow Steel should be written as available for a later cameo (a
   Renown-gated dueling tutor NPC) once this quest establishes him.
+- **TBD:** Knights now have land in return for service (`characters.md` §The Courts;
+  `world.md` §How people live, Land and tenure). Whether Isolde's challenge is for the
+  rank's honour alone or for a Knight's land too, and whose service it would owe, is
+  undecided; the outline assumes the honour. Settle before script status.

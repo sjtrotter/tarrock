@@ -25,7 +25,7 @@ telegraphed timing (with visual beat markers for accessibility). There is one so
 mechanically weightless choice along the way: whether to coax the young chorister Linnet
 into a note of her own. Unbinding the Hierophant fires `WS_HIEROPHANT_UNBOUND` — the
 bells fall silent for the first time in three centuries, then learn new songs, and
-weddings and festivals resume across every settled region. MQ05 has no requirements and
+the Chantry's weddings stop waiting on the sacred hour, and weddings and festivals grow common across every settled region. MQ05 has no requirements and
 may be played in any order in Act I; if the Fool reaches the Chantry after MQ13 (Death,
 "An Ending"), the marked scenes below carry their `[If CONFESSED: …]` variants — by then
 everyone in the Chantry knows what a visit from the Fool finally costs.
@@ -169,7 +169,7 @@ said to the Fool all day, and it is a cage with the door painted to look like a 
 > *(to Linnet, low)* Is he happy?
 
 **CHORISTER LINNET**
-> He's *certain*. He'd tell you that's the same thing. Some mornings I even believe him.
+> He's *certain*. He'd tell you that's the same thing. Some verses I even believe him.
 
 ### CHOICE DIALOG — a note of Linnet's own *(first pick commits; colours the ending, changes nothing else)*
 
@@ -327,7 +327,8 @@ END CUT SCENE
 
 - **He is untouchable while the harmony holds.** The three redirected town-pipes have
   opened recurring off-beat windows in his guard; damage lands ONLY in those gaps, never
-  on the beat.
+  on the beat, and only ever on the office, never on the man beneath it (`arcana.md`
+  design rule 4).
 - **His attacks arrive in strict meter** — organ-stabs, bell-Blank summons, a sweeping
   chord that crosses the whole floor — every one telegraphed *by the audio itself*, on
   the beat, readable to anyone listening. Accessibility mode marks each beat and each
@@ -569,8 +570,8 @@ out through. MQ05 ends here.]**
 
 **Chantry Congregant Random Lines**
 
-> The bells rang something *new* this morning. Well — this hour. Well — we'll have to
-> think of a word for "morning" again, won't we. Fancy needing a word for that.
+> The bells rang something *new* at first bell. Well — at *a* bell. Well — we'll have to
+> learn to count the bells again, won't we. Fancy needing to count them.
 
 > A wedding! An actual wedding, at an hour of their own choosing! I cried. I didn't know
 > I still could. I'd got out of the habit.
@@ -613,13 +614,20 @@ out through. MQ05 ends here.]**
   attacks in strict meter with audio telegraph and accessibility visual beat markers;
   Trump V — Rite (Past/Present/Future effects, reversed *dogma* burden); unbinding =
   "the bells learn new songs."
-- `world.md` §The Chantry — cathedral-town, the same hour/same hymn since the Stall,
-  doctrine-as-weather, choir acoustics off every surface. §Time (held hours, palls, the
-  sky query) — the Chantry has no pall: its held afternoon is the sky's held hour, which
-  `WS_SUN_UNBOUND` lets turn whatever the bells do; `WS_HIEROPHANT_UNBOUND` frees the
-  bells, never the light.
+- `world.md` §Regions, the Chantry — cathedral-town, the same hour/same hymn since the
+  Stall, doctrine-as-weather, choir acoustics off every surface; its tableau is **TBD**
+  (see Open questions). §What the Stall holds — Two holds (Bede, Linnet, Tolliver and the
+  congregation are persons under the life hold), Loops (who in the Chantry is looped waits
+  on its tableau). §Time (held hours, palls, the sky query) — the Chantry has no pall: its
+  held afternoon is the sky's held hour, which `WS_SUN_UNBOUND` lets turn whatever the
+  bells do; `WS_HIEROPHANT_UNBOUND` frees the bells, never the light.
 - `world.md` §World-state matrix (`WS_HIEROPHANT_UNBOUND`) — exact aftermath (bells fall
-  silent, then ring new songs; weddings/festivals resume in every settled region).
+  silent, then ring new songs; the Chantry's weddings stop waiting on the sacred hour; weddings and festivals grow common in every settled region). The
+  matrix's Verbs of life note keeps **TBD** whether a worldwide verb reaches the unlooped
+  people of a region whose own office is still bound; this quest states only the row.
+- `combat.md` §Ordinary people (no harm) and §Enemies: the Blanks — the bell-Blanks are not
+  persons, so silencing them is no breach; `arcana.md` design rule 4 — in the Rite every
+  landed blow falls on the office, never on Bede.
 - `characters.md` §V. The Hierophant — Bede; "genuine comfort to his flock" turned sermon-
   worn; practiced patience with novices over a flicker of real fear the novice is right.
 - `characters.md` §Regional named NPCs — The Chantry — Chorister Linnet (hopes for a new
@@ -630,14 +638,16 @@ out through. MQ05 ends here.]**
   isn't-wanted via Tolliver, 4 the Fool-is-nobody), §Act structure (Act I joy, Act II
   `CONFESSED`), §Dialogue style guide (Fool ≤ 12 words with an earnest/foolish option;
   bound Arcana never couple "I" with a personal name; one Querent wink per quest;
-  melancholy rule; card-language).
+  melancholy rule; card-language; Time words — MQ05 may play while the Sun is bound, so
+  the Chantry counts by bells and verses and no spoken line names a part of the day by its
+  light).
 - `npc-system.md` §Bark layers — pre/post-unbinding world-state barks (layer 3), `ACT_II`/
   `CONFESSED` pool (layer 4), a `READING_ORDER` sequence bark (layer 2).
 - `callings.md` — Bell-ringer's mate ("ring the changes on cue"; post-MQ05 "learn *new*
   peals") seeded in the bark pools.
 - `SQ-CHANTRY-01/02/03` — the flat note, the bell-ringer's mate who can't learn new songs,
   and the wedding that waits; MQ05 leaves each its own NPC and does not pre-empt them, and
-  the weddings-resume aftermath is the shared world-state those side quests read.
+  the weddings aftermath is the shared world-state those side quests read.
 - `quests/TEMPLATE.md` — script format followed throughout.
 
 ## Open questions
@@ -667,3 +677,9 @@ out through. MQ05 ends here.]**
   *(2026-11-23: the held hour these slugs name is the bells' and the hymn's. The light is
   the sky's — the Chantry has no pall (`world.md` §Time) — so after `WS_SUN_UNBOUND` it
   turns over the Chantry while the bells still ring the one hour.)*
+- **The Chantry's tableau is TBD** (`world.md` §Regions, the Chantry). This script stages
+  the Hierophant at the organ, the endless service and the bells' one hour as held. Who is
+  looped (in or bound up with the act) waits on `world.md` (§What the Stall holds, Loops):
+  the choristers holding the chord, the congregation, the bell-ringers. Linnet breaks off
+  from the procession to greet the Fool and leads the Fool to the nave; if the choristers
+  are looped, how she steps out of the act is settled with the tableau.

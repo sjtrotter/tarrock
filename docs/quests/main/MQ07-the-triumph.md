@@ -43,8 +43,9 @@ causeway, four wagons abreast, curving away in both directions until the curve b
 ring and the ring becomes a rumour of distance. To the inward side, far off and centred on
 everything, lies the Axis, which the whole causeway exists to circle and never reach.
 
-**[If the Axis lies within view distance of this stretch of road: a silver glow shows far
-off to the inward side, over the Axis.]**
+**[Staging TBD: if the Axis lies within view distance of this stretch of road (how far it
+shows is TBD, `world.md` §Layout), a silver glow shows far off to the inward side, over
+the Axis.]**
 
 And on the road, always on the road, there is dust. A long banner of it, kicked up by
 something moving fast and moving away, circling the Axis exactly as it has for three hundred
@@ -62,7 +63,7 @@ toll-fort, upstream of the dust.]**
 > anyone thought to ask it where it was going. Mind the dust. There's a whole army inside
 > it, and it is very much not stopping to say hello.
 
-### EXT. THE LONGROAD: Pike's Toll-Fort — DUSK
+### EXT. THE LONGROAD: Pike's Toll-Fort — DAY
 
 GAMEPLAY
 
@@ -504,7 +505,7 @@ She waves the Fool off, not unkindly, and turns back to her cold range and her h
 — but the player can see her, as they go, take one cup down off its hook and, slowly, pour
 it full, and set it on the counter for whoever the new road brings.
 
-### EXT. THE LONGROAD: Pike's Toll-Fort — DUSK
+### EXT. THE LONGROAD: Pike's Toll-Fort — DAY
 
 GAMEPLAY
 
@@ -682,8 +683,10 @@ Longroad is a road again.
 - **TBD — the Chariot's horses and the Triumph mount.** The team is the Chariot's two held
   horses, office creatures (`characters.md` §Office creatures). Whether the mount Trump VII
   summons is one of them, or both, is **TBD**, and so is what the two horses do at the halt
-  and after the release. The script does not stage them beyond the unseen team; it must not
-  show either horse harmed or made the target.
+  and after the release. The Fool never owns or works an office creature, so a mount that
+  is one of them needs that rule's answer first (`callings.md` §Almost anything, **TBD**).
+  The script does not stage them beyond the unseen team; it must not show either horse
+  harmed or made the target.
 - **TBD — the Axis sighting.** Whether the glow over the Axis is within view distance of
   any stretch of the Longroad waits on view distance (`world.md` §The Spread). The opening
   scene carries the sighting as a variant until then.

@@ -17,8 +17,9 @@ For three hundred years Sister Marrow has guarded one particular drawer, and onl
 drawer — never saying what is inside it, the withholding the entire shape of her days.
 Then the Fool unbinds the High Priestess, the Veil's mist lifts, and every hidden door in
 the cloister becomes visible to anyone who walks past — including Marrow's drawer, which
-now opens itself in the open, its secret simply *there* to be read. And the secret is
-small: old love letters between two archivists who died before the Stall, a modest
+now stands in plain sight, its only lock ever the hiding. (It was hidden, never sealed;
+the sealed shelves stay sealed.) Anyone may open it now. And the secret, once it is
+opened, is small: old love letters between two archivists who died before the Stall, a modest
 tenderness kept behind lock and vow. Marrow is not angry that it is out. She is grieving
 a purpose. The quest finds her on the far side of the only job she ever had, learning what
 a keeper is once there is nothing left to keep. This quest is available only after MQ02 ("Between
@@ -29,18 +30,19 @@ the Pillars").
 1. **The hook.** With the mist gone (`WS_PRIESTESS_UNBOUND`), the cloister's hidden doors
    and drawers stand in plain sight the length of the stacks (the sealed shelves stay
    sealed). The Fool finds Sister Marrow (canon, `characters.md` §Regional named NPCs) standing before
-   one such drawer — hers — that has swung open of its own accord, its contents plain to
-   every passing eye for the first time in three centuries. She is not reading them. She
-   is just looking at the open drawer.
-2. **The secret.** The drawer holds a bundle of love letters: two archivists, dead
+   one such drawer — hers — in plain sight of every passing eye for the first time in
+   three centuries, hidden by nothing and shut by nothing but habit. She has not opened
+   it. She is just looking at it.
+2. **The secret.** Opened at last (by Marrow, with the Fool beside her, or by the Fool at
+   her nod), the drawer holds a bundle of love letters: two archivists, dead
    before the Stall, who wrote to each other in the margins of the work and never once
    said it aloud. That is all. No prophecy, no danger, no forbidden knowledge — a private,
    ordinary sweetness that Marrow was set to guard so long ago that everyone who knew why
    it mattered has forgotten.
 3. **The complication.** Marrow's whole self is the keeping. Ask her about the letters and
    she can tell you nothing of the lovers — she never read them; reading was never the job.
-   *Guarding* was. Now the mist that made her necessary is gone, the drawer keeps itself
-   open, and the office that ate three centuries of her (theme 2) has quietly dissolved out
+   *Guarding* was. Now the mist that made her necessary is gone, the drawer hides nothing
+   from anyone, and the office that ate three centuries of her (theme 2) has quietly dissolved out
    from under her (theme 3). She is bereft in a way she has no words for.
 4. **The ache and the laugh.** The Fool can read the letters aloud to her — so the keeper
    finally learns what she kept — or leave them private one last time, or help her decide
@@ -62,12 +64,14 @@ the Pillars").
 
 ## Consistency references
 
-- `design/world.md` §The Veil — the cloister of sealed drawers and archivists in hush,
-  Marrow's whole domain.
+- `design/world.md` §The Veil — the cloister of sealed shelves, hidden drawers and
+  archivists in hush, Marrow's whole domain.
 - `design/world.md` §World-state matrix (`WS_PRIESTESS_UNBOUND`) — the mist lifting and
-  hidden doors becoming visible to all, the exact event that opens Marrow's drawer; this
+  hidden doors becoming visible to all, the exact event that reveals Marrow's drawer; this
   quest hard-requires that flag. The sealed shelves stay sealed (`design/arcana.md` §II,
-  Unbinding): only what was hidden is revealed.
+  Unbinding): only what was hidden is revealed, and revealed is not opened. Marrow's
+  drawer was hidden, not sealed, so once it is seen anyone may open it; nothing opens of
+  itself.
 - `design/world.md` §What the Stall holds (Side by side) — the lovers died before the
   Stall; nobody has died since.
 - `design/characters.md` §Regional named NPCs — Sister Marrow (canon), the archivist
