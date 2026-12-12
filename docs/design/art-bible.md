@@ -121,10 +121,12 @@ artist ran a grunge pass.
 | Fabric | Heavy weave, visible stitching, patchwork repairs, natural fibers |
 | Stone | Rounded and weathered; moss rather than grime |
 
-**The Stall wears the wear.** In bound regions, all aging is three hundred years old
-and *frozen* — polished by the same hands on the same spots, no fresh scuffs, dust
-hanging in the light rather than settling (motes rule, `art-audio.md` §The
-world-state is the art direction). Unbound regions may finally accumulate *new*
+**The Stall wears the wear.** In bound regions, a tableau's aging (`world.md` §What the
+Stall holds) is three hundred years old and *frozen* — polished by the same hands on
+the same spots, no fresh scuffs, its dust hanging in the light rather than settling
+(motes rule, `art-audio.md` §The world-state is the art direction). Outside the
+tableau, three hundred years of real weather, and the lives lived round it, have worn
+the land as they would anywhere. A released tableau may finally accumulate *new*
 wear: fresh mud, dropped petals, yesterday's cart ruts. Weathering state is part of
 the bound/unbound art swap, not a static texture fact.
 
@@ -197,22 +199,28 @@ name. Canonical exemplars (personalities owned by `characters.md`):
 - Mortimer moves gently — the kindest hands in the game.
 - Wendel sways, slightly, like slow rope. Comfortable.
 
-Bound NPCs pose tableau-still; unbound regions loosen into natural idling — the
-posing state is half the world-change read (`art-audio.md` §The world-state is the
-art direction). Boss animation sets are budgeted per Arcana in `arcana.md`.
+The body also answers the weather: cold, heat and wind show in posture, gait and idle,
+never in speed or a number (the reactions: `combat.md` §Weather and the body).
+
+Looped NPCs pose tableau-still (`world.md` §What the Stall holds, Loops); the rest of a
+bound region's people live and move as people do, and at the release the looped loosen
+into natural idling — the posing state is half the world-change read (`art-audio.md`
+§The world-state is the art direction). Boss animation sets are budgeted per Arcana in
+`arcana.md`.
 
 ---
 
 ## Production standards
 
-**2D production (2026-08-17).** The shipping game is 2D (`GDD.md` §Theme / Setting / Genre), so the
-benchmark *procedures* below — render-at-camera-distance, Blender/Unity scale contracts,
-Humanoid-compatible rigs — belong to the historical / 3D telling. Their *intent* transfers
-intact and still gates work in 2D: silhouette first, the fill-black test read at gameplay
+**Two forms (2026-11-21; ruled 3D 2026-11-26).** The game's form is 3D (`GDD.md`
+§Theme / Setting / Genre); the 2D form is kept as history, no longer maintained. The
+benchmark *procedures* below — render-at-camera-distance,
+Blender/Unity scale contracts, Humanoid-compatible rigs — belong to the 3D form. Their
+*intent* transferred intact and also gated work in the 2D form: silhouette first, the fill-black test read at gameplay
 size, clarity over detail, and the shape-language, materials, and costume rules above.
-The 2D sprite and animation standards that replace the procedures are being worked out in
-`godot/art/ART-REQUESTS.md` and `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md`,
-and get promoted into this section by the art lane as they settle.
+The 2D form's sprite and animation standards, which stood in for the procedures, stay in
+`godot/art/ART-REQUESTS.md` and `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md`
+as history.
 
 ### Pose families and held things (2D)
 
@@ -279,9 +287,10 @@ stills, not a cycle. The families, by what the hand is doing:
 - Human-usable props are sized to people and tagged per the prop-scale rule in
   `art-audio.md` §Current build; asset references live only in definitions
   (`technical.md`) — no gameplay dependency on any particular mesh.
-- Every asset ships bound-state-aware where it can be seen in both states: if it
-  would move, flutter, drip, or settle, its bound pose is the *held-breath* version
-  (motes, mid-gesture, glassy water), per `art-audio.md`.
+- Every tableau asset (`world.md` §What the Stall holds) ships bound-state-aware where
+  it can be seen in both states: if it would move, flutter, drip, or settle, its bound
+  pose is the *held-breath* version (motes, mid-gesture, glassy water where the office
+  holds the water), per `art-audio.md`. Free assets answer the wind in both states.
 
 ---
 

@@ -74,5 +74,9 @@ thing in living memory to disturb her frozen sky.
 - Should the visible one-inch nudge (beat 2) be a scripted moment tied to this quest only,
   or a small ambient touch the whole town can witness once? Recommend quest-scoped, to keep
   the Spire's "nothing moves until it all moves" reading intact for MQ16.
+- **TBD (2026-11-23):** beat 2's inch of movement and beat 4's "the nudge came from the
+  Fool's passing" now meet `world.md` §The Fool's wake, where masonry hung mid-collapse is
+  among the office's own effects that never move. Whether the inch stays (and as what,
+  if not the wake) or the beat is restaged is undecided; settle it before script status.
 - Which suit (if any) Wisp reads for, and whether resolving her quest grants a small Renown
   tick or stays reward-free like most side content. Recommend reward-free.

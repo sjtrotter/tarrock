@@ -19,7 +19,7 @@ Bastion's writs no longer stamp themselves to the gong — each now needs a pers
 whole life's comfort was a day with no decisions in it, his first discretionary case is
 quietly the most frightening moment of his life. The Fool can talk him through it or
 simply stand by while he manages alone; either way it is a small, unglamorous act of a
-man becoming a person.
+clerk becoming his own man.
 
 ## Beats
 

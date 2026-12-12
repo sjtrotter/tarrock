@@ -31,7 +31,7 @@ she can live with.
    suddenly the odd one out.
 2. **The complication.** Theme 2: her whole self is *the rope-checker who reads the flipped
    canopy* — an expertise, like Bracken Loft's in MQ12, in something that stopped existing
-   overnight. Righting the house means unlearning the only "up" she ever mastered.
+   all at once. Righting the house means unlearning the only "up" she ever mastered.
 3. **The survey.** The Fool helps her walk the house (Rope-checker Calling tasks — re-rigging
    lines, testing anchors). Comedy of a home where everything is where it shouldn't be: the
    kettle hangs from what's now the ceiling; the front step sits above the door; her bed is a
@@ -62,7 +62,7 @@ she can live with.
   rights itself (traversal reshuffles)"; requires that flag, and the reshuffle is the
   quest's whole premise.
 - `MQ12-a-change-of-perspective.md` — Bracken Loft's mourning (an expert in reading the
-  flipped terrain, made useless overnight). Wick is a *distinct* NPC and a distinct home;
+  flipped terrain, made useless at a stroke). Wick is a *distinct* NPC and a distinct home;
   this quest deliberately rhymes with Loft's beat without duplicating him.
 - `callings.md` §The Callings — Rope-checker ("inspect and re-knot canopy lines"; post-MQ12
   right-way-up trail warden); Wick embodies the pre-to-post transition of that trade.

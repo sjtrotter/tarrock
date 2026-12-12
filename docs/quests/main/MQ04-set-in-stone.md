@@ -215,9 +215,9 @@ without being asked.
 
 **NAN OSTLER**
 > I've a word wants correcting on my husband's plaque. Wrong guild. A clerk's slip, the
-> week he died — thirty years gone, he is, and the letter's still wrong, and the law
-> can't touch it. I file it every lawful morning. Not because it'll take. Because the
-> filing's the only place I still get to put him.
+> week he died — three hundred years and more gone, he is, and the letter's still wrong,
+> and the law can't touch it. I file it at first gong, every lawful day. Not because it'll
+> take. Because the filing's the only place I still get to put him.
 
 She says it lightly, folds her petition, and rejoins her queue that does not move.
 
@@ -227,7 +227,7 @@ seal — which is the one seal the law forbids.]**
 ### CUT SCENE
 
 **CLERK ANSELM**
-> Standing, Cause, Hour. Three windows in an afternoon. That has not happened in — that
+> Standing, Cause, Hour. Three windows between two gongs. That has not happened in — that
 > has not happened. And now the Seal, which I hold, which I have held for three hundred
 > years, and which I have never once been permitted to press, because pressing it grants
 > a standing the Emperor's law does not allow to be granted.
@@ -292,7 +292,7 @@ higher statues where masons once worked and, three centuries ago, stopped mid-re
 planks and pins are exactly where the Stall left them.
 
 **[Tutorial prompt: climb the monuments. Grip the carved arms, shoulders, and ledges;
-haul up ledge to ledge; a stamina meter drains and refills at rest-ledges. This is the
+haul up ledge to ledge; rest-ledges break the climb into stages. This is the
 colossus-climb taught in miniature — same grips, same rhythm, a fraction of the height.]**
 
 At the top of the stair, a broad terrace opens, and from it — for the first time — the
@@ -414,7 +414,9 @@ His attacks run on a strict, learnable rota: a fixed cycle of sweeps, grips, and
 each telegraphed on the beat of the great gong, so the fight reads as a timetable to be
 memorised and threaded, not a scramble to be survived. Cling through the telegraphed
 attack in its scheduled slot; climb and strike the Edict in the gap the attack leaves
-behind. Bureaucratic judo: his own order is the ladder up him.]**
+behind. Bureaucratic judo: his own order is the ladder up him. The Edicts are the office:
+every blow lands on the law carved into him, never on the man beneath it (`arcana.md`
+design rule 4).]**
 
 **THE EMPEROR** *(mid-climb, each line a decree rather than a taunt)*
 > The first hold is unlawful. *(sweep)* The second hold is unlawful. *(grip)* You will
@@ -525,7 +527,7 @@ irregularity but as a person, which costs him something, and which he pays.
 **ALDRIC**
 > [If CONFESSED: You needn't tell me what you are. I read it in the ledger you showed me.
 > You end things. You'll end me, and this city, and in the fullness of it, everything.
-> I find I'm not afraid of the auditor. I'm only ashamed I made him climb.]
+> I find I'm not afraid of the auditor. I'm only ashamed I made you climb.]
 >
 > A fault, they'd have called you at the gate. A clerical error. The one thing a perfect
 > system cannot survive is a single error it cannot correct — and here you are, uncorrected
@@ -611,8 +613,13 @@ work out what it *is*.
 
 **CLERK ANSELM**
 > I have processed this city's every event for three hundred years. Births, deaths — well,
-> not deaths, we hadn't any — grants, denials, the same denials, forever. And I cannot
+> neither, we hadn't any — grants, denials, the same denials, forever. And I cannot
 > for the life of me determine what to file *this* under.
+
+> [If WS_DEATH_UNBOUND: I have processed this city's every event for three hundred years.
+> Births, deaths — neither, all that while, and now both forms are back out of the drawer
+> — grants, denials, the same denials, forever. And I cannot for the life of me determine
+> what to file *this* under.]
 
 He turns the sheet toward the Fool. It is blank but for a heading, and the heading is the
 Emperor's name.
@@ -629,8 +636,8 @@ The honest beat inside the man is not that he grieves the Emperor — he grieves
 And then, because every sad scene owes one laugh, he finds the ghost of one:
 
 **CLERK ANSELM**
-> Pell asked me this morning whether he might stamp a thing *wrong* on purpose, just to
-> see. I told him certainly not. Then I did it myself, yesterday, on your writ. Crooked
+> Pell asked me not an hour since whether he might stamp a thing *wrong* on purpose,
+> just to see. I told him certainly not. Then I did it myself, yesterday, on your writ. Crooked
 > seal. *(he almost smiles)* Do as I stamp, not as I say. There's a first for the rolls.
 
 **If the Fool earned the Writ honestly:**
@@ -691,8 +698,19 @@ crime begins appearing world-wide as ambient events.]**
 - `arcana.md` §IV. The Emperor — colossus-climb design, the four Edicts (wrists,
   shoulders, crown), the strict learnable rota, the one-time schedule amendment at one
   Edict remaining, Trump IV (Decree)'s slots and reversed *tyranny* burden, the unbinding.
-- `world.md` §The Bastion — region sketch (granite grids, precise gold, gong-timed
-  schedule-sacred citizens, vertical/monumental).
+- `combat.md` §Traversal — the Monument Stair is the colossus climb taught in miniature
+  (a scripted set-piece in both forms); no stamina for any verb.
+- `world.md` §Regions, the Bastion — region sketch (granite grids, precise gold, gong-timed
+  schedule-sacred citizens, vertical/monumental). Its tableau is **TBD** (see Open
+  questions). §How people live — people keep the clock by bells and clocks, so the Bastion's
+  folk count by the gong, never by the light.
+- `world.md` §What the Stall holds — Two holds (Aldric, Anselm and every citizen are persons
+  under the life hold: no births or deaths on the rolls while Death is bound), Side by side
+  (Nan Ostler's husband died before the Stall), Loops (who in the Bastion is looped waits on
+  its tableau).
+- `combat.md` §Ordinary people (no harm) — the guards escort and never strike, and no blow
+  of the Fool's lands on a citizen; `arcana.md` design rule 4 — in the climb-fight every
+  blow lands on the Edicts, the office, never on Aldric.
 - `world.md` §World-state matrix (`WS_EMPEROR_UNBOUND`) — exact world effects (gates open,
   curfew barks replaced, petty crime world-wide); `WS_SUN_UNBOUND` order-independence
   variant; `READING_ORDER` sequence flavor.
@@ -706,7 +724,10 @@ crime begins appearing world-wide as ambient events.]**
   freedom-isn't-wanted via Anselm, 4 the-Fool-is-nobody via the declined queue), §Act II
   (`CONFESSED` variants), §Dialogue style guide (one Querent wink; Fool lines ≤ 12 words
   with an earnest/foolish option; one honest beat per comic scene, one laugh per sad one;
-  bound Arcana never pair "I" with a personal name).
+  bound Arcana never pair "I" with a personal name; Time words — MQ04 may play while the
+  Sun is bound, so the Bastion counts by gongs and no spoken line names a part of the day
+  by its light; Addressing the Fool — no word in the script genders the Fool; Aldric's
+  "made you climb" keeps it so).
 - `npc-system.md` §Bark layers — quest-scripted lines (layer 1), world-state barks (layer
   3, pre/post-unbinding pools), act-state (`CONFESSED`) pools (layer 4).
 - `callings.md` — Junior clerk (Pell stamping to the gong pre-unbinding; post-MQ04
@@ -738,4 +759,12 @@ crime begins appearing world-wide as ambient events.]**
   (borne card as heraldry, per `GLOSSARY.md` §Blanks) or a distinct civic uniform that
   merely echoes them — affects whether felling one releases a card. The script never
   requires fighting them (the checkpoint is escort-reset, not combat), so either reading
-  works without a scene change.
+  works without a scene change. Either way the no-harm rule draws the line: Blanks are not
+  persons, while wardens who are people are, and a swing at them turns aside
+  (`combat.md` §Ordinary people).
+- **The Bastion's tableau is TBD** (`world.md` §Regions, the Bastion). This script stages
+  only the Emperor on his cube throne as held. Whether the citizens who step together to
+  the gong, the clerks stamping to the second-gong (Pell Ashgrove among them) and the queue
+  that never advances are looped (in or bound up with the act) or only live constrained
+  lives under a law that cannot amend, waits on `world.md` (§What the Stall holds, Loops).
+  The script reads either way.

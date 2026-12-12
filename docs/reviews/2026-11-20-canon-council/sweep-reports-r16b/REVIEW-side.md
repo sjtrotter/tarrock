@@ -1,0 +1,4 @@
+# Cohesion review, side quests (condensed by lead)
+Blocking: (1) Veil "sealed stacks" + Cray's readable shelved book pre-MQ02 (SQ-VEIL-01:16,:29,:17,:34–35,:92; SQ-VEIL-02:29,:35; SLATE:93–95) vs wax tableau; (2) Confluence "nothing allowed to finish" region-wide (SQ-CONFLUENCE-03:19,:28–30; SLATE:654; world.md:497) vs §U.5 — cut "water hesitates in the kettle"; looped-or-constrained = director.
+Should fix: COINS-01:31 self-contradiction; "afternoon" split (narration legal either way); HOLLOWS-02:32; WANDS-01:26 once-a-generation; PRESTIGE-01:196,:229 "after the show"; MAW-03:32 flag-for-hour + shift vs SLATE:387 "herding turn"; DIM-03:40, MERE-03:33 §U.5 wording; SWORDS-01:82 "holding"; MAW-02:18 hunting qualifier. MQ02:673 "nobody reaches behind" vs books readable again.
+Clean: frontmatter, flags, status, Pip, tenure, sentient, Fool lines, templates, spoken time words, seasons.

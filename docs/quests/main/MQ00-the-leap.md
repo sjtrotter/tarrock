@@ -52,6 +52,17 @@ The screen brightens on a dead campfire, embers just gone grey, smoke thinning i
 sky the colour of a robin's egg. The Fool lies beside it. **[Player regains control:
 tutorial prompt — move the left stick to sit up.]**
 
+**[Staging: the Fool wakes at one of the Cliff's authored wake spots, and a new deal may
+wake them at a different one (how many, and how a deal picks one: `world.md` §Regions,
+the Cliff, **TBD**). Every wake spot carries what this scene names: its own dead
+campfire, a stone for the Bindle, a place for Pip to sit. Every prompt in MQ00 hangs off
+those and off the fixed landmarks (the dead tree, the standing stones, the Waystation,
+the leap), never off a position.]**
+
+**[Light: while the Sun is bound the Cliff's sun lies on its horizon, so its dawn holds
+for the whole quest (`world.md` §Time). MQ00 only plays at a journey's start, so this is
+the only sky it shows. The clock still runs; every slugline below reads DAWN.]**
+
 Pip is already awake, already sitting a few feet off, watching with the specific
 patience of a dog who has been awake for some time and is not in any hurry about it.
 He does not bark. He does not fuss. He simply waits, tail giving one polite thump against
@@ -65,7 +76,7 @@ The White Rose lies loose in the Fool's hand, three petals closed and modest. Th
 **[Tutorial prompt: move. The camera follows; a soft highlight marks the meadow's open
 ground.]**
 
-The meadow is high, wind-combed grass under a lightening sky, edged everywhere by a drop
+The meadow is high, wind-combed grass under a pale dawn sky, edged everywhere by a drop
 the eye doesn't want to follow to its bottom. It is, as far as any horizon can tell,
 completely empty of anyone else.
 
@@ -79,58 +90,95 @@ GAMEPLAY
 
 The Fool crosses the meadow toward a scatter of old fire-rings, each one long cold. Some
 are barely rings at all any more — just a blackened circle in the grass, softened by
-seasons of rain. Others still hold half a lean-to, a bootless boot, a bent tin cup, a
+years of rain. Others still hold half a lean-to, a bootless boot, a bent tin cup, a
 walking-stick standing upright in the turf as if its owner meant to come back for it.
 
-None of the campsites are the same age. Some look decades gone. One, tucked under an
-overhang, looks recent enough that the ash hasn't fully greyed.
+None of the campsites are the same age. Some look merely old; some look older than
+that, if a fire can look old.
 
 **THE QUERENT**
-> Every one of those belonged to somebody who woke up exactly where you did. Some of
-> them stayed a night. Some of them stayed rather longer than that, by the look of it.
+> Every one of those belonged to somebody who woke up on this meadow, same as you. Some
+> of them stayed a while. Some of them stayed rather longer than that, by the look of it.
 > All of them left the same way, in the end.
 
 **[Tutorial prompt: interact with a fire-ring to inspect it. No dialogue triggers — this
 is environmental only.]**
 
-Pip trots ahead to a patch of disturbed earth near the largest campsite and begins to
-dig with sudden, businesslike enthusiasm, tail a blur.
+Pip trots ahead to a patch of disturbed earth near the largest campsite (straight to it,
+no sniffing about, the way you go to a drawer you have opened a hundred times) and
+begins to dig with sudden, businesslike enthusiasm, tail a blur.
 
 **[Tutorial prompt: call Pip's Seek command.]**
 
-Pip backs out of the hole holding something small in his teeth and trots it proudly back
-to the Fool: a whittled wooden dog, crude and palm-sized, one ear worn to a stub, the
-carving gone smooth and dark with handling. Not fine work — somebody's own knife, somebody
-without much skill at it, carving the one thing they had beside them because they wanted
-a second copy to keep.
+Pip backs out of the hole with a bone in his teeth: old, grey, gnawed at one end, and
+plainly his. He trots it proudly back to the Fool, sets it down at the Fool's feet to be
+admired, allows exactly one moment of admiring, and picks it up again. It is not for
+sharing. It was never for sharing.
 
 **THE QUERENT**
-> Someone made that. For company, I'd guess, or luck, or because the nights up here are
+> Treasure, of a sort. I'd leave him to it. There's no reasoning with a dog and a bone.
+
+### EXT. THE CLIFF: The Last Fool's Fire — DAWN
+
+GAMEPLAY
+
+**[Staging: the last Fool's fire is the one that Fool woke beside, so it lies at that
+Fool's wake spot, and the walk to it is longer or shorter by where this Fool woke. In a
+world never played it is the canon predecessor's fire, authored (`narrative.md`
+§Between deals). From any wake spot, the way from the Old Campsites to the dead tree
+passes within sight of it (a layout need for `world.md`, **TBD** at the Cliff greybox).
+These are presentation states read from the memory of past Fools, not world-state
+flags; the variants below are marked `[Memory: …]`.]**
+
+A little apart from the old campsites, a fire lies cold: a ring of stones gone grey in
+the grass, nothing left of it but its shape. Beside it, on one of the stones, sits a
+small carving. **[Tutorial prompt: none new. The Fool inspects the fire-ring as above
+and takes the carving.]**
+
+[Memory: pristine] A whittled wooden dog, crude and palm-sized, one ear worn to a stub,
+the carving gone smooth and dark with handling. Not fine work — somebody's own knife,
+somebody without much skill at it, carving the one thing they had beside them because
+they wanted a second copy to keep.
+
+[Memory: after a True Shuffle] A whittled wooden dog, palm-sized and finished, as crude
+or as fine as the hand that made it learned to be: every technique the Minor carvers
+taught that Fool shows in it as one small detail (`characters.md` §The Fool —
+Whittles). Somebody carved the one thing they had beside them, all the way to the end.
+
+[Memory: after an Early Shuffle] A wooden dog only half freed from the wood: the head
+out and one ear begun, the rest still a plain block with the last knife-strokes in it,
+set down mid-cut.
+
+**THE QUERENT**
+> Someone made that. For company, I'd guess, or luck, or because the hours up here are
 > long and a knife needs something to do. Keep it. It's not much. It's yours now, all the
 > same.
+>
+> [Memory: after an Early Shuffle, in place of the above:] Someone started that, and
+> stopped partway. Keep it all the same. Half a dog is still good company.
 
 ### CHOICE DIALOG — the wooden dog *(all questions may be exhausted)*
 
 | The Fool | The Querent's response |
 |---|---|
-| Who carved this? | Somebody with a knife, a dog, and too much night to fill. That's all I know, and it's more than most keepsakes get. |
+| Who carved this? | Somebody with a knife, a dog, and too many hours to fill. That's all I know, and it's more than most keepsakes get. |
 | Can dogs really walk with every Fool? | So they say. So Pip says, in his way — which is to say, not a word, and every answer you need. |
 | I'll keep it safe. *(earnest)* | Good. That's rarer than you'd think, keeping a small thing safe. Most people save that for the large ones. |
 
 [All versions pick up here:]
 
-The wooden dog goes into the Bindle. Pip, satisfied with a job well done, trots on ahead
-toward the meadow's far side.
+The wooden dog goes into the Bindle. Pip, bone and all, trots on ahead toward the
+knoll.
 
-### EXT. THE CLIFF: The Dead Tree — MORNING
+### EXT. THE CLIFF: The Dead Tree — DAWN
 
 GAMEPLAY
 
 The ground rises to a modest knoll, and on it stands the only tree on the whole plateau
 — bare, black-branched, bark peeling in long dry curls. Everything else on the Cliff is
-green and windblown and entirely, aggressively alive. This one tree is not. It is the
-single dead thing as far as the eye can see, and the meadow does not explain it, and
-nothing grows in its shade.
+green and windblown and entirely, aggressively alive. This one tree is not. It stands
+dead in the middle of all that green, and the meadow does not explain it, and nothing
+grows in its shade.
 
 **[Tutorial prompt: approach the dead tree. No combat, no item — a beat, held for a
 few seconds before the Querent speaks.]**
@@ -141,7 +189,7 @@ few seconds before the Querent speaks.]**
 >
 > This meadow sits outside the proper Reading, little Excuse — off the edge of the
 > Spread, where the cards don't quite reach. Down there, further on than you can see
-> yet, nothing has been allowed to end in three hundred years. Not one thing. That tree's
+> yet, nobody has been allowed to end in three hundred years. Not one soul. That tree's
 > the odd one out. Or perhaps it's the only honest one. I go back and forth.
 
 A beat. Wind in the dead branches, dry as paper.
@@ -149,7 +197,7 @@ A beat. Wind in the dead branches, dry as paper.
 **THE QUERENT**
 > Anyway. Nothing to be done about a tree. Onward.
 
-### EXT. THE CLIFF: The Waystation Approach — MORNING
+### EXT. THE CLIFF: The Waystation Approach — DAWN
 
 GAMEPLAY
 
@@ -186,7 +234,7 @@ grass, already walking off in a new direction entirely.
 > Nothing much ends around here just yet. You'll get used to the shape of that, one way
 > or another.
 
-### EXT. THE CLIFF: The First Waystation — MIDDAY
+### EXT. THE CLIFF: The First Waystation — DAWN
 
 GAMEPLAY
 
@@ -196,6 +244,12 @@ stirs on its own — a petal unfurling with a small, private sound, like a breat
 
 **[Tutorial prompt: rest at the Waystation. The Rose regrows to full. The Pocket Spread
 menu is introduced but empty — no Trump yet to slot.]**
+
+The Fool sits a moment with their back to the arch, a scrap of wood in one hand, and
+whittles: a few curls of shaving, the first rough line of a back and a head. Pip watches
+the shavings fall with polite interest. Then the wood goes back into the Bindle.
+**[No prompt, no meter, no UI. This whittling beat plays at every rest
+(`characters.md` §The Fool — Whittles).]**
 
 **THE QUERENT**
 > That's a Waystation. Rest here and the Rose comes back to you — regrows entirely, no
@@ -211,7 +265,7 @@ menu is introduced but empty — no Trump yet to slot.]**
 
 > There. Better?
 
-### EXT. THE CLIFF: The Cliff's Edge — AFTERNOON
+### EXT. THE CLIFF: The Cliff's Edge — DAWN
 
 GAMEPLAY
 
@@ -263,16 +317,17 @@ labeled, nothing to do here yet but ask questions of the only voice available.
 [All versions pick up here:]
 
 **THE QUERENT**
-> That's rather a lot of honesty for one afternoon. I'll dole the rest out as we go —
+> That's rather a lot of honesty for one cliff. I'll dole the rest out as we go —
 > in fairness, so will the world. Go on. Have your look at the edge properly, this time.
 
-### EXT. THE CLIFF: The Edge of the World — DUSK
+### EXT. THE CLIFF: The Edge of the World — DAWN
 
 GAMEPLAY
 
-The light goes long and gold. Pip trots past the Fool's legs to stand right at the
-lip of the drop, ears up, tail wagging with the frank enthusiasm of a dog who has done
-this exact thing more times than anyone has bothered to count.
+The light lies long and gold across the grass, as it has since the Fool woke. Pip trots
+past the Fool's legs to stand right at the lip of the drop, ears up, tail wagging with
+the frank enthusiasm of a dog who has done this exact thing more times than anyone has
+bothered to count.
 
 **[Tutorial prompt: approach the very edge. Pip will not wait long.]**
 
@@ -290,19 +345,20 @@ CUT SCENE
 
 The Fool steps out into nothing, and falls.
 
-The fall becomes a flight becomes a long, held breath of a skydive over the whole
-Spread laid out below like cards dealt face-up on a vast table: a wheel of regions
-around one still, silver point at the very centre, where a single distant figure turns,
-turns, turns, too far off to see clearly and too strange to look away from. Off to the
-north, a tower stands snapped in half, rubble frozen mid-fall as if the world had
-simply forgotten to let it finish. Off to the east, gold fields glare under a sun that
-does not seem to be moving at all.
+The fall becomes a flight becomes a long, held breath of a skydive down through the
+bright cloud deck and out over the Spread.
+
+**[TBD staging (2026-11-23): what the falling Fool sees is not yet ruled. The Cliff is
+the south pole, so every way off it is north, and the Axis, a glow at the north pole,
+lies beyond view distance (`world.md` §Layout, §The Spread); the old vista of a wheel
+of regions round the Axis is retired. What the flight shows on its way waits on the
+globe prototype; it ends over the Prestige crossroads.]**
 
 **THE QUERENT**
-> There it is. The Spread, entire — the Axis at its heart, the Spire still coming down
-> after three hundred years of trying, the Noonlands sitting under a sun that never once
-> thought to set. It's beautiful and it's wrong and it has been both those things for
-> longer than anyone still living can properly remember.
+> There it is. The Spread — the Spire somewhere out there still coming down after three
+> hundred years of trying, the Noonlands sitting under a sun that never once thought to
+> set, the Axis waiting past the curve of the world. It's beautiful and it's wrong and it
+> has been both those things for longer than anyone still living can properly remember.
 >
 > Go and put that right, little Excuse. One card at a time.
 
@@ -328,7 +384,7 @@ picks up at the Prestige's gate.
 
 **THE QUERENT Random Lines**
 
-> Nice morning for it. Whatever "it" turns out to be.
+> Nice weather for it. Whatever "it" turns out to be.
 
 > Go on, poke about. The meadow's patient. I taught it that, more or less.
 
@@ -344,29 +400,64 @@ picks up at the Prestige's gate.
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
 | MQ00 completion (the Leap) | none | No world-state flag fires. The Cliff's tutorial ends and the Fool arrives at the Prestige crossroads, opening the rest of the Spread to play; MQ01 becomes available. |
+| The opening (any deal) | none | The wake spot, the last Fool's fire and the carving's state come from the memory of past Fools (`narrative.md` §Between deals; storage `technical.md`): presentation only, nothing gated, no flag read or fired. |
 
 ## Consistency references
 
 - `narrative.md` §Premise, §The Querent, §Dialogue style guide — the Querent's honest-but-
   incomplete tone, the one-wink rule, the Cliff as the thesis planted "soft."
-- `world.md` §The Cliff, §Regions — the plateau outside the Spread, the dying tree, the
-  first Waystation, the leap of faith as the exit.
+- `narrative.md` §Between deals — the same Cliff every deal, the last Fool's fire and
+  the carving beside it (pristine / True / Early states), Pip's bone, the memory kept
+  ambient and never spoken.
+- `world.md` §The Cliff, §Regions — the plateau outside the Spread, the dead tree (the
+  only thing on the plateau that visibly dies), no tableau, the first Waystation, the leap
+  of faith as the exit; the Cliff's wake spots and camp cap. §Layout — the Cliff at the
+  south pole: every way off it is north; the leap's only landing is the Prestige
+  crossroads. §The Spread — the Axis a glow, shown like any landmark only within view
+  distance (how far: **TBD**).
+- `world.md` §What the Stall holds (Two holds), §Living land — the life hold binds
+  persons, so the thesis line speaks of souls; beasts and plants outside a tableau have
+  lived and died all through the Stall.
+- `world.md` §Time — the bound sun lying on the Cliff's horizon: one held dawn for the
+  whole quest. `narrative.md` §Dialogue style guide (Time words) — so nobody on the Cliff
+  names a part of the day by its light, and no season is spoken of.
 - `characters.md` §The Fool, §Pip, §The Querent — no amnesia, wonder not mystery; Pip's
   unbothered demeanor and the "a white dog walks with every Fool" lore; the Querent's
-  speech patterns and epithets.
+  speech patterns and epithets; the Fool's whittling at each rest (§The Fool —
+  Whittles); Pip's bone (§Pip — Pip remembers).
 - `combat.md` §The Bindle, §Fool's Chance, §Enemies: the Blanks — light string, dodge
-  i-frames, Blank suit/rank tells, card-scatter defeat and reassembly.
+  i-frames, Blank suit/rank tells, card-scatter defeat and reassembly. §Ordinary people
+  (no harm) — Blanks are not persons, so the tutorial fight breaks no rule.
 - `progression.md` §The White Rose, §Waystations, §The Pocket Spread — Rose regrowth at
   rest, Waystation function, Present slot not yet available (no Trump held).
 - `quests/TEMPLATE.md` — script format followed throughout.
 
 ## Open questions
 
-- Should the whittled wooden dog be recoverable later as an Almanack curio with a short
-  written note, or does it stay a wordless environmental beat only, per Pip's
+- Should the carving the Fool finds be recoverable later as an Almanack curio with a
+  short written note, or does it stay a wordless environmental beat only, per Pip's
   "never explained" rule?
-- How many prior-Fool campsites should exist for pacing (canon leaves the number open) —
-  is three enough to sell "many journeys" without overstaying the tutorial's welcome?
+- Campsite count: camps on the Cliff are capped at 5 (director ruling 2026-11-23;
+  `world.md` owns the number). **TBD:** whether the cap counts the authored old
+  campsites together with the last Fool's camp; what a Fool's "camps" on the Cliff are
+  beyond the fire they woke beside (pristine: the canon predecessor's, authored; a
+  campfire rest is not yet defined, `characters.md` §The Fool — Whittles); and whether
+  the Cliff has 4 or 5 wake spots (settled at the Cliff greybox).
+- **TBD:** how a new deal picks its wake spot, and whether it can be the last Fool's
+  own (if it can, this scene's last Fool's fire and the waking fire coincide). Owner:
+  `world.md` §Regions, the Cliff.
+- *Resolved:* the `[Memory: …]` tag for memory-keyed presentation variants is defined
+  in `quests/README.md`.
+- **Owed (code):** the shipped MQ00 quest graphs (the Unity and Godot records) raise the
+  keepsake step from Pip's Seek dig. Under this script the dig yields the bone and the
+  keepsake is taken at the last Fool's fire, so code and doc disagree until the graphs
+  are updated (not changed in this docs pass).
+- **TBD:** whether this opening's dawn, after a finished run, carries the styling MQ21
+  10a/10b give the new deal's dawn (the first card's color and weather after a True
+  Shuffle, plain grey after an Early Shuffle). `narrative.md` §Between deals does not
+  list it among the traces passed on, so this script writes only the pristine dawn.
+- **TBD:** what becomes of the carving this Fool found (it rides in the Bindle) when
+  they leave their own carving beside their fire at the journey's end.
 - Does the Cliff's Waystation count toward any later Almanack "Waystations visited"
   tracking, or is it excluded as pre-Spread content?
 - Exact wording of the Fool's dialogue-choice UI prompt for the Leap itself (a button

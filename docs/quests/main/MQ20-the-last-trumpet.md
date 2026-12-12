@@ -13,10 +13,13 @@ fires: [WS_JUDGEMENT_UNBOUND]
 
 ## Introduction
 
-The player can only reach the Hollows after Death has been unbound — this is one of the
-game's two hard story gates (`world.md` §Hard and soft gates), and it is diegetic:
-Judgement cannot call souls that cannot leave. Because MQ13 is a hard prerequisite, the
-global `CONFESSED` state is always set the moment the player arrives here — every scene
+The Hollows are open land from the start, but this quest cannot begin until Death has
+been unbound (`requires: [WS_DEATH_UNBOUND]`) — this is one of the game's two hard story
+gates (`world.md` §Hard and soft gates), and it is diegetic: Judgement cannot call souls
+that cannot leave. Before Death the terraces are tended but empty of gathered souls and
+the Herald waits; that earlier visit is not this quest (see Open questions). Because MQ13
+is a hard prerequisite, the global `CONFESSED` state is always set the moment this quest
+begins — every scene
 below plays in the post-confession world as its *baseline*, not as an `[If CONFESSED]`
 variant. There is no un-confessed version of this quest to write, and that is by
 construction, not omission (see the always-confessed note below).
@@ -46,7 +49,9 @@ Hollows already know exactly what a visit from the Fool means, and are glad of i
 is **no un-confessed variant to write**, and this is stated explicitly rather than
 silently omitted, since every other main quest from MQ02 onward is expected to carry
 both. Where this quest still varies is **how far the journey has progressed** at time of
-play: MQ20 is reachable in either `ACT_II` (7–14 unbound) or `ACT_III` (15–21), and the
+play: MQ20 is reachable in `ACT_I` (Death then Judgement as the first two unbindings — that
+variant is not yet written; see Open questions), `ACT_II` (7–14 unbound) or `ACT_III`
+(15–20), and the
 goodbye wave in the aftermath scales in volume and specificity with the Arcana count, not
 with `CONFESSED` — those variants are written `[If ACT_II]` / `[If ACT_III]` below.
 
@@ -67,11 +72,22 @@ the most cared-for place the Fool has yet walked, and there is not one living so
 sight — only the pale, patient shapes of those waiting between the stones, turned toward
 the centre, none of them in any hurry.
 
-[If WS_SUN_UNBOUND: a real dusk lies over the terraces now, the first the Hollows have
-ever kept — long gold light going blue in the open graves, and a proper darkness gathering
-in the low centre.] [Else: the light here never changes — a held, even greyness, the
-colour of the hour before a thing is decided, that has been the hour before a thing was
-decided for three hundred years.]
+[If WS_SUN_UNBOUND: the sun goes round the Hollows' sky now, low all the way and never
+climbing far, and its long light moves across the terraces with it — going blue in the
+open graves where it dips lowest, a dimness gathering in the low centre.] [Else: the sun
+has not moved in the Hollows' sky for three hundred years, and the day here still holds —
+but since Death let the year go the season has been turning the light: lifted a little
+and warmed toward the Hollows' summer, sunk toward twilight in its winter. Either way it
+is the colour of the hour before a thing is decided, that has been the hour before a thing
+was decided for three hundred years.]
+
+[If snow lies on the terraces (the Hollows' winter, `world.md` §Climate bands): the paths
+are swept and the headstones brushed clean, the open graves white to their lips, and the only
+footprints ahead are the tenders'.]
+
+[**TBD** staging (`world.md` §Time, the tilt and the poles): how polar light looks in each
+sky state is set at the globe prototype. Whatever it is, the pole is never fully dark and never in high day; how far out across
+the Hollows that holds waits on the same TBD.]
 
 **[Combat prompt: none yet. The waiting spirits do not stir as the Fool passes. This
 approach is a walk, deliberately — the region introduces itself before it asks anything.]**
@@ -87,6 +103,10 @@ is sleeping.
 
 A beat. Wind moves along the terraces without disturbing a single blade of the trimmed
 grass.
+
+[**TBD** staging (`world.md` §The Hollows): this beat stands only if the trimmed terrace
+grass is part of Judgement's tableau; if it is not, the wind combs it like any grass and
+the beat is cut.]
 
 **THE QUERENT**
 > You gave it that, you know. Back in the Stillmarsh. Every grave down here came unlatched
@@ -262,7 +282,7 @@ END CUT SCENE
 [All versions pick up here:]
 
 Fennimore settles back onto the lip of his grave, feet swinging, and turns his soft old
-face up toward the changeless light, savouring it while it lasts. **[He is flagged for the
+face up toward the low light, savouring it while it lasts. **[He is flagged for the
 aftermath: Fennimore is the last ghost in the Hollows to fade, beat 14.]**
 
 ### EXT. THE HOLLOWS: The Shrine Rim — LOW LIGHT
@@ -355,7 +375,7 @@ the reluctant one and all the rest.
 > after patience, when patience has been used entirely up.
 
 She lifts the trumpet — not to her lips, only to the light, turning it so its bell catches
-the grey.
+the light.
 
 **THE HERALD**
 > [If CONFESSED: They tell me you are the ending. That every card you turn comes loose and
@@ -516,8 +536,8 @@ to give.
 > breath. I was three hundred years understanding that. You may have it for free.
 
 **[Reward: the Fool receives Trump XX (Reveille). The Pocket Spread's Present slot is
-already unlocked by this point — Passage (Trump XIII) is a hard prerequisite of reaching
-the Hollows at all, so no first-Trump unlock beat is possible or needed here.]**
+already unlocked by this point — Passage (Trump XIII) is a hard prerequisite of this
+quest, so no first-Trump unlock beat is possible or needed here.]**
 
 **[No loot drops. No one is killed. The unbinding is: office cracks → the name Clemency
 returns → the trumpet is lowered for the first time in three centuries and Trump XX is
@@ -551,7 +571,7 @@ the upper shelf lifts a hand to the Fool in passing — *first soul in three hun
 mean it* — and is gone between one breath and the next, unafraid, at ease, three centuries
 of Tuesdays finally spent.
 
-**[If ACT_III (15–21 unbound): the goodbye wave is at full volume — the whole Spread has
+**[If ACT_III (15–20 unbound): the goodbye wave is at full volume — the whole Spread has
 been woken, and the note reaches every region at once. The montage rings wide: ghost NPCs
 in every settled region the player has freed turn from whatever they were waiting on and
 say their farewells together, closing every "waiting" thread the game has planted since
@@ -611,11 +631,14 @@ faster, greening and blooming up every level shelf until the whole amphitheater 
 graves is, visibly, unmistakably, a *garden* — a hillside in flower where a waiting-room
 used to be.
 
-[If WS_SUN_UNBOUND: the first true dusk over the Hollows deepens toward the region's first
-real night, and the bloom opens under it — pale night-flowers unfolding among the day's,
-the graveyard greener in the dark than it ever was in the changeless grey.] [Else: even
-in the held, changeless light, the colour comes — the one thing on this hillside that has
-ever truly *changed* in three hundred years, and it changes everything.]
+[If NIGHT HERE: the bloom opens in the dimness, pale night-flowers unfolding among the
+day's, the graveyard greener in the half-dark than it ever was in three hundred years of
+held light.] [If not WS_SUN_UNBOUND: the sun keeps its one low place, and the colour comes
+anyway — the season has turned the light here since Death, but this is the first thing on
+the hillside itself to change in three hundred years, and it changes everything.]
+
+[If snow lies on the terraces: the flowers come up through it, green breaking white, as
+if the snow were only one more thing that had been waiting.]
 
 Pip, who kept an easy, companionable heel the whole approach — game as ever, matching
 the hush the way a good dog matches a walking pace — breaks away now and races up a
@@ -723,7 +746,7 @@ END CUT SCENE
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
 | Clemency unbound (encounter won + cutscene) | `WS_JUDGEMENT_UNBOUND` | The Herald sounds the true note. Ghost NPCs across the Spread say their goodbyes at once, closing every "waiting" sidequest thread seeded since MQ13 (scaled by act state — see below); the Hollows' open graves close and bloom into a garden; the ancestor shrines give their final gifts to those who tended them. The Fool receives Trump XX (Reveille); the Present slot is already unlocked (Passage is a hard prerequisite). |
-| Wave played in `ACT_III` (15–21 unbound) | (no separate flag — reads `ACT_III`) | Full world-spanning goodbye montage; every reachable "waiting" thread closes in one overlapping wave. |
+| Wave played in `ACT_III` (15–20 unbound) | (no separate flag — reads `ACT_III`) | Full world-spanning goodbye montage; every reachable "waiting" thread closes in one overlapping wave. |
 | Wave played in `ACT_II` (7–14 unbound) | (no separate flag — reads `ACT_II`) | Spare, intimate wave through the regions already freed; the line is earned at smaller scale. |
 
 ## Consistency references
@@ -733,18 +756,28 @@ END CUT SCENE
   (Reveille) slots, the unbinding effect ("every goodbye in the game arrives at once; the
   Hollows bloom"). §XIII. Passage — Reap's execute and the "defeated stay ended" rule the
   synergy leans on. §Cross-Trump synergy notes — Passage ⟷ Reveille.
-- `world.md` §The Hollows (fills after Death, empties and blooms after Judgement), §Hard
-  and soft gates (Death→Judgement is one of two hard story gates; the diegetic rationale),
+- `world.md` §The Hollows (open land from the start; fills after Death, empties and
+  blooms after Judgement), §Hard and soft gates (the Herald's encounter: Death→Judgement is
+  one of two hard story gates, on the quest, not the region; the diegetic rationale),
   §World-state matrix (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`: goodbye wave, bloom,
-  ancestor shrines' final gifts), §Global states (`CONFESSED` at MQ13; `ACT_II`/`ACT_III`
-  scaling of the wave).
+  ancestor shrines' final gifts), §Time (Death and the year: the year always turns by the
+  time this quest begins, so the Hollows' light changes with the season even while the Sun
+  is bound; the tilt and the poles: a sun circling low once the Sun turns, never fully
+  dark, never high day, polar light **TBD**; the sky query behind `NIGHT HERE`), §Climate
+  bands (once Death turns the year the high latitudes' winters bring snow, the Hollows'
+  terraces under it), §The Hollows tableau (**TBD** whether the trimmed grass is held,
+  staged at the approach), §What the Stall holds (the life hold: nobody died during the
+  Stall, so the shrines keep the dead of before it; see Open questions on the waiting),
+  §Global states (`CONFESSED` at MQ13; `ACT_II`/`ACT_III` scaling of the wave).
+- `combat.md` §Ordinary people (no-harm covers persons; whether the restless are persons
+  is **TBD**, see Open questions).
 - `characters.md` §XX. Judgement — Clemency (solemn, patient, the grief of a duty
   perpetually almost-done; the freed name, spoken only at the unbinding beat; the
   never-self-name rule while bound). §Regional named NPCs, The Hollows — Fennimore Ashgrove
   (the mourning NPC, beats at his plot and as the last to fade), Yew Halloway (groundskeeper;
   the shrine explanation and post-bloom gardener), and the light non-preempting cameos of
   the region's other named residents.
-- `narrative.md` §Act structure (the always-confessed region; no un-confessed variant),
+- `narrative.md` §Act structure (the always-confessed quest — it requires Death; no un-confessed variant),
   §Themes 1 (endings are a mercy — the emptying plays as release), 2 (offices eat people;
   the Herald's name returns), and 3 (freedom isn't wanted by everyone — Fennimore), §The
   Querent (the single fourth-wall wink, spent on the closing "including, I think, you"),
@@ -765,6 +798,38 @@ END CUT SCENE
 
 ## Open questions
 
+- **Pre-Death Hollows visit owed (director ruling 2026-11-21: the Hollows are open land).**
+  A player can walk the terraces before MQ13. That visit needs content not yet written: the
+  Herald waiting (no confession of the twist — MQ13 owns it — and no self-naming while
+  bound), a call that raises nothing, Yew Halloway's barks, the Querent's first-visit line,
+  and before/after memory variants per `npc-system.md` §Named vs. ambient NPCs ("Before and
+  after") so the Hollows' named residents remember the earlier visit once MQ20 begins.
+- **Chronology conflict (open).** The waiting spirit here has stood "three hundred years ...
+  at this stone" (§The Terraced Approach cut scene), and SQ-HOLLOWS-02 has two souls in sight
+  of each other for that long, yet before Death the terraces are empty of gathered souls.
+  Where did these souls wait before MQ13 — and does the gather bring them here, or were
+  they here all along in some form? Unresolved. Two rulings bound the answer: the life
+  hold means nobody died during the Stall, so any soul that has waited three hundred
+  years died before it (`world.md` §What the Stall holds, side by side); and deaths since
+  Death's release are ambient elders' only, rationed and off screen, each with a funeral
+  (`world.md` §World-state matrix, `WS_DEATH_UNBOUND`), so the thousands on the terraces
+  cannot all be people who died since MQ13. Who the waiting are is `world.md` §The
+  Hollows' to say (**TBD**); the lines are unchanged meanwhile.
+- **The restless and the no-harm rule (TBD, `combat.md` §Ordinary people).** The Fool
+  fights the restless spirits on the terraces and the amphitheater floor, and Reap ends
+  them outright. No-harm covers persons, and the four "not breaches" (an Arcanum's
+  office, fog-masks, Blanks, an accepted bout) do not name the dead. The waiting and the
+  restless are one kind (Fennimore, a named ghost, reads as a person), so whether the
+  restless are persons, and if so what the Fool's blows and Reap do to them (send them
+  back into the grave unhurt, as a fog-mask's wearer sinks back into the fog?), is
+  `combat.md`'s to rule, with the Herald's encounter in `arcana.md` §XX. The encounter is
+  unchanged meanwhile.
+- **2D systems record to update.** `docs/gauntlet-systems/STATUS.md` records a 2D region-edge
+  gate on `WS_DEATH_UNBOUND` for the Hollows; under the 2026-11-21 ruling that edge gate is
+  wrong and the gate belongs on this quest's start. Not changed here.
+- **`ACT_I` variant owed.** Death then Judgement as the first two unbindings is legal, so the
+  goodbye wave needs an `[If ACT_I]` version (the smallest wave: almost nothing else has
+  woken yet). Not yet written; found in the 2026-11-20 consistency review.
 - **Carried forward from outline (unresolved):** Should the "both variants" rule in
   `quests/README.md` be formally amended to exempt quests hard-gated behind post-MQ13
   content (this one, SQ-HOLLOWS-01/02/03, and any future one gated the same way), or is the

@@ -37,9 +37,10 @@ perfectly ordinary rock.
    physical.
    - `[If not WS_HERMIT_UNBOUND]` No stars overhead; the climb is navigated by landmark,
      lamplight, and Pip alone — the Dim at its darkest.
-   - `[If WS_HERMIT_UNBOUND]` Stars have returned over the Dim; the slope is faintly
-     legible for the first time, and the stream's lower course can be *seen* running toward
-     the lowlands, which turns a blind trace into a confirmed one.
+   - `[If WS_HERMIT_UNBOUND]` The lid of dusk is gone, and the slope is legible for the
+     first time by the hour's own light (`[If NIGHT HERE]`: faintly, under the Dim's
+     returned stars); the stream's lower course can be *seen* running toward the
+     lowlands, which turns a blind trace into a confirmed one.
 3. **The underground stretch.** A short traverse alongside where the water runs unseen
    through the rock — audible, never lost — the region's dusk-craft rewarding a player who
    trusts sound and slope over sight.
@@ -67,7 +68,8 @@ perfectly ordinary rock.
   Dim's high ground is named there as a legitimate source; a stream running underground and
   daylighting lower is exactly the "shape water could have had" the rule demands.
 - `world.md` §The Dim — permanent dusk, star-blind valleys, hermit shacks; §World-state
-  matrix (`WS_HERMIT_UNBOUND`) — stars return, used only to color the `[If WS_…]` variant.
+  matrix (`WS_HERMIT_UNBOUND`) — stars return, used only to color the `[If WS_…]` variant;
+  §Time (the sky query: the stars show only where it is night here).
 - `callings.md` — the Dim's Lamplighter Calling (walk the dusk routes lighting wicks), the
   quest's framing and Fenn's role.
 - `characters.md` §Regional named NPCs — Fenn Dusk, lamplighter's apprentice (promoted in

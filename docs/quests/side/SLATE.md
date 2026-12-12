@@ -25,6 +25,14 @@ existing Calling (`design/callings.md`) without duplicating its loop.
 > **Corporal Pike** (was Fitch), the Spire's bell-watch veteran is **Harrow Brock** (was
 > Vane), the Confluence alchemist is **Comfrey Cross** (was Betony), and the Stillmarsh
 > ferryman's mate is **Tarn Loach** (was Perrin).
+>
+> **Status note (2026-11-23):** the region one-liners below follow the globe canon in
+> `design/world.md` §Regions. The premise texts are left as first pitched; where one
+> disagrees with `world.md` or with its promoted outline, those win.
+>
+> **Status note (2026-12-07):** pitches whose facts have since changed in their owner
+> docs (who the Stall holds, the Bower's harvest, beasts, families side by side, the
+> Axis glow, time words) now mirror those owner entries; the rest stand as pitched.
 
 **Rules honored throughout:** no premise invents a new `WS_*` flag — world-state hooks
 here only *reference* flags already in `design/world.md` §World-state matrix; new NPCs
@@ -84,7 +92,7 @@ lifts the mist and makes hidden doors visible to everyone.
 Under-librarian Brother Fenwick Cray has built decades of quiet faith around one shelved
 volume he's convinced predicts the Reading can never end. Hunting a different lost text
 with Pip's nose, the Fool finds Cray's book is simply unfinished — the ink runs out
-mid-sentence, exactly as everything else in the Veil does. Cray doesn't want this pointed
+mid-sentence, as so much in the Veil does. Cray doesn't want this pointed
 out kindly or cruelly; he wants it left alone. A gentle puzzle about a library that has
 mistaken its own paralysis for prophecy.
 
@@ -109,10 +117,11 @@ worships withholding. A small, dry comedy about the one exception nobody ever te
 Sister Marrow has guarded one particular drawer, and only that drawer, for 300 years —
 she has never said what's inside, and the withholding is the entire shape of her days.
 When `WS_PRIESTESS_UNBOUND` fires and hidden doors become visible to all, her drawer
-opens itself in front of anyone who walks past, and the secret (something genuinely
-modest — old love letters between two long-dead archivists) is simply there to be read.
-She isn't angry. She's grieving a purpose, and doesn't yet know what a keeper is once
-there's nothing left to keep.
+stands revealed in front of anyone who walks past (it was hidden, never sealed), and once
+it is opened the secret (something genuinely
+modest — old love letters between two archivists dead since before the Stall) is simply
+there to be read. She isn't angry. She's grieving a purpose, and doesn't yet know what a
+keeper is once there's nothing left to keep.
 
 *Key NPC:* Sister Marrow, archivist-nun (canon, `characters.md` §Regional named NPCs).
 
@@ -122,17 +131,18 @@ there's nothing left to keep.
 
 ## The Bower (III. The Empress)
 
-Overripe abundance, unharvested for 300 years. `WS_EMPRESS_UNBOUND` completes every
-harvest and halves food prices Spread-wide.
+Overripe abundance, unharvested for 300 years; the Spread's granary. `WS_EMPRESS_UNBOUND`
+brings the Bower's held harvest in and opens the granary, halving food prices Spread-wide.
 
 ### The Uncut Row
 
 Farmhand Tibb Wren has convinced himself that finishing one single row before the wheat
 regrows behind him will break the Bower's whole curse. He is wrong, and he knows he is
-wrong, and he does it every morning anyway, timing his strokes like a man racing a tide
+wrong, and he does it every turn anyway, timing his strokes like a man racing a tide
 he's never once beaten. Helping him try is earnest and useless, which is rather the
-point. [If WS_EMPRESS_UNBOUND: the row he was cutting when the harvests finally complete
-stays half-cut forever, by his own request — a monument, not a failure.]
+point. [If WS_EMPRESS_UNBOUND: the row he was cutting when the Bower's harvest finally
+comes in stays half-cut, roped off by his own request and left to stand until it falls
+as wheat does — a monument, not a failure.]
 
 *Key NPC:* Tibb Wren, farmhand (canon, `characters.md` §Regional named NPCs).
 
@@ -140,11 +150,12 @@ stays half-cut forever, by his own request — a monument, not a failure.]
 
 ### The Hive That Never Swarms
 
-Apiarist Coraline Ashe tends a hive whose bees have not swarmed, foraged further, or
-changed their comb in 300 years — perfect, static, faintly wrong. She's built a loving
-theory of "patient bees" around it rather than admit what she suspects. Waking one
-experimental hive box, post-unbinding, produces the Bower's messiest, happiest scene:
-bees finally going everywhere at once.
+Apiarist Coraline Ashe tends skeps that stand inside the Bower's tableau, held as things
+of its act; their bees have not swarmed, foraged further, or changed their comb in 300
+years — perfect, static, faintly wrong. She's built a loving theory of "patient bees"
+around it rather than admit what she suspects. Waking one experimental skep,
+post-unbinding, produces the Bower's messiest, happiest scene: bees finally going
+everywhere at once.
 
 *Key NPC:* Coraline Ashe, apiarist (canon, `characters.md` §Regional named NPCs).
 
@@ -152,12 +163,13 @@ bees finally going everywhere at once.
 
 ### The Hoarder's Ledger
 
-Coins-culture grain broker Marchpane Boll has run the Bower's "famine" like a private
-fiefdom for 300 years — rationing, favor-trading, quietly wealthy off a scarcity that was
-never really scarcity, just stasis wearing famine's mask. He isn't quite a villain; he's
-kept several households fed who'd otherwise have starved on principle alone, and knows
-exactly how thin that excuse has worn. When `WS_EMPRESS_UNBOUND` fires and prices halve
-overnight, his entire trade — and half his self-regard — evaporates by morning.
+Coins-culture grain broker Marchpane Boll has run the Bower's famine like a private
+fiefdom for 300 years — rationing, favor-trading, quietly wealthy off the dear bread of
+the held harvest (the Bower is the Spread's granary, so the scarcity is real). He isn't
+quite a villain; he's kept several households fed who'd otherwise have gone hungry on
+principle alone, and knows exactly how thin that excuse has worn. When
+`WS_EMPRESS_UNBOUND` fires, the granary opens and prices halve, and his entire trade —
+and half his self-regard — goes with them.
 
 *Key NPC:* Marchpane Boll, grain broker (canon, `characters.md` §Regional named NPCs).
 
@@ -189,7 +201,7 @@ it genuinely comforting — a life with no decisions in it, to him, is a kind of
 When `WS_EMPEROR_UNBOUND` fires and stamping starts requiring judgment for the first
 time, Pell is handed his first real discretionary case, and it is quietly the most
 frightening moment of his life. The Fool can talk him through it, or simply stand by
-while he manages alone — either way, a small, unglamorous act of becoming a person.
+while he manages alone — either way, a small, unglamorous act of becoming his own man.
 
 *Key NPC:* Pell Ashgrove, junior clerk (canon, `characters.md` §Regional named NPCs).
 
@@ -258,13 +270,14 @@ the bridge and unites the towns per the player's branch choice.
 
 ### The Bridge That Almost Was
 
-Three generations of amateur engineers, led by old Cutwright Fenn, have tried to finish
-the Divide's unfinished bridge by hand, always failing at the exact plank the Stall left
-half-nailed. Lending a hand for one more attempt fails exactly the same way it always
-does, on schedule, and Fenn takes it with a shrug that's half despair and half running
-joke by now — a small, funny, aching rehearsal of MQ06's real ending.
+Old Cutwright Fenn, with his son and grandson at the ropes beside him, has tried for
+three hundred years to finish the Divide's unfinished bridge by hand, always failing at
+the exact plank the Stall left half-nailed. Lending a hand for one more attempt fails
+exactly the same way it always does, on schedule, and Fenn takes it with a shrug that's
+half despair and half running joke by now — a small, funny, aching rehearsal of MQ06's
+real ending.
 
-*Key NPC:* Cutwright Fenn, amateur bridge-builder (canon, `characters.md` §Regional named NPCs).
+*Key NPC:* Old Cutwright Fenn, amateur bridge-builder (canon, `characters.md` §Regional named NPCs).
 
 *Tags:* [pre-unbinding] · themes: 1 · Calling hook: none
 
@@ -283,11 +296,11 @@ thing he was ever needed for.
 
 ### The Letters That Cross Anyway
 
-Two elderly relatives of the Betrothed — one from each town — have exchanged letters by
-trained messenger-bird across the canyon for 300 years, quietly keeping a peace their
-younger kin couldn't manage. Delivering one particularly overdue letter by hand reveals
-the correspondence is the real reason the Divide never came to open war during the Stall.
-Warm, funny, a little embarrassed to be found out.
+Two elderly relatives of the Betrothed — one from each town — have exchanged letters
+across the canyon for 300 years, carried by a line of trained messenger-birds, quietly
+keeping a peace their younger kin couldn't manage. Delivering one particularly overdue
+letter by hand reveals the correspondence is the real reason the Divide never came to
+open war during the Stall. Warm, funny, a little embarrassed to be found out.
 
 *Key NPC:* Aunt Perpetua (east bank) and Uncle Osric (west bank) (canon, `characters.md` §Regional named NPCs).
 
@@ -327,10 +340,10 @@ a very long life, how to talk to someone who isn't obligated to stop and listen.
 ### The Marching Band's Last Tune
 
 Procession drummer Fitch Yarrow has played the same triumphal march for 300 years and
-secretly composes new music at night, terrified of what it means to want something the
-procession doesn't allow. Once `WS_CHARIOT_UNBOUND` fires, Fitch is the first to play
-something new at a newly-active Waystation — nervous, off-tempo, and utterly triumphant
-regardless.
+secretly composes new music in his turns off the march, terrified of what it means to
+want something the procession doesn't allow. Once `WS_CHARIOT_UNBOUND` fires, Fitch is
+the first to play something new at a newly-active Waystation — nervous, off-tempo, and
+utterly triumphant regardless.
 
 *Key NPC:* Fitch Yarrow, procession drummer (canon, `characters.md` §Regional named NPCs).
 
@@ -340,8 +353,8 @@ regardless.
 
 ## The Maw (VIII. Strength)
 
-Savage highlands; a woman holding a lion's jaws forever. `WS_STRENGTH_UNBOUND` makes
-beasts neutral-until-provoked.
+Savage highlands; a woman holding a lion's jaws forever. After `WS_STRENGTH_UNBOUND` no
+beast attacks the Fool first, and prey lets the Fool near.
 
 ### The Spring No One's Found
 
@@ -359,10 +372,11 @@ small, satisfying puzzle rewarding the player who reads the land as land.
 
 Wren Astley has built her whole reputation, and her whole self-regard, on being the
 Maw's finest beast-hunter — trophies floor to ceiling, a wall of proof. When
-`WS_STRENGTH_UNBOUND` fires and the wild goes neutral-until-provoked, hunting stops
-meaning what it meant, and Wren spends the quest deciding whether she was ever anything
-besides the wall. The Fool doesn't get to decide for her; the ending stays honestly
-unresolved, per the region's own dry, hard-won grace.
+`WS_STRENGTH_UNBOUND` fires and the Maw's hunts change from cull to rescue (that clause
+waits on the hunting **TBD**, `design/world.md` §Living land), hunting stops meaning
+what it meant, and Wren spends the quest deciding whether she was ever anything besides
+the wall. The Fool doesn't get to decide for her; the ending stays honestly unresolved,
+per the region's own dry, hard-won grace.
 
 *Key NPC:* Wren Astley, hunter (canon, `characters.md` §Regional named NPCs).
 
@@ -370,12 +384,12 @@ unresolved, per the region's own dry, hard-won grace.
 
 ### The Thirteenth Goat
 
-Every night, one goat from the Shepherd Calling's flock slips away to the same crag and
-can't be found until morning. Following her (Pip delighted, obviously) reveals she's
-been visiting the frozen tableau of the lion and the woman holding its jaws — closer to
-it, unbothered, than any human dares get. [If WS_STRENGTH_UNBOUND: the freed lion and the
-thirteenth goat are, against all sense, still inseparable — the game's silliest and
-most heart-warming landmark friendship.]
+At the end of every herding shift, one goat from the Shepherd Calling's flock slips away
+to the same crag and can't be found until the next one starts. Following her (Pip
+delighted, obviously) reveals she's been visiting the frozen tableau of the lion and the
+woman holding its jaws — closer to it, unbothered, than any human dares get.
+[If WS_STRENGTH_UNBOUND: the freed lion and the thirteenth goat are, against all sense,
+still inseparable — the game's silliest and most heart-warming landmark friendship.]
 
 *Key NPC:* none named — features the Lion of the Maw (canon, `characters.md`).
 
@@ -524,7 +538,7 @@ spreads the Hanged Man's peace into the world's barks.
 Hermit-adjacent pilgrim Fenwick Sorrel has spent 300 years trying to strike up a real
 conversation with the Hanged Man, convinced there's a profound teaching he's simply not
 patient enough to receive yet. He isn't wrong that patience is the lesson; he's wrong
-that it's a lesson meant for him alone. A whimsical, gently comedy about seeking
+that it's a lesson meant for him alone. A whimsical, gentle comedy about seeking
 enlightenment from someone who's just having a very long nap.
 
 *Key NPC:* Fenwick Sorrel, seeker (canon, `characters.md` §Regional named NPCs).
@@ -560,7 +574,7 @@ lightly.
 
 ## The Stillmarsh (XIII. Death)
 
-Where the dying gather and cannot pass. `WS_DEATH_UNBOUND` returns mortality and unlocks
+Where the dying gather and cannot pass. `WS_DEATH_UNBOUND` returns mortality and fills
 the Hollows.
 
 ### The Lantern Ledger
@@ -577,27 +591,29 @@ is a small, quiet honor.
 
 ### The Family That Waited Right
 
-The Hallow family has kept vigil at the Stillmarsh for their great-grandmother for
-generations, taking shifts, believing their patient presence somehow keeps her
-comfortable while she "nearly" dies. When `WS_DEATH_UNBOUND` fires, she finally, actually
-dies — gently, in her sleep, exactly as everyone always said she would — and the family,
-prepared for this for 300 years, discovers no amount of preparation makes the actual
-grief smaller. The quest doesn't resolve their grief; it only makes sure the Fool is
-present for it, which Old Sallow says is the whole job.
+The Hallow family, four living generations of one household, every one of them alive
+when the Stall began, has kept vigil at the Stillmarsh for three centuries, the three
+younger taking turns over the eldest, a great-grandmother, believing their patient
+presence somehow keeps her comfortable while she "nearly" dies. When `WS_DEATH_UNBOUND`
+fires, she finally, actually dies — gently, in her sleep, exactly as everyone always
+said she would — and the family, prepared for this for 300 years, discovers no amount of
+preparation makes the actual grief smaller. The quest doesn't resolve their grief; it
+only makes sure the Fool is present for it, which Old Sallow says is the whole job.
 
-*Key NPC:* The Hallow family, generations of vigil-keepers (canon, `characters.md` §Regional named NPCs).
+*Key NPC:* The Hallow family, four living generations of vigil-keepers (canon, `characters.md` §Regional named NPCs).
 
 *Tags:* [post-unbinding] · themes: 1, 3 · Calling hook: none
 
 ### The Candle That Won't Gutter
 
-Widower Corse Millbank tends a candle for his wife that has burned, unconsumed, since the
-night before the Stall — three centuries of wax that never drips. He knows exactly what
-it means and tends it anyway, with a dry running joke about the tallow merchant's lost
-business. Gentle, funny, aching, and entirely undecided by the quest's end, per the
-Stillmarsh's whole character.
+Corse Millbank's wife lies among the Stillmarsh's waiting. She asked him not to watch,
+so he lives just outside the marsh, his window across the reeds, and tends a candle in
+it for her that has burned, unconsumed, since the night before the Stall — three
+centuries of wax that never drips. He knows exactly what it means and tends it anyway,
+with a dry running joke about the tallow merchant's lost business. Gentle, funny,
+aching, and entirely undecided by the quest's end, per the Stillmarsh's whole character.
 
-*Key NPC:* Corse Millbank, widower (canon, `characters.md` §Regional named NPCs).
+*Key NPC:* Corse Millbank, husband of one of the waiting (canon, `characters.md` §Regional named NPCs).
 
 *Tags:* [pre-unbinding] · themes: 1, 3 · Calling hook: none
 
@@ -656,7 +672,7 @@ some walk back down.
 
 Gambler Fessy Dunmore signed a Devil's bargain generations ago for a run of good luck and
 now wants desperately out, convinced there must be a loophole in Old Nick's scrupulously
-honest contract. There is — the terms were always in plain print — but finding it means
+honest contract. There is — the terms were always written out in full — but finding it means
 actually reading the whole thing, which nobody, including Fessy, ever has. A dry caper
 that plays the Devil's honesty as the joke it always is.
 
@@ -699,8 +715,11 @@ A tower frozen mid-collapse. `WS_TOWER_UNBOUND` finally lets it fall.
 A local fortune-teller has spent decades "reading" the exact configuration of rubble
 frozen mid-fall, insisting each hanging chunk's position predicts weather, luck, love. It
 is charming nonsense, and the Fool's own arrival is the first thing to genuinely disrupt
-her readings in living memory — his presence nudges one piece of debris a visible inch,
-to her utter delight and mild panic.
+her readings in living memory — that presence nudges one piece of debris a visible inch,
+to her utter delight and mild panic. [**TBD (2026-11-23):** the inch meets `world.md`
+§The Fool's wake, where masonry hung mid-collapse is the office's own effect and never
+moves; whether the inch stays (and as what) or the beat is restaged is undecided, as in
+SQ-SPIRE-01.]
 
 *Key NPC:* Fortune-reader Wisp Callow (canon, `characters.md` §Regional named NPCs).
 
@@ -736,8 +755,8 @@ script status); distinct from Harrow Brock above.
 
 ## The Mere (XVII. The Star)
 
-Night-locked lakeland; paused wishes. `WS_STAR_UNBOUND` wakes the wish-wells and fills
-the sky.
+A frozen lake on the night side, open only at its spring-fed pool; paused wishes.
+`WS_STAR_UNBOUND` wakes the wish-wells and fills the sky.
 
 ### What the Lake Holds
 
@@ -745,7 +764,7 @@ Wish-tender Isolde Fenn has quietly wondered for 300 years whether the wishes dr
 into the Mere go anywhere, or simply sit at the bottom forever — the lake, after all, is
 one long held breath. A dive (within the region's gentle, no-combat rules) finds the lake
 does have a modest, real outlet: a slow spring-fed seep that has, this whole time, been
-carrying one coin's worth of wish a year to a marsh three days south. Proof the world was
+carrying one coin's worth of wish a year to the marsh beyond the hills. Proof the world was
 never as stopped as it looked, in the one region built entirely around looking stopped.
 
 *Key NPC:* Isolde Fenn, wish-tender (canon, `characters.md` §Regional named NPCs).
@@ -781,8 +800,9 @@ spoken aloud.
 
 ## The Mirrormarsh (XVIII. The Moon)
 
-Illusion-fog wetlands; paths, lights, and faces lie. `WS_MOON_UNBOUND` lifts the fog and
-reveals the "monsters" as lost people.
+A marsh frozen to mirror-ice under the red moon, wrapped in steam fog; paths, lights,
+faces and thin ice lie. `WS_MOON_UNBOUND` lifts the fog and reveals the "monsters" as
+lost people.
 
 ### The One Truth in the Fog
 
@@ -825,17 +845,17 @@ about care disguised as ritual.
 
 ## The Noonlands (XIX. The Sun)
 
-Golden fields under a sun nailed at noon; drought creeping in. `WS_SUN_UNBOUND` brings
-the first sunset in 300 years.
+A held golden festival heart in a ring of storm, under a sun nailed at noon.
+`WS_SUN_UNBOUND` brings the first sunset in 300 years.
 
 ### The Canal That Ran Dry
 
-Farmers blame the Noonlands' spreading drought on the Sun's stalled noon burning the land
-dry from above. The truth, findable by walking the region's one irrigation canal to its
-source, is more mundane and more fixable: a collapsed culvert, silted for 300 years, has
-been quietly starving the western fields long before drought became visible anywhere
-else. Clearing it doesn't cure the region's deeper problem, but it does save one farm,
-now, honestly.
+Farmers blame the drowning of the Noonlands' fields on the storm that stands under the
+Sun's stalled noon. For one farm the truth is more mundane and more fixable, and the clue
+is the one dry thing in the wettest country in the world: below his fields at the storm
+ring's outer edge, the drainage canal runs dry. Walk it up to the break and there is a collapsed culvert, silted
+for 300 years, that has been backing the rain up over Thatch's land. Clearing it doesn't
+cure the region's deeper problem, but it does save one farm, now, honestly.
 
 *Key NPC:* Farmer Thatch Corley (canon, `characters.md` §Regional named NPCs).
 
@@ -843,12 +863,12 @@ now, honestly.
 
 ### The Reveller Afraid of the Dark
 
-Harvest-hand and festival dancer Sunny Loft has never once experienced night, has never
-needed to, and has built her whole joyful personality around an endless noon that asks
-nothing of her but delight. When `WS_SUN_UNBOUND` fires and the first sunset in 300 years
-arrives, Sunny is the Noonlands' most frightened resident — not of the dark exactly, but
-of the rest it's clearly asking her to finally take. Sitting with her through her first
-sunset turns out to be enough.
+Harvest-hand and festival dancer Sunny Loft has forgotten what night is, has not needed
+it in 300 years, and has built her whole joyful personality around an endless noon that
+asks nothing of her but delight. When `WS_SUN_UNBOUND` fires and the first sunset in 300
+years arrives, Sunny is the Noonlands' most frightened resident — not of the dark
+exactly, but of the rest it's clearly asking her to finally take. Sitting with her
+through that first sunset turns out to be enough.
 
 *Key NPC:* Sunny Loft, harvest-hand (canon, `characters.md` §Regional named NPCs).
 
@@ -859,17 +879,47 @@ sunset turns out to be enough.
 A running, good-natured sheaf-toss rivalry between two harvest hands has apparently been
 tied, exactly, every single day for 300 years — an impossibility neither will admit
 noticing. The Fool's arrival, and one honestly-thrown sheaf, finally breaks the tie, to
-the enormous, delighted outrage of both competitors.
+the enormous, delighted outrage of both competitors. [**TBD:** the tie is a loop inside
+the Sun's festival tableau, and help does not finish a held act (`design/world.md` §What
+the Stall holds, Loops); whether the break stands before `WS_SUN_UNBOUND` or the score
+levels again next round is undecided, as in SQ-NOONLANDS-03.]
 
 *Key NPC:* rival harvest hands Poll and Fenner Straw (canon, `characters.md` §Regional named NPCs).
 
 *Tags:* [pre-unbinding] · themes: — · Calling hook: Harvest hand
 
+### The One Across the Heat
+
+*Proposed ID:* SQ-NOONLANDS-04 (a fourth Noonlands premise, added 2026-11-26 from the
+director's ruling, `docs/reviews/2026-11-20-canon-council/director-rulings-final.md` §M;
+not yet promoted).
+
+At the storm ring's outer edge, a farmer keeps a second cup on the table for someone who
+walked in to the festival on its best day and never came back out. Nobody has crossed the
+heat since the storm closed (`design/world.md` §Regions), and word on the road is that
+the Fool can. They ask the Fool to carry a keepsake in and bring word back, which is the
+player's reason to cross the ring. Inside the eye the one they miss is found, and answers
+as though they parted an hour ago: *tell them I'll be home by supper*. The ache is what
+the Fool carries back out. The laugh is the reply at the edge: supper has been kept warm
+for three hundred years, and it had better be eaten. `[If WS_SUN_UNBOUND]`: the office's
+hold on the heat is gone, but the ring stays too hot to cross for weeks; the message
+becomes "wait for the cool", and once the land has cooled (a climate event, never a
+flag) the two can walk to each other, with or without the Fool there to see it.
+
+*Key NPC:* the farmer at the edge and the one inside: names **TBD** (proposed — promote to
+`characters.md` §Regional named NPCs before outline). **TBD:** whether the one inside is a
+held member of the festival tableau or someone living in the eye; their relation (lean: a
+sibling); the keepsake; whether a held person can take a thing and keep it; what the Fool
+may choose to carry back. No threat to Pip; no flag beyond `WS_SUN_UNBOUND`.
+
+*Tags:* [either unbinding] · themes: 1, 3 · Calling hook: none
+
 ---
 
 ## The Hollows (XX. Judgement)
 
-Terraced graveyards, gated on `WS_DEATH_UNBOUND`. `WS_JUDGEMENT_UNBOUND` closes every
+Terraced graveyards, open land from the start; they fill on `WS_DEATH_UNBOUND`, and
+quests whose fiction needs mortality require it. `WS_JUDGEMENT_UNBOUND` closes every
 waiting story and blooms the Hollows.
 
 ### The Groundskeeper's Empty Plot
@@ -912,19 +962,20 @@ Hollows.
 
 ## The Axis (XXI. The World)
 
-The still center; a lone dancing figure, visible from everywhere. Always open; no
-Calling.
+The still center; a lone dancing figure at the north pole, under a glow of silver light
+over the Axis that shows like any landmark, only within view distance (how far: **TBD**,
+`design/world.md` §The Spread). Always open; no Calling.
 
 ### The Telescope-Makers
 
-A family of lens-grinders has spent four generations building ever-better spyglasses
-trying to see the Dancer at the Axis's center clearly, certain that resolving the figure
-a little better would answer some question. They are, gently, wrong about what the
-answer will turn out to be, and the Fool — who will eventually walk right up to the
-Dancer — is the only person who could ever tell them so, and doesn't, because it isn't
-kind to yet.
+A family of lens-grinders, four living generations at one bench, has spent three hundred
+years building ever-better spyglasses trying to see the Dancer at the Axis's center
+clearly, certain that resolving the figure a little better would answer some question.
+They are, gently, wrong about what the answer will turn out to be, and the Fool — who
+will eventually walk right up to the Dancer — is the only person who could ever tell
+them so, and doesn't, because it isn't kind to yet.
 
-*Key NPC:* the Loach family, lens-grinders across generations (canon, `characters.md` §Regional named NPCs).
+*Key NPC:* the Loach family, four living generations of lens-grinders at one bench (canon, `characters.md` §Regional named NPCs).
 
 *Tags:* [either unbinding] · themes: 1 · Calling hook: none
 

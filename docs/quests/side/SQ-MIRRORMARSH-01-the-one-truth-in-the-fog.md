@@ -17,13 +17,14 @@ fires: []
 
 The Mirrormarsh lies about everything — paths, lights, landmarks, faces — and its interior
 is hard-gated accordingly: without a true light in hand (the Hermit's Lantern, the Star's
-Wish, or the Sun unbound, per `world.md` §Hard and soft gates), the fog simply loops the
+Wish, or the Sun's Daybreak, carried — never the sky — per `world.md` §Hard and soft
+gates), the fog simply loops the
 Fool back out, over and over, the locked door written as geography. This quest plays before
 the Moon is unbound, and it hands the player the one honest tool the marsh cannot corrupt.
 A cartographer has spent years trying to map the Mirrormarsh and failed every single time,
 because the land itself deceives — and the insight, once the Fool can carry true light into
-the fog, is beautifully simple: *water doesn't lie.* Follow the marsh's real flow, always
-downhill, always toward its one true outlet, and you cut a straight, honest line through a
+the fog, is beautifully simple: *water doesn't lie.* Under the mirror-ice the springs' water
+still runs. Follow the marsh's real flow, always downhill, always toward its one true outlet, and you cut a straight, honest line through a
 region built to have none.
 
 ## Beats
@@ -36,15 +37,19 @@ region built to have none.
    disagree, a hill that isn't where it was, a light that promises a path and delivers a
    loop. Without true light, the region will not resolve into anywhere — the gate is felt,
    not explained.
-3. **The key.** Carrying a true light (Lantern raised, Wish's guiding glow, or plain
-   daylight), the Fool can hold a real path open long enough to test Rue's theory — and the
+3. **The key.** Carrying a true light (the Hermit's Lantern, Wish's guiding glow, or Daybreak's
+   carried gold), the Fool can hold a real path open long enough to test Rue's theory — and the
    theory, worked out together over her ruined charts, is that the marsh can lie about
    everything it *shows* but nothing about where its water *goes*. Water obeys gravity even
-   here; the Stall paused the marsh but could not make its flow run uphill.
+   here; the ice and the fog can hide its flow but never turn it uphill.
 4. **The transect.** The Fool traces the marsh's actual water-flow — downhill, thread by
    thread, toward the single real outlet the whole wetland drains to — while Rue records it.
    Where the fog offers a shortcut, the water refuses it; where a landmark lies, the current
-   tells the truth. It is slow, careful, luminous work, and it holds.
+   tells the truth. It is slow, careful, luminous work, and it holds. (Staging: before the
+   Sun's thaw the water runs under the mirror-ice and is followed through it, by its sound
+   and by the small openings the springs keep; once the thaw has opened the marsh — a
+   climate event whose timing is **TBD**, `world.md` §Climate bands — the same drainage
+   runs in open channels. The deduction and the line are the same.)
 5. **The honest beat / the laugh.** The finished line is the first true measurement anyone
    has ever taken of the Mirrormarsh. Rue is overcome — and immediately, defensively dry
    about it: a lifetime of cartography, and the answer was to stop trusting her eyes and
@@ -64,9 +69,12 @@ region built to have none.
 ## Consistency references
 
 - `world.md` §Hard and soft gates (the Mirrormarsh's any-true-light gate — Lantern, Wish, or
-  Sun — and the loop-out as the locked-door message; the quest's Introduction states it
-  diegetically); §Hydrology rule (water begins high, flows downhill, ends at one real outlet —
-  the mechanism of the whole insight); §The Mirrormarsh (paths, lights, and faces lie).
+  Daybreak, read as the Trump carried, never the sky — and the loop-out as the locked-door
+  message; the quest's Introduction states it diegetically); §Hydrology rule (water begins
+  high, flows downhill, ends at one real outlet; springs from warm ground — the mechanism of
+  the whole insight); §Regions, the Mirrormarsh (mirror-ice where paths, lights, faces and
+  the thin ice lie; the fog is spring steam made to lie; the ice opens with the Sun's thaw,
+  §Climate bands).
 - `characters.md` §Regional named NPCs — Rue Aldous's entry (canon) is the design brief.
 - `callings.md` §The Callings — Fog-warden ("walk the rope-line; guide the lost out"), the
   region role adjacent to Rue's work.

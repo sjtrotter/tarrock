@@ -14,21 +14,22 @@ fires: [WS_STRENGTH_UNBOUND]
 ## Introduction
 
 The player climbs into the Maw expecting the game's wilds region to test them with claws
-and crags — and it does, with hostile beasts on every ledge and a whole hunting culture
+and crags — and it does, with predators on the ledges and a whole hunting culture
 that answers the wild the only way it knows: the cull. But the quest's real lesson waits
 at the top of the climb, in a frozen tableau every hunter can point to and none will
 approach: a woman who has held a lion's jaws open for three centuries, not by force but
 by patience, and who asks the Fool for the one thing nobody has offered her since the
 Stall — a turn. The road there teaches the grammar of the fight to come: a spooked
-mountain cat that only worsens when struck, a wounded bear in a hunter's cull-trap that
-can be freed with mercy or forced with violence. The encounter itself is a grapple-duel
-with the lion — stamina wrestling and gentleness prompts where **attacking is the
-mistake** — won by calm, not damage. Coz Yarrow, a border hide-hunter, walks much of this
-road with the Fool and mourns its end: a Maw where beasts go neutral until provoked leaves
-him with a spear and no reason to carry it. This quest requires nothing and may be played
-in any order; if the Fool reaches the Maw after MQ13 (Death, "An Ending"), its key scenes
-carry `[If CONFESSED: …]` variants — the woman on the ridge already senses larger endings
-coming, and lays this one down gladly before the rest arrive.
+lynx that only worsens when struck, a wounded bear in a hunter's cull-trap that
+can be freed with mercy or forced loose by main strength. The encounter itself is a grapple-duel
+with the lion — holding against its surges and gentleness prompts where **attacking
+is the mistake** (the lion is an office creature, and no attack ever lands on it) — won by
+calm, not damage. Coz Yarrow, a border hide-hunter, walks much of this road with the Fool
+and mourns its end: a Maw whose hunts turn from cull to rescue leaves him with a spear and
+no reason to carry it. This quest requires nothing
+and may be played in any order; if the Fool reaches the Maw after MQ13 (Death, "An
+Ending"), its key scenes carry `[If CONFESSED: …]` variants — the woman on the ridge
+already senses larger endings coming, and lays this one down gladly before the rest arrive.
 
 ---
 
@@ -46,9 +47,10 @@ skins, snares coiled on pegs, a whetstone singing somewhere out of sight. Everyt
 is built for the taking of animals, and everything here is a little afraid of the animals
 it takes.
 
-**[The Maw's beasts are hostile by default. A hunting-cat prowls a ledge above the camps;
-mountain goats scatter at the Fool's approach. Standard beast combat is available — but
-the quest does not require it.]**
+**[Before Strength is unbound, predators, boar, bulls and mothers with young fight the
+Fool, and most beasts flee (`combat.md` §Other enemy families). A hunting-cat prowls a
+ledge above the camps; mountain goats scatter at the Fool's approach. Standard beast
+combat is available — but the quest does not require it.]**
 
 High on the far ridge, sharp against the sky, stands a shape the eye keeps returning to:
 two figures locked together and utterly still — a kneeling woman, arms raised, and the
@@ -102,8 +104,8 @@ END CUT SCENE
 |---|---|
 | Who is she, up on the ridge? | Nobody knows her name. Nobody's ever got close enough to ask. She's been holding that lion since before the border camps were camps — three hundred years, jaws open, not a muscle moved. |
 | Why won't anyone go up? | Because the day someone climbs up and she *finishes* — lets go, or tires, or blinks — that's the day the biggest cat on the mountain wakes up hungry and free. We like her exactly where she is. Frozen's safest. |
-| Is the lion dangerous? *(foolish)* | Son, it's a lion the size of a haywain with its mouth held open by a woman who hasn't slept since your great-great-grandfather. Dangerous doesn't start to cover it. |
-| I'd rather leave the beasts be. *(earnest)* | *(a short, not-unkind laugh)* Then you'll starve up here, or the mountain'll thin you like it thins the goats. Nice sentiment. Won't last a winter. Come find me when you're hungry. |
+| Is the lion dangerous? *(foolish)* | [Address: Son/Lass/Friend], it's a lion the size of a haywain with its mouth held open by a woman who hasn't slept since your great-great-grandfather. Dangerous doesn't start to cover it. |
+| I'd rather leave the beasts be. *(earnest)* | *(a short, not-unkind laugh)* Then you'll starve up here, or the mountain'll thin you like it thins the goats. Nice sentiment. Won't last a fortnight. Come find me when you're hungry. |
 
 **If the Fool asked "Who is she, up on the ridge?":**
 
@@ -129,7 +131,7 @@ though he alone has read ahead to the ending and knows how it goes.
 GAMEPLAY
 
 The trail pinches to a single-file ledge between a sheer drop and a wall of fissured
-limestone. Halfway along, a mountain cat — lean, ash-grey, twice the length of a hound —
+limestone. Halfway along, a lynx — lean, ash-grey, ears flat to its skull —
 is wedged snarling in the only gap through, hackles up, tail lashing. It is not hunting.
 It is *cornered*: a fresh rockfall has boxed it against the cliff, and it has decided the
 Fool is the reason.
@@ -181,7 +183,7 @@ at the climb.]**
 | Choice | Consequence |
 |---|---|
 | Free it gently — work the log-weight loose and calm the beast down. | The mercy path. A gentleness-prompt sequence: brace the weight, ease it up in time with the bear's own straining, keep still when it panics. The bear limps free, unhurt and unhurried, and lopes off without a backward look. Coz Yarrow is visibly, quietly furious. |
-| Force it — scatter the hands and drive the beast out. | The rough path. The Fool wades in, staff up; a camp-hand takes a knock going down, the log-weight is heaved off by main strength, and the freed bear *bolts* in a blind panic — still wild, still hostile, gone crashing off the shelf. Coz Yarrow says nothing at all, which is worse. |
+| Force it — scatter the hands and drive the beast out. | The rough path. The Fool wades in, staff up; the hands scatter, one sitting down hard in the mud, unhurt and furious; the log-weight is heaved off by main strength, and the freed bear *bolts* in a blind panic — still wild, still hostile, gone crashing off the shelf. Coz Yarrow says nothing at all, which is worse. |
 
 **If the player freed it gently:**
 
@@ -191,7 +193,7 @@ itself be freed — and is away up the scree, hide intact, month's meat and all.
 **COZ YARROW**
 > *(long pause; jaw working)* That was mine. Trapped fair, mine to take. And you let it walk
 > like it cost nothing. *(he doesn't raise his voice; that's the worst of it)* Gentle's a
-> fine thing to spend when it's not your winter you're spending it out of.
+> fine thing to spend when it's not your larder you're spending it out of.
 
 **THE FOOL**
 > It wanted to live.
@@ -201,8 +203,8 @@ itself be freed — and is away up the scree, hide intact, month's meat and all.
 
 **If the player forced it:**
 
-The bear breaks free hard and wild and gone; a camp-hand sits up rubbing a bruised
-shoulder, glaring; the shelf is a mess of scattered gear.
+The bear breaks free hard and wild and gone; a camp-hand picks himself up out of the mud,
+unhurt and glaring; the shelf is a mess of scattered gear.
 
 **COZ YARROW**
 > *(quietly, gathering a dropped spear)* Well. It's loose. Loose and terrified and twice as
@@ -290,7 +292,7 @@ END CUT SCENE
 
 | The Fool | Strength's response |
 |---|---|
-| How long have you held it? | Since before the shrines. Since before the men who left the shrines. Long enough that the holding stopped being a thing done and started being a thing *is*. There's a difference. You learn it around year one hundred. |
+| How long have you held it? | Since before the shrines. Since before anyone climbed up to leave one. Long enough that the holding stopped being a thing done and started being a thing *is*. There's a difference. You learn it around year one hundred. |
 | Why not just let go? *(foolish)* | And do what — watch it eat the border camps? The herds? The child who leaves bread? No. Letting go is the one mercy this cannot afford. So the hands stay open. That is all the hands do. |
 | Doesn't it hurt? *(earnest)* | ...Everything hurts. That stopped being the point somewhere in the second century. Gentleness that costs you nothing is just a preference. This is the other kind. The kind with a price. Do not mistake it for peace. |
 | Couldn't the lion be killed? | *(the tremor sharpens; something like anger, very tired)* No. Never that. It did nothing wrong but be born with teeth in a world that froze before it could learn better. It does not deserve an ending. It deserves *holding*. There is a difference, and it is the whole one. |
@@ -335,15 +337,16 @@ GAMEPLAY — THE HOLDING
 **[The encounter, exactly per `arcana.md` §VIII. This is a grapple-duel, not a fight. There
 is no health bar on the lion and no health bar to drain — the win condition is CALM, tracked
 as the beast's settling, not its damage. The Fool's staff-strike input is disabled for the
-duration; the only verbs are grapple-hold, break-away, and the gentleness prompts.]**
+duration: the lion is an office creature, and no attack ever lands on it (`arcana.md` §VIII,
+design rule 4). The only verbs are grapple-hold, break-away, and the gentleness prompts.]**
 
-**[Stamina wrestling: the lion strains in surges — heave, twist, snap. The Fool holds
-against each surge (a stamina contest) and must break away and reset at the peak of the
-worst lunges (break-away timing) rather than muscling through them. Holding *too* hard reads
-to the beast as an attack and spikes its panic; going slack lets the jaws close. The
-gentleness prompts thread between: ease when it strains, brace when it eases, meet fury with
-stillness. Every prompt met bleeds a measure of the lion's terror away; every prompt fought
-adds it back.]**
+**[Holding: the lion strains in surges — heave, twist, snap. The Fool holds against each
+surge and must break away and reset at the peak of the worst lunges (break-away timing)
+rather than muscling through them. No stamina: the holding tracks only the lion's calm.
+Holding *too* hard reads to the beast as an attack and spikes its panic; going slack lets
+the jaws close. The gentleness prompts thread between: ease when it strains, brace when it
+eases, meet fury with stillness. Every prompt met bleeds a measure of the lion's terror
+away; every prompt fought adds it back.]**
 
 **[Exact input scheme for the gentleness prompts — timing window vs. hold-and-release — TBD
 per combat.md / progression.md; see Open questions. The Fool does not yet hold Trump VIII,
@@ -431,8 +434,8 @@ have carried far too long and cannot quite believe you're allowed to set down.
 > into it, because it cost me everything to learn: the gentlest hand is the strongest one. It's
 > just the tiredest, too. Nobody warns you of that part. I'm warning you.
 
-**[The Fool receives Trump VIII (Tame). `WS_STRENGTH_UNBOUND` fires: its Past effect — beasts
-neutral until provoked — takes hold across the whole Spread. Slot Tame to try its powers per
+**[The Fool receives Trump VIII (Tame). `WS_STRENGTH_UNBOUND` fires: world-wide, no beast
+attacks the Fool first any more, and prey lets the Fool near. Slot Tame to try its powers per
 `arcana.md` §VIII.]**
 
 Maud turns to the sleeping lion. She kneels one last time — no weight in it now, no holding —
@@ -462,14 +465,15 @@ watches them go with the specific longing of a dog who would very much like to m
 ### BARKS — the freed Maw *(post-unbinding)*
 
 **Beast Random Lines** *(behaviour, not speech — noted for the bark/ambient system)*
-> [Beasts world-wide now hold their ground rather than charge; a cat on a ledge watches the
-> Fool pass and merely watches. `WS_STRENGTH_UNBOUND`, per `combat.md` §Beasts.]
+> [World-wide, no beast now attacks the Fool first, and prey lets the Fool near; a cat on a
+> ledge watches the Fool pass and merely watches. `WS_STRENGTH_UNBOUND`, per `combat.md`
+> §Other enemy families.]
 
 **Hunter Random Lines** *(border camps, after)*
-> The cats won't come at us. Stood not ten feet off a lynx this morning and it just — looked.
+> The cats won't come at us. Stood not ten feet off a lynx at first bell and it just — looked.
 > Looked at me like *I* was the strange one. Suppose I was.
 
-> A cull-drive's no good if nothing runs from you. Whole trade's gone to *coaxing* overnight.
+> A cull-drive's no good if nothing runs from you. Whole trade's gone to *coaxing* in a day.
 > Ask the beast to come down off the crag. Fetch it out of the bog when it's stuck. Rescue,
 > they're calling it. Rescue. In the *Maw*.
 
@@ -489,7 +493,7 @@ is exactly what it is.
 **[Approach Coz Yarrow to trigger his mourning beat.]**
 
 **COZ YARROW**
-> Whole mountain went soft overnight. Beasts won't run, won't fight, won't do a blessed thing but
+> Whole mountain went soft all at once. Beasts won't run, won't fight, won't do a blessed thing but
 > stand there being *harmless* at you. Nothing left in the Maw that needs culling. *(he weighs the
 > spear)* Which means there's nothing left in the Maw that needs *me*. Not the way I was needed.
 >
@@ -505,12 +509,12 @@ is exactly what it is.
 |---|---|
 | I'm sorry it cost you this. *(earnest)* | Don't be. Wouldn't take it back if you offered — that's the hell of it. Saw the lion amble past yesterday with a goat at its heel and I couldn't lift the spear if I'd wanted to. Can't cull a thing that's just... going about. |
 | You could learn the rescue trade. | *(a long look)* Coax a bear out of a bog instead of dropping a log on it. Aye. Maybe. Same eyes, same read of the ground, other end of the spear. *(he doesn't commit)* Old dog. New trick. We'll see if the trick takes. |
-| Was it worth it, do you think? *(foolish)* | You're asking the wrong man on the wrong day, son. Ask me in a season. Ask me when I've worked out what a hunter is who's got nothing left to hunt. *(a beat)* I'll have an answer or I'll have a new trade. One of the two. |
+| Was it worth it, do you think? *(foolish)* | You're asking the wrong man on the wrong day, [Address: son/lass/friend]. Ask me in a year. Ask me when I've worked out what a hunter is who's got nothing left to hunt. *(a beat)* I'll have an answer or I'll have a new trade. One of the two. |
 
 [All versions pick up here:]
 
 Coz Yarrow stands the culling-spear upright in the turf beside him — not thrown down, not put
-away, just set standing, the way the walking-sticks stood in the dead men's camps on the Cliff:
+away, just set standing, the way the walking-stick stood in the old campsites on the Cliff:
 as if its owner means to come back for it, and isn't sure he will.
 
 ### EXT. THE MAW: The High Pass — DAYS LATER
@@ -538,24 +542,31 @@ is — and walks on up the pass, and the game does not explain it either.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Maud unbound (the holding + unbinding cutscene) | `WS_STRENGTH_UNBOUND` | Wild beasts world-wide become neutral-until-provoked (`combat.md` §Beasts); the lion of the Maw becomes a roaming, friendly landmark across the region; Maw hunts change from cull to rescue; hunter barks shift from cull-talk to coaxing/rescue. The Fool receives Trump VIII (Tame). |
+| Maud unbound (the holding + unbinding cutscene) | `WS_STRENGTH_UNBOUND` | World-wide, no beast attacks the Fool first any more, and prey lets the Fool near (`combat.md` §Other enemy families); the lion of the Maw becomes a roaming, friendly landmark across the region; Maw hunts change from cull to rescue (waits on the hunting **TBD**, `world.md` §Living land); hunter barks shift from cull-talk to coaxing/rescue. The Fool receives Trump VIII (Tame). |
 
 The trapped-bear choice (mercy vs. force) sets **no** `WS_*` flag — it is an NPC-level beat
 only, changing Coz Yarrow's immediate reaction and colouring, not gating, the road ahead. Both
-branches converge at the climb to the ridge; neither blocks the unbinding.
+branches converge at the climb to the ridge; neither blocks the unbinding. On the force path
+nobody is hurt; raising the staff at the camp-hands is brandishing, a deed
+(`combat.md` §Ordinary people).
 
 ## Consistency references
 
-- `arcana.md` §VIII. Strength — the grapple-duel design (stamina wrestling, break-away timing,
-  gentleness prompts, calm-not-damage win condition), her one request ("hold it for me"), the
-  empty-hands watch, Trump VIII (Tame) and its slots/reversed burden, and the unbinding (the
-  lion becomes a friend of the road).
-- `world.md` §The Maw — savage limestone highlands, hunting/taming culture, vertical crags, the
-  frozen tableau of a woman holding a lion's jaws. §World-state matrix (`WS_STRENGTH_UNBOUND`) —
-  exact world effects. §The Cliff (dead-tree / standing-walking-stick imagery, echoed in Coz's
-  grounded spear).
+- `arcana.md` §VIII. Strength — the grapple-duel design (holding against its surges,
+  break-away timing, gentleness prompts, calm-not-damage win condition; no stamina; an attack
+  never lands on the lion), her one request ("hold it for me"), the empty-hands watch, Trump
+  VIII (Tame) and its slots/reversed burden, and the unbinding (the lion becomes a friend of
+  the road). Design rule 4 (blows land on the office; an office creature is never the target).
+- `world.md` §Regions (The Maw) — savage limestone highlands, hunting/taming culture, vertical
+  crags, the frozen tableau of a woman holding a lion's jaws. §World-state matrix
+  (`WS_STRENGTH_UNBOUND`) — exact world effects. §What the Stall holds (the two holds: Maud
+  and the lion are persons held in the tableau; the dozing goat is outside the act). §Living
+  land (beasts have lived, bred and been hunted through the Stall; few large predators, kinds
+  **TBD**; the Fool's hunting **TBD**). §Regions (The Cliff) and `MQ00` (dead-tree /
+  standing-walking-stick imagery, echoed in Coz's grounded spear).
 - `characters.md` §VIII. Strength (Maud — gentleness calcified into grim discipline; respects
-  the Fool for trying); §Recurring named NPCs (the Lion of the Maw — beast not talker, roaming
+  the Fool for trying); §Office creatures (the Lion of the Maw is a person, never harmed, never
+  the target); §Recurring named NPCs (the Lion of the Maw — beast not talker, roaming
   landmark after unbinding); §Regional named NPCs — The Maw (Coz Yarrow the mourning hunter;
   Wren Astley referenced in a post-unbinding bark; Herder Sask Combe's border pasture as camp
   dressing); §Pip (unbothered, never endangered — Pip-protection held absolutely).
@@ -565,14 +576,20 @@ branches converge at the climb to the ridge; neither blocks the unbinding.
   "beasts go first" mourning, the reputation acknowledgement at the border); §Dialogue style
   guide (Fool lines ≤ 12 words with earnest/foolish options; bound Maud never says "I", the name
   Maud spoken only at unbinding; every sad scene one laugh, every comic scene one honest beat; one
-  Querent wink; storybook British).
-- `combat.md` §Beasts (hostile-by-default, calmed world-wide by `WS_STRENGTH_UNBOUND`); §Fortune
-  / Fool's Chance context (staff-strike verb disabled for the holding; Trump VIII not yet held).
+  Querent wink; storybook British; Time words — no part of the day named by its light and no
+  season spoken of as present or coming; Addressing the Fool — Coz's "son" is an address
+  template).
+- `combat.md` §Other enemy families (Beasts: before `WS_STRENGTH_UNBOUND` predators, boar,
+  bulls and mothers with young fight the Fool and most beasts flee; after it no beast attacks
+  the Fool first and prey lets the Fool near); §Ordinary people (no harm: the camp-hands on the
+  force path scatter unhurt; brandishing is a deed; an Arcanum's encounter is not a breach);
+  §Defense and §Fortune in combat (context: staff-strike verb disabled for the holding; Trump
+  VIII not yet held).
 - `progression.md` §The Pocket Spread — Trump VIII slotted after receipt (all three slots already
   open by MQ08).
-- `npc-system.md` §Bark layers — hunter/pilgrim/beast bark pools; §Rumor propagation (the
-  reputation/rumor barks on the climb and at Coz's camp).
-- `callings.md` §The Maw — Shepherd Calling (Pip's favourite) framing the region; the dozing goat
+- `npc-system.md` §Bark layers — hunter/pilgrim/beast bark pools; §"The world talks about
+  you": rumor propagation (the reputation/rumor barks on the climb and at Coz's camp).
+- `callings.md` §The Callings (the Maw's row) — Shepherd Calling (Pip's favourite) framing the region; the dozing goat
   seeds `SQ-MAW-03`.
 - `quests/side/SQ-MAW-03` (the thirteenth goat visiting the tableau — foreshadowed by the dozing
   goat, never contradicted); `SQ-MAW-02` (Wren Astley bark) and `SQ-MAW-01` (Sask Combe's border
@@ -588,12 +605,12 @@ branches converge at the climb to the ridge; neither blocks the unbinding.
 - The exact gentleness-prompt input scheme (timing window vs. hold-and-release) needs confirmation
   from `combat.md` / `progression.md`. (Carried forward from the outline. **Flagged tension:** the
   outline lists this as needing confirmation *before* script status; this promotion writes the
-  mechanic in canon terms — attacking-is-the-mistake, calm-not-damage, stamina/break-away —
-  while marking the raw input scheme TBD in the gameplay blocks. If reviewers require the scheme
+  mechanic in canon terms — attacking-is-the-mistake, calm-not-damage,
+  surge-holding/break-away — while marking the raw input scheme TBD in the gameplay blocks. If reviewers require the scheme
   locked before `script`, hold this at `outline` until `combat.md` settles it.)
-- The trapped-bear force-branch (SCRIPT ADDITION): forcing the bear frees it in a panic — a
-  camp-hand takes a non-lethal knock, no beast is killed, the quest fails forward to the same
-  convergence. Confirm this rough echo is wanted, or whether the mercy path should be the only
+- The trapped-bear force-branch (SCRIPT ADDITION): forcing the bear frees it in a panic — the
+  camp-hands scatter unhurt (nobody can be hurt by the Fool, `combat.md` §Ordinary people), no
+  beast is killed, the quest fails forward to the same convergence. Confirm this rough echo is wanted, or whether the mercy path should be the only
   route (the encounter's whole thesis is that force is the mistake — a forceable branch risks
   teaching the wrong lesson twice).
 - The dozing goat at the tableau (SCRIPT ADDITION) seeds `SQ-MAW-03`'s thirteenth goat. Confirm
@@ -607,3 +624,25 @@ branches converge at the climb to the ridge; neither blocks the unbinding.
   paired with her name — the outline's beat 6 already stages "no 'I'", and extending it across all
   her bound dialogue makes the return of "I" at the unbinding the payoff. Confirm this stricter
   reading is desired over the looser style-guide rule (no "I" + personal name).
+- **TBD — the Maw's cull and hunt.** The cull/hunt wording here (the Introduction; Coz's "cull"
+  lines at the border; the post-unbinding hunter barks; Coz's mourning beat and the High Pass)
+  waits on the hunting **TBD** (`world.md` §Living land; the `WS_STRENGTH_UNBOUND` row's
+  hunting clause). People have hunted all through the Stall, and canon's Strength change is
+  about how beasts meet the Fool; these lines also have the cats stop coming at the hunters
+  and nothing run from them. Whether the release changes hunting for people, and how, is
+  undecided; the lines stand unchanged until it is ruled.
+- **TBD — which predators.** Which large predators live in the Maw is **TBD** (`world.md`
+  §Living land: a handful, each one known). This script names no new kind: the Narrow Crag cat
+  is the lynx the hunter bark already named, the cull-trap holds a young bear, and Coz trades
+  in "cats, bear". Whether a trapped bear sold for hides and meat fits "each one known" waits
+  on that list.
+- **TBD — beasts and people.** Some lines speak of beasts harming people: Coz's "the ground
+  bites as often as the beasts do", the lion that would "eat the puller and then her", the
+  loosed bear "twice as like to gore some fool on the passes"; and bound Strength's "watch it
+  eat the border camps?". Canon rules only how beasts meet the Fool (`combat.md` §Other enemy
+  families: before Strength, predators, boar, bulls and mothers with young fight the Fool, and
+  most beasts flee). Whether beasts attack other people, and what a wound does to a person the
+  life hold keeps from dying (`world.md` §What the Stall holds), are **TBD**, waiting on the
+  director's ruling on beast behaviour and the Fool's hunting. The lion is an office creature
+  and a person, so whether it could ever harm anyone belongs to the same **TBD**. Until then
+  these lines stand as the speakers' fears, and no scene shows a person hurt by a beast.

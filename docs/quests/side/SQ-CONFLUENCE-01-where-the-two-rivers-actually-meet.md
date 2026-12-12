@@ -28,8 +28,8 @@ be plumbing, paused, not metaphysics. Taking up the Mixer's-apprentice Calling
 1. **The hook.** Delphine Marchetti (canon, `characters.md` §Regional named NPCs), a mixer's
    apprentice, is sick of the seniority debate — which river yields to which at the pour,
    argued as if the answer governed the tides. Her own elders hold rival positions and
-   have for generations. She wants to *measure*, not debate, and needs a second pair of
-   hands and someone with a dog who can climb.
+   have for three hundred years. She wants to *measure*, not debate, and needs a second
+   pair of hands and someone with a dog who can climb.
 2. **The survey.** The Fool and Delphine trace each river up its visible course. Per the
    `Hydrology rule`, every reach runs downhill from a credible source toward the sea;
    there is nothing level, nothing forking uphill, nothing arriving from behind a hill.
@@ -42,10 +42,10 @@ be plumbing, paused, not metaphysics. Taking up the Mixer's-apprentice Calling
    to finish arriving at the sea. It was never philosophy. It was the Stall pausing a
    perfectly ordinary confluence mid-arrival.
 5. **The honest beat.** Delphine is thrilled and then, quietly, a little bereft — the
-   mystery she grew up inside was only water, and the elders who argued it so beautifully
-   were her family. She resolves to publish not to humiliate them but because the plain
-   truth is kinder than the endless argument. The Fool can be earnest or dry — "Let's go
-   and look." / "Or we could ask the water." (≤12 words, one earnest option).
+   mystery she has lived inside was only water, and the elders who argued it so
+   beautifully were her family. She resolves to publish not to humiliate them but because
+   the plain truth is kinder than the endless argument. The Fool can be earnest or dry —
+   "Let's go and look." / "Or we could ask the water." (≤12 words, one earnest option).
 6. **The reaction (the laugh).** The mixers' guild is scandalized, then delighted; one
    ancient doctrinaire admits he stopped believing his own school decades ago and simply
    loved the arguing, and asks, wounded, whatever they're all meant to talk about now.
@@ -66,9 +66,13 @@ river you can walk up to.
 ## Consistency references
 
 - `world.md` §Hydrology rule (the quest's entire spine — credible source, downhill
-  course, real terminus; "the Stall may *pause* water… but the frozen shape must still be
-  a shape water could have had"); §The Confluence; §World-state matrix
-  (`WS_TEMPERANCE_UNBOUND`: rivers reach the sea, delta drains, map physically changes).
+  course, real terminus; one of the two rivers comes from the ice, the other from the
+  sunward side; the rivers run from day one and only Temperance's pour is held, so none
+  reaches the sea until MQ14, and "a held shape must still be a shape water could have
+  had"); §The Confluence; §World-state matrix
+  (`WS_TEMPERANCE_UNBOUND`: rivers reach the sea, delta drains, map physically changes);
+  §What the Stall holds (Side by side: Delphine and the elders she argues with were all
+  alive when the Stall began).
 - `callings.md` §The Callings — Mixer's apprentice (pour-and-temper repeating orders;
   post-MQ14 "orders can be *finished*") as the quest's doorway.
 - `quests/main/MQ14-the-perfect-measure.md` §Beats — the Confluence's stasis fiction

@@ -34,15 +34,17 @@ visit from the Fool means.
 
 ## QUEST: THE GREATEST TRICK
 
-### EXT. THE PRESTIGE: The Crossroads Gate — DUSK
+### EXT. THE PRESTIGE: The Crossroads Gate — DUSK (STATE-DEPENDENT)
 
 GAMEPLAY
 
 Striped canvas rises ahead like a fairground cathedral, gaslit and warm against a sky
-gone the colour of a bruise. Banners that should have faded decades ago snap crisp in a
-wind that never quite stops. Popcorn smell, old and sweet and a little strange, hangs
-over everything. A hand-lettered arch reads WELCOME, WELCOME, ALWAYS WELCOME, the paint
-retouched so many times the letters have gone soft at the edges.
+gone the colour of a bruise. [If DAY HERE: the sky is plain day instead, and the
+gaslamps burn anyway; the show has never once checked the weather.] Banners that should
+have faded decades ago snap crisp in a wind that never quite stops. Popcorn smell, old
+and sweet and a little strange, hangs over everything. A hand-lettered arch reads
+WELCOME, WELCOME, ALWAYS WELCOME, the paint retouched so many times the letters have gone
+soft at the edges.
 
 FLICK, a lanky young man in a striped waistcoat two sizes too enthusiastic for him,
 spots the Fool climbing out of the haywain and abandons his post at a rope line to
@@ -66,10 +68,10 @@ TRANSITION TO CUT SCENE
 **FLICK**
 > Flick, Page of Wands, and personally, *personally*, the first friendly face you'll
 > meet on the whole Spread — I checked. Welcome to the Prestige! Show's been running
-> three hundred years and it has never, not once, had a night this good.
+> three hundred years and it has never, not once, had a crowd this good.
 
 **THE FOOL**
-> Every night's the best night?
+> Every crowd's the best crowd?
 
 **FLICK**
 > Every single one! That's showbusiness for you.
@@ -81,8 +83,8 @@ END CUT SCENE
 | The Fool | Flick's response |
 |---|---|
 | What is this place? | The Prestige! Finest show on the whole Spread, and before you ask — yes, the *only* show on the whole Spread. We don't get much competition out here. |
-| Why hasn't the show ended? | Ended? Why would it end? It's *good*. Best crowd, best acts, best — [he falters half a second, recovers] — best everything. Every night. |
-| Who's the Magician? | The Bataleur, the star of the whole thing — first volunteer in three hundred years is going up there tonight, matter of fact. Lucky soul, whoever it turns out to be. |
+| Why hasn't the show ended? | Ended? Why would it end? It's *good*. Best crowd, best acts, best — [he falters half a second, recovers] — best everything. Every show. |
+| Who's the Magician? | The Bataleur, the star of the whole thing — first volunteer in three hundred years is going up there this very show, matter of fact. Lucky soul, whoever it turns out to be. |
 | Can I see the show? *(earnest)* | Course you can! Three little acts first, mind — House of Mirrors, the Menagerie, the High Wire — earn your stub at each and the big tent opens right up. |
 
 **If the Fool asked "Why hasn't the show ended?":**
@@ -123,7 +125,7 @@ hear.
 > How long have you been sitting here?
 
 **WREN**
-> Since before my mum was born, I think. Isn't that funny.
+> Since I was eight, I think. I'm still eight. Isn't that funny.
 
 She says it exactly like it's funny. It is not, quite, and the tent seems to know it —
 a beat of held quiet before Wren goes back to swinging her feet and watching the empty
@@ -136,7 +138,7 @@ main stage, patient as stone.
 > We're in the good seats. Three hundred years, the good seats. Worth the wait, I
 > expect.
 
-> My father queued all night for these tickets. Wonderful man. Haven't the faintest
+> My father queued three days for these tickets. Wonderful man. Haven't the faintest
 > idea what became of him.
 
 > [If CONFESSED: They say you're the one who ends things. Do sit down first, though —
@@ -171,8 +173,8 @@ match) is exactly the tell the Fool will need in the main tent.
 > If the show ever stops, I go where nobody's looked at the same trick twice. Fresh
 > eyes are the only currency that matters to me.
 
-> [If CONFESSED: You'll unbind him tonight, won't you. Good. He's been tired in that
-> coat a lot longer than I've been tired in mine.]
+> [If CONFESSED: You'll unbind him before the show's out, won't you. Good. He's been
+> tired in that coat a lot longer than I've been tired in mine.]
 
 The Fool finds the real Tansy Quill among her reflections; she stamps the first stub
 herself, pleased.
@@ -228,7 +230,7 @@ At the far side, Old Tomkin catches all five clubs in one hand without appearing
 notice he's finished.
 
 **OLD TOMKIN**
-> Three hundred years, five clubs, not one dropped. Some nights I think about letting
+> Three hundred years, five clubs, not one dropped. Some shows I think about letting
 > just the one go, just to see. Never quite manage it. Suppose that's its own kind of
 > trick.
 
@@ -281,7 +283,7 @@ smile worn thin as the ring's own velvet — and spreads his arms to the crowd l
 man who has made this exact gesture ten thousand times because he has.
 
 **THE BATALEUR**
-> Ladies! Gentlemen! And whatever climbed out of that haywain earlier tonight — a
+> Ladies! Gentlemen! And whatever climbed out of that haywain not an hour since — a
 > volunteer! Our first new volunteer in three hundred years!
 
 The crowd — Wren included, several rows back — gasps in perfect, well-rehearsed unison.
@@ -318,7 +320,7 @@ here as stagehand Blanks, cruder now, their strings visible.
 > As above, so below! Every good trick's got machinery holding it up — mine's just
 > been holding the *same* trick up a touch longer than most.
 
-The Fool lands the final blow against the real Bataleur amid the under-stage's
+The Fool's final blow lands on the real Bataleur's office amid the under-stage's
 counterweights. He staggers, sits heavily on an overturned prop crate, and the office
 around him — the top hat, the patter, three hundred years of the same smile — audibly,
 visibly cracks, like a plaster mask coming apart at the seam.
@@ -417,7 +419,7 @@ An old audience regular — FERRIDGE, front-row for three hundred years, program
 clutched in one hand — lingers at the edge of the group, not quite able to leave.
 
 **FERRIDGE**
-> I don't rightly know what I'm meant to do with an evening that hasn't got a show in
+> I don't rightly know what I'm meant to do with a day that hasn't got a show in
 > it. Silly thing to grieve, I know. Grieving it all the same.
 
 ### CHOICE OPTIONS — the Troupe's future *(first pick commits; confirm prompt)*
@@ -452,7 +454,7 @@ goes, is still exactly as delighted as he was on page one.
 > [If WS_TROUPE_SETTLED: Turns out I'm rather good at running a market stall. Who
 > knew. Not me, twelve hours ago.]
 
-The eastern road beyond the Prestige, long closed behind the show's endless run, lies
+The road beyond the Prestige, long closed behind the show's endless run, lies
 open for the first time in three hundred years.
 
 ---
@@ -461,22 +463,31 @@ open for the first time in three hundred years.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Wicke unbound (defeat + cutscene) | `WS_MAGICIAN_UNBOUND` | The Prestige's show ends; the carnival packs up over in-game days; eastern roads out of the Prestige reopen; the Fool receives Trump I (Manifest); if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
+| Wicke unbound (defeat + cutscene) | `WS_MAGICIAN_UNBOUND` | The Prestige's show ends; the carnival packs up over in-game days; the roads out of the Prestige reopen; the Fool receives Trump I (Manifest); if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. |
 | Player encourages the Troupe to travel | `WS_TROUPE_TRAVELING` | The Troupe becomes a recurring touring act — vendors and pop-up shows across the Spread. |
 | Player encourages the Troupe to settle | `WS_TROUPE_SETTLED` | The Prestige becomes a permanent market town with unique Troupe-run shops. |
 
 ## Consistency references
 
 - `arcana.md` §I. The Magician — the shell-game boss structure, the wilting-rose tell,
-  the under-stage flip, Trump I's slots and reversed burden, the unbinding beats.
+  the under-stage flip, Trump I's slots and reversed burden, the unbinding beats;
+  design rule 4 (the Fool's blows land on the office, never on Wicke).
+- `combat.md` §Enemies: the Blanks — the stagehand Blanks are not persons.
 - `characters.md` §Flick, §The Troupe, §The Fool, §The Querent — Flick's patter and
   role as first friendly face; Old Tomkin, Marigold Fen, Perrin Loom, Tansy Quill's
-  personalities and the never-self-name rule for bound Arcana.
+  personalities and the never-self-name rule for bound Arcana. §Regional named NPCs,
+  The Prestige — Wren (unaged, about eight) and Ferridge.
 - `narrative.md` §Themes, §Dialogue style guide — theme 3 (every unbinding hurts
   someone ordinary, embodied by Ferridge), theme 2 (offices eat people; Wicke's name
   return), Act I tone (playful, purely joyous unbinding), Act II `CONFESSED` variants.
+  Time words: the quest plays while the Sun may be bound, so its people count the show
+  in shows, crowds and days, never nights or evenings.
+- `world.md` §What the Stall holds (Side by side, Loops) — the show and its seated
+  audience are the tableau; Wren's mother was alive that day and sits beside her.
 - `world.md` §The Prestige, §World-state matrix — carnival packing up over in-game
-  days, eastern roads reopening, the troupe branch flags.
+  days, the roads out of the Prestige reopening, the troupe branch flags. §Time, the sky
+  query — the gate's dusk stages the Prestige's held hour (its band is **TBD**, §Layout); the scene
+  reads the sky query, so after the Sun it can play by day (`[If DAY HERE]`).
 - `progression.md` §Slot unlock pacing, §The Pocket Spread — Present slot unlocking
   with the first Trump acquired, whichever quest grants it (order-independence).
 - `quests/TEMPLATE.md` — script format followed throughout.

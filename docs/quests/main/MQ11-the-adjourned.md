@@ -75,8 +75,8 @@ to, and stops.
 
 **Knitter Random Lines** *(the patient accused)*
 
-> I'm ninth from the front. Was ninth from the front when my grandson was born. He's not
-> been by lately. Still — ninth. Can't complain.
+> I'm ninth from the front. Was ninth from the front when my grandson first came to visit.
+> He's not been by lately. Still — ninth. Can't complain.
 
 > They'll call my case any century now. I've the scarf to prove I waited proper. That
 > counts for something, at a hearing. Patience counts. They'll see.
@@ -120,7 +120,7 @@ crossword clue he cannot get.
 **CLERK PETTIBONE**
 > To *see* her. Yes. People do ask. Now — under whose docket, in what matter, and holding
 > which place in which queue? Because I have kept every queue in this Assize in perfect
-> order for three hundred years, young — [he squints] — young *whatever-you-are, and I
+> order for three hundred years, young — [he squints] — young *whatever-you-are,* and I
 > have never once lost a file, and I do not intend to begin with you.
 
 END CUT SCENE
@@ -315,9 +315,9 @@ GAMEPLAY
 **[Combat per `arcana.md` §XI — real-time, like every fight. The loop, exactly as
 rehearsed in the mock court:]**
 
-- **The scales fill.** Every point of damage the Fool deals the Magistrate is *stored* in
-  the hanging scales rather than felling her — the loaded pan sinks and brightens as it
-  climbs toward full.
+- **The scales fill.** Every point of damage the Fool deals the Magistrate's office is
+  *stored* in the hanging scales rather than felling her — the loaded pan sinks and
+  brightens as it climbs toward full.
 - **The bell.** On a loud, unmistakable, well-telegraphed courtroom-bell wind-up, she
   pours: the entire stored total fires back as one single riposte, to be dodged clean
   (Fool's Chance rewards a perfect read) or suffered whole. This is a boss pattern, not a
@@ -552,12 +552,14 @@ CUT SCENE
 
 END CUT SCENE
 
-### EXT. THE ASSIZE: The Court Approach — GREY
+### EXT. THE ASSIZE: The Court Approach — STATE-DEPENDENT
 
 GAMEPLAY
 
-The fog is the same fog. The light is the same flat grey it has always been — the sun does
-not come to the Assize until a much later card is turned. But the colonnade the Fool
+The fog is the same fog. The light is not: the perpetual grey has gone with its Arcanum,
+and under the fog the courts stand in whatever light the sky gives them. [If DAY HERE:
+enough, for the first time in three hundred years, for the colonnade to cast a shadow.]
+[If NIGHT HERE: honest dark, and lamps being lit against it.] And the colonnade the Fool
 arrived through is nearly empty of queues now, the folding stools stacked, the mountains of
 knitting rolled and carried off under freed arms.
 
@@ -576,7 +578,7 @@ before the Fool can say a word.
 > the Assize's whole trick: a wall of unfinished paper, and then a man skips out the door.
 > Come on. Other cards still won't turn themselves.
 
-The eastern road out of the Assize, closed behind three centuries of adjournment, stands
+The road out of the Assize, closed behind three centuries of adjournment, stands
 open — and this time, when a case ends, it stays ended. MQ11 concludes here.
 
 ---
@@ -593,23 +595,28 @@ open — and this time, when a case ends, it stays ended. MQ11 concludes here.
   pour, stagger-before-the-bell tempo, cheap-tactics-weigh-double audit, Trump XI
   (Verdict) slots and the reversed "harsh sentence" burden, the unbinding beats (office
   cracks → name returns → Trump handed over personally); blindfolded, highest empty
-  courtroom. Staged, not altered.
+  courtroom. Staged, not altered. §Design rules, rule 4 — the Fool's blows land on the
+  office, never the person beneath it.
 - `world.md` §The Assize ("Kafka by way of Ealing comedy"; adjourned trials, patient
-  knitting queues); §World-state matrix (`WS_JUSTICE_UNBOUND`) — verdicts land, queues
-  disperse, prisons empty including three bad actors, NPC dispute events unlock.
+  knitting queues); §Time, Palls — the Assize's perpetual grey is a pall that lifts with
+  `WS_JUSTICE_UNBOUND`, so the closing approach reads the sky query; §World-state matrix
+  (`WS_JUSTICE_UNBOUND`) — verdicts land, queues disperse, prisons empty including three
+  bad actors, NPC dispute events unlock; §What the Stall holds (Side by side) — the
+  knitter's grandson was alive before the Stall, and only visits.
 - `characters.md` §XI. Justice — Prudence (scrupulously fair, unable to render a verdict;
   dry courtroom-farce register; regards the Fool as an irregular petitioner who keeps
   having a point); §Recurring named NPCs — Gorrister Vale, the Widow Culpepper, Corvin
   "Ninefingers" Rook (glimpsed walking free in aftermath only); §The Assize — Clerk
   Pettibone (the mourning NPC), Otho Petts (fixture in the queue only — his verdict
   belongs to SQ-ASSIZE-01).
-- `callings.md` §Callings by region — the Assize's Queue-warden, whose post-MQ11 role
+- `callings.md` §The Callings — the Assize's Queue-warden, whose post-MQ11 role
   becomes ushering real hearings.
 - `narrative.md` §Themes (2, offices eat people — Prudence's returned name; 3, freedom
   isn't wanted by everyone — Pettibone, and the uneasily freed guilty), §Dialogue style
   guide (Fool lines ≤ 12 words with an earnest/foolish option; bound Arcana never pair
   "I" with a personal name; one Querent wink; every comic scene one honest beat, every
-  sad scene one laugh), §Act II (`CONFESSED` variants).
+  sad scene one laugh; Time words — no spoken morning or evening under the grey, the
+  ladder's spring was before the Stall), §Act II (`CONFESSED` variants).
 - `npc-system.md` — barks/Random Lines pools and the fixture/ambient NPC distinction used
   for the knitters, freed petitioners, disputants, and Queue-warden.
 - `quests/side/SQ-ASSIZE-01/02/03` — the freed-prisoner and Assize-fixture seeds this
@@ -639,6 +646,11 @@ open — and this time, when a case ends, it stays ended. MQ11 concludes here.
   the outline. Confirm this satisfies the side quests' need to own their own reveals, or
   decide whether any of the three should be cut from MQ11 entirely and introduced fresh in
   their own quests.
+- **The Assize's tableau** (`world.md` §Regions, the Assize: **TBD** (MQ11); §What the
+  Stall holds, Loops). The script implies the held act is the adjournment itself (the
+  level scales, the silent verdict-bells), but which of the waiting are looped in it and
+  which live constrained lives around it is not decided here (the knitters, the ladder
+  disputants, Pettibone). **TBD** in the owner doc first, then here.
 - **The minor disputants.** The ladder-dispute petitioners are written as unnamed ambient
   types (First/Second Petitioner) to avoid inventing canon. If the Arbitrate dispute-event
   system later wants a named recurring test-case dispute, one of these may need promoting

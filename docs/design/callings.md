@@ -1,9 +1,10 @@
 # Callings — SSOT
 
-Owns: the Callings system — the repeatable, mundane roles the world offers the Fool.
-Region facts live in [`world.md`](world.md); bark machinery in
-[`npc-system.md`](npc-system.md); Renown rules in [`progression.md`](progression.md);
-the theme this system exists to play in [`narrative.md`](narrative.md).
+Owns: the Callings system — the repeatable, mundane roles the world offers the Fool —
+and how far the Fool may take up the period's work (§Almost anything). Region facts
+live in [`world.md`](world.md); bark machinery in [`npc-system.md`](npc-system.md);
+Renown rules in [`progression.md`](progression.md); the theme this system exists to play
+in [`narrative.md`](narrative.md).
 
 ## The idea (and why it's load-bearing)
 
@@ -39,8 +40,8 @@ that impulse; we build for it.)
    tempt with *life*, not loot, or the metaphor dies.
 4. **The world starts treating you as the role.** After enough shifts (tracked
    per-Calling), NPC greetings shift via the role-recognition pool in bark layer 5
-   ([`npc-system.md`](npc-system.md) §Bark layers): "morning, librarian" replaces "it's
-   the Fool!" The world *forgetting what you are* is the temptation made audible. Named
+   ([`npc-system.md`](npc-system.md) §Bark layers): "back at the shelves, librarian"
+   replaces "it's the Fool!" The world *forgetting what you are* is the temptation made audible. Named
    NPCs at the workplace develop workplace-memory lines through their ordinary per-NPC
    memory flags.
 5. **Each role has an outfit** (cosmetic, per progression.md's rule) earned by
@@ -75,7 +76,45 @@ or not the sun has been freed — and a Calling counts against it:
   ever lost that was already paid.
 - Walking away, being attacked, or taking up another Calling sets the role down. A
   bound region's held hour does not stop a shift: the clock runs underneath the stalled
-  sun, and the Bower's farmhand can work an "hour" under a noon that never moves.
+  sun, and the Noonlands' harvest hand can work an "hour" under a noon that never moves.
+
+## Seasons and the work
+
+Once `WS_DEATH_UNBOUND` turns the year ([`world.md`](world.md) §Time), a Calling's work
+follows the season at its post (director ruling, 2026-11-23): the same loop archetype
+with seasonal data (what is carried, cut, lit or tended), never a new behaviour, and
+never a reward that only one season can give. A role that the season empties of work
+gets seasonal work at the same post rather than closing; every Calling stays open in
+every season. For example, the sheaves carried at harvest become stores carried in for
+the winter, and the Groundskeeper clears snow from the paths between the plots. Which
+roles change with the season, and how, is set at the content pass (**TBD** per role).
+Before Death there are no seasons, and a Calling's work is as its region's state leaves
+it.
+
+Waiting and resting move the world on, but pay no shifts: only work at the post earns
+Coins, Renown and stamps.
+
+## Working your passage
+
+A passage with a carter, on a ferry or on a boat ([`combat.md`](combat.md) §Passage) is
+paid in Coins or worked (director ruling, 2026-11-23). Worked, it is a Calling shift
+aboard, and **the crossing is the shift**: the Fool takes up a role on board, works it for
+the crossing, and sets it down at the landing. The passage is the wage, in place of the
+fare.
+
+- **The ordinary rules hold.** The role aboard is built from the five archetypes below
+  (no sixth); one Calling at a time, so taking it up sets down any other; the Almanack
+  stamps it. A Calling that already works a crossing, such as the Divide's Ferry hand,
+  is that crossing's worked passage. Which role each route offers is set with the routes
+  ([`world.md`](world.md) §Travel on the globe); whether a worked crossing also pays
+  Renown, and how a crossing of any length counts against the shift's one-hour unit and
+  the daily cap, are **TBD**.
+- **A coin-only route** (one with no work aboard): its fare can be earned at any Calling,
+  since the wage is never capped.
+- **Never a key.** Everything a passage reaches is reachable on foot
+  ([`combat.md`](combat.md) §Traversal), and a worked passage pays like work, not like
+  adventure (rule 3): never gear, never a Trump, never an unfolding. The coracle's sail is
+  taught by Minors, never as a Calling's reward.
 
 ## Loop archetypes (five behaviours, twenty-one roles)
 
@@ -86,9 +125,9 @@ behaviour. A Calling that needs a sixth is a design change here first.
 
 | Archetype | The loop | Roles |
 |---|---|---|
-| **Swing-at-targets** | Targets stand in the world; the work verb hits the nearest; they replenish. A bound region's variant replenishes instantly behind you. | Farmhand, Groundskeeper |
+| **Swing-at-targets** | Targets stand in the world; the work verb hits the nearest; they replenish. Where the targets are things of a tableau (the Bower's wheat), they replenish instantly behind you. | Farmhand, Groundskeeper |
 | **Cue-rhythm** | A cue arrives (gong, stage call, peal); act in the window; a miss earns a bark, never a failure. | Junior clerk, Bell-ringer's mate, Stagehand (the ropes), Bell-watch |
-| **Carry-and-place** | Take from where it is, walk, set down where it is wanted; the supply is endless. | Under-librarian, Stagehand (the props), Queue-warden, Harvest hand, Farmhand (the sheaves) |
+| **Carry-and-place** | Take from where it is, walk, set down where it is wanted; the supply is endless. | Under-librarian, Stagehand (the props), Queue-warden, Harvest hand, Farmhand (the sheaves), Bath-attendant |
 | **Walk-the-route** | An ordered set of stations along a path; act at each; the route's length is the world-state knob (the Dim's round shortens). | Lamplighter, Rope-checker, Fog-warden, Waystation keeper, Wish-tender, Ferryman's mate |
 | **Station-operate** | Stand at a fixture; a small repeating choice with a right answer. Feet planted; the fixture hides the lower body. | Vault-teller, Croupier, Mixer's apprentice, Ferry hand, Junior clerk |
 
@@ -96,7 +135,7 @@ The Shepherd is the one role that is not a loop node: it herds with Pip, and whi
 Pip's commands that is belongs to [`combat.md`](combat.md) §Pip (**TBD** there); it ships
 when Pip's commands do.
 
-## The Callings (one per region minimum; drafts — tune at content pass)
+## The Callings (at least one per region but the Axis, a few across the Spread; drafts — tune at content pass)
 
 | Region | Calling | The loop | Notes / world-state |
 |---|---|---|---|
@@ -115,12 +154,42 @@ when Pip's commands do.
 | The Stillmarsh | Ferryman's mate | Pole Old Sallow's lantern route | Post-MQ13: the route means something else; Sallow says so |
 | The Confluence | Mixer's apprentice | Pour-and-temper repeating orders | Post-MQ14: orders can be *finished* |
 | The Undervault | Vault-teller | Weigh and ledger deposits | The most comfortable Calling in the game — on purpose |
-| The Spire | Bell-watch | Watch the lightning bell; log strikes | Post-MQ16: storm-spotter for real weather |
+| The Spire | Bell-watch | Watch the lightning bell; log strikes | Post-MQ16: storm-spotter for real storms |
 | The Mere | Wish-tender | Trim wicks on the wish-lights | Doing MQ17's vigil forever, by choice |
 | The Mirrormarsh | Fog-warden | Walk the rope-line; guide the lost out | Post-MQ18: guide them *home* instead |
-| The Noonlands | Harvest hand | Sheaf-toss at the eternal festival | Post-MQ19: seasonal — the first *last* harvest |
-| The Hollows | Groundskeeper | Tend plots, water, weed | Gated with the region; post-MQ20: gardener of the bloom |
+| The Noonlands | Harvest hand | Sheaf-toss at the eternal festival | Post-MQ19: the day's work can finish and evenings come; seasonal once Death is unbound too (§Seasons and the work) — the first *last* harvest |
+| The Hollows | Groundskeeper | Tend plots, water, weed | Open from the start, like the region; post-MQ20: gardener of the bloom |
 | The Axis | — | The Axis offers no Calling. The center has exactly one job, and it is taken. | |
+| Across the Spread | Bath-attendant | Carry water, linen and fuel; set out the baths | Wherever a bathhouse stands ([`world.md`](world.md) §How people live). Nothing sexual: no Calling is |
+
+## Almost anything
+
+The Fool can do almost anything a person of the age could do (director rulings,
+2026-12-05 to 2026-12-07). Difficulty never rules a thing out: ploughing with oxen,
+weaving, childcare, midwifery once Death is unbound, and the rest of the period's work
+are the Fool's to take up. Each is a Calling candidate; which region offers it and which
+archetype it is built from are **TBD** (one that needs a sixth archetype is a design
+change here first, §Loop archetypes).
+
+"Almost" stops at four things:
+
+- **Harm.** The Fool never hurts a person ([`combat.md`](combat.md) §Ordinary people).
+- **Sex work.** Some bathhouses sell sex ([`world.md`](world.md) §How people live); the
+  Fool never does the sex work, and no Calling is sexual. Whether the Fool may be a
+  discreet customer is **TBD**.
+- **Office creatures.** The Fool never owns or works one
+  ([`characters.md`](characters.md) §Office creatures). How this meets the Shepherd's
+  herding with Pip, and the Chariot mount if it is one of the Chariot's two horses, is
+  **TBD**.
+- **What the period lacks.** No guns, and nothing the period did not have
+  ([`world.md`](world.md) §How people live).
+
+**Midwifery** is the Fool's once `WS_DEATH_UNBOUND` has fired, and births stay off
+screen: the Fool fetches, boils water and holds a hand, and the scene cuts before the
+birth ([`npc-system.md`](npc-system.md) §Ambient lives).
+
+**Hunting.** People hunt; whether the Fool hunts, as a free verb or as a Calling, is
+**TBD** ([`world.md`](world.md) §Living land).
 
 ## Sub-systems it leans on
 

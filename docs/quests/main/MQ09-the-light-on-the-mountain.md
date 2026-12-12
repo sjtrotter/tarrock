@@ -14,21 +14,22 @@ fires: [WS_HERMIT_UNBOUND]
 ## Introduction
 
 The player enters the Dim already knowing its one rumour: a lantern moves on the far
-slopes every night, and nobody has ever caught it. There is no boss waiting in an arena
-here — the mountain itself is the ordeal, cold and dark and built to be read, not fought.
-The player's whole job is wayfinding: track cold embers and half-buried footprints up a
-scree slope, cross a star-blind valley by landmark and by Pip's nose because there is
-nothing overhead to steer by, and keep going past every cairn where earlier followers
-turned back. The light stays one ridge ahead the entire time — not by magic, but because
-no one in three hundred years had followed far enough to be worth stopping for. Catching
-the light is not the victory. Being caught catching it is. When the Fool finally outlasts
-the pattern, the Hermit is sitting by his fire with two cups already poured, and asks the
-Fool a single question over tea — one whose answer the world files away and hands back,
-much, much later, in other people's mouths. He gives up the lantern like it weighs a
-mountain, because it does. The quest can be played at any point; the Dim's dusk is the
-Hermit's own doing, not the Sun's, so even a day/night world stays gloomy here until the
-light comes down. Its one warm room is Widow Fenner's waypoint shack, and its one small
-grief is hers: found at last, the Dim needs a great deal less finding.
+slopes all through the endless dusk, and nobody has ever caught it. There is no boss
+waiting in an arena here — the mountain itself is the ordeal, cold and dark and built to
+be read, not fought. The player's whole job is wayfinding: track cold embers and
+half-buried footprints up a scree slope, cross a star-blind valley by landmark and by
+Pip's nose because there is nothing overhead to steer by, and keep going past every cairn
+where earlier followers turned back. The light stays one ridge ahead the entire time —
+not by magic, but because no one in three hundred years had followed far enough to be
+worth stopping for. Catching the light is not the victory. Being caught catching it is.
+When the Fool finally outlasts the pattern, the Hermit is sitting by his fire with two
+cups already poured, and asks the Fool a single question over tea — one whose answer the
+world files away and hands back, much, much later, in other people's mouths. He gives up
+the lantern like it weighs a mountain, because it does. The quest can be played at any
+point; the Dim's dusk is the Hermit's own doing, not the Sun's, so even a day/night world
+stays gloomy here until the light comes down. Its one warm room is Widow Fenner's
+waypoint shack, and its one small grief is hers: found at last, the Dim needs a great
+deal less finding.
 
 ---
 
@@ -44,8 +45,8 @@ deepens to night and never lifts to morning — a held breath of a sky, cloudles
 starless both, giving the eye nothing to fix on. The cold here is the patient kind, the
 kind that has all the time it needs. Underfoot, frost that has never once melted.
 
-[If WS_SUN_UNBOUND: the turning sky reaches even the Dim now — a real evening tries to
-gather at the ridgelines — but the mountain keeps its own gloom regardless, a dusk the
+[If WS_SUN_UNBOUND: the turning sky reaches even the Dim now — the real day tries to turn
+at the ridgelines — but the mountain keeps its own gloom regardless, a dusk the
 moving sun can't quite lift. It will lift when the light comes down, and not before.]
 
 Far off, on a slope the eye can barely make out, a single warm point of light moves. It
@@ -68,7 +69,7 @@ just cold, and glad of the company, breath smoking.
 GAMEPLAY
 
 A little further on, a light that *doesn't* move: a low stone shack with a lit window and
-smoke standing straight up from its chimney in the windless cold. A Waystation shrine
+smoke standing straight up from its chimney in the sheltered cold. A Waystation shrine
 stands beside it under a lean-to, its basin swept clear of frost by a hand that plainly
 does it daily. The White Rose stirs as the Fool nears it.
 
@@ -195,7 +196,7 @@ light, is the whole of the crossing. Trust the sky and the mountain keeps you. T
 dog and the dirt and it lets you through.
 
 **THE QUERENT**
-> Nothing up there to help you tonight. Nothing up there most nights. Whoever's carrying
+> Nothing up there to help you this hour. Nothing up there any hour. Whoever's carrying
 > that lamp picked the one corner of the world where a light is the *only* thing worth
 > looking at. That's either despair or it's an invitation. I've a guess which.
 
@@ -261,7 +262,7 @@ of the mountain, `characters.md` §The Dim)*
 > of us keep small lamps on purpose. Easier to catch.
 
 > The count's still not come out even. *(mostly to himself)* One day it will and I'll know
-> what it meant. Not tonight. Never tonight.
+> what it meant. Not this round. Never this round.
 
 [The chase now depends on how far the player is willing to go. The light is caught not by
 speed but by refusing to turn back where every cairn says one should.]
@@ -411,8 +412,8 @@ allowed to set into someone else's keeping.
 The Fool takes the lantern. It is, in their hands, only a lantern again — warm, and light,
 and easy to carry. The weight was never in the lamp. It was in the carrying it alone.
 
-**[The Fool receives Trump IX — Lantern. Its Present effect counts as a true light source
-(the Mirrormarsh gate). Its Past effect pings nearby undiscovered points of interest on
+**[The Fool receives Trump IX — Lantern. Its Present effect raises the lantern; carried,
+slotted or not, the Trump counts as a true light for the Mirrormarsh gate. Its Past effect pings nearby undiscovered points of interest on
 the Almanack. If this is the first Trump the Fool has gained, the Pocket Spread's Present
 slot unlocks now.]**
 
@@ -428,9 +429,15 @@ thousands, laid across a sky that has shown nothing at all for three hundred yea
 the first time, the valleys are not star-blind. There is something overhead to steer by,
 and nothing left up here that needs steering to.
 
-[If WS_SUN_UNBOUND: the stars arrive into a sky that already turns — they take their
-places among a real night, and the Dim's held dusk breaks at last into an ordinary,
-merciful dark-and-dawn like everywhere else.]
+[If WS_SUN_UNBOUND: the stars arrive into a sky that already turns, and the Dim's held
+dusk breaks at last into an ordinary, merciful dark-and-dawn like everywhere else.]
+
+[If DAY HERE: the lid thins into plain daylight instead; the stars wait for the
+mountain's first real night, and the lost come down by the light of day.]
+
+**[TBD staging (2026-11-23): the main staging assumes it is not day at the Dim when the
+lid lifts. While the Sun is bound that is the Dim's held hour, which waits on its
+placement (`world.md` §Layout; its band is **TBD**).]**
 
 [If WS_STAR_UNBOUND: these are not the Mere's single impossible star but the Dim's own
 returned host — and up the slope a lamplighter stops dead, looks from one sky to the
@@ -456,7 +463,7 @@ the first time in living memory, let them go.
 
 [One trail stays quiet. High on the eastern face, a single shack keeps its lamp trained on
 a path nobody comes down — the Corvenna family, still watching for a son the returning
-crowd does not include. The Fool cannot fix that tonight; the mountain has emptied of
+crowd does not include. The Fool cannot fix that yet; the mountain has emptied of
 everyone but the one who was never actually lost. (Seeds SQ-DIM-02.)]
 
 ### EXT. THE DIM: Widow Fenner's Waypoint Shack — AFTER
@@ -496,7 +503,7 @@ END CUT SCENE
 |---|---|
 | What will you do now? | Don't rightly know. First time in three hundred years the question's mine to answer. *(a small, startled smile)* Bit late in the day to take up an interest. Might, though. Might. |
 | I'm sorry. *(earnest)* | Don't be, love. Don't you *dare* be. You gave a mountain of people their way home. If the price of that is one old woman with too many clean mugs — that's the cheapest thing I ever heard of. |
-| Come down the mountain too. | *(she considers it — genuinely, for a long moment)* Maybe. Maybe I will, at that. But not tonight. Someone might still be up there finding their way, and I'd hate for them to reach a dark window. |
+| Come down the mountain too. | *(she considers it — genuinely, for a long moment)* Maybe. Maybe I will, at that. But not yet. Someone might still be up there finding their way, and I'd hate for them to reach a dark window. |
 
 [All versions pick up here:]
 
@@ -510,8 +517,8 @@ the mountain is emptying and there is, by any sensible reckoning, nobody left to
 > hope)* Well — in case someone's still finding their way. You never do know. And a body
 > likes a purpose. Even a made-up one. *Especially* a made-up one.
 
-The kettle begins, very quietly, to sing. Outside, the new stars hold steady over a
-mountain that has finally, after three hundred years, arrived somewhere.
+The kettle begins, very quietly, to sing. Outside, the open sky (stars, by night) holds
+steady over a mountain that has finally, after three hundred years, arrived somewhere.
 
 END CUT SCENE
 
@@ -524,7 +531,7 @@ Fool carries the Lantern, and Widow Fenner keeps a kettle on for no one, in case
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Ellery caught + unbinding cutscene | `WS_HERMIT_UNBOUND` | Stars return over the Dim; the star-blind valleys become navigable; lost-traveller NPCs come down from the hills; the Dim sidequest chain unlocks (SQ-DIM-02 requires this flag). The Fool receives Trump IX (Lantern) — a true light source for the Mirrormarsh gate; if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks. |
+| Ellery caught + unbinding cutscene | `WS_HERMIT_UNBOUND` | Stars return over the Dim; the star-blind valleys become navigable; lost-traveller NPCs come down from the hills; their sidequest chain unlocks in four regions (SQ-DIM-02 requires this flag). The Fool receives Trump IX (Lantern) — a true light source for the Mirrormarsh gate; if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks. |
 | The Fool answers the Hermit's one question | *(no `WS_*` flag)* — recorded as **`HERMIT_ANSWER`**, a single save-level value (one of the four choices), akin to `READING_ORDER`: an entry in the save model, not a world-state flag. It sets nothing in the matrix and gates nothing. Its only job is to be **queryable by later bark pools** (layer 1–2, `npc-system.md`) so that NPCs, much later and far away, hand the Fool's own answer back to them in other mouths. See Open questions for where the value and its callbacks should be registered. |
 
 ## Consistency references
@@ -544,18 +551,23 @@ Fool carries the Lantern, and Widow Fenner keeps a kettle on for no one, in case
 - `world.md` §World-state matrix (`WS_HERMIT_UNBOUND`) — stars return; the lost come down;
   sidequest chain unlocks; §Interaction rules and order-independence with `WS_SUN_UNBOUND`
   (day/night) and `WS_STAR_UNBOUND` (the Mere's star) — the Dim's dusk/star-blindness is
-  this mountain's own stasis, lifting only at its own unbinding.
+  this mountain's own stasis, lifting only at its own unbinding. §Time (the Dim's pall,
+  the lid of dusk; the sky query for the `[If DAY HERE]` variant: a flag never says it is
+  night here).
+- `world.md` §What the Stall holds — the Dim's tableau is **TBD** there (MQ09); Loops (only
+  the people in or bound up with a tableau keep their part of its act).
 - `world.md` §Global states / §The Fool's Reading — the `READING_ORDER`-style "save value,
   not a flag" pattern that `HERMIT_ANSWER` follows; `[If CONFESSED]` per Act II.
 - `narrative.md` §Themes (1 endings are a mercy; 2 offices eat people — Ellery's name
   returns; 3 freedom hurts someone ordinary — Widow Fenner), §Dialogue style guide (Fool
   lines ≤ 12 words with an earnest/foolish option; bound Hermit never pairs "I" with his
   name until the crack; one Querent wink; every sad scene one laugh), §Act II (`CONFESSED`
-  variants).
-- `npc-system.md` §Bark layers, §Named-NPC memory — where `HERMIT_ANSWER` callbacks live
-  (layer 1–2), the pattern for a save value feeding later barks.
-- `callings.md` §The Dim — Lamplighter Calling ("post-MQ09: fewer lamps needed — shorter,
-  sadder round"), consistent with the emptying mountain.
+  variants). §Dialogue style guide — Time words: while the Sun is bound nobody names a
+  part of the day by its light, so the Dim's spoken lines count hours and rounds.
+- `npc-system.md` §Bark layers, §Named vs. ambient NPCs (memory) — where `HERMIT_ANSWER`
+  callbacks live (layer 1–2), the pattern for a save value feeding later barks.
+- `callings.md` §The Callings (the Dim's row) — Lamplighter Calling ("post-MQ09: fewer
+  lamps needed — shorter, sadder round"), consistent with the emptying mountain.
 - `quests/TEMPLATE.md` — script format followed throughout.
 
 ## Open questions
@@ -573,7 +585,7 @@ Fool carries the Lantern, and Widow Fenner keeps a kettle on for no one, in case
   so the payoff lands deliberately and rarely.
 - **Should Widow Fenner recur beyond MQ09**, or does her arc begin and end here? The quest
   leaves her alive, purposeless, and pointedly *considering* coming down the mountain "but
-  not tonight" — a deliberate open door. If she is meant to reappear (e.g., an Act III
+  not yet" — a deliberate open door. If she is meant to reappear (e.g., an Act III
   "last days" beat, or as a fixture once she finally descends), that belongs in
   `characters.md` §The Dim and a later quest, not invented here. (Carried forward from the
   outline's Open question #2.)

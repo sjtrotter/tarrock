@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Turning Climate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* An orrery bench, as on the v1 globe page: the globe fills the stage, a gilt-edged ledger
+   beside it holds the sky, the year, the layers and the regions. One committed night look. */
+:root{
+  --space:#0a0c16;--panel:#11141f;--ink:#e9e2cf;--dim:#9a9584;--gilt:#d6ad5c;--rule:#2a2c38;
+  --warn:#e2694b;--ok:#8fb36a;--cold:#9fb4e0;
+  --display:"IM Fell English SC","Iowan Old Style",Georgia,serif;
+  --body:"Alegreya Sans","Gill Sans","Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--space);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
+.stage{position:relative;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 60% 40%,#141a2e 0%,var(--space) 70%)}
+.stage canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;gap:6px;align-items:baseline;padding:2px 7px 3px;border-radius:3px;border:1px solid transparent;background:rgba(10,12,22,.62);color:var(--ink);font:500 12px/1.2 var(--body);white-space:nowrap;cursor:pointer}
+.tag:hover,.tag:focus-visible{border-color:var(--gilt);outline:none}
+.tag.sel{border-color:var(--gilt);background:rgba(30,26,14,.85)}
+.tag .num{font:400 11px var(--mono);color:var(--gilt)}
+.tag .wx{font:400 11px var(--mono);color:var(--dim)}
+.clock{position:absolute;top:12px;right:14px;text-align:right;font:500 13px var(--mono);color:var(--gilt);text-shadow:0 1px 3px #000;pointer-events:none}
+.clock .season{display:block;color:var(--ink);font:500 13px var(--body)}
+.hud{position:absolute;left:14px;bottom:14px;right:14px;pointer-events:none;display:flex;flex-direction:column;gap:4px;max-width:620px}
+.hud .sky{font:500 14px var(--body);text-shadow:0 1px 3px #000}
+.hud .hint{font-size:12px;color:var(--dim)}
+.busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,9,16,.55);pointer-events:none}
+.busy[hidden]{display:none}
+.busy div{background:var(--panel);border:1px solid var(--gilt);border-radius:4px;padding:14px 18px;max-width:340px;text-align:center}
+.busy b{display:block;font:400 17px var(--display);color:var(--gilt);margin-bottom:6px}
+.bar{height:4px;background:var(--rule);border-radius:2px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gilt)}
+.legendbar{position:absolute;left:14px;top:12px;pointer-events:none;background:rgba(10,12,22,.6);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;font:12px var(--body);color:var(--dim);max-width:300px}
+.legendbar .grad{height:8px;border-radius:2px;margin:4px 0 2px}
+.legendbar .ends{display:flex;justify-content:space-between;font:11px var(--mono)}
+.panel{background:var(--panel);border-left:1px solid var(--rule);overflow-y:auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:22px}
+h1{font:400 30px/1.05 var(--display);color:var(--gilt);margin:0}
+.lede{margin:6px 0 0;color:var(--dim);font-size:14px}
+h2{font:400 17px var(--display);letter-spacing:.04em;color:var(--gilt);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:9px}
+.row .lab,.row label{font-size:13px;color:var(--dim)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;color:var(--dim);font:500 13px var(--body);padding:6px 4px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:#2b2412;color:var(--gilt)}
+.seg button:disabled{cursor:default}
+.seg button:disabled:not([aria-pressed="true"]){opacity:.45}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gilt);outline-offset:1px}
+select,input[type=number]{width:100%;box-sizing:border-box;background:#0d1019;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:5px;font:13px var(--body)}
+input[type=range]{width:100%;accent-color:var(--gilt)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:none;border:1px solid var(--gilt);color:var(--gilt);border-radius:4px;padding:6px 12px;font:500 13px var(--body);cursor:pointer}
+.btn.quiet{border-color:var(--rule);color:var(--dim)}
+.btn:disabled{opacity:.4;cursor:default}
+.note{font-size:12.5px;color:var(--dim);margin:6px 0 0}
+.status{font-size:13.5px;margin:6px 0 0}
+.val{font:12px var(--mono);color:var(--ink);float:right}
+.regions{list-style:none;margin:0;padding:0}
+.regions li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--rule);cursor:pointer}
+.regions li.sel{background:#1b1a14}
+.regions .n{font:12px var(--mono);color:var(--gilt)}
+.regions .t b{font-weight:500;display:block}
+.regions .t span{font-size:12px;color:var(--dim)}
+.chip{font:500 11.5px var(--body);padding:2px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap;color:var(--dim)}
+.card{border:1px solid var(--rule);border-radius:4px;padding:10px 12px;font-size:13px}
+.card h3{font:400 16px var(--display);color:var(--gilt);margin:0 0 4px}
+.card table{width:100%;border-collapse:collapse;font:12px var(--mono)}
+.card td{padding:2px 0;border-bottom:1px solid var(--rule)}
+.card td:last-child{text-align:right}
+.idok{color:var(--ok)}.idbad{color:var(--warn)}
+.log{font:12px/1.5 var(--mono);margin:0;padding:0;list-style:none;color:var(--dim)}
+.log b{color:var(--gilt);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dim)}
+#tideCv{display:block;width:100%;height:118px;margin:6px 0 4px}
+.tidecard .where{margin:0;font-size:12.5px;color:var(--dim)}
+.tidecard.iced canvas{opacity:.55}
+.tidecard td:first-child{white-space:nowrap;padding-right:10px;vertical-align:top}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--k)}
+@media (max-width:860px){
+  html,body{height:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  .stage{height:64vh;min-height:360px}
+  .panel{border-left:0;border-top:1px solid var(--rule);overflow:visible}
+  .legendbar{max-width:200px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="The globe under its sun, with the climate layer chosen in the ledger"></canvas>
+    <div id="labels"></div>
+    <div class="legendbar" id="legendbar"></div>
+    <div class="clock" id="clock"></div>
+    <div class="hud"><div class="sky" id="sky"></div><div class="hint">Drag to look round the globe; scroll or pinch to zoom. Click a region's name for its climate and its Almanack.</div></div>
+    <div class="busy" id="busy" hidden><div><b id="busyT">Working</b><span id="busyM"></span><div class="bar"><i id="busyBar"></i></div></div></div>
+  </div>
+
+  <aside class="panel">
+    <header>
+      <h1>The Turning Climate</h1>
+      <p class="lede">Climate v2: a live simulation, not painted regions. Heat stored in land and sea, wind from the warmth, rain carried by the wind, snow and ice that take real time to come and go. Prototype only; world.md wins.</p>
+    </header>
+
+    <section>
+      <h2>The sky</h2>
+      <div class="row"><span class="lab">Settle into</span><div class="seg" id="segSun"><button data-v="H">Sun held</button><button data-v="S">World turning</button></div></div>
+      <div class="row"><span class="lab">The year</span><div class="seg" id="segYear"><button data-v="H">Held</button><button data-v="Y">Turning</button></div></div>
+      <div class="btns"><button class="btn" id="turnSun">Turn the Sun at the next noon</button><button class="btn quiet" id="freeYear">Let the year go</button></div>
+      <div class="row" style="margin-top:12px"><span class="lab">The Moon</span><div class="seg" id="segMoon"><button data-v="B">Bound</button><button data-v="U">Unbound</button></div></div>
+      <p class="status" id="skyStatus" aria-live="polite"></p>
+      <p class="note">The toggles jump to a climate that has already settled under that sky. The buttons are releases: the simulation runs forward through the change, hour by hour. The Sun's release waits for clock noon, as canon's noon gate says; if the clock is slow the page runs on to it, as a rest would.</p>
+      <p class="note">The Moon is let go at the Mirrormarsh's midnight. Like the Sun, it waits for clock noon (canon's noon gate), when the clock agrees with the midnight the Mirrormarsh has held; if the clock is slow the page runs on to it. A release cannot be taken back; a jump or a new deal binds it again. The moon is drawn only: it does not touch the climate.</p>
+    </section>
+
+    <section>
+      <h2>The year</h2>
+      <div class="row"><span class="lab">Time</span><div class="seg" id="segPlay"><button data-v="1">Play</button><button data-v="0">Pause</button></div></div>
+      <div class="row"><label for="speed">Speed</label>
+        <select id="speed">
+          <option value="0.000694444">Game speed (24 min a day)</option>
+          <option value="0.0166667">A day a minute</option>
+          <option value="0.0666667">A day every 15 seconds</option>
+          <option value="0.25" selected>A day every 4 seconds</option>
+          <option value="0.4666667">A year a minute</option>
+        </select></div>
+      <div class="row"><label for="scrub">Day of year <span class="val" id="scrubV"></span></label><input id="scrub" type="range" min="0" max="27" step="1" value="0"></div>
+      <p class="note" id="scrubNote">Scrubbing runs the world forward to that day (it never runs backward: the clock only goes on). A year of hourly steps takes about two seconds here.</p>
+    </section>
+
+    <section>
+      <h2>Layers</h2>
+      <div class="row"><span class="lab">View</span><div class="seg" id="segView"><button data-v="sun">Sun fixed</button><button data-v="ground">Ground fixed</button></div></div>
+      <div class="row"><label for="layer">Show</label>
+        <select id="layer">
+          <option value="biome" selected>Biome (from the year's statistics)</option>
+          <option value="temp">Temperature, with the lapse rate on the terrain</option>
+          <option value="rain">Rain, with the slope-and-wind factor</option>
+          <option value="wind">Wind</option>
+          <option value="snow">Snow, ice and surface state</option>
+          <option value="weather">Today's weather</option>
+          <option value="tide">Tides: the water's rise and fall</option>
+          <option value="currents">Currents: the sea's surface flow</option>
+        </select></div>
+      <div class="legend" id="biomeLegend"></div>
+    </section>
+
+    <section>
+      <h2>The deal's seed</h2>
+      <div class="row"><label for="seed">Seed</label><input id="seed" type="number" min="1" max="999999" step="1" value="1"></div>
+      <div class="btns"><button class="btn quiet" id="applySeed">Deal with this seed</button><button class="btn quiet" id="newSeed">New seed</button></div>
+      <p class="note">A seed moves the weather and nudges the climate a little (a smooth heat anomaly of about 3 W/m², the deal's own warm and cool seas). It never reads the routes, so it cannot favour or hinder travel. The land is the same every deal.</p>
+      <div class="row" style="margin-top:10px"><span class="lab">Currents</span><div class="seg" id="segCur"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <p class="note">Ocean currents: gyres from the wind, Ekman drift and upwelling, and the held sun's day-to-night overturning, carrying heat and drifting the sea ice. Switching them deals again from the held sky. Prototype physics; see currents-report.md.</p>
+    </section>
+
+    <section>
+      <h2>Region</h2>
+      <div class="card" id="card"><span class="note">Choose a region.</span></div>
+      <div class="card tidecard" id="tideCard" style="margin-top:10px"><h3>The tide clock</h3><p class="where" id="tideWhere">Choose a region.</p>
+        <canvas id="tideCv" aria-label="The water level at the chosen shore over the next four game days"></canvas>
+        <table id="tideTimes"></table><p class="note" id="tideNote"></p></div>
+    </section>
+
+    <section>
+      <h2>Climate events</h2>
+      <ul class="log" id="events"><li>None yet. Thaws, first frosts and first snows are logged when a region's modelled state crosses them.</li></ul>
+    </section>
+
+    <section>
+      <h2>Regions</h2>
+      <ul class="regions" id="list"></ul>
+      <p class="note">Positions are the placement search's result (climate-v2-report.md), not canon. A dot beside the name marks an identity check that holds (green) or fails (red) in the settled climate shown.</p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <p class="note">About 3,000 near-equal-area cells. Each game hour: sunlight from the sky's real position, heat stored with a capacity (land answers in a day or two, sea in most of a season), radiated away, spread by a diffusion measured in real units, so it does not change with the cell count. Snow and sea ice hold latent heat, so a thaw takes days and never flickers. Wind comes from the warmth and, once the world spins, from the subtropical highs, turned by the spin. Moisture rides that wind and rains where air rises, climbs a slope or converges. Fine detail (cold peaks, wet windward slopes, valley winds, sea breezes) is a fixed factor per place on top. Biomes come from a whole year's statistics, so seasons change snow and leaf, never the biome.</p>
+    </section>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="climate2.js"></script>
+<script>
+(function(){
+'use strict';
+const CL=window.TarrockClimate2, D2R=Math.PI/180, R2D=180/Math.PI, TAU=Math.PI*2;
+const SPEED_KEY='tarrock-climate-v2-view';
+const S={layer:'biome',playing:true,speed:0.25,seed:1,view:'sun',currents:true};   // the page deals with currents on (the model's own default stays off); the toggle under the seed switches them   // view: 'sun' (sun-fixed frame) or 'ground' (the world's own frame)
+try{const v=JSON.parse(localStorage.getItem(SPEED_KEY)||'null');if(v){if(v.layer)S.layer=v.layer;if(v.speed)S.speed=v.speed;if(v.view==='sun'||v.view==='ground')S.view=v.view;if(typeof v.currents==='boolean')S.currents=v.currents;}}catch(e){}
+function saveView(){try{localStorage.setItem(SPEED_KEY,JSON.stringify({layer:S.layer,speed:S.speed,view:S.view,currents:S.currents}));}catch(e){}}
+
+// ---------------------------------------------------------------- the world
+let W=null;            // the live climate world
+let jobs=[];           // background generators (spin-ups), worked a little each frame
+let busy=null;         // a foreground job that blocks the live clock (regime jump, new deal)
+let pendingSun=null;   // clock noon at which the Sun is released
+let releaseInfo=null;  // {kind,t,fromKey,toKey}
+const events=[];const regionMem=[];
+
+function dirv(lat,lon){const c=Math.cos(lat);return new THREE.Vector3(c*Math.sin(lon),Math.sin(lat),c*Math.cos(lon));}
+function bodyDirOf(r){return r.bodyDir||(r.bodyDir=dirv(r.lat*D2R,r.lon*D2R));}   // a region's place in the world's own frame
+function sstep(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
+function surfaceRegions(){return W.regs.map((r,i)=>i).filter(i=>!W.regs[i].court&&!W.regs[i].noLand);}
+
+// ---------------------------------------------------------------- renderer and scene
+const canvas=document.getElementById('c'),stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(36,1,0.05,300);const cam={th:0.9,ph:0.18,dist:4.6};
+// Everything fixed to the ground lives in spinG, drawn in the world's own (body) frame: longitude 0
+// the Noonlands, +Y the north pole. In the sun-fixed view spinG is turned each frame so the sun
+// stays at +Z and the world turns beneath it; in the ground-fixed view spinG is left square and the
+// sun goes round instead. The shaders work in the body frame (object-space normals, the sun's body
+// direction, and the camera carried into the body frame as camB), so turning spinG never moves the light.
+const spinG=new THREE.Group();scene.add(spinG);
+
+const NOISE=`float hash(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.0-2.0*f);
+return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float v=0.0;float a=0.5;for(int k=0;k<5;k++){v+=a*noise(p);p=p*2.03+vec3(1.7);a*=0.5;}return v;}`;
+// the ground: relief is real geometry (displaced vertices, lit normals), never a flat card
+const gVS=`attribute vec3 aCol;attribute float aLand;attribute float aSnow;attribute float aIce;varying vec3 vCol;varying float vLand;varying float vSnow;varying float vIce;varying vec3 vN;varying vec3 vB;varying vec3 vP;
+void main(){vCol=aCol;vLand=aLand;vSnow=aSnow;vIce=aIce;vN=normal;vP=normalize(position);vB=position;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.0);}`;
+// the Tides layer (see "the tides" below): the sea is coloured by the tide's departure from its own
+// mean, worked here from the two bodies' body-frame directions and their mean outer products
+const gFS=NOISE+`uniform vec3 sunDir;uniform vec3 camB;varying vec3 vCol;varying float vLand;varying float vSnow;varying float vIce;varying vec3 vN;varying vec3 vB;varying vec3 vP;
+uniform float tideOn;uniform vec3 tSun;uniform vec3 tMoon;uniform mat3 tMs;uniform mat3 tMm;uniform vec2 tAmp;uniform float tScale;
+void main(){vec3 n=normalize(vN);vec3 up=normalize(vP);float mu=dot(up,sunDir);float ndl=dot(n,sunDir);
+ float day=smoothstep(-0.10,0.14,mu);
+ vec3 base=vCol*(0.90+0.20*fbm(up*14.0));
+ base=mix(base,vec3(0.93,0.95,0.99),vSnow);
+ float sea=(1.0-smoothstep(0.35,0.65,vLand))*tideOn;vec3 tc=vec3(0.0);
+ if(sea>0.0){float xs=dot(up,tSun),xm=dot(up,tMoon);
+  float h=1.5*tAmp.x*(xm*xm-dot(up,tMm*up))+1.5*tAmp.y*(xs*xs-dot(up,tMs*up));
+  float u=clamp(h/tScale,-1.0,1.0);
+  tc=u<0.0?mix(vec3(0.08,0.13,0.22),vec3(0.85,0.45,0.12),-u):mix(vec3(0.08,0.13,0.22),vec3(0.25,0.78,1.0),u);
+  tc=mix(tc,vec3(0.30,0.31,0.34),smoothstep(0.25,0.6,vIce));   // no tide shows under sea ice
+  base=mix(base,tc,sea);}
+ float diff=clamp(ndl*0.85+0.15*clamp(mu+0.25,0.0,1.0),0.0,1.2);
+ vec3 lit=base*(0.05+1.08*diff)*vec3(1.0,0.95,0.86);
+ vec3 V=normalize(camB-vB);vec3 H=normalize(sunDir+V);
+ lit+=vec3(1.0,0.88,0.66)*pow(max(dot(n,H),0.0),70.0)*(1.0-vLand)*(1.0-vSnow)*day*0.9*(1.0-0.7*sea);
+ vec3 night=base*0.045+vec3(0.008,0.012,0.035);
+ vec3 c=mix(night,lit,day);
+ c=mix(c,max(c,tc*0.6),sea*(1.0-day));   // the tide stays readable on the night side
+ c+=vec3(0.92,0.46,0.20)*exp(-mu*mu*45.0)*0.16;
+ float rim=pow(1.0-max(dot(up,V),0.0),3.0);c+=rim*mix(vec3(0.03,0.05,0.12),vec3(0.36,0.56,0.95),day)*0.75;
+ gl_FragColor=vec4(c,1.0);}`;
+const U={sunDir:{value:new THREE.Vector3(0,0,1)},camB:{value:new THREE.Vector3(0,0,5)},drift:{value:0},   // both in the body frame
+  tideOn:{value:0},tSun:{value:new THREE.Vector3(0,0,1)},tMoon:{value:new THREE.Vector3(0,0,-1)},tMs:{value:new THREE.Matrix3()},tMm:{value:new THREE.Matrix3()},tAmp:{value:new THREE.Vector2(0,0)},tScale:{value:0.8}};   // the tide (body frame too)
+const SEG_W=256,SEG_H=160;
+const gGeo=new THREE.SphereGeometry(1,SEG_W,SEG_H);const VN=gGeo.attributes.position.count;
+['aCol'].forEach(k=>gGeo.setAttribute(k,new THREE.BufferAttribute(new Float32Array(VN*3),3)));
+gGeo.setAttribute('aLand',new THREE.BufferAttribute(new Float32Array(VN),1));gGeo.setAttribute('aSnow',new THREE.BufferAttribute(new Float32Array(VN),1));gGeo.setAttribute('aIce',new THREE.BufferAttribute(new Float32Array(VN),1));
+const globe=new THREE.Mesh(gGeo,new THREE.ShaderMaterial({uniforms:U,vertexShader:gVS,fragmentShader:gFS}));spinG.add(globe);
+// clouds: a lit shell with drifting texture; what is in it comes from the seeded weather
+const cVS=`attribute float aCloud;attribute float aWet;varying float vC;varying float vWet;varying vec3 vP;void main(){vC=aCloud;vWet=aWet;vP=normalize(position);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.0);}`;
+const cFS=NOISE+`uniform vec3 sunDir;uniform float drift;varying float vC;varying float vWet;varying vec3 vP;
+void main(){vec3 up=normalize(vP);float mu=dot(up,sunDir);float n=fbm(up*7.0+vec3(drift*0.03,0.0,drift*0.02));float n2=fbm(up*19.0-vec3(drift*0.05));
+ float a=vC*smoothstep(0.30,0.70,n*0.75+vC*0.45)*(0.75+0.25*n2);
+ float light=clamp(mu*1.3+0.18,0.0,1.0);float thick=smoothstep(0.4,0.95,a);
+ vec3 col=mix(vec3(0.20,0.22,0.28),vec3(1.0,0.97,0.92),light*(1.0-0.45*thick));col=mix(col,col*vec3(0.62,0.66,0.78),vWet*thick);
+ col+=vec3(0.9,0.45,0.2)*exp(-mu*mu*40.0)*0.25*a;
+ gl_FragColor=vec4(col,a*0.92);}`;
+const cGeo=new THREE.SphereGeometry(1.022,160,100);const CN=cGeo.attributes.position.count;
+cGeo.setAttribute('aCloud',new THREE.BufferAttribute(new Float32Array(CN),1));cGeo.setAttribute('aWet',new THREE.BufferAttribute(new Float32Array(CN),1));
+const clouds=new THREE.Mesh(cGeo,new THREE.ShaderMaterial({uniforms:U,vertexShader:cVS,fragmentShader:cFS,transparent:true,depthWrite:false}));spinG.add(clouds);
+// the air: a scattering halo brightest on the lit limb (body frame, like the ground, so the lit limb follows the sun in either view)
+const aFS=`uniform vec3 sunDir;uniform vec3 camB;varying vec3 vN;varying vec3 vB;void main(){vec3 V=normalize(camB-vB);float f=pow(1.0-abs(dot(normalize(vN),V)),2.2);float s=clamp(dot(normalize(vN),sunDir)*0.8+0.35,0.0,1.0);gl_FragColor=vec4(mix(vec3(0.10,0.14,0.30),vec3(0.45,0.66,1.0),s)*f*0.9,f*s);}`;
+const aVS=`varying vec3 vN;varying vec3 vB;void main(){vN=normalize(position);vB=position;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.0);}`;
+const air=new THREE.Mesh(new THREE.SphereGeometry(1.075,96,64),new THREE.ShaderMaterial({uniforms:U,vertexShader:aVS,fragmentShader:aFS,transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending}));spinG.add(air);
+function glowTex(inner,outer){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,inner);r.addColorStop(0.25,inner);r.addColorStop(1,outer);g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,246,214,1)','rgba(255,150,40,0)'),blending:THREE.AdditiveBlending,depthWrite:false}));sun.scale.set(3.4,3.4,1);scene.add(sun);
+// the moon: hangs above the Mirrormarsh while bound, orbits once let go (see "the moon" below); red in the world's shadow
+const moonMat=new THREE.MeshLambertMaterial({color:0x9c4a30,emissive:0x2a0c06});
+const moon=new THREE.Mesh(new THREE.SphereGeometry(0.13,40,28),moonMat);scene.add(moon);
+scene.add(new THREE.AmbientLight(0x24283a,0.4));const light=new THREE.DirectionalLight(0xfff1d6,1.2);scene.add(light);
+const axisBeam=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,2.2,12,1,true),new THREE.MeshBasicMaterial({color:0xf4f6ff,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false}));axisBeam.position.y=2.12;spinG.add(axisBeam);
+const cliff=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.11,9),new THREE.MeshLambertMaterial({color:0x6f8a52}));cliff.position.y=-1.12;spinG.add(cliff);
+// the Longroad ring
+const roadPts=[];for(let i=0;i<=256;i++){const a=i/256*TAU;roadPts.push(Math.cos(a),0,Math.sin(a));}
+const road=new THREE.Line(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(roadPts,3)),new THREE.LineBasicMaterial({color:0xcfc6b0,transparent:true,opacity:0.45}));
+road.position.y=Math.sin(CL.ROAD_LAT*D2R)*1.012;road.scale.setScalar(Math.cos(CL.ROAD_LAT*D2R)*1.012);spinG.add(road);
+// wind you can watch
+const WPN=1600,wpPos=new Float32Array(WPN*3),wpAge=new Float32Array(WPN),wpSeed=new Uint32Array(WPN);
+const windPts=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xfff4dc,size:2.0,sizeAttenuation:false,transparent:true,opacity:0.85,depthWrite:false}));
+windPts.geometry.setAttribute('position',new THREE.BufferAttribute(wpPos,3));spinG.add(windPts);
+// sea currents you can watch: specks over the water, warm or cold against their latitude's mean
+const CPN=3200,cpPos=new Float32Array(CPN*3),cpCol=new Float32Array(CPN*3),cpAge=new Float32Array(CPN),cpSeed=new Uint32Array(CPN);
+const curPts=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({size:3.0,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:0.95,depthWrite:false}));
+curPts.geometry.setAttribute('position',new THREE.BufferAttribute(cpPos,3));curPts.geometry.setAttribute('color',new THREE.BufferAttribute(cpCol,3));curPts.visible=false;spinG.add(curPts);
+
+// ---------------------------------------------------------------- the sky's frame and the moon (display only)
+// The sun-fixed view turns spinG by the sun's body longitude, then nods the pole by the
+// declination, so the sun sits exactly at +Z: the world turns once a clock day beneath it and, once
+// the year turns, the pole leans toward and away from it through the seasons.
+function orientFrame(sk){if(S.view==='sun')spinG.rotation.set(sk.decl,(-sk.sunLon)%TAU,0);else spinG.rotation.set(0,0,0);spinG.updateMatrixWorld(true);}
+// The moon is drawn only: it is never fed to the climate model, its saves or climate2.js.
+// Frames: body = the model's (as above); inertial = equatorial axes that do not turn. The body is
+// the inertial frame turned about the pole by spinAngle = the sun's right ascension less its body
+// longitude, so the held world (sun held, year held) is not turning at all.
+//  - Bound: it hangs above the Mirrormarsh and turns with the ground, red inside the world's shadow.
+//  - Unbound: let go at the Mirrormarsh's midnight into an orbit built through the place it hangs
+//    (no jump), inclined to the ecliptic, its nodes creeping back so eclipses come in some laps only.
+// Tuning is v1's (index.html "Moon tuning"); the moon's distance, month and tilt are TBD in canon.
+const MOON={dist:2.6,radius:0.13,offset:0,cycle:8,tilt:5,nodes:6};   // offset° east of the Mirrormarsh while bound; cycle = game days a lap; orbit tilt°; nodes = laps per turn of the nodes
+let moonT=null,moonLogged=false,moonOrb=null;   // release day (a Mirrormarsh midnight) or null; release logged; orbit basis (built lazily)
+const EPS=CL.PARAMS.tilt,NE=new THREE.Vector3(-Math.sin(EPS),Math.cos(EPS),0);   // the ecliptic's pole in inertial axes
+const Y_AX=new THREE.Vector3(0,1,0),mQ=new THREE.Quaternion();
+function spinAngle(sk){return Math.atan2(Math.cos(EPS)*Math.sin(sk.orb),Math.cos(sk.orb))-sk.sunLon;}
+function boundMoon(out){const l=Math.PI+MOON.offset*D2R;return out.set(Math.sin(l),0,Math.cos(l));}
+function buildMoonOrbit(){const a=boundMoon(new THREE.Vector3()).applyAxisAngle(Y_AX,spinAngle(CL.skyAt(W.s.sky,moonT)));
+  const s=NE.dot(a),n=NE.clone().addScaledVector(a,-s).normalize(),inc=MOON.tilt*D2R;   // n: the plane through a nearest the ecliptic
+  if(Math.abs(s)<Math.sin(inc)){const cb=Math.cos(inc)/Math.sqrt(1-s*s),sb=Math.sqrt(Math.max(0,1-cb*cb));const w=new THREE.Vector3().crossVectors(a,n);n.multiplyScalar(cb).addScaledVector(w,sb);}
+  return {a,b:new THREE.Vector3().crossVectors(n,a).normalize()};}   // prograde: a turns toward b about n
+function moonAt(t,sk,out){   // the moon's direction in the body frame at day t, where sk = CL.skyAt(sky,t)
+  if(moonT==null||t<moonT)return boundMoon(out);
+  if(!moonOrb)moonOrb=buildMoonOrbit();return moonFreeAt(t,sk,moonOrb,out);}
+function moonFreeAt(t,sk,orb,out){   // the free orbit's formula, unclamped (the tides carry it back over a lap to take its mean)
+  const d=t-moonT,ph=TAU*d*(1+1/MOON.nodes)/MOON.cycle;   // run ahead of the nodes' creep so a lap among the stars is MOON.cycle
+  out.copy(orb.a).multiplyScalar(Math.cos(ph)).addScaledVector(orb.b,Math.sin(ph));
+  out.applyQuaternion(mQ.setFromAxisAngle(NE,-TAU*d/(MOON.cycle*MOON.nodes)));
+  return out.applyAxisAngle(Y_AX,-spinAngle(sk));}
+function moonShadow(md,sd){const c=-md.dot(sd);if(c<=0)return 0;const perp=MOON.dist*Math.sqrt(Math.max(0,1-c*c));return 1-sstep(1-MOON.radius,1+MOON.radius,perp);}   // the shadow as drawn: a cylinder one world-radius wide
+const PHASES=['new','a waxing crescent','at first quarter','waxing gibbous','full','waning gibbous','at last quarter','a waning crescent'];
+function moonPhase(md,sd){const el=Math.acos(Math.max(-1,Math.min(1,sd.dot(md))));const e=sd.z*md.x-sd.x*md.z;return PHASES[Math.round((e>0?el:TAU-el)/TAU*8)%8];}   // east of the sun = waxing
+function moonState(){return moonT==null?'bound':(moonLogged?'free':'pending');}
+function releaseMoon(){if(!W||busy||moonT!=null)return;const tD=W.s.t+acc;moonOrb=null;
+  moonT=CL.nextNoon(tD);moonLogged=false;   // the noon gate (world.md §Time): the Moon's encounter begins only at clock noon, the Mirrormarsh's midnight
+  segSync();setStatus();}
+function resetMoon(){moonT=null;moonLogged=false;moonOrb=null;}
+
+// ---------------------------------------------------------------- the tides (display only)
+// Equilibrium tide, no dynamics. A body in body-frame direction b raises the water at surface
+// direction n by A·P2(n·b), P2(x) = 1.5x² − 0.5. A shore sees only the change, so what is shown is
+// the departure from that place's own mean level over the body's motion relative to the ground:
+//   anomaly(n,t) = Σ 1.5·A·[(n·b(t))² − nᵀ⟨b bᵀ⟩n]
+// ⟨b bᵀ⟩ (a 3×3 mean, so the shader takes two directions and two matrices) is worked out by
+// sampling b over one relative period of the sky as it stands now (midpoint rule): the sun over
+// one clock day; the free moon over a whole number of its periods relative to the ground, about
+// one lap long (moonWindow). The moon runs ahead of the nodes' creep, so its lap among the
+// stars is MOON.cycle (8 days), and that is what the tides follow.
+// A body fixed to the ground has ⟨b bᵀ⟩ = b bᵀ: its bulge never moves and adds nothing.
+// Choices made here, not canon:
+//  - The held Sun counts as standing still even once Death turns the year; its slow seasonal nod
+//    would raise a tiny half-year tide, which is not shown (TBD in canon).
+//  - The bound Moon turns with the ground, so its pull never moves and it raises no tide, even
+//    once the Sun turns. Canon leaves open whether there is any moon tide before the Moon is let
+//    go (world.md §Time, Tides: TBD); this is the physics, not a ruling.
+//  - Amplitudes are TBD in canon (the water prototype). TIDE holds Earth's sun-to-moon ratio,
+//    0.46, as a labelled placeholder; heights are in units of the moon's equilibrium tide.
+//  - The tide clock's curve is the level against the mean as it stands now, so a release within
+//    its four days shows where the level's centre moves (continuous: no body jumps at a release).
+// Nothing here reaches the climate model, its saves or climate2.js.
+const TIDE={moon:1,sun:0.46,scale:0.7};   // placeholders (TBD in canon); scale = the colour ramp's full height
+const SHORE_MAX=25;                        // degrees of arc to look for open sea from a region's place
+const tb=new THREE.Vector3(),tb2=new THREE.Vector3();
+function regimeSky(sky,t){   // the sky as it stands at t, carried back and forward unchanged (whole days and whole years, so no phase moves)
+  return {sunT:sky.sunT!=null&&t>=sky.sunT?sky.sunT-1000:null,deathT:sky.deathT!=null&&t>=sky.deathT?sky.deathT-CL.YEAR_DAYS*1000:null};}
+function meanBB(fn,t0,span,n,out){out.fill(0);for(let i=0;i<n;i++){const b=fn(t0+(i+0.5)/n*span);out[0]+=b.x*b.x;out[1]+=b.y*b.y;out[2]+=b.z*b.z;out[3]+=b.x*b.y;out[4]+=b.x*b.z;out[5]+=b.y*b.z;}
+  for(let k=0;k<6;k++)out[k]/=n;return out;}
+function setBB(b,out){out[0]=b.x*b.x;out[1]=b.y*b.y;out[2]=b.z*b.z;out[3]=b.x*b.y;out[4]=b.x*b.z;out[5]=b.y*b.z;return out;}
+function quadBB(M,n){return M[0]*n.x*n.x+M[1]*n.y*n.y+M[2]*n.z*n.z+2*(M[3]*n.x*n.y+M[4]*n.x*n.z+M[5]*n.y*n.z);}
+function setM3(m,M){m.set(M[0],M[3],M[4],M[3],M[1],M[5],M[4],M[5],M[2]);}
+function moonFree(t){return moonT!=null&&t>=moonT;}
+function moonLapRate(){return 1/MOON.cycle;}   // laps a day among the stars
+function groundRate(sk){return (sk.spinOn?1:0)+(sk.yearOn?1/CL.YEAR_DAYS:0);}   // turns a day of the ground among the stars
+function moonWindow(sk){const pl=1/moonLapRate(),pr=1/Math.abs(moonLapRate()-groundRate(sk));return pr*Math.max(1,Math.round(pl/pr));}   // whole relative periods, about a lap
+const TS={sig:'',t:NaN,real:0,sunMoves:false,moonMoves:false,Ms:new Float64Array(6),Mm:new Float64Array(6)};
+function tideMeans(t,sk,sd,md,force){   // the mean outer products for the sky at t (recomputed at most 4 times a second, or when the sky changes)
+  const sig=(sk.spinOn?'S':'H')+(sk.yearOn?'Y':'H')+(moonFree(t)?'M'+moonT:'B');const nowR=performance.now();
+  if(!force&&sig===TS.sig&&(t===TS.t||nowR-TS.real<250))return TS;
+  TS.sig=sig;TS.t=t;TS.real=nowR;TS.sunMoves=sk.spinOn;TS.moonMoves=moonFree(t);const sx=regimeSky(W.s.sky,t);
+  if(TS.sunMoves)meanBB(tt=>{const s=CL.skyAt(sx,tt).sun;return tb.set(s[0],s[1],s[2]);},t-0.5,1,48,TS.Ms);else setBB(sd,TS.Ms);
+  if(TS.moonMoves){const orb=moonOrb||(moonOrb=buildMoonOrbit());const span=moonWindow(sk);meanBB(tt=>moonFreeAt(tt,CL.skyAt(sx,tt),orb,tb),t-span/2,span,240,TS.Mm);}else setBB(md,TS.Mm);
+  return TS;}
+function tideUniforms(t,sk,sd,md){const ts=tideMeans(t,sk,sd,md);U.tSun.value.copy(sd);U.tMoon.value.copy(md);setM3(U.tMs.value,ts.Ms);setM3(U.tMm.value,ts.Mm);
+  U.tAmp.value.set(ts.moonMoves?TIDE.moon:0,ts.sunMoves?TIDE.sun:0);U.tScale.value=TIDE.scale;U.tideOn.value=S.layer==='tide'?1:0;return ts;}
+function anomFromUniforms(n){   // the shader's sum on the CPU, from the very uniforms it is given (for checks)
+  const e=U.tMm.value.elements,f=U.tMs.value.elements,q=(m,v)=>v.x*(m[0]*v.x+m[3]*v.y+m[6]*v.z)+v.y*(m[1]*v.x+m[4]*v.y+m[7]*v.z)+v.z*(m[2]*v.x+m[5]*v.y+m[8]*v.z);
+  const xm=n.dot(U.tMoon.value),xs=n.dot(U.tSun.value);return 1.5*U.tAmp.value.x*(xm*xm-q(e,n))+1.5*U.tAmp.value.y*(xs*xs-q(f,n));}
+function tideLine(ts,sk){
+  if(!ts.sunMoves&&!ts.moonMoves)return 'No tides: the sun and the moon both stand still.';
+  if(!ts.moonMoves)return 'A small sun tide, twice a day; the bound moon\'s pull never moves.';
+  if(!ts.sunMoves){const hw=0.5/Math.abs(moonLapRate()-groundRate(sk));return 'Slow moon tides: high water every ~'+String(Math.round(hw*2)/2)+' days.';}
+  return 'Sun and moon tides; springs at new and full moon.';}
+// the level at direction n from tNow over [t0,t1], against the mean as it stands at tNow; a pending Sun or Moon release is taken as it will happen
+function tideSeries(n,tNow,t0,t1,dt){const sky=W.s.sky,skyF={sunT:sky.sunT!=null?sky.sunT:pendingSun,deathT:sky.deathT};
+  const skN=CL.skyAt(skyF,tNow),sdN=new THREE.Vector3(skN.sun[0],skN.sun[1],skN.sun[2]),mdN=moonAt(tNow,skN,new THREE.Vector3());
+  const ts=tideMeans(tNow,skN,sdN,mdN,true);
+  const sF=skyF.sunT!=null?CL.skyAt(skyF,skyF.sunT).sun:skN.sun,sFro=new THREE.Vector3(sF[0],sF[1],sF[2]);   // a held Sun stands where it will be (or was) let go
+  const bound=boundMoon(new THREE.Vector3()),orb=moonT==null?null:(moonOrb||buildMoonOrbit());   // not cached while pending: the frame builds its own at the release
+  const refS=ts.sunMoves?quadBB(ts.Ms,n):Math.pow(n.dot(sFro),2),refM=ts.moonMoves?quadBB(ts.Mm,n):Math.pow(n.dot(bound),2);
+  const T=[],Y=[];for(let t=t0;t<=t1+1e-9;t+=dt){const sk=CL.skyAt(skyF,t);const s=sk.spinOn?tb2.set(sk.sun[0],sk.sun[1],sk.sun[2]):sFro;
+    const m=moonT!=null&&t>=moonT?moonFreeAt(t,sk,orb,tb):bound;const xs=n.dot(s),xm=n.dot(m);
+    T.push(t);Y.push(1.5*TIDE.moon*(xm*xm-refM)+1.5*TIDE.sun*(xs*xs-refS));}
+  return {T,Y};}
+function tideTurns(T,Y,tNow){const hi=[],lo=[];for(let i=1;i<Y.length-1;i++){if(T[i]<tNow)continue;const a=Y[i-1],b=Y[i],c=Y[i+1];const isH=b>a&&b>=c,isL=b<a&&b<=c;if(!isH&&!isL)continue;
+    const den=a-2*b+c,p=den!==0?0.5*(a-c)/den:0,t=T[i]+p*(T[1]-T[0]),y=b-0.25*(a-c)*p;(isH?hi:lo).push({t,y});}return {hi,lo};}
+const COMPASS=['north','north-east','east','south-east','south','south-west','west','north-west'];
+function shoreOf(r){if(r.shore!==undefined)return r.shore;   // cached on the region (regions are rebuilt with each world)
+  if(r.noLand||r.court)return (r.shore=null);
+  const n=bodyDirOf(r);if(!W.terr(n.x,n.y,n.z).land)return (r.shore={n:n.clone(),dist:0,bear:''});
+  const la=r.lat*D2R,lo=r.lon*D2R,ea=new THREE.Vector3(Math.cos(lo),0,-Math.sin(lo)),no=new THREE.Vector3(-Math.sin(la)*Math.sin(lo),Math.cos(la),-Math.sin(la)*Math.cos(lo));
+  const at=(a,az,out)=>out.copy(no).multiplyScalar(Math.cos(az)).addScaledVector(ea,Math.sin(az)).multiplyScalar(Math.sin(a*D2R)).addScaledVector(n,Math.cos(a*D2R));
+  const d=new THREE.Vector3(),d2=new THREE.Vector3();
+  for(let a=0.5;a<=SHORE_MAX;a+=0.5)for(let k=0;k<72;k++){const az=k*5*D2R;at(a,az,d);if(W.terr(d.x,d.y,d.z).land)continue;at(a+1,az,d2);   // one degree past the waterline, into open water
+    if(!W.terr(d2.x,d2.y,d2.z).land)return (r.shore={n:d2.clone().normalize(),dist:a+1,bear:COMPASS[Math.round(k*5/45)%8]});}
+  return (r.shore={none:true});}
+const tideCv=document.getElementById('tideCv'),tideDrawn={t:NaN,sel:null,w:0,sig:''};
+function drawTide(tNow){const r=W.regs.find(x=>x.id===selected);const where=document.getElementById('tideWhere'),times=document.getElementById('tideTimes'),note=document.getElementById('tideNote'),card=document.getElementById('tideCard');
+  const sh=r?shoreOf(r):null;const ctx=tideCv.getContext('2d');const dpr=Math.min(window.devicePixelRatio||1,2),w=tideCv.clientWidth||300,h=tideCv.clientHeight||118;
+  if(tideCv.width!==Math.round(w*dpr)||tideCv.height!==Math.round(h*dpr)){tideCv.width=Math.round(w*dpr);tideCv.height=Math.round(h*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);card.classList.remove('iced');
+  if(!r||!sh||sh.none){tideCv.style.display='none';times.innerHTML='';
+    where.textContent=!r?'Choose a region.':!sh?r.name+' lies outside the spread: no shore, no tide clock.':'No shore: there is no open sea within '+SHORE_MAX+'° of '+r.name+'.';note.textContent='';return;}
+  tideCv.style.display='';
+  where.textContent=sh.dist===0?'The water level at '+r.name+'\'s own place, over the next four game days.':r.name+' lies inland: this is the nearest open sea, '+sh.dist.toFixed(1)+'° to the '+sh.bear+' of its place, over the next four game days.';
+  const t0=tNow-0.25,t1=tNow+4,{T,Y}=tideSeries(sh.n,tNow,t0,t1,1/96);
+  const c=CL.findCell(W.G,Math.asin(Math.max(-1,Math.min(1,sh.n.y))),Math.atan2(sh.n.x,sh.n.z)),iced=W.s.ice[c]/0.3>0.4;if(iced)card.classList.add('iced');
+  let mn=Infinity,mx=-Infinity;for(const y of Y){if(y<mn)mn=y;if(y>mx)mx=y;}const flat=mx-mn<1e-4;
+  const R=Math.max(0.3,Math.max(Math.abs(mn),Math.abs(mx))*1.15),L=4,Rt=w-4,top=14,bot=h-4,X=t=>L+(t-t0)/(t1-t0)*(Rt-L),Yp=y=>top+(bot-top)*(0.5-0.5*y/R);
+  ctx.font='10px "IBM Plex Mono",monospace';ctx.lineWidth=1;
+  for(let d=Math.ceil(t0);d<=t1;d++){const x=X(d);ctx.strokeStyle='#2a2c38';ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bot);ctx.stroke();ctx.fillStyle='#9a9584';if(x+40<Rt)ctx.fillText('Day '+(d+1),x+3,10);}
+  ctx.strokeStyle='#4a4c58';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(L,Yp(0));ctx.lineTo(Rt,Yp(0));ctx.stroke();ctx.setLineDash([]);
+  const rel=[];if(pendingSun!=null&&pendingSun>t0&&pendingSun<=t1)rel.push([pendingSun,'Sun let go']);if(moonT!=null&&!moonLogged&&moonT>t0&&moonT<=t1)rel.push([moonT,'Moon let go']);
+  rel.forEach(([t,lab])=>{const x=X(t);ctx.strokeStyle='#d6ad5c';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bot);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#d6ad5c';ctx.fillText(lab,Math.min(x+3,Rt-64),bot-4);});
+  ctx.strokeStyle=iced?'#8a8e98':'#9fb4e0';ctx.lineWidth=1.6;ctx.beginPath();T.forEach((t,i)=>{const x=X(t),y=Yp(Y[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+  const xn=X(tNow);ctx.strokeStyle='#d6ad5c';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(xn,top-2);ctx.lineTo(xn,bot);ctx.stroke();ctx.fillStyle='#d6ad5c';ctx.fillText('now',Math.max(L,xn-10),bot+0);
+  const tt=flat?{hi:[],lo:[]}:tideTurns(T,Y,tNow),fmt=e=>'Day '+(Math.floor(e.t)+1)+' '+hh((e.t%1)*24);
+  if(!flat){ctx.fillStyle='#e9e2cf';tt.hi.forEach(e=>{ctx.beginPath();ctx.arc(X(e.t),Yp(e.y),2.4,0,TAU);ctx.fill();});ctx.fillStyle='#9a9584';tt.lo.forEach(e=>{ctx.beginPath();ctx.arc(X(e.t),Yp(e.y),2.4,0,TAU);ctx.fill();});}
+  const list=a=>a.length?a.slice(0,4).map(fmt).join(', ')+(a.length>4?' (+'+(a.length-4)+' more)':''):'none in these four days';
+  times.innerHTML=flat?'<tr><td>The water stands level</td><td>no high or low water</td></tr>':'<tr><td>High water</td><td>'+list(tt.hi)+'</td></tr><tr><td>Low water</td><td>'+list(tt.lo)+'</td></tr>';
+  note.textContent=(iced?'Sea ice lies here now: no tide shows under the ice. ':'')+'Height in units of the moon\'s tide (scale ±'+R.toFixed(2)+'); the sizes are TBD in canon, and the sun\'s 0.46 is Earth\'s ratio, a placeholder. The dashed line is the mean level as the sky stands now.';
+  tideDrawn.t=tNow;tideDrawn.sel=selected;tideDrawn.w=w;}
+
+// ---------------------------------------------------------------- vertex ↔ cell maps (built per world)
+let VM=null;
+function buildMaps(){const G=W.G,pos=gGeo.attributes.position;const K=7;
+  const cells=new Int32Array(VN*K),wts=new Float32Array(VN*K),elev=new Float32Array(VN),land=new Float32Array(VN),inland=new Float32Array(VN),dir=new Float32Array(VN*3);
+  for(let v=0;v<VN;v++){let x=pos.getX(v),y=pos.getY(v),z=pos.getZ(v);const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;dir[3*v]=x;dir[3*v+1]=y;dir[3*v+2]=z;
+    const lat=Math.asin(Math.max(-1,Math.min(1,y))),lon=Math.atan2(x,z);const c=CL.findCell(G,lat,lon);const cand=[c];for(let k=G.nbOff[c];k<G.nbOff[c+1]&&cand.length<K;k++)cand.push(G.nb[k]);
+    let tw=0;for(let k=0;k<K;k++){const cc=k<cand.length?cand[k]:c;const d=1-(G.X[3*cc]*x+G.X[3*cc+1]*y+G.X[3*cc+2]*z);const wgt=k<cand.length?1/Math.pow(Math.max(1e-7,d),1.2):0;cells[v*K+k]=cc;wts[v*K+k]=wgt;tw+=wgt;}
+    for(let k=0;k<K;k++)wts[v*K+k]/=tw;
+    const t=W.terr(x,y,z);elev[v]=t.elev;land[v]=t.land;inland[v]=t.inland;}
+  // relief: displace the land, then light it with real normals
+  const p=pos.array;for(let v=0;v<VN;v++){const r=1+(land[v]?0.004+0.010*elev[v]/3000:0);p[3*v]=dir[3*v]*r;p[3*v+1]=dir[3*v+1]*r;p[3*v+2]=dir[3*v+2]*r;}
+  pos.needsUpdate=true;gGeo.computeVertexNormals();gGeo.attributes.aLand.array.set(land);gGeo.attributes.aLand.needsUpdate=true;
+  // cloud shell map (nearest cell only)
+  const cp=cGeo.attributes.position,ccell=new Int32Array(CN),cdir=new Float32Array(CN*3);
+  for(let v=0;v<CN;v++){let x=cp.getX(v),y=cp.getY(v),z=cp.getZ(v);const l=Math.hypot(x,y,z);x/=l;y/=l;z/=l;cdir[3*v]=x;cdir[3*v+1]=y;cdir[3*v+2]=z;ccell[v]=CL.findCell(G,Math.asin(y),Math.atan2(x,z));}
+  VM={K,cells,wts,elev,land,inland,dir,ccell,cdir};}
+
+// ---------------------------------------------------------------- colours
+const BIOMES=CL.BIOMES;
+function ramp(stops,t){if(t<=stops[0][0])return stops[0][1];for(let i=1;i<stops.length;i++)if(t<=stops[i][0]){const a=stops[i-1],b=stops[i],f=(t-a[0])/(b[0]-a[0]);return [0,1,2].map(k=>a[1][k]+(b[1][k]-a[1][k])*f);}return stops[stops.length-1][1];}
+const TSTOPS=[[-40,[0.16,0.20,0.55]],[-20,[0.28,0.50,0.88]],[0,[0.86,0.92,0.96]],[12,[0.50,0.76,0.40]],[24,[0.94,0.80,0.32]],[38,[0.90,0.38,0.16]],[60,[0.50,0.08,0.10]]];
+const PSTOPS=[[0,[0.80,0.68,0.46]],[1,[0.72,0.70,0.42]],[3,[0.38,0.62,0.30]],[8,[0.16,0.46,0.62]],[20,[0.14,0.24,0.75]],[40,[0.40,0.18,0.70]]];
+const WSTOPS=[[0,[0.12,0.14,0.22]],[4,[0.24,0.36,0.52]],[9,[0.56,0.72,0.82]],[16,[0.98,0.92,0.70]]];
+const ASTOPS=[[-4,[0.30,0.62,1.00]],[-1.5,[0.62,0.82,0.98]],[0,[0.90,0.91,0.90]],[1.5,[1.00,0.78,0.52]],[4,[1.00,0.45,0.22]]];   // sea temperature against its latitude's mean (K)
+function setLegend(){const el=document.getElementById('legendbar');const g=(st,u)=>{const lo=st[0][0],hi=st[st.length-1][0];return '<div class="grad" style="background:linear-gradient(90deg,'+st.map(s=>'rgb('+s[1].map(v=>Math.round(v*255)).join(',')+') '+((s[0]-lo)/(hi-lo)*100).toFixed(0)+'%').join(',')+')"></div><div class="ends"><span>'+lo+u+'</span><span>'+hi+u+'</span></div>';};
+  const txt={biome:'Biome from the settled year: fixed for this deal and sky; seasons only bring snow, leaf and thaw.',temp:'Surface temperature now (°C), with the lapse rate on the fine terrain.'+g(TSTOPS,'°'),rain:'Rain now (mm a game day), with the windward-slope factor.'+g(PSTOPS,''),wind:'Wind speed (m/s); the specks drift with it.'+g(WSTOPS,''),snow:'Snow cover, sea ice and frozen ground right now.',weather:'Today’s seeded weather: rain, snow and storms under the cloud shell.',
+    currents:(W&&W.oc?'The sea’s surface current: the specks drift with it, speeded up to be seen (the fastest water runs about 0.2 m/s here). Colour: the water against the mean of its own latitude (in the held sky, its own distance from the sun), cold blue to warm orange.':'Currents are off for this deal: switch them on under the seed to see them.')+g(ASTOPS,' K'),
+    tide:'The tide now: how far the sea stands above or below its own mean. Only the moving part shows, so a still sun or the bound moon adds nothing. Grey: sea ice, where no tide shows. Heights in units of the moon’s tide; sizes TBD in canon, the sun’s 0.46 is Earth’s ratio (placeholder).'+
+      '<div class="grad" style="background:linear-gradient(90deg,rgb(217,115,31) 0%,rgb(20,33,56) 50%,rgb(64,199,255) 100%)"></div><div class="ends"><span>low water</span><span>mean</span><span>high water</span></div>'};
+  el.innerHTML=txt[S.layer]||'';
+  document.getElementById('biomeLegend').innerHTML=S.layer==='biome'?['scorched','desert','steppe','savanna','plains','forest','jungle','marsh','taiga','tundra','peaks','icecap','seaice'].map(k=>'<span style="--k:rgb('+BIOMES[k].c.map(v=>Math.round(v*255)).join(',')+')"><i></i>'+BIOMES[k].name+'</span>').join(''):'';}
+
+// ---------------------------------------------------------------- per-frame display update from the live sim
+let biomeFrom=null,biomeTo=null,biomeMix=1;let cellWx=null;
+function currentKey(){return CL.regimeOf(W.s.sky,W.s.t);}
+function biomeOfCell(map,c){return map?map.cells[c]:'plains';}
+function seaAnomaly(){if(!W)return null;const G=W.G,s=W.s,held=!CL.skyAt(W.s.sky,W.s.t).spinOn,nb=36,sum=new Float64Array(nb),wt=new Float64Array(nb),key=new Int32Array(W.N),an=new Float32Array(W.N);
+  for(let c=0;c<W.N;c++){if(W.fL[c]>=0.5)continue;const q=held?Math.acos(Math.max(-1,Math.min(1,G.X[3*c+2])))/Math.PI:(G.lat[c]/Math.PI+0.5);const k=Math.min(nb-1,Math.floor(q*nb));key[c]=k;sum[k]+=G.area[c]*s.Tp[c];wt[k]+=G.area[c];}
+  for(let c=0;c<W.N;c++)an[c]=W.fL[c]>=0.5?0:s.Tp[c]-(wt[key[c]]>0?sum[key[c]]/wt[key[c]]:s.Tp[c]);return an;}
+let seaAn=null;
+function updateDisplay(){if(!W||!VM)return;if(S.layer==='currents')seaAn=seaAnomaly();const G=W.G,s=W.s,p=W.p,K=VM.K;const aC=gGeo.attributes.aCol.array,aS=gGeo.attributes.aSnow.array,aI=gGeo.attributes.aIce.array;
+  const key=currentKey();const clim=W.clim||{};const toMap=clim[key]?clim[key].biome:(biomeTo||null);
+  // after a release, the old map gives way to the new as the live temperatures move between them
+  if(releaseInfo&&clim[releaseInfo.fromKey]&&clim[releaseInfo.toKey]){const a=clim[releaseInfo.fromKey],b=clim[releaseInfo.toKey];let num=0,den=0;
+    for(let c=0;c<W.N;c+=3){const ta=a.cell[c].Tm,tb=b.cell[c].Tm,tl=s.Tp[c]-p.lapse*(W.fL[c]>=0.5?W.zL[c]:0);num+=(tl-ta)*(tb-ta);den+=(tb-ta)*(tb-ta);}
+    biomeMix=Math.max(0,Math.min(1,den>0?num/den:1));biomeFrom=a.biome;biomeTo=b.biome;releaseInfo.progress=biomeMix;}
+  else{biomeFrom=null;biomeTo=toMap;biomeMix=1;}
+  // today's weather per cell: the storm field thresholded by each cell's wet-day chance
+  const t=s.t;const storms=CL.stormList(W,W.seed,t);const st=clim[key]||clim.__last;
+  if(!cellWx||cellWx.length!==W.N)cellWx=new Float32Array(W.N*2);
+  for(let c=0;c<W.N;c+=1){const v=[G.X[3*c],G.X[3*c+1],G.X[3*c+2]];const f=CL.fieldAt(storms,v);const P=st?st.cell[c].P:2;const pi=Math.max(0.03,Math.min(0.9,1-Math.exp(-P/3)));
+    const u=CL.normCdf(f.zw);const wet=u>1-pi?1:0;cellWx[2*c]=wet?0.78+0.2*Math.min(1,(u-(1-pi))/pi):0.12+0.35*u*u;cellWx[2*c+1]=wet;}
+  for(let v=0;v<VN;v++){let T=0,P=0,sn=0,ic=0,wsp=0,cl=0,wet=0;const o=v*K;
+    for(let k=0;k<K;k++){const c=VM.cells[o+k],w=VM.wts[o+k];T+=w*s.Tp[c];P+=w*W.tmp.P[c];sn+=w*s.snow[c];ic+=w*s.ice[c];wsp+=w*Math.hypot(s.U[3*c],s.U[3*c+1],s.U[3*c+2]);cl+=w*cellWx[2*c];wet+=w*cellWx[2*c+1];}
+    const landV=VM.land[v],z=landV?VM.elev[v]:0;const Tl=T-p.lapse*z;const c0=VM.cells[o];
+    let col;const bTo=BIOMES[biomeOfCell(biomeTo,c0)]||BIOMES.plains,bFrom=biomeFrom?BIOMES[biomeOfCell(biomeFrom,c0)]:null;
+    let bc=bFrom?[0,1,2].map(k=>bFrom.c[k]+(bTo.c[k]-bFrom.c[k])*biomeMix):bTo.c.slice();
+    if(!landV){const warm=Math.max(0,Math.min(1,(T+5)/35));bc=[0.05+0.08*warm,0.17+0.16*warm,0.30+0.10*warm];}
+    else if(biomeTo&&biomeTo.cells[c0]==='sea')bc=BIOMES.plains.c.slice();
+    let snowA=0;
+    if(landV){snowA=Math.min(1,Math.max(0,(sn-1)/12))*(Tl<1.5?1:0.3);if(Tl<-6&&z>1800)snowA=Math.max(snowA,0.8);}
+    else{snowA=Math.min(1,ic/0.3)*0.95;}
+    if(S.layer==='biome')col=bc;
+    else if(S.layer==='temp'){col=ramp(TSTOPS,landV?Tl:T);snowA*=0.0;}
+    else if(S.layer==='rain'){const fine=landV?1:1;col=ramp(PSTOPS,P*86400*fine);snowA=0;}
+    else if(S.layer==='wind'){col=ramp(WSTOPS,wsp).map((q,k)=>q*0.75+bc[k]*0.25);snowA*=0.3;}
+    else if(S.layer==='snow'){col=bc.map(q=>q*0.55+0.12);}
+    else if(S.layer==='tide'){col=bc;if(!landV)snowA=0;}
+    else if(S.layer==='currents'){if(landV)col=bc.map(q=>q*0.55+0.08);else{let a=0;for(let k=0;k<K;k++)a+=VM.wts[o+k]*(seaAn?seaAn[VM.cells[o+k]]:0);col=ramp(ASTOPS,a).map((q,k)=>0.10+0.30*q*(0.6+0.4*bc[k]));}snowA*=0.6;}   // land keeps its colours; the shader paints the sea's tide and greys its ice
+    else{col=bc.map(q=>q*0.8);if(wet>0.5&&Tl<0.5)snowA=Math.max(snowA,0.5);}
+    aC[3*v]=col[0];aC[3*v+1]=col[1];aC[3*v+2]=col[2];aS[v]=snowA;aI[v]=landV?0:Math.min(1,ic/0.3);}
+  gGeo.attributes.aCol.needsUpdate=true;gGeo.attributes.aSnow.needsUpdate=true;gGeo.attributes.aIce.needsUpdate=true;
+  const aCl=cGeo.attributes.aCloud.array,aW=cGeo.attributes.aWet.array;const showC=(S.layer==='weather'||S.layer==='biome'||S.layer==='snow')?1:(S.layer==='tide'||S.layer==='currents')?0.15:0.35;
+  for(let v=0;v<CN;v++){const c=VM.ccell[v];aCl[v]=cellWx[2*c]*showC;aW[v]=cellWx[2*c+1];}
+  cGeo.attributes.aCloud.needsUpdate=true;cGeo.attributes.aWet.needsUpdate=true;
+  refreshRegions();}
+
+// ---------------------------------------------------------------- wind particles
+function seedWind(i){const k=(wpSeed[i]=(wpSeed[i]*1664525+1013904223)>>>0);const u=(k&0xffff)/65536,v=(k>>>16)/65536;const lat=Math.asin(2*u-1),lon=TAU*v;const d=dirv(lat,lon);wpPos[3*i]=d.x*1.03;wpPos[3*i+1]=d.y*1.03;wpPos[3*i+2]=d.z*1.03;wpAge[i]=20+((k>>>8)&127);}
+for(let i=0;i<WPN;i++){wpSeed[i]=i*2654435761>>>0;seedWind(i);}
+function moveWind(dtReal){if(!W)return;const G=W.G,U3=W.s.U;const sc=0.0009*Math.min(dtReal,0.05)*60;
+  for(let i=0;i<WPN;i++){let x=wpPos[3*i],y=wpPos[3*i+1],z=wpPos[3*i+2];const l=Math.hypot(x,y,z);x/=l;y/=l;z/=l;const c=CL.findCell(G,Math.asin(y),Math.atan2(x,z));
+    x+=U3[3*c]*sc;y+=U3[3*c+1]*sc;z+=U3[3*c+2]*sc;const m=Math.hypot(x,y,z);wpPos[3*i]=x/m*1.03;wpPos[3*i+1]=y/m*1.03;wpPos[3*i+2]=z/m*1.03;if(--wpAge[i]<0)seedWind(i);}
+  windPts.geometry.attributes.position.needsUpdate=true;}
+function seedCur(i){for(let tr=0;tr<24;tr++){const k=(cpSeed[i]=(cpSeed[i]*1664525+1013904223)>>>0);const u=(k&0xffff)/65536,v=(k>>>16)/65536;const lat=Math.asin(2*u-1),lon=TAU*v;
+    if(!W||W.fL[CL.findCell(W.G,lat,lon)]<0.5||tr===23){const d=dirv(lat,lon);cpPos[3*i]=d.x*1.02;cpPos[3*i+1]=d.y*1.02;cpPos[3*i+2]=d.z*1.02;cpAge[i]=30+((k>>>8)&127);return;}}}
+for(let i=0;i<CPN;i++){cpSeed[i]=(i*2246822519+7)>>>0;seedCur(i);}
+function moveCur(dtReal){if(!W||!W.oc)return;const G=W.G,U3=W.s.Uo;const sc=0.045*Math.min(dtReal,0.05)*60;if(!seaAn)seaAn=seaAnomaly();
+  for(let i=0;i<CPN;i++){let x=cpPos[3*i],y=cpPos[3*i+1],z=cpPos[3*i+2];const l=Math.hypot(x,y,z);x/=l;y/=l;z/=l;const c=CL.findCell(G,Math.asin(y),Math.atan2(x,z));
+    if(W.fL[c]>=0.5){seedCur(i);continue;}
+    x+=U3[3*c]*sc;y+=U3[3*c+1]*sc;z+=U3[3*c+2]*sc;const m=Math.hypot(x,y,z);cpPos[3*i]=x/m*1.02;cpPos[3*i+1]=y/m*1.02;cpPos[3*i+2]=z/m*1.02;
+    const col=ramp(ASTOPS,seaAn[c]),fade=Math.min(1,cpAge[i]/20);cpCol[3*i]=col[0]*fade;cpCol[3*i+1]=col[1]*fade;cpCol[3*i+2]=col[2]*fade;if(--cpAge[i]<0)seedCur(i);}
+  curPts.geometry.attributes.position.needsUpdate=true;curPts.geometry.attributes.color.needsUpdate=true;}
+
+// ---------------------------------------------------------------- labels, list, card
+const labels=document.getElementById('labels'),list=document.getElementById('list');let selected='bower';
+function buildRegionUI(){labels.innerHTML='';list.innerHTML='';
+  W.regs.forEach((r,i)=>{if(r.court)return;const b=document.createElement('button');b.type='button';b.className='tag';b.dataset.i=i;
+    b.innerHTML='<span class="num">'+r.num+'</span><span>'+r.name+'</span><span class="wx"></span>';b.addEventListener('click',()=>select(r.id,true));labels.appendChild(b);r.el=b;
+    const li=document.createElement('li');li.innerHTML='<span class="n">'+r.num+'</span><span class="t"><b>'+r.name+'</b><span class="meta"></span></span><span class="chip"></span>';
+    li.addEventListener('click',()=>select(r.id,true));list.appendChild(li);r.li=li;});}
+let flyTo=null;
+function select(id,fly){selected=id;W.regs.forEach(r=>{if(!r.el)return;r.el.classList.toggle('sel',r.id===id);r.li.classList.toggle('sel',r.id===id);});
+  const r=W.regs.find(x=>x.id===id);if(fly&&r)flyTo={r,t0:performance.now(),lastTh:null};renderCard(true);}   // the target is re-read each frame: it turns with the world
+function identityFor(ri){const r=W.regs[ri];if(!CL.IDENTITIES[r.id])return null;const key=currentKey();const clim=W.clim||{};if(!clim[key])return null;
+  const sub={[key]:clim[key]};if(key[0]==='S'&&clim.HH)sub.HH=clim.HH;return CL.checkIdentities(W,sub).filter(f=>f.region===r.id&&f.regime===key);}
+function hh(h){h=((h%24)+24)%24;const H=Math.floor(h),M=Math.floor((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0');}
+let lastList=0;
+function refreshRegions(){const now=performance.now();if(now-lastList<300)return;lastList=now;const key=currentKey();const st=W.clim&&(W.clim[key]||W.clim.__last);
+  W.regs.forEach((r,i)=>{if(!r.el)return;const v=CL.regionValues(W,i);const wx=r.noLand?null:CL.weatherAt(W,i,W.s.t,{T:v.T});
+    const bio=st&&!r.noLand?BIOMES[st.biome.regions[i]].name:'';
+    r.el.querySelector('.wx').textContent=r.noLand?'':Math.round(v.T)+'°'+(wx?' '+wx.kind:'');
+    const ids=identityFor(i);const dot=ids==null?'':(ids.filter(f=>!f.derived).length?' <span class="idbad">●</span>':' <span class="idok">●</span>');
+    r.li.querySelector('.meta').innerHTML=(r.noLand?'outside the spread':(Math.round(v.T)+'°C now · '+bio))+dot;r.li.querySelector('.chip').textContent=wx?wx.kind:'';});
+  renderCard(false);}
+function renderCard(force){const ri=W.regs.findIndex(r=>r.id===selected);if(ri<0)return;const r=W.regs[ri];const el=document.getElementById('card');
+  if(r.noLand){el.innerHTML='<h3>'+r.name+'</h3><span class="note">Outside the spread, above the cloud: no climate is modelled here.</span>';return;}
+  const key=currentKey(),st=W.clim&&(W.clim[key]||W.clim.__last),x=st?st.region[ri]:null;const v=CL.regionValues(W,ri);
+  const fine=CL.fineAt(W,r.lat*D2R,r.lon*D2R);const day=Math.floor(W.s.t);
+  let fc='';for(let d=1;d<=3;d++){const w=CL.weatherAt(W,ri,day+d+0.5,{});fc+='<tr><td>Day '+(day+d+1)+'</td><td>'+w.kind+(w.rain>0?' · '+w.rain.toFixed(1)+' mm':'')+'</td></tr>';}
+  const ids=identityFor(ri);const idTxt=ids==null?'':(ids.length===0?'<p class="note idok">Identity holds here ('+CL.REGIMES[key].name.toLowerCase()+'): '+CL.IDENTITIES[r.id].cite+'</p>':'<p class="note idbad">Identity fails: '+ids.map(f=>f.msg+(f.derived?' (a derived reading)':'')).join('; ')+'</p><p class="note">'+CL.IDENTITIES[r.id].cite+'</p>');
+  const season=CL.seasonAt(W.s.sky,W.s.t,r.lat);
+  el.innerHTML='<h3>'+r.num+' · '+r.name+'</h3><table>'+
+    (x?'<tr><td>Biome ('+CL.REGIMES[key].name.toLowerCase()+')</td><td>'+BIOMES[st.biome.regions[ri]].name+'</td></tr><tr><td>Year: mean / warmest / coldest week</td><td>'+x.Tm.toFixed(1)+' / '+x.Tw.toFixed(1)+' / '+x.Tc.toFixed(1)+' °C</td></tr><tr><td>Rain, mean</td><td>'+x.P.toFixed(2)+' mm/day (aridity '+x.AI.toFixed(2)+')</td></tr>':'<tr><td>Biome</td><td>being worked out</td></tr>')+
+    '<tr><td>Now</td><td>'+v.T.toFixed(1)+' °C'+(season?' · '+season:'')+(v.snow>2?' · snow '+v.snow.toFixed(0)+' mm':'')+'</td></tr>'+
+    '<tr><td>At the region\'s own spot</td><td>'+fine.T.toFixed(1)+' °C at '+Math.round(fine.elev)+' m</td></tr>'+
+    '<tr><td>Slope-and-wind rain factor</td><td>×'+fine.oro.toFixed(2)+'</td></tr>'+
+    '<tr><td>Local wind (E, N)</td><td>'+fine.wind[0].toFixed(1)+', '+fine.wind[1].toFixed(1)+' m/s'+(fine.channel>0.05?' · valley-turned '+Math.round(fine.channel*100)+'%':'')+(Math.abs(fine.breeze)>0.05?' · '+(fine.breeze>0?'sea':'land')+' breeze':'')+'</td></tr>'+
+    '<tr><td colspan="2" style="color:var(--gilt);padding-top:6px">The Almanack (a forecast is the weather itself, worked out ahead)</td></tr>'+fc+'</table>'+idTxt;}
+
+// ---------------------------------------------------------------- climate events (threshold crossings of each region's modelled state)
+// events read each region's daily-mean state (a thaw is a day above freezing, not one warm hour)
+const dayAcc={day:null,n:0,T:null,snow:null};
+function watchEvents(){const day=Math.floor(W.s.t+1e-9);const idx=W.regs.map((r,i)=>i).filter(i=>{const r=W.regs[i];return !r.noLand&&!r.court&&!r.underground;});
+  if(dayAcc.day===null||!dayAcc.T){dayAcc.day=day;dayAcc.n=0;dayAcc.T=new Float64Array(W.regs.length);dayAcc.snow=new Float64Array(W.regs.length);}
+  if(day!==dayAcc.day){if(dayAcc.n>0)idx.forEach(i=>{const T=dayAcc.T[i]/dayAcc.n,sn=dayAcc.snow[i]/dayAcc.n,r=W.regs[i];
+      const m=regionMem[i]||(regionMem[i]={below:T<0,frostEver:T<0,snowEver:sn>5,thawed:false});
+      if(m.below&&T>0.5){m.below=false;if(!m.thawed){m.thawed=true;logEvent(dayAcc.day,'the first thaw at '+r.name);}}
+      else if(!m.below&&T<-0.5){m.below=true;if(!m.frostEver){m.frostEver=true;logEvent(dayAcc.day,'the first frost at '+r.name);}}
+      if(!m.snowEver&&sn>5){m.snowEver=true;logEvent(dayAcc.day,'the first snow lies at '+r.name);}});
+    dayAcc.day=day;dayAcc.n=0;dayAcc.T.fill(0);dayAcc.snow.fill(0);}
+  idx.forEach(i=>{const v=CL.regionValues(W,i);dayAcc.T[i]+=v.T;dayAcc.snow[i]+=v.snow;});dayAcc.n++;}
+function logEvent(day,msg){events.push('<li><b>Day '+(day+1)+'</b> · '+msg+'</li>');const el=document.getElementById('events');el.innerHTML=events.slice(-12).reverse().join('');}
+function resetEvents(){regionMem.length=0;events.length=0;dayAcc.day=null;dayAcc.T=null;document.getElementById('events').innerHTML='<li>None yet.</li>';}
+
+// ---------------------------------------------------------------- jobs (chunked spin-ups)
+function showBusy(title,msg,frac){const b=document.getElementById('busy');b.hidden=false;document.getElementById('busyT').textContent=title;document.getElementById('busyM').textContent=msg;document.getElementById('busyBar').style.width=Math.round((frac||0)*100)+'%';}
+function hideBusy(){document.getElementById('busy').hidden=true;}
+function spinOpts(key){return key==='HH'?{fastDays:84,maxYears:1,minYears:1,dt:10800,chunk:6}:{fastDays:56,maxYears:3,minYears:2,dt:3600,chunk:6};}
+function foreground(key,title,msg,after){const gen=CL.spinUpGen(W,key,spinOpts(key));busy={gen,title,msg,after};}
+function background(key){if(W.clim&&W.clim[key])return;const w2=CL.createWorld({cells:3000,seed:W.seed,currents:W.oc});const snap=CL.saveState(W);CL.loadState(w2,snap);
+  const gen=CL.spinUpGen(w2,key,spinOpts(key));jobs.push({gen,key,w2,owner:W});}
+function workJobs(budgetMs){const t0=performance.now();
+  if(busy){let r;do{r=busy.gen.next();}while(!r.done&&performance.now()-t0<budgetMs);if(r.done){const a=busy.after;busy=null;hideBusy();updateDisplay();if(a)a();}else showBusy(busy.title,busy.msg,r.value);return;}
+  while(jobs.length&&performance.now()-t0<budgetMs*0.6){const j=jobs[0];const r=j.gen.next();if(r.done){if(j.owner===W){W.clim=W.clim||{};W.clim[j.key]=r.value.stats;}jobs.shift();setStatus();}}}
+
+// ---------------------------------------------------------------- the live clock
+let acc=0;
+function advance(dtReal){if(busy||!W)return;const s=W.s;let days=S.playing?dtReal*S.speed:0;
+  const moonWait=moonState()==='pending';
+  if((pendingSun!=null&&s.t<pendingSun-1e-6)||(moonWait&&s.t<moonT-1e-6)){days=Math.max(days,dtReal*2);}   // run on to the noon, as a rest would
+  if(scrubTarget!=null)days=Math.max(days,dtReal*12);
+  acc+=days;let n=Math.floor(acc*24+1e-9);n=Math.min(n,scrubTarget!=null||pendingSun!=null||moonWait?40:16);acc-=n/24;if(acc<0)acc=0;
+  for(let i=0;i<n;i++){
+    if(moonT!=null&&!moonLogged&&s.t>=moonT-1e-6){moonLogged=true;logEvent(Math.floor(moonT),CL.skyAt(W.s.sky,moonT).spinOn?'the Moon is let go at the Mirrormarsh\'s midnight; it leaves the turning ground and keeps its own month':'the Moon is let go at clock noon, the Mirrormarsh\'s held midnight; it slides out of the world\'s shadow');segSync();}
+    if(pendingSun!=null&&s.t>=pendingSun-1e-6){const fromKey=currentKey();s.sky.sunT=pendingSun;s.t=pendingSun;pendingSun=null;const toKey=currentKey();
+      releaseInfo={kind:'sun',t:s.sky.sunT,fromKey,toKey,progress:0};logEvent(Math.floor(s.t),'the Sun is let go at clock noon; the world begins to turn');background(toKey);acc=0;}
+    CL.step(W,3600);watchEvents();
+    if(scrubTarget!=null&&doy()===scrubTarget&&Math.abs(((s.t%1)+1)%1-0.5)<0.03){scrubTarget=null;acc=0;break;}}
+  if(n>0)needDisplay=true;}
+function doy(){const sk=CL.skyAt(W.s.sky,W.s.t);return sk.yearOn?Math.floor(sk.dayOfYear+1e-9)%28:null;}
+let scrubTarget=null,needDisplay=true;
+
+// ---------------------------------------------------------------- controls
+function segSync(){const k=currentKey();document.querySelectorAll('#segSun button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k[0])));
+  document.querySelectorAll('#segYear button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k[1])));
+  document.querySelectorAll('#segPlay button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===S.playing)));
+  document.getElementById('turnSun').disabled=k[0]==='S'||pendingSun!=null;document.getElementById('freeYear').disabled=k[1]==='Y';
+  document.getElementById('scrub').disabled=k[1]!=='Y';
+  const ms=moonState();document.querySelectorAll('#segMoon button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===(ms==='free'?'U':'B')));b.disabled=ms!=='bound';});
+  document.querySelectorAll('#segView button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.view)));
+  document.querySelectorAll('#segCur button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===S.currents)));}
+function jump(key){if(busy)return;pendingSun=null;releaseInfo=null;scrubTarget=null;resetMoon();resetEvents();
+  foreground(key,'Settling the climate','Running '+CL.REGIMES[key].name.toLowerCase()+' until its year closes…',()=>{segSync();setStatus();});}
+document.getElementById('segSun').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=currentKey();if(b.dataset.v!==k[0])jump(b.dataset.v+k[1]);});
+document.getElementById('segYear').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=currentKey();if(b.dataset.v!==k[1])jump(k[0]+b.dataset.v);});
+document.getElementById('segMoon').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.v==='U')releaseMoon();});   // Bound -> Unbound only
+// Switching the view keeps the same ground under the camera (the sun appears to move instead).
+const qOld=new THREE.Quaternion(),vCam=new THREE.Vector3();
+function setView(v){if(v===S.view)return;qOld.copy(spinG.quaternion);S.view=v;saveView();flyTo=null;
+  if(W){orientFrame(CL.skyAt(W.s.sky,W.s.t+acc));vCam.set(Math.cos(cam.ph)*Math.sin(cam.th),Math.sin(cam.ph),Math.cos(cam.ph)*Math.cos(cam.th)).applyQuaternion(qOld.invert()).applyQuaternion(spinG.quaternion);
+    cam.th=Math.atan2(vCam.x,vCam.z);cam.ph=Math.max(-1.45,Math.min(1.45,Math.asin(Math.max(-1,Math.min(1,vCam.y)))));}
+  segSync();}
+document.getElementById('segView').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v);});
+document.getElementById('segPlay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.playing=b.dataset.v==='1';segSync();});
+document.getElementById('turnSun').addEventListener('click',()=>{if(currentKey()[0]==='S')return;pendingSun=CL.nextNoon(W.s.t);segSync();setStatus();});
+document.getElementById('freeYear').addEventListener('click',()=>{if(currentKey()[1]==='Y')return;const fromKey=currentKey();W.s.sky.deathT=W.s.t;const toKey=currentKey();
+  releaseInfo={kind:'death',t:W.s.t,fromKey,toKey,progress:0};logEvent(Math.floor(W.s.t),'Death lets the year go: northern spring, southern autumn');background(toKey);segSync();setStatus();});
+const speedEl=document.getElementById('speed');speedEl.value=String(S.speed);if(!speedEl.value){speedEl.value='0.25';S.speed=0.25;}speedEl.addEventListener('change',()=>{S.speed=+speedEl.value;saveView();});
+const layerEl=document.getElementById('layer');layerEl.value=S.layer;if(!layerEl.value){layerEl.value='biome';S.layer='biome';}
+layerEl.addEventListener('change',()=>{S.layer=layerEl.value;saveView();setLegend();needDisplay=true;});
+const scrub=document.getElementById('scrub');scrub.addEventListener('change',()=>{if(currentKey()[1]!=='Y')return;scrubTarget=+scrub.value;});
+scrub.addEventListener('input',()=>{document.getElementById('scrubV').textContent='day '+(+scrub.value+1)+' · '+seasonName(+scrub.value);});
+function seasonName(d){return ['northern spring','northern summer','northern autumn','northern winter'][Math.floor(d/7)%4];}
+function newDeal(seed){if(busy)return;const key=currentKey();S.seed=seed;document.getElementById('seed').value=String(seed);startWorld(seed,key);}
+document.getElementById('applySeed').addEventListener('click',()=>newDeal(Math.max(1,Math.floor(+document.getElementById('seed').value||1))));
+document.getElementById('newSeed').addEventListener('click',()=>newDeal(1+Math.floor(Math.random()*999999)));
+document.getElementById('segCur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const on=b.dataset.v==='1';if(on===S.currents)return;S.currents=on;saveView();startWorld(S.seed,'HH');segSync();setLegend();});
+
+function setStatus(){const k=currentKey();const el=document.getElementById('skyStatus');let t=CL.REGIMES[k].name+'.';
+  if(pendingSun!=null)t+=' The Sun will be let go at clock noon (day '+(Math.floor(pendingSun)+1)+').';
+  if(releaseInfo){const dd=W.s.t-releaseInfo.t;t+=' '+(releaseInfo.kind==='sun'?'The Sun':'Death')+' was let go '+dd.toFixed(1)+' days ago; ';
+    t+=(W.clim&&W.clim[releaseInfo.toKey])?'the climate is '+Math.round((releaseInfo.progress||0)*100)+'% of the way to its settled new state.':'the settled new climate is being worked out in the background.';}
+  const ms=moonState();
+  t+=ms==='bound'?' The Moon is bound over the Mirrormarsh.':ms==='pending'?' The Moon will be let go at the Mirrormarsh\'s midnight (clock noon, day '+(Math.floor(moonT)+1)+').':' The Moon was let go '+Math.max(0,W.s.t-moonT).toFixed(1)+' days ago and keeps its own month ('+MOON.cycle+' days a lap).';
+  el.textContent=t;}
+
+// ---------------------------------------------------------------- start a world
+function startWorld(seed,key){W=CL.createWorld({cells:3000,seed,currents:S.currents});seaAn=null;jobs=[];pendingSun=null;releaseInfo=null;scrubTarget=null;resetMoon();resetEvents();buildMaps();buildRegionUI();select(selected,false);
+  foreground(key||'HH','Three hundred years of a held sky','Spinning up the deal (seed '+seed+')…',()=>{segSync();setStatus();setLegend();needDisplay=true;});}
+
+// ---------------------------------------------------------------- camera and input
+function placeCamera(){camera.position.set(cam.dist*Math.cos(cam.ph)*Math.sin(cam.th),cam.dist*Math.sin(cam.ph),cam.dist*Math.cos(cam.ph)*Math.cos(cam.th));camera.lookAt(0,0,0);}
+const ptrs=new Map();let pinch0=0,dist0=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.tag'))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);flyTo=null;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);dist0=cam.dist;}});
+stage.addEventListener('pointermove',e=>{const o=ptrs.get(e.pointerId);if(!o)return;if(ptrs.size===1){cam.th-=(e.clientX-o.x)*0.006;cam.ph=Math.max(-1.45,Math.min(1.45,cam.ph+(e.clientY-o.y)*0.006));}o.x=e.clientX;o.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0>0)cam.dist=Math.max(1.7,Math.min(12,dist0*pinch0/d));}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0;};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(1.7,Math.min(12,cam.dist*(1+Math.sign(e.deltaY)*0.08)));},{passive:false});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);resize();
+
+// ---------------------------------------------------------------- frame
+const clockEl=document.getElementById('clock'),skyEl=document.getElementById('sky');const v3=new THREE.Vector3(),sd=new THREE.Vector3(),sunW=new THREE.Vector3(),mBody=new THREE.Vector3(),nW=new THREE.Vector3(),camN=new THREE.Vector3(),qInv=new THREE.Quaternion();
+let last=performance.now(),lastDisp=0,lastStatus=0,lastTide=0;
+function frame(now){const dt=Math.min(0.1,(now-last)/1000);last=now;
+  workJobs(busy?28:8);advance(dt);
+  if(W){const tDisp=W.s.t+acc;const sk=CL.skyAt(W.s.sky,tDisp);sd.set(sk.sun[0],sk.sun[1],sk.sun[2]);U.sunDir.value.copy(sd);U.drift.value+=dt*(sk.spinOn?1.0:0.25);
+    orientFrame(sk);const q=spinG.quaternion;sunW.copy(sd).applyQuaternion(q);   // sd: the sun in the body frame (shaders); sunW: in the scene
+    sun.position.copy(sunW).multiplyScalar(14);light.position.copy(sunW).multiplyScalar(10);
+    moonAt(tDisp,sk,mBody);const lun=moonShadow(mBody,sd);const ts=tideUniforms(tDisp,sk,sd,mBody);
+    moon.position.copy(mBody).applyQuaternion(q).multiplyScalar(MOON.dist);
+    moonMat.color.setRGB(0.91+(0.61-0.91)*lun,0.89+(0.29-0.89)*lun,0.84+(0.19-0.84)*lun);moonMat.emissive.setRGB(0.165*lun,0.047*lun,0.024*lun);   // full -> the red moon in the shadow
+    if(needDisplay&&now-lastDisp>220){updateDisplay();lastDisp=now;needDisplay=false;}
+    windPts.visible=S.layer==='wind';if(windPts.visible)moveWind(dt);
+    curPts.visible=S.layer==='currents'&&!!W.oc;if(curPts.visible)moveCur(dt);
+    if(now-lastStatus>500){setStatus();lastStatus=now;const d=doy();if(d!=null&&scrubTarget==null){scrub.value=String(d);document.getElementById('scrubV').textContent='day '+(d+1)+' · '+seasonName(d);}else if(d==null)document.getElementById('scrubV').textContent='the year is held';}
+    const season=sk.yearOn?seasonName(Math.floor(sk.dayOfYear)):'no seasons: the year is held';
+    clockEl.innerHTML='Day '+(Math.floor(tDisp)+1)+' · '+hh((tDisp%1)*24)+'<span class="season">'+season+'</span>';
+    const free=moonState()==='free';
+    const moonTxt=lun>0.5?(free?' The moon is in the world\'s shadow and glows red.':' The bound moon hangs over the Mirrormarsh, red in the world\'s shadow.')
+      :(free?' The moon keeps its own month: '+moonPhase(mBody,sd)+'.':' The bound moon turns with the world over the Mirrormarsh: '+moonPhase(mBody,sd)+'.');
+    skyEl.textContent=(sk.spinOn?'The world turns; the sun crosses each sky at its own hour.':'The sun stands over the Noonlands; every region keeps its held hour.')+moonTxt+' '+tideLine(ts,sk)+(busy?'':(releaseInfo&&releaseInfo.progress<0.98?' The land is still answering the change.':''));
+    // fly to a region where it stands now (it turns with the world, so the target is re-read and its drift fed forward)
+    if(flyTo){nW.copy(bodyDirOf(flyTo.r)).applyQuaternion(q);const th=Math.atan2(nW.x,nW.z),ph=Math.max(-1.3,Math.min(1.3,Math.asin(Math.max(-1,Math.min(1,nW.y)))));
+      const ff=flyTo.lastTh==null?0:Math.atan2(Math.sin(th-flyTo.lastTh),Math.cos(th-flyTo.lastTh));flyTo.lastTh=th;
+      const dth=Math.atan2(Math.sin(th-cam.th),Math.cos(th-cam.th));cam.th+=ff+(dth-ff)*0.1;cam.ph+=(ph-cam.ph)*0.1;
+      if((Math.abs(dth)<0.003&&Math.abs(ph-cam.ph)<0.003)||now-flyTo.t0>3000)flyTo=null;}
+    if(now-lastTide>300&&(tDisp!==tideDrawn.t||selected!==tideDrawn.sel||tideCv.clientWidth!==tideDrawn.w)){drawTide(tDisp);lastTide=now;}   // the tide clock: a few redraws a second at most
+    placeCamera();camera.updateMatrixWorld();camN.copy(camera.position).normalize();U.camB.value.copy(camera.position).applyQuaternion(qInv.copy(q).invert());
+    const rect=stage.getBoundingClientRect();
+    W.regs.forEach(r=>{if(!r.el)return;nW.copy(bodyDirOf(r)).applyQuaternion(q);const vis=nW.dot(camN);if(vis<0.15){r.el.style.visibility='hidden';return;}
+      v3.copy(nW).multiplyScalar(r.id==='cliff'?1.16:1.03).project(camera);const x=(v3.x+1)/2*rect.width,y=(1-v3.y)/2*rect.height;r.el.style.visibility='visible';r.el.style.opacity=String(Math.min(1,(vis-0.15)*4));r.el.style.transform='translate('+(x+8)+'px,'+(y-9)+'px)';});}
+  else{placeCamera();U.camB.value.copy(camera.position);}
+  renderer.render(scene,camera);requestAnimationFrame(frame);}
+setLegend();
+const sel=document.getElementById('seed');sel.value=String(S.seed);
+startWorld(S.seed,'HH');segSync();requestAnimationFrame(frame);
+window.__climate2={S,get W(){return W;},get moon(){return {state:moonState(),moonT,pos:moon.position.clone(),sun:sun.position.clone()};},releaseMoon,setView,cam,
+  tide:{TIDE,get means(){return TS;},anomFromUniforms,series:(lat,lon,days,dt)=>tideSeries(dirv(lat*D2R,lon*D2R),W.s.t+acc,W.s.t+acc,W.s.t+acc+days,dt||1/96),turns:tideTurns,shoreOf:id=>shoreOf(W.regs.find(r=>r.id===id)),get uniforms(){return {on:U.tideOn.value,amp:U.tAmp.value.toArray(),sun:U.tSun.value.toArray(),moon:U.tMoon.value.toArray(),Ms:Array.from(TS.Ms),Mm:Array.from(TS.Mm)};},anomAt:(lat,lon)=>anomFromUniforms(dirv(lat*D2R,lon*D2R)),select:id=>select(id,false)}};   // for headless checks
+})();
+</script>
+</body>
+</html>

@@ -13,31 +13,32 @@ fires: []
 
 ## Introduction
 
-For three hundred years the Bower's "famine" was run like a private fiefdom, and Marchpane
+For three hundred years the Bower's famine was run like a private fiefdom, and Marchpane
 Boll ran it. A Coins-culture grain broker, he built a quiet fortune on rationing,
-favor-trading, and the careful management of a scarcity that was never really scarcity at
-all — just the Stall wearing famine's mask, granaries bursting behind locks only he held
-the terms to. Then the Fool unbinds the Empress, every harvest completes, food prices
-halve across the Spread overnight, and Marchpane's whole trade — and half his self-regard
-— evaporates by morning. The player finds him at the far end of the only power he ever
-had. He is not quite a villain: he kept households fed who would otherwise have starved on
-principle alone, and he knows exactly how thin that excuse has worn. This quest is
-available only after MQ03 ("The Endless Harvest"); it is one of the famine sidequests the
-Empress's unbinding resolves.
+favor-trading, and the careful management of a scarcity that was real: with the Bower's
+own harvest held in the field, the Spread's granary stood short and bread was dear
+everywhere, and what grain there was sat behind locks only he held the terms to. Then the
+Fool unbinds the Empress, the held harvest comes in, the granary opens, food prices halve
+across the Spread, and Marchpane's whole trade — and half his self-regard — goes with
+them. The player finds him at the far end of the only power he ever had. He is not quite
+a villain: he kept households fed who would otherwise have gone hungry on principle
+alone, and he knows exactly how thin that excuse has worn. This quest is available only
+after MQ03 ("The Endless Harvest"); it is one of the famine sidequests the Empress's
+unbinding resolves.
 
 ## Beats
 
 1. **The hook.** In a warehouse of suddenly worthless grain, Marchpane Boll (canon, `characters.md` §Regional named NPCs) is doing the one
-   thing a Coins broker cannot bear to stop doing: taking inventory. Prices have halved,
-   his contracts are so much paper, and he greets the Fool with the driest possible account
-   of his own ruin — measured, transactional, and only just holding.
-2. **The ledger.** Boll's books tell the real history of the Bower's "famine": three
+   thing a Coins broker cannot bear to stop doing: taking inventory. Prices have halved
+   since the granary opened, his contracts are so much paper, and he greets the Fool with
+   the driest possible account of his own ruin — measured, transactional, and only just holding.
+2. **The ledger.** Boll's books tell the real history of the Bower's famine: three
    centuries of who ate and who waited, priced and favor-traded down to the ounce. It is
    damning. It is also, read closely, a record of several households he quietly kept
-   alive — fed at a loss, off the books, because a broker with no market left is still, it
+   fed — at a loss, off the books, because a broker with no market left is still, it
    turns out, a neighbour (theme 2: the office ate the man, but did not quite finish him).
 3. **The complication.** With the flag fired (`WS_EMPRESS_UNBOUND`), there is nothing left
-   to broker; abundance has made his life's whole cunning obsolete in an afternoon (theme
+   to broker; abundance has made his life's whole cunning obsolete at a stroke (theme
    3). He is not being punished by anyone — the world simply moved on and left his
    expertise behind. The question the quest actually poses is what the Fool does with the
    ledger, and what Boll does with a self that was ninety percent scarcity.
@@ -61,13 +62,16 @@ Empress's unbinding resolves.
 
 ## Consistency references
 
-- `design/world.md` §The Bower — abundance-as-famine, the granaries no one may lawfully
-  touch until the harvest is called; Boll is the man who worked that gap.
-- `design/world.md` §World-state matrix (`WS_EMPRESS_UNBOUND`) — harvests completing, food
-  prices halving, and "famine sidequests resolve"; this quest hard-requires that flag and
-  is explicitly one of those famine sidequests.
-- `design/characters.md` §Regional named NPCs — Marchpane Boll (canon), the grain
-  broker this quest promotes.
+- `design/world.md` §The Bower — the Spread's granary, its harvest held, so bread has
+  been dear everywhere for three hundred years; Boll is the man who worked that gap.
+- `design/world.md` §Living land — only the Bower's and the Noonlands' festival harvests
+  are held; ordinary harvests have come in all along, which is the grain Boll brokered.
+- `design/world.md` §World-state matrix (`WS_EMPRESS_UNBOUND`) — the Bower's held harvest
+  coming in and the granary opening, food prices halving, and "the Bower's famine
+  sidequests resolve"; this quest hard-requires that flag and is explicitly one of those
+  famine sidequests.
+- `design/characters.md` §Regional named NPCs (§The Bower) — Marchpane Boll (canon), the
+  grain broker this quest promotes.
 - `design/characters.md` §The Minors: suit-cultures (Coins row — measured, transactional,
   prices everything fondly, the driest jokes in the game) — Boll's entire voice.
 - `design/characters.md` §III. The Empress — the region's abundance the unbinding unleashes

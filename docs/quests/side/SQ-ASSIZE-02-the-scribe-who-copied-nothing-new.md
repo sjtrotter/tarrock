@@ -14,8 +14,8 @@ fires: []
 ## Introduction
 
 The Fool needs one particular old record out of the Assize's archive, and is sent to the
-scribe who keeps it — and discovers that fetching a document here means spending an
-afternoon watching a master work. Wilhelmina Coates has spent three centuries transcribing
+scribe who keeps it — and discovers that fetching a document here means spending
+hours watching a master work. Wilhelmina Coates has spent three centuries transcribing
 the same dead-end filings with flawless, loving precision, taking genuine, unbothered pride
 in penmanship nobody will ever read. This is the Assize's driest, gentlest comedy: a quest
 with no antagonist, no puzzle worth the name, and a real ache underneath it — a life given
@@ -70,7 +70,7 @@ plays while the courts still stand adjourned; the craft is the whole reward.
 - The premise is tagged pre-unbinding. Coates's craft — unlike the queues — would survive
   `WS_JUSTICE_UNBOUND` and even gain readers (real verdicts need real records). Decide
   whether to add a warm `[If WS_JUSTICE_UNBOUND]` variant (her flawless copies become the
-  Assize's most valuable documents overnight) or keep the quest a strict pre-turn piece.
+  Assize's most valuable documents at a stroke) or keep the quest a strict pre-turn piece.
   Recommend adding the variant at script status — it costs nothing and honors her.
 - What record the Fool is actually fetching is left open so this quest can dovetail with
   another Assize errand (or stand alone). Pin it when the surrounding content exists.

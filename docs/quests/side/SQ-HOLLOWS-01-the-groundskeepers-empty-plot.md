@@ -51,10 +51,10 @@ grave.
    has taken up the Groundskeeper Calling here, Yew develops workplace-memory lines.
    Reward: a rose grafting cut from the wild-flowered plot itself — the world's own
    aliveness, handed over.
-7. **No unconfessed variant.** The Hollows are reachable only after `WS_DEATH_UNBOUND`
-   (MQ13), which is the same event that sets `CONFESSED` — so every scene here is, by
-   construction, post-confession. There is no un-confessed variant to write (mirrors
-   MQ20's note).
+7. **No unconfessed variant.** This quest requires `WS_DEATH_UNBOUND` (MQ13), which is the
+   same event that sets `CONFESSED` — so every scene here is, by construction,
+   post-confession. (The Hollows themselves are open land before Death; the quest is
+   not.) There is no un-confessed variant to write (mirrors MQ20's note).
 
 ## World-state changes
 
@@ -64,8 +64,10 @@ grave.
 
 ## Consistency references
 
-- `design/world.md` §The Hollows (gated behind Death; blooms after MQ20), §Hard and soft
-  gates (Death→Judgement), §World-state matrix (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`).
+- `design/world.md` §The Hollows (open land; fills after Death; blooms after MQ20), §Hard and soft
+  gates (Death→Judgement), §World-state matrix (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`),
+  §What the Stall holds (the life hold: nobody died while Death was bound, so anyone buried
+  in the Hollows before MQ13 was gone before the Stall).
 - `quests/main/MQ20-the-last-trumpet.md` — the bloom, the goodbye wave, and the always-
   confessed baseline this quest sits downstream of.
 - `design/characters.md` §Regional named NPCs — Yew Halloway (being promoted in the
@@ -73,7 +75,7 @@ grave.
   done-duty context.
 - `design/callings.md` — the Groundskeeper Calling (post-MQ20: "gardener of the bloom"),
   which Yew embodies without this quest duplicating its loop.
-- `design/narrative.md` §Themes 1 and 3, §Act structure (region is always-confessed),
+- `design/narrative.md` §Themes 1 and 3, §Act structure (this quest is always-confessed: it requires Death),
   §Dialogue style guide (one laugh in the sad scene).
 - `design/progression.md` §The White Rose — rose grafting as a legal side-quest reward.
 

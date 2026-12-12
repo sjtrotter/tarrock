@@ -75,3 +75,8 @@ particular and this stubborn.
   specifically wants to reuse it.
 - Whether Perrin and Ambrose should be promoted as a recurring bickering-neighbors pair
   for ambient Divide barks post-resolution, given how well their dynamic plays.
+- **TBD: how long the door has been shut.** Beat 1 says "in decades — since before the
+  Stall, even", which is more than three hundred years, but also that Perrin "has spent
+  thirty years" deflecting Ambrose; `characters.md` (Perrin Loosely) says only "in
+  decades" and "thirty years". Settle the span in `characters.md` first, then match
+  beat 1 to it.

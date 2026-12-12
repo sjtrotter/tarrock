@@ -8,36 +8,325 @@ Content facts (what a Trump does, what a world-state fires) live in
 [`arcana.md`](arcana.md) and [`world.md`](world.md); this doc owns only how those facts
 are represented and enforced in code.
 
-Code exists now: the shipping 2D game in `godot/` (Godot 4.7.1, GDScript) and the
-historical 3D telling in `unity/` (Unity 6, C#). Read **Engine status** next, then work
-from the section for the engine you are in.
+Code exists in two engine projects: the 2D form in `godot/` (Godot 4.7.1, GDScript) and
+the 3D form in `unity/` (Unity 6, C#). Read **Engine status** next, then work from the
+section for the engine you are in.
 
-## Engine status (2026-08-17)
+## Engine status (2026-11-21; form ruled 2026-11-26)
 
-**Tarrock v1 ships as a complete 2D game** — oblique top-down in the *A Link to the Past*
-tradition, isometric composition as flavor, side-view sequences as punctuation (the form
-itself is stated in [`GDD.md`](../GDD.md) §Theme / Setting / Genre; the record of the
-decision and its reasoning is [`final-claude-2d.md`](../final-claude-2d.md)) — built in
-**Godot 4.7.1**, in `godot/`. The **Unity project in `unity/` is the historical / 3D
-telling**: it is not deleted and it is not the build target for v1; a 3D Tarrock is a
-possible later retelling (`final-claude-2d.md` §8), not a parallel branch of this one.
+**The game's form is 3D** (director ruling, 2026-11-26), closing the question the ruling
+of 2026-11-21 had opened; the form itself is stated in [`GDD.md`](../GDD.md) §Theme /
+Setting / Genre. The 2D form is no longer maintained. Its material, the Godot section
+below among it, is kept as history, not purged. **The engine choice waits on the globe
+prototype**; until it decides, neither project is named the build target. The 2D v1
+decision of 2026-08-11 and its reasoning are recorded in
+[`final-claude-2d.md`](../final-claude-2d.md) (a report, not canon); that decision was
+reopened on 2026-11-21 and set aside for 3D on 2026-11-26.
 
-This document therefore has two bodies:
+The repo as it stands:
 
-- **[Godot 2D — the shipping architecture](#godot-2d--the-shipping-architecture)** — the
-  conventions all game code is written against from now on.
-- **[Unity / 3D telling (historical)](#unity--3d-telling-historical)** — retained because
-  the architecture reasoning (data-driven definitions, the single world-state mutation
-  contract, the save model, quest state machines) is engine-independent; the Godot section
-  is a translation of it, not a repudiation of it.
+- **`godot/`** — the Godot 4.7.1 project, built from 2026-08-17 under the 2D decision;
+  kept as history, no longer maintained. Its conventions: **[Godot — the 2D form](#godot--the-2d-form)**.
+- **`unity/`** — the Unity project (URP, Input System; PC and Mobile renderer assets),
+  open in Unity Hub. Its conventions: **[Unity — the 3D form](#unity--the-3d-form)**.
+- **`shared/`** — `Tarrock.Shared`, an engine-agnostic C# library seeded before the 2D
+  decision; the Godot systems do not consume it (one language, one toolchain there).
 
-**Where the two disagree about the 2D game, the Godot section wins.** `shared/` holds
-`Tarrock.Shared`, an engine-agnostic C# library seeded before the 2D decision; it stays a
-seed — not expanded, and not consumed by the Godot systems (one language, one toolchain).
+The architecture reasoning (data-driven definitions, the single world-state mutation
+contract, the save model, quest state machines) is engine-independent; the Godot section
+is a translation of the Unity one, not a repudiation of it. Each section is the spec for
+its own project only.
 
-## Godot 2D — the shipping architecture
+## The sky and the world underneath (both forms)
 
-Owns the conventions **all Tarrock game code is written against from 2026-08-17 onward**.
+One engine-neutral contract for [`world.md`](world.md) §Time's sky, its time-as-reward
+stages and its background model; each engine's §Time translates it. world.md owns what
+the sky does; this section owns how it is represented and checked. The shape, ruled
+2026-11-23 and amended 2026-11-26: **an analytic sky, a live climate simulation,
+threshold-fired events, seeded weather, tides at named sites, and golden test vectors.**
+
+- **Inputs, and only these.** The clock (world time, with its pauses and encounter
+  holds), the release stamps (`RELEASE_STAMPS`, world.md §Global states: day and hour
+  per unbinding), the world seed, each region's place on the globe (latitude and
+  longitude, on `RegionDefinition`), and one immutable `SkyDefinition`: day length,
+  year length (28 days), tilt (about 8°), the equinox start, and the moon's distance,
+  size and month (**TBD** at the globe prototype, world.md §Time). Nothing else feeds
+  the sky; in particular no `WS_*` query stands in for a sky answer.
+- **The sky query is a pure function.** `(place, instant) → ` sun direction and height,
+  day / twilight / night band, local season, moon position and phase, red or not,
+  eclipse coverage, and the place's pall while its Arcanum is bound. It is evaluated in
+  closed form from the inputs, with no stepping and no stored sky state, so any instant
+  (a rest's wake, a loaded save) costs one call. The Sun's stamp starts the spin, Death's
+  the orbit, and the Moon's the moon's orbit, built through the moon's position at its
+  stamp so it does not jump. It is the only time-of-day gate in code; the noon gate
+  alone reads the clock's hour (each engine's §Time).
+- **A live climate simulation** (director ruling, 2026-11-26, replacing the baked
+  tables of 2026-11-23). The whole globe's climate is simulated while the game runs: a
+  coarse, deterministic energy-and-moisture model of a few thousand cells, stepped on a
+  fixed game-time step (an hour) on a background thread, for every region whether
+  loaded or not. Heat has capacity, so seasons ease into each other and the sea lags
+  the land; the wind comes from the model and carries the moisture, and the sea's currents carry
+  heat (world.md §Hydrology rule; the reduced current model is **TBD** at the currents
+  prototype); a release is a
+  transition the model runs through, never a snap. Fine detail comes from fixed
+  per-place factors baked once from the sculpted terrain (height, rain shadow, valley
+  channelling, coastal breeze), applied on top of the coarse field. A rest or a long
+  wait runs every step it covers, in order, so a wait gives the same world as playing
+  through it. The save holds the model's state (tens of KB). The globe prototype
+  measured about 4 ms a game hour and a whole year's fast-forward in a few seconds
+  (`docs/reviews/2026-11-20-canon-council/concepts/climate-v2-report.md`); engine
+  budgets, step size and grid: **TBD** in each engine.
+- **The model never decides canon.** A test run over the release orders, the seasons
+  and a spread of seeds checks every region against what world.md says of its climate
+  (a region the doc says is never scorched is never scorched) and fails on a breach;
+  the fix is the land or a region's place, never the doc quietly. Biomes are set from a
+  year's statistics per deal and sky state; seasons move only the surface (snow, ice,
+  leaf, thaw).
+- **Climate events.** `ClimateEventDefinition`: ID, region or site, the modelled value
+  it watches, threshold and direction, hysteresis, once or recurring, and its aftermath.
+  Events are checked at every world step, including the steps a rest covers, and fire in
+  the order their thresholds were crossed. A fired event goes into an append-only
+  climate-event ledger in the save with the instant it fired and whether the Fool
+  witnessed it. Events are never `WS_*` flags.
+- **Aftermath stages and life beats** are derived, not stored: a stage is due when the
+  clock passes day 3, 15 or 40 after a release stamp. What is saved is only what was
+  witnessed (for the Almanack and NPC memory), never a stage flag.
+- **Seeded weather.** `WeatherTable` per region over sky state and season. The weather
+  for a region and a stretch of time is a pure function of the world seed, the region
+  and that time, independent of load order and of every other random draw, so a
+  forecast reads the same schedule the world then plays. Thunderstorms are eligible
+  only once `WS_TOWER_UNBOUND` has fired.
+- **Tide sites.** `TideSiteDefinition`: site, mean level, sun and moon amplitudes, lag,
+  the safe range of water levels, and the shore anchors. A site's level is a closed-form
+  function of the sky query, so unloaded sites keep their phase; only loaded shores
+  animate water. Every other shore uses the same function with one small default
+  amplitude (world.md §Time, Tides); a tide raised by a body that does not move against
+  the ground is zero, never a standing bulge.
+- **Rivers: baked flow, live water only near the Fool.** River flow is computed offline
+  from the sculpted terrain and baked into versioned flow maps, two sets: before and
+  after `WS_TEMPERANCE_UNBOUND`, when the pour finishes and the water reaches the sea
+  ([`world.md`](world.md) §Hydrology rule, [`arcana.md`](arcana.md) §XIV). Swimming, the
+  float and every boat read the baked current ([`combat.md`](combat.md) §Water); live
+  water simulation runs only near the Fool. The terrain is the source; a flow map is
+  rebaked when it changes, never hand-painted against it.
+- **The body's weather reactions** read the local temperature and wind at the Fool's
+  and Pip's place from the world model and the wind. They drive animation only, never speed or any
+  number in play ([`combat.md`](combat.md) §Weather and the body).
+- **Golden test vectors.** A fixed reference implementation of the sky and tide maths
+  (the globe test page's, or its successor) produces checked-in vectors: inputs and
+  release stamps in, sky-query answers, tide levels and climate-event days out. Each
+  engine's port must match them within a stated tolerance, so the sky is checked the
+  same way whichever engine ships, and the form and engine choice never blocks it.
+- **Saved values:** the release stamps, the climate model's state, the climate-event
+  ledger, the witnessed record, the world seed, the climate-model version (a model
+  version change ships a save migration like any other), and the ground's change list
+  (**The world in layers**, below).
+- **Lints.** A quest `requires` naming a stage, season, tide, weather or climate-event
+  ID fails validation; so does a time-of-day branch that reads a `WS_*` flag instead of
+  the sky query.
+- **Test surfaces** (mandatory once the sky or the model is built, in both engines):
+  every one of the six Sun / Death / Moon release orders and all eight bound/free
+  combinations; continuity of sun and moon across each release; the noon gate and the
+  red hour; polar light; a rest's catch-up equals playing through; a loaded region and
+  an unloaded one end in the same state; each climate event fires exactly once across
+  rests, saves and every order; forecast equals weather; every tide level inside its
+  safe range; the golden vectors.
+
+## The world in layers (both forms)
+
+What stands round the Fool is never stored whole; it is asked for (director ruling,
+2026-11-26). A stack of layers answers for any place and instant, each reading only the
+layers above it. The loader asks the stack for the ground near the Fool and lets the
+rest go. [`world.md`](world.md) owns what the world is like; this section owns how it is
+built in front of the player, and each engine's §World streaming translates it.
+
+- **1. The sky.** The sky query (above): where the sun and the moon stand, the light
+  band, the local season, eclipses, and the sea's level at any shore. Closed form,
+  any instant.
+- **2. The climate.** The live model (above): per cell, temperature, rain, snow and
+  ice, cloud, wind and ground wetness, stepped hourly; and the deal's biome map, set from
+  a year's statistics per deal and sky state. A cell is far coarser than the ground
+  the Fool sees (its size on the ground follows the globe's radius, below).
+- **3. The local weather.** `(place, instant) →` what the Fool feels and sees there:
+  the surrounding climate cells blended smoothly, adjusted by the baked per-place
+  factors (height, slope and its facing, rain shadow, valley channelling, coastal
+  breeze), then given shape by noise keyed on the world seed, the place and the time
+  (cloud forms, rain bands, gusts, fog banks). It holds no state, so a forecast, the
+  sky over a far ridge and the rain on the Fool's hat read the same answer. The body's
+  weather reactions, the wind in the grass and the clouds and rain the loader draws all
+  read this layer.
+- **4. The ground.** For each tile of land: ground cover, grass (density, height,
+  tint), trees and shrubs (species, place, size), rocks, snow and ice cover, mud and
+  puddles, fallen leaf. A pure function of the baked terrain, the deal's biome map,
+  layers 1–3 and the world seed, so a tile rebuilt after the Fool has been away grows
+  the same tree in the same spot. It runs at two speeds:
+  - *Live:* snow, ice, wetness, puddles, grass tint, leaf and flower follow layer 3 as
+    it changes, blended, never popped.
+  - *Slow:* which trees and shrubs stand where follows the biome map, which moves only
+    when the sky state does (a release). The slow ground changes in steps tied to the
+    aftermath stages (world.md §Time), only on tiles out of the Fool's sight; a wood
+    never changes while watched. How the steps are chosen and staged: **TBD** at the 3D
+    prototype.
+  - *Authored ground wins.* Towns, roads, farms, landmarks, quest places and each
+    Arcanum's site are made by hand in their region and carry masks the ground obeys:
+    nothing grows through a building or across a road, and every route world.md
+    promises stays open whatever grows.
+  - *Saved:* only what play changed on a tile, as a per-tile change list in the save;
+    everything else is recomputed. What play can change on the ground: **TBD** with the
+    systems that change it.
+- **5. The people.** Ordinary people and herds are **the people simulation**: a planned
+  simulation that keeps state, deterministic from the world seed plus its saved slow
+  state (director ruling, 2026-12-07). How people spend their days, age, are born and die is
+  [`npc-system.md`](npc-system.md)'s (§Daily life, §Ambient lives, §Population); who
+  the named ones are is [`characters.md`](characters.md)'s, their work
+  [`callings.md`](callings.md)'s, and the Blanks and other families
+  [`combat.md`](combat.md)'s. The weather changes what they do (shelter, a coat, a
+  hurried step), never where canon says they are. Away from the Fool their lives go on
+  as data and are acted out only when near. What the slow state holds, and how the
+  simulation steps it (across a rest too): **TBD** at the village prototype.
+  - *Herds:* flocks, herds and other beasts in groups are kept as herd records, and
+    single beasts are drawn from a record only near the Fool ([`world.md`](world.md)
+    §Living land). What a record holds, and how beasts are drawn from it and go back
+    into it: **TBD** with the people simulation.
+- **6. The loader.** Keeps rings of tiles round the Fool:
+  - *Near:* full detail, collision, physics, live water, people acting.
+  - *Middle:* simpler meshes, instanced; no physics; people as data.
+  - *Far:* merged stand-ins for land, woods and landmarks, and the clouds over them
+    from layer 3. Landmarks are drawn only within view distance, their detail falling
+    off with distance, and no landmark is drawn beyond it, on the ground or in the sky
+    ([`world.md`](world.md) §The Spread). View distance: **TBD** at the prototype.
+  - It loads ahead along the direction and speed of travel (a horse, a sail, the
+    float and the sky-lantern cover ground fast) and unloads with a margin, so turning
+    on the spot never thrashes. Region borders are not loading seams: region scenes hold the authored
+    ground, and tiles cover the world across them. Ring sizes, tile size and memory:
+    **TBD**, set by profiling like every budget here.
+
+The rules every layer keeps:
+
+- **Down only.** A layer reads the layers above it, never below. Nothing in layers 3–6
+  writes to the climate or the sky; the climate reads only the baked terrain, once.
+- **Deterministic.** The same deal, place and instant give the same answer whatever was
+  loaded before and in whatever order: a tile first seen on day 90 matches one watched
+  since day 1. Seeds are the world seed hashed with place and time, never draws from a
+  shared random stream. Tested like a rest's catch-up: a tile built cold equals the
+  same tile watched through. Layers 1–4 and 6 keep no state beyond what is listed above (the climate
+  model's state, the ground's change list). Layer 5
+  also reads its saved slow state and keeps the same promise: the same seed, saved
+  state and play give the same lives, whatever was loaded or watched.
+- **Looks, not rules.** Layers 3–6 decide what the world looks and sounds like and how
+  bodies react. They never decide canon, a gate or a number in play
+  ([`combat.md`](combat.md) §Weather and the body); a quest that needs something in a
+  place authors it. There are two exceptions. One is what canon already has the air and the
+  water carry: the sail, the float, boats, the sky-lantern and drifting things read the
+  wind and the currents ([`combat.md`](combat.md) §Water, §Unfoldings), and no other
+  body reads them. The other
+  is the people simulation's lives: what happens in one (a birth, an elder's death, the rest of
+  [`npc-system.md`](npc-system.md)'s lives) is real and saved, though it never fires a
+  `WS_*` flag or opens a gate.
+- **Water.** Rivers are baked flow, the sea's level at any shore comes from the sky
+  query (above), and the sea's currents come from the climate model; the loader moves
+  the near water surface and wet line from them. Live water simulation runs only in the
+  near ring.
+- **Precision (3D).** Positions are kept in globe coordinates at double precision and
+  drawn round a floating origin that re-centres on the Fool, so nothing jitters far from
+  where play began.
+- **The walked globe and the lens** (director ruling, 2026-11-27). Play happens on one
+  walked globe of radius **R_w**: every rule, system, save and distance uses it, and
+  metres are walked on it. The view is drawn with the curve of a 1,000 km globe
+  (**R_v**). The bend is made in the vertex stage only, and nothing outside drawing
+  reads R_v. Angles (latitude and longitude) are the same on both globes.
+  R_w is 12 km in the prototype (a slider tests 8 km); that is a working figure, and
+  the world may grow ([`world.md`](world.md) §Living land), so the final R_w is **TBD**
+  after sizing. How aiming, picking and culling see through the lens is **TBD** at the
+  3D prototype.
+
+## The memory of past Fools (both forms)
+
+How [`narrative.md`](narrative.md) §Between deals is kept; narrative.md owns what passes
+from one deal to the next, this section only how it is stored and checked. The shape,
+ruled 2026-11-23: **a profile-level memory file, snapshotted into the save at New Game,
+written once per run ID, with atomic writes; no `WS_*` flag; presentation only;
+deleting it loses nothing.**
+
+- **Where it lives.** One file per player profile, beside the save slots and never
+  inside one. **TBD:** the exact path in each engine, and how several players on one
+  machine are kept apart (separate in-game profiles, or one profile with a choice at New
+  Game to deal from a fresh deck).
+- **What it holds: the last finished run.** Only the most recent finished run passes
+  on. Stable IDs and small values only, never a definition:
+  - the schema version and the run ID (made at New Game and kept in the slot);
+  - the ending: `true` or `early`;
+  - the wake spot that run's Fool woke at, whose fire is the last Fool's fire
+    ([`world.md`](world.md) §Regions, the Cliff);
+  - the Fool's appearance: the ID of the body the player chose, plus IDs and values for
+    whatever else of the look goes with it, which is **TBD**
+    ([`characters.md`](characters.md) §The Fool);
+  - the carving: `finished` or `half-whittled` (an Early Shuffle), and the IDs of the
+    techniques the run learned ([`characters.md`](characters.md) §The Fool — Whittles);
+  - the first card the run turned, for a True Shuffle only (an Early Shuffle's dawn is
+    plain grey); whether the next opening reads it is **TBD** (MQ00 Open questions);
+  - the roads that run's Fool walked, for the next deal's wind. How they are stored
+    (strokes, cells with direction bins, or road edges) and capped is **TBD** at the
+    prototype ([`world.md`](world.md) §What the Stall holds).
+
+  Whether the file also keeps older runs, as the Cliff's camp cap may want
+  ([`world.md`](world.md) §Regions, the Cliff), is **TBD**; only the newest ever passes on.
+- **The pristine default is authored data.** A shipped, immutable pristine-memory
+  definition holds the canon predecessor: the canon Dancer's look, their wake spot and
+  fire, their carving, their road and their camps (narrative.md §Between deals, the
+  pristine state). A missing, unreadable or newer-version file means pristine: it is
+  set aside, never deleted, and never blocks a New Game. An appearance or technique ID the build no
+  longer knows falls back to the pristine value, field by field.
+- **Snapshotted into the save at New Game.** New Game resolves the file (or the
+  pristine default) once and copies it into the new save; the save never reads the
+  file again. Continuing a slot is untouched by another slot finishing, by the file
+  changing, or by its deletion.
+- **Written once per run ID, atomically.** When a Shuffle completes, True or Early, the
+  run writes its entry under its run ID, to a temporary file that is then renamed into
+  place, so an interrupted write leaves the old file or the new one, whole. The Refusal
+  writes nothing (the deal is not finished); nor does quitting or abandoning a slot.
+  A run ID writes once: a second Shuffle from a reloaded save of the same run does not
+  write again. Across runs the most recent finished run always replaces the one that
+  passes on, whatever its ending, so an Early Shuffle of a later run replaces an earlier
+  run's True Shuffle. Within one run the first write stands: an Early Shuffle followed,
+  from a reload of the same run, by a True Shuffle leaves the Early entry.
+- **During a run** the slot carries: its run ID, its snapshot, the wake spot it used,
+  the carving techniques learned (an append-only ID set), and the road being walked,
+  bounded in size (fast travel adds nothing to it; the Fool did not walk it).
+- **No flag, presentation only.** No `WS_*` flag records any of it. WorldState, quest
+  state machines and frontmatter, the Fool's Reading, NPC memory, barks, Renown and
+  combat tuning, the Dancer's fight included ([`arcana.md`](arcana.md) §XXI), never read
+  it. Only presentation does: the Cliff's dressing, the quests' `[Memory: …]` variants
+  ([`quests/README.md`](../quests/README.md)), the Dancer's look, and the old roads'
+  share of the wind. A lint fails any quest frontmatter, quest graph or world-state
+  definition that names it.
+- **Deleting it loses nothing.** New Games after that deal pristine; running slots keep
+  their snapshots; no progress, item or unlock lives in the file.
+- **Test surfaces** (mandatory once built, in both engines, under the existing
+  surfaces of each engine's testing table):
+  - *Save migrations:* the memory file's own schema and migration chain, checked
+    against fixtures; missing, corrupt and newer-version files give pristine; unknown
+    IDs fall back field by field; an interrupted write leaves a whole file; a slot's
+    snapshot is unchanged after the file is edited or deleted.
+  - *Quest state machines:* a True and an Early Shuffle each write once per run ID; the
+    Refusal writes nothing; a second Shuffle from a reload of the same run writes
+    nothing; a later run's Early Shuffle replaces an earlier run's True Shuffle; MQ00
+    completes from every wake spot under every memory state (pristine, after a True
+    Shuffle, after an Early Shuffle).
+  - *World-state transitions:* identical flag and quest transitions under the pristine
+    and fixture memories; the memory fires no flag.
+  - *Definition drift:* every wake spot, appearance and technique ID in the pristine
+    definition resolves.
+  - *Once the old roads are built:* every climate output except the wind is unchanged
+    with any road, and a sail's speed is unchanged by any road ([`world.md`](world.md)
+    §What the Stall holds).
+
+## Godot — the 2D form
+
+**History (2026-11-26):** the game's form is 3D (§Engine status). This section is kept as
+the 2D form's record and is no longer maintained.
+
+Owns the conventions **the `godot/` project is written against** (from 2026-08-17).
 It is a translation of the engine-independent architecture reasoning kept in the Unity
 body below — same contracts, Godot vocabulary. Where the two disagree about the 2D game,
 this section wins. Content facts still live in their owning docs
@@ -127,7 +416,7 @@ godot/
     regions/                       # world.md regions, scene switching, Waystations
     progression/                   # progression.md economy, Renown, White Rose, Fortune
     callings/                      # callings.md roles, shifts, wages, Days Lived
-    npc/                           # npc-system.md barks, schedules, rumor, memory
+    npc/                           # npc-system.md barks, people simulation, rumor, memory
     ui/                            # art-audio.md UI, HUD, Almanack, map-as-spread
     <feature>/definitions/         # EVERY feature: its Resource subclasses,
                                    #   one class per file, snake_case filenames
@@ -165,12 +454,16 @@ reads — WorldState). All mutable state lives in the save model (below).
 | `ArcanaDefinition` | [`arcana.md`](arcana.md) index + per-Arcana sections | ID, region reference, quest reference, encounter type/tier, gate condition, the `TrumpDefinition` it yields. |
 | `QuestDefinition` | `../quests/` scripts | ID (`MQ##` / `SQ-<REGION>-##`), title key, arcana and region references, required/fired world states, branch groups, its state machine. |
 | `WorldStateDefinition` | [`world.md`](world.md) §World-state matrix, one asset per row | The `WS_*` ID (character-identical to the matrix), firing quest reference, human-readable effect summary (doc text, not logic — logic lives in whoever subscribes). |
-| `RegionDefinition` | [`world.md`](world.md) §Regions, §Layout, §Time | ID, display-name key, scene path, difficulty band, adjacency list, Waystation references, held hour (the sun's stalled time-of-day before `WS_SUN_UNBOUND`; TBD where the sketch names none). |
+| `RegionDefinition` | [`world.md`](world.md) §Regions, §Layout, §Time | ID, display-name key, scene path, difficulty band, adjacency list, Waystation references, place on the globe (latitude and longitude; the held hour derives from it and the sun's position), pall (if any) and the `WS_*` flag that lifts it. |
 | `CallingDefinition` | [`callings.md`](callings.md) §The Callings, §Loop archetypes | ID, region reference, loop archetypes (a primary and an optional secondary), wage per loop, Renown suit, outfit item reference, shifts-to-outfit and shifts-to-recognition thresholds, bound/unbound forms (successor Calling and the flag that swaps them). |
 | `DialogueGraph` | [`narrative.md`](narrative.md) style, per-quest dialogue | Node graph resource; branch conditions are WorldState queries, never hardcoded booleans; every line is a translation key. |
 | `EnemyDefinition` | [`combat.md`](combat.md) §Enemies | Suit × rank composition, stat block, telegraph timings, shared sprite/animation family reference — one asset per suit/rank combination. |
 | `BarkDefinition` | [`npc-system.md`](npc-system.md) bark layers | A line key plus its conditions: layer, required `WS_*` combination, act/`CONFESSED` state, Renown tier, `READING_ORDER` motif query, region, suit. |
-| `NPCProfile` | [`npc-system.md`](npc-system.md) + [`characters.md`](characters.md) | Identity fields: suit, Court rank, region, home/work/gathering anchors, schedule entries; for named NPCs, the per-NPC memory flag set. |
+| `NPCProfile` | [`npc-system.md`](npc-system.md) + [`characters.md`](characters.md) | A person's fixed identity: suit, Court rank, region, home/work/gathering anchors, schedule entries (their shape is **TBD** with the people simulation), the tableau routine if the person is looped; for named NPCs, the per-NPC memory flag set. The life a person has lived since (age, births, death) is save state, never on the profile (**Save system**). Whether ambient profiles are authored or drawn from the seed, and what else a profile holds: **TBD** at the village prototype. |
+| `SkyDefinition`, `ClimateEventDefinition`, `WeatherTable`, `TideSiteDefinition` | [`world.md`](world.md) §Time | Fields in **The sky and the world underneath**. |
+| `PristineMemoryDefinition`, `WakeSpotDefinition`, `CarvingTechniqueDefinition` | [`narrative.md`](narrative.md) §Between deals, [`world.md`](world.md) §Regions (the Cliff), [`characters.md`](characters.md) §The Minors | Fields in **The memory of past Fools**: the canon predecessor's record; each wake spot's ID and place on the Cliff; each technique's ID and the detail it adds to the carving. |
+| `PassageRouteDefinition` | [`combat.md`](combat.md) §Passage, [`callings.md`](callings.md) §Working your passage | Route, vehicle (cart, ferry, boat), stops, fare, and the Calling role that works the crossing, if any. |
+| `StableDefinition` | [`combat.md`](combat.md) §Horses | **Not yet built:** horses build after the 3D prototype. Fields then. |
 
 All of them extend one small base resource in `systems/core/` carrying the stable ID and
 its validation, so "has a stable ID" is structural rather than a habit.
@@ -242,26 +535,47 @@ This is the docs' own "nothing else may mutate the matrix" rule, compiled.
 
 `GameClock` (`systems/core/`) is world time — in-game seconds advanced by the composition
 root from the engine's already-scaled delta, paused by menus, dialogue, and the Spread,
-and the only clock gameplay reads. It is the data behind [`world.md`](world.md) §Time:
+held through an Arcanum's encounter (below), and the only clock gameplay reads. It is the data behind [`world.md`](world.md) §Time:
 
 - **Day length is one constant, and the clock's second stays the play-second.**
   `GameClock` keeps counting seconds of play exactly as it does today; day and hour are
   a derived view over it — 60 clock seconds = 1 game hour, 1,440 = 1 day = 24 real
   minutes — exposed as day, hour, and time-of-day queries on the clock. A doc number
   written as "an hour at the post" therefore means one real minute.
-- **The sun is not the clock.** Light and shadow direction read a *sun* query, which
-  answers the region's held hour (`RegionDefinition`) until `WS_SUN_UNBOUND` has fired
-  and the clock afterwards. `TimeBand` and NPC schedules keep their existing contract —
-  `NONE` / the tableau anchor before the flag, the clock after — because a bound region's
-  NPCs do not know the hour ([`npc-system.md`](npc-system.md) §Bark layers, §Daily
-  life); the held hour is a fact about light. Nothing reads the clock for time-of-day
-  directly, so the stalled sun is one query and not a scattering of `if`s.
-- **Rest sleeps to morning:** a Waystation rest advances the clock. During play it never
+- **The sky is not the clock.** Light and shadow direction read the *sky query*
+  ([The sky and the world underneath](#the-sky-and-the-world-underneath-both-forms)),
+  which answers the light at the region's place (`RegionDefinition`) from the clock and
+  the release stamps: the held hour until `WS_SUN_UNBOUND` has fired, that place's own
+  hour afterwards (it can be midnight at the Mirrormarsh at clock noon), and a held
+  hour that drifts with the season once `WS_DEATH_UNBOUND` has fired, in every case under
+  the region's pall while its Arcanum is bound. `TimeBand` keeps `NONE` before
+  `WS_SUN_UNBOUND`, because no place has a day of light to band
+  ([`npc-system.md`](npc-system.md) §Bark layers, §Daily life), and a looped NPC keeps
+  its tableau anchor until its region's release; what paces an unlooped person's life
+  before the Sun is **TBD** with the people simulation. After it, the band is the one
+  the sky query gives at the NPC's place, never the clock's hour. (Owed: the shipped
+  `ScheduleService.band_at` derives the band from the clock alone; it must read the sky
+  query. A Systems Gauntlet item.) Nothing reads the clock for time-of-day directly, so
+  the held sky is one query and not a scattering of `if`s.
+- **An encounter holds the clock** ([`world.md`](world.md) §Time, "the office holds its
+  moment"): from the moment an Arcanum's encounter begins until its release, or until
+  the Fool leaves it unfinished, `GameClock` does not advance while play runs on, so a
+  release stamps the hour the encounter began. Admission is checked once, at the start:
+  the Sun's and the Moon's encounters read the clock's hour (clock noon), the one
+  admission that reads the clock directly; the Star's reads the sky query (night at the
+  Mere). An admission is a wait, never a flag, and never moves the clock itself.
+- **Rest sleeps to a chosen hour:** a Waystation rest advances the clock to the next
+  morning, noon or midnight, as the Fool picks. During play the clock never
   rewinds — time only goes forward, the same rule as a `WS_*` flag; a load restores the
   saved day and hour, the one place the clock is set rather than advanced.
+- **The sky and the world model are services.** The sky query and the world model
+  ([The sky and the world underneath](#the-sky-and-the-world-underneath-both-forms)) are
+  plain `RefCounted` services held by `Services`, constructible without a scene tree.
+  The world model steps from `GameClock`'s advance, never from a region scene's
+  `_process`, so unloaded regions move on with the loaded one.
 - **Known unfoldings** ([`combat.md`](combat.md) §Unfoldings) are an append-only ID set
-  in the save, like fired flags; which form the Bindle is in right now is frame state
-  and is never saved.
+  in the save, like fired flags; a new game starts with the coracle in it (innate). Which
+  form the Bindle is in right now is frame state and is never saved.
 
 ### Regions and the persistent layer
 
@@ -289,12 +603,24 @@ and the only clock gameplay reads. It is the data behind [`world.md`](world.md) 
 - **IDs only:** the save never serializes a definition resource. It stores stable string
   IDs (`WS_SUN_UNBOUND`, `MQ13`, Trump IDs) and the mutable data attached to them (quest
   state, Pocket Spread slot assignments and orientations, Renown, inventory counts, the
-  clock's day and hour, shifts worked per Calling, known unfoldings); definitions are
+  clock's day and hour, shifts worked per Calling, known unfoldings, the sky and
+  world-model values listed in **The sky and the world underneath**, the run's memory
+  values listed in **The memory of past Fools**, the people simulation's slow state
+  (**The world in layers**, layer 5), and, once horses are built, the horses owned and
+  where each is stabled); definitions are
   re-resolved from ID at load. The Calling currently held and the Bindle's current form
   are frame state and are not saved.
+- **The memory of past Fools** is a profile-level file beside `user://saves/`, never
+  inside a slot; New Game snapshots it into the slot (**The memory of past Fools**).
 - **Append-only containers:** the fired-flag set exposes `add(id)` and nothing else; the
   `READING_ORDER` list exposes `append(id)` and nothing else. Per-named-NPC memory is
   stored keyed by NPC ID.
+- **The people simulation's slow state** is saved per person and per herd record, keyed
+  by stable ID: what each life has come to (once Death is unbound: age, a held
+  pregnancy come to term, a birth, a death and its funeral; and the deeds a person
+  remembers, [`npc-system.md`](npc-system.md)). Its exact fields, its size at 10,000
+  people and its first schema version are **TBD** at the village prototype; like every
+  save field it ships with its migration.
 
 ### Quests at runtime (Godot)
 
@@ -369,6 +695,9 @@ scene-tree tests together; a test that only passes when run alone does not count
 | Save migrations | headless unit | Every migration is verified against a fixture save; a silent migration bug corrupts existing players' saves. |
 | Definition drift | headless unit | Generated `.tres` assets must still match the docs they came from (see **Generated vs. hand-authored**). |
 | Localization lint | headless unit | Catches a player-facing literal the day it is written. |
+| Sky and world model | headless unit | Once built: the test surfaces and golden vectors in **The sky and the world underneath**; a sky that drifts from the vectors lights the whole world wrong. |
+| Memory of past Fools | headless unit | Once built: the tests in **The memory of past Fools**. A file shared across slots must never corrupt a save, gate a quest or fire a flag. |
+| People simulation | headless unit | Once built: a life comes out the same across a rest as played through, and loaded as unloaded; no person ages, is born or dies before `WS_DEATH_UNBOUND`, and Pip never ages; new conceptions only once both `WS_DEATH_UNBOUND` and `WS_EMPRESS_UNBOUND` have fired, in both orders; ambient deaths only of elders (the Stillmarsh's waiting aside), off screen, each followed by a funeral; no generated event harms a person; every life survives a save, a load and each migration. A soak at **20,000 people**, twice the starting population ([`npc-system.md`](npc-system.md) §Population), holds all of these. |
 
 Additionally (from the Regions round onward): **one integration test per region scene**, asserting the scene instances
 under the persistent layer, its `RegionDefinition` resolves, its Waystation (if any) is
@@ -417,18 +746,18 @@ Services are plain objects, so unit tests construct them directly; a test that n
   all settings (difficulty mirror, accessibility, text scale, hold/toggle) live in
   `user://settings.cfg` via `ConfigFile`, never in the save file; the save keeps only the
   difficulty mode itself.
-- **Whether `shared/Tarrock.Shared` is ever revived** for a 3D retelling — out of scope
-  for the 2D game, which does not consume it.
+- **Whether `shared/Tarrock.Shared` is ever revived** for the 3D form — out of scope
+  for the 2D form, which does not consume it.
 - **The Callings work verb** — whether the light-attack input doubles as the work verb
   while a role is held, or a new action is added; [`callings.md`](callings.md) §Open
   questions carries the proposal, the Callings round decides.
 
-## Unity / 3D telling (historical)
+## Unity — the 3D form
 
 Everything below describes the Unity 6 / C# project in `unity/`, written before the 2D
-decision. It stays canonical **for that project** and for a future 3D retelling; it is
-**not** the spec for `godot/`, and nothing in it may be cited to justify a choice in the
-shipping 2D game. Read it for the reasoning behind a contract, not for the API.
+decision. It stays canonical **for that project**; it is **not** the spec for `godot/`,
+and nothing in it may be cited to justify a choice in the Godot project. Read it there for
+the reasoning behind a contract, not for the API.
 
 ### Engine and pipeline
 
@@ -559,11 +888,15 @@ mirrors the docs' own SSOT rule: a `TrumpDefinition` asset is to runtime code wh
 | `ArcanaDefinition` | [`arcana.md`](arcana.md) index + per-Arcana sections | ID, region reference, quest reference, encounter type/tier, gate condition, reference to the `TrumpDefinition` it yields. |
 | `QuestDefinition` | `../quests/` scripts | ID (`MQ##` / `SQ-<REGION>-##`), title, arcana reference, region reference, required world states, fired world states, its state machine (below). |
 | `WorldStateDefinition` | [`world.md`](world.md) world-state matrix, one asset per row | The `WS_*` ID (identical string to the matrix), firing quest reference, human-readable effect summary (doc text, not logic — logic lives in the systems that subscribe). |
-| `RegionDefinition` | [`world.md`](world.md) §Regions | ID, display name, Addressable scene reference, difficulty band, adjacency list, Waystation references. |
+| `RegionDefinition` | [`world.md`](world.md) §Regions, §Layout, §Time | ID, display name, Addressable scene reference, difficulty band, adjacency list, Waystation references, place on the globe (latitude and longitude), pall (if any) and the `WS_*` flag that lifts it. |
+| `SkyDefinition`, `ClimateEventDefinition`, `WeatherTable`, `TideSiteDefinition` | [`world.md`](world.md) §Time | Fields in **The sky and the world underneath** (both forms, above). |
+| `PristineMemoryDefinition`, `WakeSpotDefinition`, `CarvingTechniqueDefinition` | [`narrative.md`](narrative.md) §Between deals, [`world.md`](world.md) §Regions (the Cliff), [`characters.md`](characters.md) §The Minors | Fields in **The memory of past Fools** (both forms, above). |
+| `PassageRouteDefinition` | [`combat.md`](combat.md) §Passage, [`callings.md`](callings.md) §Working your passage | As the Godot row. |
+| `StableDefinition` | [`combat.md`](combat.md) §Horses | **Not yet built:** horses build after the 3D prototype. |
 | `DialogueGraph` | [`narrative.md`](narrative.md) style, per-quest dialogue | Node graph asset; branches read WorldState queries, never hardcoded booleans. |
 | `EnemyDefinition` | [`combat.md`](combat.md) Blanks | Suit × rank composition (Cups/Swords/Wands/Coins × the four ranks), stat block, shared rig reference — one definition asset per suit/rank combination, one shared rig family, per the GDD's asset-sharing mandate. |
 | `BarkDefinition` | [`design/npc-system.md`](npc-system.md) bark layers | A line plus its conditions: layer (1–7), required `WS_*` combination, act/`CONFESSED` state, Renown tier, `READING_ORDER` motif query, region reference, suit reference. |
-| `NPCProfile` | [`design/npc-system.md`](npc-system.md) named/ambient NPCs + [`characters.md`](characters.md) | Identity fields: suit, Court rank, region, home/work/gathering-place anchor references, schedule entries; for named NPCs, the per-NPC memory flag set. |
+| `NPCProfile` | [`design/npc-system.md`](npc-system.md) named/ambient NPCs + [`characters.md`](characters.md) | As the Godot row: a person's fixed identity (suit, Court rank, region, home/work/gathering-place anchor references, schedule entries, the tableau routine if looped; for named NPCs, the per-NPC memory flag set). The life lived since is save state, never on the asset. |
 
 **Six-expression rule in data:** a `TrumpDefinition` never stores "one effect plus
 modifiers" — it stores six explicit effect references so that arcana.md's "one card,
@@ -582,7 +915,12 @@ and quest state. No other system reads or writes a flag by any other route.
 - **Writes:** only quest state-machine transitions (via `Tarrock.Quests`) call the
   service's fire/adjust methods. Combat, dialogue, and UI never write state directly —
   they raise domain events; a quest's transition responds to the event and, if its
-  conditions are met, calls the service.
+  conditions are met, calls the service. **One reviewed exception, for Renown only**, as
+  in the Godot body: most deeds are not quests (`progression.md` §Renown; the deeds of
+  [`npc-system.md`](npc-system.md) §Menace and the watch), so the progression economy's
+  `RecordDeed(deed)` is the second (and last) writer of Renown, applying the deed
+  table's per-suit reactions; it can never fire a flag, touch the Reading, or change
+  quest state.
 - **Events:** every successful mutation fires a ScriptableObject event channel
   (`OnWorldStateFired`, `OnRenownChanged`, ...). Systems that care (ambient bark
   pools, shop pricing, region dressing) subscribe; they never poll.
@@ -593,6 +931,29 @@ and quest state. No other system reads or writes a flag by any other route.
 This is deliberately the same shape as the docs' own rule that "nothing else may mutate"
 the world-state matrix (`world.md` §World-state matrix) — the service is that rule,
 compiled.
+
+### Time
+
+The same contract as **Time (Godot)**, in Unity terms; the sky itself is **The sky and
+the world underneath** (both forms, above).
+
+- **One game clock** is world time: seconds of play advanced from the scaled frame
+  delta, paused by menus, dialogue and the Spread, and the only clock gameplay reads.
+  Day and hour are a derived view (60 clock seconds = 1 game hour, 1,440 = 1 day = 24
+  real minutes).
+- **An encounter holds the clock** ([`world.md`](world.md) §Time, "the office holds its
+  moment"): from the start of an Arcanum's encounter until its release, or until the
+  Fool leaves it unfinished, the clock does not advance while play runs on, so a release
+  stamps the hour the encounter began. Admission is checked once, at the start: the
+  Sun's and the Moon's encounters read the clock's hour (clock noon), the one rule that
+  reads the clock for an hour; the Star's reads the sky query (night at the Mere). An
+  admission is a wait, never a flag, and never moves the clock.
+- **Rest sleeps to a chosen hour** (morning, noon or midnight); the clock never rewinds
+  during play, and a load is the one place it is set.
+- **The sky query and the world model** are plain C# services wired by the bootstrap,
+  testable in EditMode without a scene; the world model steps from the game clock in the
+  persistent core scene, never from a region scene, so streamed-out regions move on.
+  Nothing reads the clock for time-of-day directly.
 
 ### World streaming
 
@@ -608,6 +969,11 @@ compiled.
 - `Tarrock.Regions` owns the streaming loader; it queries `RegionDefinition` assets for
   Addressable keys and adjacency, and it is the only system allowed to load/unload
   region scenes.
+- **Tiles across regions.** Inside and across region scenes, the tile loader of
+  **[The world in layers](#the-world-in-layers-both-forms)** streams the ground layer
+  (instanced grass, trees, rocks, snow and wet surfaces) and the far stand-ins; region
+  scenes carry only the authored ground. The tile loader also lives in
+  `Tarrock.Regions`.
 
 ### Save system
 
@@ -636,9 +1002,28 @@ compiled.
   un-turn or change position in the Reading. Consumed by the Almanack display, MQ21's
   True Shuffle read-back, and `npc-system.md`'s sequence-bark layer.
 - **Per-named-NPC memory:** each named NPC (`characters.md` recurring cast + quest
-  promotions) has its own small flag set recording notable dealings with the Fool,
-  stored keyed by NPC ID alongside quest/Renown state. See
+  promotions) has its own small flag set recording notable dealings with the Fool, plus
+  when the Fool first met them (day and Reading length, for npc-system.md's before/after
+  rule), stored keyed by NPC ID alongside quest/Renown state. See
   [`design/npc-system.md`](npc-system.md) §Named vs. ambient NPCs.
+- **The clock and the sky:** the clock's day and hour, plus the sky and world-model
+  values listed in **The sky and the world underneath** (release stamps, the climate
+  model's state, the climate-event ledger, the witnessed record, the world seed, the
+  climate-model version).
+- **The people simulation's slow state:** as **Save system (Godot)**: per person and per
+  herd record, keyed by stable ID; exact fields, size and first schema version **TBD**
+  at the village prototype.
+- **Known unfoldings:** an append-only ID set; a new game starts with the coracle in it
+  ([`combat.md`](combat.md) §Unfoldings).
+- **The memory of past Fools:** a profile-level file beside the save slots, never inside
+  one; New Game snapshots it into the slot, which also carries the run's own memory
+  values (**The memory of past Fools**, both forms, above).
+- **The Fool's body and look:** the chosen body's ID, plus IDs and values for whatever
+  else of the look goes with it (**TBD**, [`characters.md`](characters.md) §The Fool).
+  The previous Fool's, which the Dancer wears, are kept apart in the slot's memory
+  snapshot and never taken from the current Fool's.
+- **Horses**, once built (after the 3D prototype): the horses owned and where each is
+  stabled.
 
 ### Quests at runtime
 
@@ -688,6 +1073,25 @@ scattered through code is far more expensive than authoring against tables from 
 start, and it keeps `DialogueGraph` assets (which already need to swap text by
 world-state branch) uniform with everything else.
 
+**Address templates** ([`narrative.md`](narrative.md) §Dialogue style guide): a line
+that genders the Fool is one string-table entry that resolves its word at runtime from
+the Fool's gender (a field of the chosen body's definition; whether it can be chosen
+apart from the body is **TBD**, [`narrative.md`](narrative.md) §Dialogue style guide), with the entry's neutral word for any gender
+it gives no word for. Gender is a field of the body's definition, never inferred from a
+mesh or file name. The syntax (a Smart String selector, or one key per gender) is
+**TBD**; until it is fixed, scripts use the bracket stopgap the style guide gives.
+
+### Stream-safe scenes
+
+The stream-safe setting ([`narrative.md`](narrative.md) §Dialogue style guide) is a
+player setting, kept with the other settings and never in a save. It is not a `WS_*`
+flag, and WorldState, quest state machines, Renown and NPC memory never read it. A scene
+it covers is tagged in its definition (a dialogue node, a cutscene, a bark), and each
+tag names either a skip or an authored replacement; nothing is blacked out or muffled.
+A skipped or replaced scene leaves the same flags, quest state, Renown and memory as the
+scene itself. Which scenes carry a tag follows what the setting covers, which is **TBD**
+([`narrative.md`](narrative.md) §Dialogue style guide).
+
 ### Testing
 
 | Surface | Type | Why mandatory |
@@ -695,6 +1099,9 @@ world-state branch) uniform with everything else.
 | World-state transitions | EditMode | The WorldState service's fire/query/permanence guarantees are the game's single mutation contract (see above); a regression here corrupts every save. |
 | Quest state machines | EditMode | Quest logic is pure data + transitions — testable without a scene, and quests are the only path that writes world state. |
 | Save migrations | EditMode | Each version's migration function must be independently verified against a fixture save; a silent migration bug corrupts existing players' saves. |
+| Sky and world model | EditMode | Once built: the test surfaces and golden vectors in **The sky and the world underneath**. |
+| Memory of past Fools | EditMode | Once built: the tests in **The memory of past Fools** (both forms, above). |
+| People simulation | EditMode | Once built: the surfaces of the Godot testing table's People simulation row, the 20,000-person soak included. |
 
 Additionally: **one PlayMode smoke test per region**, verifying the region's additive
 scene loads, its `RegionDefinition` resolves, and its Waystation (if any) is reachable —
@@ -731,6 +1138,11 @@ wired up during the docs phase.
 
 ### Performance guardrails
 
+- **Low-end target: a laptop with an Intel integrated GPU** (director, 2026-11-27). The
+  game must run well on it. Rendering detail scales with distance from the camera (the
+  loader's rings and landmark view distance, **[The world in
+  layers](#the-world-in-layers-both-forms)**). Which machine exactly, and the hard
+  budgets on it (below), are **TBD**.
 - **No per-frame allocations in gameplay loops** (combat, AI, WorldState queries) —
   avoid LINQ and boxing in `Update`/`FixedUpdate` paths; prefer pooled collections.
 - **Object pooling** for Blanks (spawned/despawned constantly across 22 regions) and for

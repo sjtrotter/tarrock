@@ -29,8 +29,8 @@ happens when the player closes that window early.
    already decades late when the world stopped.
 2. **The errand.** The person she wronged waits here too — another of the long-overdue, an
    unnamed soul a few terraces down, findable by the marker Petronella can only describe,
-   never approach. Three hundred years within sight of each other and she still can't
-   cross the ground between. The Fool carries the message, or brings the two together.
+   never approach. Three hundred years of waiting, and now a few terraces apart, and she
+   still can't cross the ground between. The Fool carries the message, or brings the two together.
 3. **The delivery.** Soul to soul, the apology lands. Not a grand absolution — a small,
    plain, earned acknowledgment between two people who have had far too long to think
    about it. (Theme 1: the ending is made a mercy by being *finished properly* first.)
@@ -50,7 +50,7 @@ happens when the player closes that window early.
    wronged soul, or their marker, lingers a beat longer, and the Fool may deliver the
    apology *on her behalf*, a quieter and sadder shape of the same errand. The alternative
    is a hard close, the thread folded silently into MQ20's wave.
-7. **No unconfessed variant.** Reachable only after `WS_DEATH_UNBOUND` (MQ13) = `CONFESSED`;
+7. **No unconfessed variant.** This quest requires `WS_DEATH_UNBOUND` (MQ13) = `CONFESSED`;
    every scene is post-confession by construction. No un-confessed variant to write.
 
 ## World-state changes
@@ -63,13 +63,15 @@ happens when the player closes that window early.
 
 - `design/world.md` §The Hollows (fills with the long-overdue after Death, empties after
   Judgement), §Hard and soft gates (Death→Judgement), §World-state matrix
-  (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`).
+  (`WS_DEATH_UNBOUND`, `WS_JUDGEMENT_UNBOUND`), §What the Stall holds (the life hold:
+  nobody died while Death was bound, so the long-overdue have waited, unageing, since the
+  Stall).
 - `quests/main/MQ20-the-last-trumpet.md` §beat 11 (the goodbye wave that closes every
   "waiting" sidequest — this quest is one of them) and its Open question surveying how
   many such threads exist; this quest should be registered in that survey.
 - `design/characters.md` §Regional named NPCs — Elder Petronella Dusk (being promoted in
   the parallel change); §XX Judgement — Clemency, for the call-and-waiting frame.
-- `design/narrative.md` §Theme 1, §Act structure (always-confessed region), §Dialogue
+- `design/narrative.md` §Theme 1, §Act structure (always-confessed quest: it requires Death), §Dialogue
   style guide (one laugh in the sad scene; Fool lines ≤ 12 words with an earnest option).
 
 ## Open questions

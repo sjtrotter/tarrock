@@ -34,9 +34,9 @@ either.
    the Fool can drive down but never to nothing). He surrenders one thread: a coastal Cups
    family whose kin he sold inland, decades before the Stall froze his trial.
 3. **The trace.** Following Rook's information — a pawned token, a ledger mark, Pip's nose —
-   the Fool locates the sold one: alive, old now, having lived an entire life on the far
-   side of that crime; or their descendants, whom the coastal family long ago gave up for
-   dead.
+   the Fool locates the sold one: alive, already old when the Stall began, having lived an
+   entire life on the far side of that crime; or their descendants, born before the Stall
+   and living side by side since, whom the coastal family long ago gave up for dead.
 4. **The complication.** Theme 3: the found life is not a tidy parcel to hand back. Perhaps
    the lost one has made a home they don't hunger to leave; perhaps the reunion is joyful
    but the searchers must reckon that the person they mourned is a stranger now. The Fool
@@ -64,6 +64,9 @@ either.
   will. Seeds a side quest tracking down what, and who, he sold." This is that quest.
 - `world.md` §World-state matrix (`WS_JUSTICE_UNBOUND`) — "prisons empty (including three
   genuinely bad actors — each seeds a later side quest)"; requires that flag.
+- `world.md` §What the Stall holds (Side by side) — since the Stall nobody has been born,
+  aged or died; every birth, ageing and death between the sale and the found kin happened
+  before the Stall.
 - `MQ11-the-adjourned.md` beat 11 and `[If CONFESSED]` note — Rook among the freed; guilt
   does not exempt anyone from being freed too, and the discomfort is meant to stand.
 - `characters.md` §The Minors: suit-cultures — Cups (coasts; hospitality) for the searching
@@ -78,7 +81,8 @@ either.
 
 - Decide the found kin's disposition: a living original (elderly, full life elsewhere) vs.
   descendants who never knew. Both fit Theme 3; the choice sets the reunion's exact ache and
-  should be pinned before script status.
+  should be pinned before script status. Any births or deaths between the sale and the
+  find happened before the Stall (`world.md` §What the Stall holds, Side by side).
 - Should Rook be a shared antagonist-broker reused by the other two freed-prisoner side
   quests (Gorrister Vale, the Widow Culpepper), or kept scoped to this one? Recommend scoped,
   to preserve each freed actor's distinct reveal.

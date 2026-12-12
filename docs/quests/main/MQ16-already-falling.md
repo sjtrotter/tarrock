@@ -13,7 +13,7 @@ fires: [WS_TOWER_UNBOUND]
 
 ## Introduction
 
-The player comes to the Spire — the broken tooth the Fool first saw from the Cliff, a
+The player comes to the Spire — a broken tooth on the skyline, a
 tower struck by lightning three centuries ago and frozen mid-collapse, rubble hanging in
 the air, staircases ending in open sky. It is a single vertical setpiece with no branch:
 the ascent through the frozen catastrophe *is* the fight. At the base sits the undertown,
@@ -30,8 +30,8 @@ Chariot mount) get style options and everyone else lands safe by other means. Th
 requires no prior unbinding, so every scene is written to be reached in any order, and —
 because MQ16 sits deep in Act III for most players — every key beat carries an
 `[If CONFESSED]` variant: by the time most Fools arrive, the undertown already suspects
-what an unbinding costs. When it's done, the skyline changes for every region in the game,
-debris opens new cave routes, and thunderstorms join the weather — and the fall lands
+what an unbinding costs. When it's done, the skyline changes wherever the Spire could be
+seen, debris opens new cave routes, and thunderstorms join the weather — and the fall lands
 real, non-metaphorical masonry on a town that only ever half-believed it could.
 
 ---
@@ -50,9 +50,8 @@ its upper storeys leaning out over the town, whole staircases ending in air, chu
 masonry hung motionless where they fell. A cornice the size of a wagon floats above the
 market square, and nobody in the market square looks at it.
 
-[If WS_SUN_UNBOUND: night has been let back into the world, and the frozen tower is a
-black silhouette against real stars — the townsfolk navigate by its notch on the horizon
-the way sailors read a coastline.]
+[If NIGHT HERE: the frozen tower is a black silhouette against the night — the townsfolk
+navigate by its notch on the horizon the way sailors read a coastline.]
 
 **[Player regains control. A soft highlight marks the town well and, beyond it, a squat
 belfry at the town's heart.]**
@@ -73,10 +72,10 @@ GAMEPLAY
 
 The square hums with the small business of a town that has decided, collectively and
 permanently, that everything is fine. A rope-and-pulley contraption stands bolted to the
-belfry: the **lightning bell**, a warning system rigged generations back for the strike
-everyone's grandparents expected any minute. Its rope is frayed grey with age. Its
-striking-hammer is cocked and waiting. Nobody has touched it in living memory, because the
-strike it warns of has been in the middle of happening since before anyone alive was born.
+belfry: the **lightning bell**, a warning system rigged when the strike first hung there,
+by a town that expected it to land any minute. Its rope is frayed grey with age. Its
+striking-hammer is cocked and waiting. Nobody has rung it since, because the strike it
+warns of has been in the middle of happening for three hundred years.
 
 **[Interact prompt: inspect the lightning bell. Environmental only — no dialogue
 triggers.]**
@@ -136,7 +135,7 @@ END CUT SCENE
 
 | The Fool | Sorrel Vance's response |
 |---|---|
-| Why keep a bell for a strike that won't land? | Because my grandmother's grandmother kept it, and hers before. It's not for the strike. It's for having something to do with the fear. |
+| Why keep a bell for a strike that won't land? | Because my mother and hers keep it with me, turn and turn about. It's not for the strike. It's for having something to do with the fear. |
 | The horizon will still be there. *(earnest)* | Will it. That notch up there is how the shepherds count home in fog. How the boats read the shore. Take the tooth out and you've changed every map nobody wrote down. |
 | Maybe the sky's overdue a change. *(foolish)* | Spoken like someone who's never had to find their way by one. Change it if you must. I'll not thank you. But I'll not stop you either — I never could. |
 | What happens to you, after? | I keep a bell for a tower that isn't there. Same as I keep it now, I suppose. Only lonelier, and honest about it. |
@@ -270,7 +269,7 @@ The last drift of rubble sets the Fool onto the summit: a shattered crown of a r
 to the sky on every side, its floor a slab of throne-hall hanging over a very long way
 down. At its centre stands the WARDEN — a tall, gaunt figure in the rotted finery of a
 king, a real crown gone green with age still on his brow, hands empty and raised like a
-man holding up a ceiling only he can see. He was king of this tower the night the
+man holding up a ceiling only he can see. He was king of this tower the hour the
 lightning struck. He has not let go of it since.
 
 He turns, and looks at the Fool, and something in the ruined face is almost — glad.
@@ -309,7 +308,7 @@ END CUT SCENE
 | The Fool | The Warden's response |
 |---|---|
 | Three hundred years is long enough. | *Long enough.* You say it like a small thing. Come and make it true, then, if you can lift it. |
-| Your tower's overdue a landing. *(foolish)* | Overdue! [The bark-laugh again, wilder.] By three centuries and a life. Yes. Overdue. Come and collect, little debt-man. |
+| Your tower's overdue a landing. *(foolish)* | Overdue! [The bark-laugh again, wilder.] By three centuries and a life. Yes. Overdue. Come and collect, little [Address: debt-man/debt-woman/bailiff]. |
 | You don't have to hold it anymore. *(earnest)* | Don't I. Then take the weight. I warn you — I have carried it so long I have forgotten how to set it down gently. It comes down the only way I know. Hard. |
 
 [All versions pick up here:]
@@ -331,15 +330,15 @@ the haze with every exchange.]**
 > Feel that? That's a hundred years going. And that — two hundred. You're not beating me,
 > Fool. You're *helping* me drop it. I can't tell anymore which of us wants this more.
 
-The Fool lands the last blow. The Warden staggers, catches himself on nothing, and the
-crown slips down over one eye — and for the first time in three centuries he does not push
-the tower back up. He lets his hands fall. Everything the hands were holding begins,
+The Fool lands the last blow on the office. The Warden staggers, catches himself on
+nothing, and the crown slips down over one eye — and for the first time in three centuries
+he does not push the tower back up. He lets his hands fall. Everything the hands were holding begins,
 finally, to move.
 
 ### CUT SCENE
 
 The summit tilts. Not a lurch — a slow, enormous *leaning*, the whole Spire beginning the
-last of a fall it started before anyone alive was born. And in the Warden's face the
+last of a fall it started three hundred years ago. And in the Warden's face the
 office cracks — the king, the crown, the three hundred years of refusal splitting like
 old plaster, and underneath it a plain, exhausted man surfacing into his own name.
 
@@ -410,7 +409,7 @@ Balen falls alongside — arms out, crown gone, laughing or weeping, at this hei
 no telling and no difference. He is not afraid. He has been waiting three hundred years to
 be this unafraid.
 
-### EXT. THE SPIRE: The Undertown, After — CLEARING, FIRST REAL WEATHER
+### EXT. THE SPIRE: The Undertown, After — CLEARING, FIRST OPEN SKY
 
 GAMEPLAY
 
@@ -418,7 +417,14 @@ The Fool lands — hard, safe, breathless — in the settling dust of a tower th
 long last, finished falling. Where the Spire stood is a low, smoking cairn of its own
 rubble and, above it, for the first time in three hundred years, *ordinary sky* — grey,
 moving, weather in it. The broken tooth is gone from the horizon. It is gone from every
-horizon; the change reaches as far as anyone can see, and further.
+horizon that ever held it.
+
+**[TBD staging (2026-11-23): wind, rain and free cloud crossed the Spire's storm lid all
+along (`world.md` §Time, palls; §What the Stall holds), so what is new here is the lid
+gone, the first open sky over the Spire, and thunderstorms joining the weather. Whether
+the lid's own body moved before the fall is **TBD** in `world.md` §Time (palls); this
+scene's "ordinary sky — grey, moving" and Balen's "The sky *moves*" are staged to that
+ruling when it lands.]**
 
 Balen sits in the rubble he spent three centuries holding up, alive, ordinary, breathing
 the plain air of a man who has finally set something down. He does not vanish. He does not
@@ -477,7 +483,7 @@ END CUT SCENE
 > I keep looking up for it. Three hundred years my eye's gone to that notch first thing.
 > Now it goes to nothing, and finds sky, and doesn't know what to do with itself.
 
-> Weather! We've got *weather* now — proper clouds, moving about. Half the town's stood
+> Sky! We've got *sky* now — proper sky, no lid on it. Half the town's stood
 > in the square just watching it, like it's a show. I suppose it is.
 
 > Somebody up the hill lost their house to it. My cousin's helping dig. The tower reached
@@ -489,7 +495,7 @@ END CUT SCENE
 > The strike finished. I've a last entry to log and then — then I don't rightly know what
 > a bell-watch counts, with the bell gone quiet for good.
 
-> Storms coming now, real ones, off the new weather. Reckon there's a use for an old
+> Storms coming now, real ones, thunder and all. Reckon there's a use for an old
 > spotter yet. Wrong sky my whole life; might get the right one at last.
 
 ### EXT. THE SPIRE: The New Skyline — CLEARING
@@ -501,11 +507,12 @@ fresh gaps have opened in the cairn of fallen masonry — **new routes into cave
 sealed for three centuries**, waiting to be explored. Overhead, the first proper
 thunderhead any living person here has seen is building, dark and ordinary and welcome.
 
-**[World-state now active: WS_TOWER_UNBOUND. Skyline change visible from every region;
+**[World-state now active: WS_TOWER_UNBOUND. The skyline changes wherever the Spire could
+be seen (sightlines **TBD** at the globe prototype, `world.md` §World-state matrix);
 debris opens new cave routes at the Spire's base; thunderstorms enter the weather rotation
 world-wide.]**
 
-Pip stands where the tower's shadow used to fall, in a patch of plain grey daylight,
+Pip stands where the tower's shadow used to fall, under plain open sky,
 tail going, entirely at ease for the first time since the Fool came up the switchback road.
 
 **THE QUERENT**
@@ -515,8 +522,8 @@ tail going, entirely at ease for the first time since the Fool came up the switc
 > drier)* There. Fewer teeth in the world's smile. Rather suits it. ...You knew what you
 > were doing this time. That's new. I'll not say whether it's better.
 
-The road out of the undertown lies open under real weather, and the horizon — everywhere,
-in every direction the Fool will ever travel — is one broken tooth lighter for good.
+The road out of the undertown runs on under open sky, and every horizon that ever
+held the Spire is one broken tooth lighter for good.
 
 ---
 
@@ -524,20 +531,28 @@ in every direction the Fool will ever travel — is one broken tooth lighter for
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Unbinding the Warden (duel + scripted fall) | `WS_TOWER_UNBOUND` | The Spire finally falls — skyline change visible from every region in the game; debris opens new cave routes at the Spire's base; thunderstorms join the weather rotation world-wide. The Fool receives Trump XVI (Ruin). Balen survives, an ordinary man at the base. The fall lands real masonry on the uphill undertown, seeding SQ-SPIRE-02 (owned there, not resolved here). |
+| Unbinding the Warden (duel + scripted fall) | `WS_TOWER_UNBOUND` | The Spire finally falls — the skyline changes wherever the Spire could be seen (on a globe, not everywhere; sightlines TBD at the globe prototype); debris opens new cave routes at the Spire's base; thunderstorms join the weather rotation world-wide. The Fool receives Trump XVI (Ruin). Balen survives, an ordinary man at the base. The fall lands real masonry on the uphill undertown, seeding SQ-SPIRE-02 (owned there, not resolved here). |
 
 ## Consistency references
 
 - `arcana.md` §XVI. The Tower — the ascent-as-fight structure, lightning re-awakening
   gravity in patches, the learnable-rota strikes, the short desperate bare-handed summit
   duel, the crowned Warden who was king when the strike hit, unbinding as riding the
-  collapse down, Trump XVI (Ruin), "visible from every region"; §VII (Triumph mount) and
+  collapse down, Trump XVI (Ruin); §VII (Triumph mount) and
   §XII (Overturn feather-fall) for the descent style options, and the "mounted feather-fall
   is the traversal endgame — let it be silly" design note.
 - `world.md` §The Spire (frozen mid-collapse, vertical dungeon-region, town in
-  flinch-distance), §Layout ("visible from every region"), §World-state matrix
-  (`WS_TOWER_UNBOUND`: the fall, debris cave routes, thunderstorms joining weather;
-  order-independence — the Spire `requires` nothing).
+  flinch-distance), §Layout (a globe: no sightline reaches every region), §World-state
+  matrix (`WS_TOWER_UNBOUND`: the fall, the skyline changing wherever the Spire could be
+  seen, debris cave routes, thunderstorms joining weather;
+  order-independence — the Spire `requires` nothing); §Time (the Spire's storm-overcast
+  pall and its open TBD; the sky query for the night variant on arrival); §What the Stall
+  holds (the tableau is the collapse held mid-fall; the life hold keeps every person, so
+  no one in this script dies; Side by side: the bell was rigged when the strike first hung
+  there, and the great-grandmother who rigged it and the mother and grandmother who keep
+  it with Sorrel are all living).
+- `arcana.md` design rule 4 — the Fool's last blow lands on the office, never on the man
+  beneath it; release is the only result.
 - `characters.md` §XVI. The Tower — Balen: volatile, blunt, almost relieved to be fought;
   regards the Fool as the only visitor who came looking for the fall; freed name **Balen**,
   spoken only at the unbinding. §Regional named NPCs (The Spire) — Sorrel Vance the
@@ -548,22 +563,28 @@ in every direction the Fool will ever travel — is one broken tooth lighter for
   (freedom hurts someone ordinary — Sorrel's grief, the crushed uphill houses);
   §Dialogue style guide (Fool lines ≤ 12 words with an earnest/foolish option; every sad
   scene one laugh and every comic beat one honest one; the Querent's single fourth-wall
-  wink, spent once at the scripted descent); §Act structure (`[If CONFESSED]` variants on
+  wink, spent once at the scripted descent; Time words: the bell is kept in turns, and
+  nobody names a part of the day, since the Sun may still be bound; Addressing the Fool:
+  the Warden's "debt-man" is a template); §Act structure (`[If CONFESSED]` variants on
   every key scene, since MQ16 sits in Act III for most orders).
 - `callings.md` §The Callings — Bell-watch ("watch the lightning bell; log strikes";
-  "Post-MQ16: storm-spotter for real weather"), the diegetic source of the undertown's
+  "Post-MQ16: storm-spotter for real storms"), the diegetic source of the undertown's
   bell-watch barks before and after the fall.
 - `npc-system.md` §Bark layers — the pre-fall vs. post-fall (`WS_TOWER_UNBOUND`) bark pools
-  and the storm/weather ambient layer that only exists once the fall has fired.
+  and the storm ambient layer that only exists once the fall has fired.
 - `quests/TEMPLATE.md` — script format followed throughout.
 
 ## Open questions
 
 - **The fallen climber (broken-landing journal, beat 4)** remains an unseen found-lore
-  device — rope and journal, no body, no named NPC. Carried forward for side-quest
-  writers: if the Spire's SLATE later wants a named, findable grave or memorial hook, the
-  rope-and-journal here is the seed. Recommendation stands: keep it wordless and unseen to
-  hold scope down.
+  device — rope and journal, no body, no named NPC. The climber climbed during the Stall,
+  and the life hold lets no person die while Death is bound (`world.md` §What the Stall
+  holds; `combat.md` §Defeat), so the climber did not die in the fall and there is no
+  grave to find. What became of a person who fell from the Spire under the life hold is
+  **TBD** in its owner doc; until then the script says only that the journal ends.
+  Carried forward for side-quest writers: if the Spire's SLATE later wants a findable
+  hook, the rope-and-journal here is the seed. Recommendation stands: keep it wordless and
+  unseen to hold scope down.
 - **The scripted descent's default landing style** (neither Overturn nor Triumph held) is
   provisionally written here as a basic caught/staggered fall-recovery into a roll, no
   mechanical penalty. This narrows the outline's question but does not close it: `combat.md`

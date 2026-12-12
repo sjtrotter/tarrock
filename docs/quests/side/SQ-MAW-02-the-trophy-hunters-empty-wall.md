@@ -14,8 +14,8 @@ fires: []
 ## Introduction
 
 Wren Astley built her whole self out of being the Maw's finest hunter — a lodge with
-trophies floor to ceiling, a wall of proof that she is the best there has ever been at
-one hard thing. Then Strength was unbound, the wild went neutral-until-provoked, and the
+trophies floor to ceiling, a wall of proof that she is the best there has ever been at one
+hard thing. Then Strength was unbound, the Maw's hunts turned from cull to rescue (that clause waits on the hunting **TBD**), and the
 one hard thing stopped meaning what it meant. The player meets a woman standing in front
 of her own wall, deciding whether she was ever anything besides it. This quest does not
 let the Fool answer that for her. In keeping with the Maw's dry, hard-won grace, it stays
@@ -26,9 +26,9 @@ end of their whole reason and decides, alone, what comes after.
 
 1. **The hook.** Post-`WS_STRENGTH_UNBOUND`, Wren Astley (`characters.md` §Regional named
    NPCs — promoted in the parallel slate change) sits in her trophy lodge with her spear
-   across her knees and nothing left to point it at. Beasts no longer charge; a hunt that
-   isn't a fight isn't the hunt she was famous for. She is not grieving the animals. She
-   is grieving what she was *for*.
+   across her knees and nothing left worth pointing it at. The cull is over; a hunt that
+   isn't a fight isn't the hunt she was famous for, and hunting for the pot was never what
+   she was for. She is not grieving the animals. She is grieving what she was *for*.
 2. **The complication.** Wren doesn't want comfort and will bark down pity fast. What she
    asks, testing the Fool, is a straight hunter's question with no clean answer: is a
    skill still a skill when the thing it was for is gone? The wall behind her answers one
@@ -61,9 +61,12 @@ end of their whole reason and decides, alone, what comes after.
 - `characters.md` §Regional named NPCs — Wren Astley, hunter (promoted in the parallel
   slate change); her premise is the whole brief. (A second Maw hunter, Coz Yarrow, mourns
   the same change in MQ08 — see Open questions on whether they should meet.)
-- `world.md` §The Maw and §World-state matrix (`WS_STRENGTH_UNBOUND`) — beasts neutral-
-  until-provoked, "Maw hunts change from cull to rescue"; the exact change that empties
-  Wren's wall of meaning.
+- `world.md` §The Maw and §World-state matrix (`WS_STRENGTH_UNBOUND`) — no beast attacks
+  the Fool first and prey lets the Fool near (`combat.md` §Other enemy families); "Maw
+  hunts change from cull to rescue", the exact change that empties Wren's wall of meaning
+  (that clause waits on the hunting **TBD**, `world.md` §Living land).
+- `world.md` §Living land — people have hunted all through the Stall; Wren's loss is the
+  cull she was famous for, not hunting as such.
 - `narrative.md` §Themes (2 — the hunter's reputation was an office that ate the person;
   3 — the unbinding costs an ordinary person the only thing she knew she was) and
   §Dialogue style guide (unresolved-on-purpose ending; one laugh in the sad scene).
@@ -72,10 +75,14 @@ end of their whole reason and decides, alone, what comes after.
 ## Open questions
 
 - Should Wren Astley and MQ08's mourning hunter Coz Yarrow be written as acquaintances /
-  rivals so the Maw's two "hunters left with nothing to hunt" beats reinforce rather than
+  rivals so the Maw's two "hunters whose cull is over" beats reinforce rather than
   duplicate each other? Recommend a single shared bark acknowledging the other, no
   mechanical link. (Do not merge them — both are slate/quest-canon separately.)
 - Is the "one more outing" a bespoke rescue-track encounter or a reskin of MQ08's rescue-
   flavored hunts? Recommend reuse for scope.
 - Confirm the Swords read on the reward (skill-as-virtue) versus Wands (the craft of
   tracking); recommend Swords, per the hunter's soldierly self-image.
+- **TBD — hunting.** Whether and how the Fool hunts (a free verb or a Calling) is
+  undecided, and the Maw's "cull to rescue" design waits on it (`world.md` §Living land,
+  the `WS_STRENGTH_UNBOUND` row). This outline does not redesign it: the rescue-flavored
+  outing and the skinning joke stand as written and are revisited once hunting is ruled.

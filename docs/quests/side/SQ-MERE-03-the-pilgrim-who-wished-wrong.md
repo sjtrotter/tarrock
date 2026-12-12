@@ -30,7 +30,7 @@ a mean thing out loud so you can be done with it.
 2. **The confession.** Three hundred years ago, in a fit of sisterly spite over something
    tiny, she dropped a wish into the Mere *against* her sister — small, mean, the kind of thing
    you'd never say sober. She forgave her sister within the week. The wish, however, is still
-   down there, paused with everything else, and Betsy has spent three centuries mortified that
+   down there, paused with every other wish in the Mere, and Betsy has spent three centuries mortified that
    it might one day wake up and come true on a grudge she no longer holds.
 3. **The request.** She begs the Fool to help her retract it before the wells can ever stir.
    (Pre-unbinding: the wishes are safely paused, so the whole errand is harmless — which she
@@ -58,7 +58,7 @@ a mean thing out loud so you can be done with it.
 
 ## Consistency references
 
-- `world.md` §The Mere (sanctuary region; wish-wells paused before `WS_STAR_UNBOUND`);
+- `world.md` §Regions, the Mere (sanctuary region; wish-wells paused before `WS_STAR_UNBOUND`);
   §World-state matrix (`WS_STAR_UNBOUND`, closing variant only).
 - `characters.md` §Regional named NPCs — Betsy Marrow's entry (canon) is the design brief.
 - `narrative.md` §Dialogue style guide (the melancholy rule inverted — a comic scene owning
@@ -69,9 +69,12 @@ a mean thing out loud so you can be done with it.
 
 ## Open questions
 
-- Does un-wishing need a small defined interaction (dredging a specific coin from the shallows)
+- Does un-wishing need a small defined interaction (dredging a specific coin from the open pool,
+  which is open in every ice state — `world.md` §Regions, the Mere)
   or should it stay pure dialogue? Recommend a tiny fetch — retrieving *the* coin — so the
   player has something to physically hand back to the lake; keeps it a quest, not a chat.
-- Betsy's sister: alive-and-elsewhere in the Spread, or long dead? If alive, a possible
+- Betsy's sister: alive-and-elsewhere in the Spread, or did she die before the Stall?
+  (No version places her death during it: `world.md` §What the Stall holds, Side by
+  side.) If alive, a possible
   post-`WS_STAR_UNBOUND` follow-up delivering Betsy's centuries-late apology in person. Left as
   a hook, not scoped here.

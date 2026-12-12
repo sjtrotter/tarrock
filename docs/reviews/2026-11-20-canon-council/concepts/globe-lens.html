@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Globe Lens Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Council round 11 prototype: one small walked globe (R_w), drawn through a render-only lens (R_v).
+   Same ledger look as globe-scale.html: a daylit stage, a folding ledger beside it. */
+:root{
+  --space:#0a0c16;--panel:rgba(17,20,31,.93);--ink:#e9e2cf;--dim:#9a9584;--gilt:#d6ad5c;--rule:#2a2c38;
+  --display:"IM Fell English SC","Iowan Old Style",Georgia,serif;
+  --body:"Alegreya Sans","Gill Sans","Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--space);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.4}
+.stage{position:fixed;inset:0;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.readout{position:absolute;left:12px;top:10px;pointer-events:none;font:500 12.5px var(--mono);color:#fff;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 24px)}
+.readout b{color:var(--gilt);font-weight:500}
+.readout .msg{color:#ffe7a8}
+.hint{position:absolute;left:12px;bottom:10px;pointer-events:none;font:12px var(--body);color:#f3f0e6;text-shadow:0 1px 3px #000;max-width:calc(100% - 24px)}
+.busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,9,16,.55);pointer-events:none;font:400 18px var(--display);color:var(--gilt)}
+.busy[hidden]{display:none}
+.panel{position:fixed;top:10px;right:10px;bottom:10px;width:340px;max-width:calc(100% - 20px);box-sizing:border-box;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow-y:auto;padding:12px 14px 20px;display:flex;flex-direction:column;gap:13px}
+.panel.folded{bottom:auto;width:auto;overflow:hidden}
+.panel.folded > section,.panel.folded .lede{display:none}
+header{display:flex;align-items:flex-start;gap:8px}
+header div{flex:1}
+h1{font:400 23px/1.05 var(--display);color:var(--gilt);margin:0}
+.lede{margin:4px 0 0;color:var(--dim);font-size:12.5px}
+h2{font:400 15px var(--display);letter-spacing:.04em;color:var(--gilt);margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;color:var(--dim);font:500 12.5px var(--body);padding:5px 2px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:#2b2412;color:var(--gilt)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gilt);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--gilt);margin:4px 0 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--dim);margin-top:5px}
+.row b{font:500 12.5px var(--mono);color:var(--ink)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:none;border:1px solid var(--gilt);color:var(--gilt);border-radius:4px;padding:4px 9px;font:500 12.5px var(--body);cursor:pointer}
+.btn.quiet{border-color:var(--rule);color:var(--dim)}
+.btn[aria-pressed="true"]{background:#2b2412;color:var(--gilt)}
+#fold{flex:none;padding:2px 8px}
+table{width:100%;border-collapse:collapse;font:11px var(--mono)}
+#trips td{font-size:10.5px;letter-spacing:-.02em}
+th{font:500 11.5px var(--body);color:var(--dim);text-align:right;padding:2px 0 3px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+td{padding:2px 0;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+td:first-child{font:12px var(--body);color:var(--dim);padding-right:4px}
+.note{font-size:12px;color:var(--dim);margin:6px 0 0}
+.lab{font-size:12px;color:var(--dim);margin:8px 0 3px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--dim);margin-top:6px}
+@media (max-width:700px){.panel{top:auto;height:46vh}.readout{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="c" aria-label="First-person view on a small walked globe drawn through a gentler lens"></canvas>
+  <div class="readout" id="readout"></div>
+  <div class="hint">Click the view to look (Esc frees the mouse) · W A S D move · Shift sprint · C walk · H horse · T cart · L lantern · G let go · F haze · K Axis glow · Z spyglass · B boat</div>
+  <div class="busy" id="busy" hidden>Building the walked globes (5, 8, 12 and 15 km)…</div>
+</div>
+
+<aside class="panel" id="panel">
+  <header>
+    <div>
+      <h1>Globe Lens</h1>
+      <p class="lede">You walk a true small globe of radius R<sub>w</sub>. Everything in play uses it. The picture alone is bent: each point keeps its distance, bearing and height from you, but is drawn on a globe of radius R<sub>v</sub>. Only the vertex shaders know R<sub>v</sub>.</p>
+    </div>
+    <button class="btn quiet" id="fold" aria-expanded="true" aria-controls="panel">Fold</button>
+  </header>
+
+  <section>
+    <h2>The two radii</h2>
+    <div class="lab">Walked globe R<sub>w</sub> (km): movement, distances, sun</div>
+    <div class="seg" id="segRw"></div>
+    <div class="lab">Drawn lens R<sub>v</sub> (km): the curve you see</div>
+    <div class="seg" id="segRv"></div>
+  </section>
+
+  <section>
+    <h2>Travel</h2>
+    <div class="seg" id="segMode"></div>
+    <div class="btns" style="margin-top:6px"><button class="btn quiet" id="cartBtn" aria-pressed="false">Ride the cart 5.5 m/s (T)</button></div>
+    <table style="margin-top:8px" id="trips"></table>
+    <p class="note">Minutes: straight arc / by road (×1.3), at the current R<sub>w</sub>.</p>
+    <table style="margin-top:6px">
+      <tr><td>Travelled</td><td id="tDist"></td></tr>
+      <tr><td>Time moving</td><td id="tTime"></td></tr>
+    </table>
+    <div class="btns" style="margin-top:6px"><button class="btn quiet" id="tReset">Reset counter</button></div>
+  </section>
+
+  <section>
+    <h2>Lift</h2>
+    <div class="btns">
+      <button class="btn" id="lanternBtn">Light the sky-lantern (L)</button>
+      <button class="btn quiet" id="letGoBtn">Let go (G)</button>
+    </div>
+    <div class="row"><span>Lantern cap above launch</span><b id="capV"></b></div>
+    <input type="range" id="lanCap" min="60" max="300" step="10" value="200" aria-label="Lantern cap">
+    <div class="row"><span>Wind speed</span><b id="windV"></b></div>
+    <input type="range" id="windS" min="0" max="12" step="0.5" value="4" aria-label="Wind speed">
+    <div class="row"><span>Wind blows towards</span><b id="windDV"></b></div>
+    <input type="range" id="windD" min="0" max="355" step="5" value="300" aria-label="Wind direction">
+    <label class="chk"><input type="checkbox" id="glideChk" checked> Letting go starts a feather-fall glide</label>
+    <div class="row"><span>Glide forward : down</span><b id="ratioV"></b></div>
+    <input type="range" id="ratio" min="2" max="8" step="0.5" value="4" aria-label="Glide ratio">
+    <p class="note">The lantern launches only from the ground: up at 2.5 m/s to the cap, hangs 40 s, sinks at 1.5 m/s, drifting on the wind all the while. Steer a glide with the mouse and A/D.</p>
+  </section>
+
+  <section>
+    <h2>View</h2>
+    <label class="chk"><input type="checkbox" id="hazeChk" checked> Haze, by ground distance only</label>
+    <div class="row"><span>Visibility V (2% contrast)</span><b id="hazeV"></b></div>
+    <input type="range" id="haze" min="2" max="10" step="0.5" value="6" aria-label="Haze visibility">
+    <div class="row"><span>Draw-ground cap</span><b id="capG"></b></div>
+    <input type="range" id="gcap" min="2" max="12" step="0.5" value="8" aria-label="Ground cap">
+    <div class="btns" style="margin-top:6px">
+      <button class="btn quiet" id="zoomBtn" aria-pressed="false">Spyglass ×7 (Z)</button>
+      <button class="btn quiet" id="tierBtn" aria-pressed="false">Show detail tiers</button>
+      <button class="btn quiet" id="skyBtn" aria-pressed="true">Axis glow (K)</button>
+    </div>
+    <p class="note">Things are drawn only inside the view distance: the haze cut-off, or the ground cap with haze off. Detail tiers by distance: full, simple, minimal, then a merged far stand-in. The tint shows them as green, blue, yellow and red. The Axis glow is a canon question: a soft silver brightening low in the northern sky, stronger and a little higher towards the north pole, gone south of the equator. It is drawn in the sky and the haze, never as an object.</p>
+  </section>
+
+  <section>
+    <h2>Go to</h2>
+    <div class="btns" id="tps"></div>
+    <div class="btns" style="margin-top:6px"><button class="btn" id="wrapBtn">Run round the world (fast)</button></div>
+  </section>
+
+  <section>
+    <h2>The boat</h2>
+    <div class="btns"><button class="btn quiet" id="boatGo">Restart from the shore</button><button class="btn quiet" id="lookBoat">Look at it (B)</button></div>
+    <div class="lab">Speed (m/s)</div>
+    <div class="seg" id="segBoat"></div>
+    <table style="margin-top:6px">
+      <tr><td>From you</td><td id="bDist"></td></tr>
+      <tr><td>Hidden, as drawn (R<sub>v</sub>)</td><td id="bHide"></td></tr>
+      <tr><td>Mast top gone at</td><td id="bGone"></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Low-end machine</h2>
+    <div class="lab">Resolution scale</div>
+    <div class="seg" id="segRes"></div>
+    <div class="row"><span>Tree density</span><b id="treeV"></b></div>
+    <input type="range" id="trees" min="0" max="1" step="0.05" value="0.4" aria-label="Tree density">
+    <table style="margin-top:6px">
+      <tr><td>Frame rate</td><td id="pFps"></td></tr>
+      <tr><td>Frame time, max / p99 (10 s)</td><td id="pFt"></td></tr>
+      <tr><td>Script per frame, max / p99</td><td id="pJs"></td></tr>
+      <tr><td>Draw calls / triangles sent</td><td id="pDraw"></td></tr>
+      <tr><td>Triangles drawn after tiers</td><td id="pTiers"></td></tr>
+      <tr><td>Ground patches drawn</td><td id="pNodes"></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="note">The sun is held: its subsolar point is fixed, and the spawn stands 20° of arc from the terminator on the day side, so walking towards the night walks into dusk. Every vertex is lit by its own place's sun. The road runs 30° of arc from the spawn: an inn at a quarter, the Card House half way (450 m off the road up a footpath), a shrine at three quarters, and a village with a beacon tower at the end. A 450 m hill stands 1.3 km off the road, about 40% of the way along (at least 1.5 km).</p>
+  </section>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const PI = Math.PI, D2R = PI / 180;
+
+/* ======================================================================================
+   PLAY SIDE. Everything here uses the walked radius Rw only. Positions are unit vectors
+   on the walked sphere (doubles); no latitude/longitude, so the poles are not singular.
+   ==================================================================================== */
+let Rw = 12000;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const len = a => Math.hypot(a[0], a[1], a[2]);
+const norm = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const lin = (a, s, b, t) => [a[0] * s + b[0] * t, a[1] * s + b[1] * t, a[2] * s + b[2] * t];
+const angle = (a, b) => 2 * Math.asin(Math.min(1, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / 2));
+function rotAbout(v, k, a) { // Rodrigues, k unit
+  const c = Math.cos(a), s = Math.sin(a), kv = cross(k, v), kd = dot(k, v) * (1 - c);
+  return [v[0] * c + kv[0] * s + k[0] * kd, v[1] * c + kv[1] * s + k[1] * kd, v[2] * c + kv[2] * s + k[2] * kd];
+}
+const tangentize = (v, p) => norm(lin(v, 1, p, -dot(v, p)));
+const NP = [0, 0, 1];   // the globe's north pole
+const SS = [1, 0, 0];   // the held sun's subsolar point
+function northAt(p) { const t = lin(NP, 1, p, -dot(NP, p)); return len(t) < 1e-9 ? tangentize([1, 0, 0], p) : norm(t); }
+function bearingVec(p, deg) { const n = northAt(p), e = cross(n, p), b = deg * D2R; return lin(n, Math.cos(b), e, Math.sin(b)); }
+function bearingOf(p, t) { const n = northAt(p), e = cross(n, p); return (Math.atan2(dot(t, e), dot(t, n)) / D2R + 360) % 360; }
+const gc = (p, t, a) => lin(p, Math.cos(a), t, Math.sin(a));        // great-circle step
+const sunElev = p => Math.asin(Math.max(-1, Math.min(1, dot(p, SS)))) / D2R;
+const latOf = p => Math.asin(Math.max(-1, Math.min(1, p[2]))) / D2R, lonOf = p => Math.atan2(p[1], p[0]) / D2R;
+
+// The spawn: latitude 30° N, 20° of arc from the terminator (sun 20° up), on the day side.
+const SPAWN_LAT = 30 * D2R, SPAWN_LON = -Math.acos(Math.sin(20 * D2R) / Math.cos(SPAWN_LAT));
+const P0 = [Math.cos(SPAWN_LAT) * Math.cos(SPAWN_LON), Math.cos(SPAWN_LAT) * Math.sin(SPAWN_LON), Math.sin(SPAWN_LAT)];
+const SUN_BEARING0 = bearingOf(P0, tangentize(SS, P0));
+const NIGHT_BEARING0 = (SUN_BEARING0 + 180) % 360;
+const ROAD_BEARING = (NIGHT_BEARING0 + 60) % 360;   // the road leans towards evening
+const F0 = bearingVec(P0, ROAD_BEARING);           // road heading; the sea lies behind the spawn
+const ROAD_POLE = norm(cross(P0, F0));
+const ROAD_ANGLE = PI / 6;                           // 30° of arc
+const roadPt = u => gc(P0, F0, u / Rw);             // u metres along the road
+const roadTan = u => lin(P0, -Math.sin(u / Rw), F0, Math.cos(u / Rw));
+const roadLen = () => Rw * ROAD_ANGLE;
+const offsetPt = (q, t, lateral) => gc(q, cross(t, q), lateral / Rw); // lateral metres to the right of heading t
+
+// ---------------------------------- terrain ------------------------------------------
+function hash3(x, y, z) {
+  let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1440662683)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+}
+function noise3(x, y, z) {
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z), fx = x - ix, fy = y - iy, fz = z - iz;
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy), uz = fz * fz * (3 - 2 * fz);
+  const l = (a, b, t) => a + (b - a) * t;
+  return l(l(l(hash3(ix, iy, iz), hash3(ix + 1, iy, iz), ux), l(hash3(ix, iy + 1, iz), hash3(ix + 1, iy + 1, iz), ux), uy),
+           l(l(hash3(ix, iy, iz + 1), hash3(ix + 1, iy, iz + 1), ux), l(hash3(ix, iy + 1, iz + 1), hash3(ix + 1, iy + 1, iz + 1), ux), uy), uz);
+}
+const fbm = (x, y, z, o) => { let s = 0, a = 0.55, w = 0, f = 1; for (let i = 0; i < o; i++) { s += a * noise3(x * f + i * 7.1, y * f - i * 3.3, z * f + i * 5.7); w += a; a *= 0.5; f *= 2.03; } return s / w; };
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+let G = null; // places that depend on Rw (built in buildDefs)
+function buildDefs() {
+  const L = roadLen();
+  const hu = Math.max(0.4 * L, 1500), hq = roadPt(hu), ht = roadTan(hu);
+  const stop = (f, lat) => { const u = f * L, q = roadPt(u), t = roadTan(u); return { u, q, t, o: offsetPt(q, t, lat), lat }; };
+  G = {
+    L, hill: offsetPt(hq, ht, 1300),
+    // temple = the Card House, 450 m up a footpath on the road's left
+    inn: stop(0.25, -24), temple: stop(0.5, -450), shrine: stop(0.75, -14), dest: stop(1.0, 0),
+    wig0: coastWiggle(P0),
+  };
+  G.flats = [G.inn.o, G.shrine.o, G.dest.o, gc(G.dest.q, G.dest.t, 140 / Rw)];   // the Card House is not flattened: it stands proud on its own rise
+  G.clear = [...G.flats, G.temple.o];
+  G.pathQ = G.temple.q; G.pathR = lin(cross(G.temple.t, G.temple.q), Math.sign(G.temple.lat), [0, 0, 0], 0); G.pathPole = norm(cross(G.pathQ, G.pathR)); // the Card House footpath
+}
+function coastWiggle(d) { const k = Rw / 900; return 70 * (fbm(d[0] * k + 11, d[1] * k - 4, d[2] * k + 2, 2) - 0.5); }
+function terrainAt(d) {
+  const dc = Rw * Math.asin(Math.max(-1, Math.min(1, dot(d, F0)))) + coastWiggle(d) - G.wig0; // metres inland
+  let h;
+  if (dc < 0) h = Math.max(-50, -0.05 + 0.03 * dc);
+  else if (dc < 3) h = -0.05;
+  else h = Math.min(1.5, -0.05 + 0.025 * (dc - 3));
+  if (dc > 60) {
+    let w = smooth(60, 500, dc);
+    const along = Math.atan2(dot(d, F0), dot(d, P0)), lat = Math.abs(Rw * Math.asin(Math.max(-1, Math.min(1, dot(d, ROAD_POLE)))));
+    if (along > -0.01 && along < ROAD_ANGLE + 0.02) w *= 1 - 0.8 * smooth(80, 25, lat);
+    for (const f of G.flats) { const r = Rw * angle(d, f); if (r < 170) w *= 1 - 0.9 * smooth(170, 70, r); }
+    const k = Rw / 1000;
+    h += w * (24 * fbm(d[0] * k, d[1] * k, d[2] * k, 4) + 3 * noise3(d[0] * Rw / 210, d[1] * Rw / 210 + 9, d[2] * Rw / 210));
+  }
+  { const rc = Rw * angle(d, G.temple.o); if (rc < 300) h += 20 * smooth(300, 45, rc); }  // the Card House stands on its own rise
+  const r = Rw * angle(d, G.hill);
+  if (r < 1800) h += 450 * Math.exp(-(Math.sqrt(r * r + 3600) - 60) / 650) * smooth(1800, 900, r) * (0.93 + 0.1 * noise3(d[0] * Rw / 300, d[1] * Rw / 300, d[2] * Rw / 300));
+  return h;
+}
+
+// Heightmap: a cube-sphere atlas (equal-angle faces), height + world normal per texel.
+// The GPU and the CPU read the same texels with the same bilinear rule, so feet and ground agree.
+const NT = 257, HW = 3 * NT, HH = 2 * NT; let HM = null;
+function faceDirJS(f, a, b) {
+  const ga = Math.abs(a) >= 1 ? Math.sign(a) : Math.tan(a * PI / 4), gb = Math.abs(b) >= 1 ? Math.sign(b) : Math.tan(b * PI / 4);
+  let v;
+  switch (f) { case 0: v = [1, ga, gb]; break; case 1: v = [-1, ga, gb]; break; case 2: v = [ga, 1, gb]; break; case 3: v = [ga, -1, gb]; break; case 4: v = [ga, gb, 1]; break; default: v = [ga, gb, -1]; }
+  return norm(v);
+}
+function fetchFaceJS(f, a, b) {
+  const x = (a + 1) * 0.5 * (NT - 1), y = (b + 1) * 0.5 * (NT - 1);
+  const i0 = Math.min(Math.max(Math.floor(x), 0), NT - 2), j0 = Math.min(Math.max(Math.floor(y), 0), NT - 2), fx = x - i0, fy = y - j0;
+  const col = (f % 3) * NT + i0, row = Math.floor(f / 3) * NT + j0;
+  const o00 = (row * HW + col) * 4, o10 = o00 + 4, o01 = o00 + HW * 4, o11 = o01 + 4;
+  const out = [0, 0, 0, 0];
+  for (let c = 0; c < 4; c++) { const top = HM[o00 + c] + (HM[o10 + c] - HM[o00 + c]) * fx, bot = HM[o01 + c] + (HM[o11 + c] - HM[o01 + c]) * fx; out[c] = top + (bot - top) * fy; }
+  return out;
+}
+function sampleH(d) {
+  const ax = Math.abs(d[0]), ay = Math.abs(d[1]), az = Math.abs(d[2]); let f, x, y;
+  if (ax >= ay && ax >= az) { f = d[0] > 0 ? 0 : 1; x = d[1] / ax; y = d[2] / ax; }
+  else if (ay >= az) { f = d[1] > 0 ? 2 : 3; x = d[0] / ay; y = d[2] / ay; }
+  else { f = d[2] > 0 ? 4 : 5; x = d[0] / az; y = d[1] / az; }
+  return fetchFaceJS(f, Math.atan(x) * 4 / PI, Math.atan(y) * 4 / PI);
+}
+const groundAt = d => Math.max(sampleH(d)[0], 0);
+function genHeightmap() {
+  const eps = 12 / Rw;
+  for (let f = 0; f < 6; f++) for (let j = 0; j < NT; j++) for (let i = 0; i < NT; i++) {
+    const d = faceDirJS(f, -1 + 2 * i / (NT - 1), -1 + 2 * j / (NT - 1));
+    const t1 = tangentize(Math.abs(d[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], d), t2 = cross(d, t1);
+    const h0 = terrainAt(d), d1 = norm(lin(d, 1, t1, eps)), d2 = norm(lin(d, 1, t2, eps));
+    const h1 = terrainAt(d1), h2 = terrainAt(d2);
+    const p0 = lin(d, Rw + h0, d, 0), p1 = lin(d1, Rw + h1, d1, 0), p2 = lin(d2, Rw + h2, d2, 0);
+    let n = norm(cross(lin(p1, 1, p0, -1), lin(p2, 1, p0, -1))); if (dot(n, d) < 0) n = [-n[0], -n[1], -n[2]];
+    const o = (((f / 3 | 0) * NT + j) * HW + (f % 3) * NT + i) * 4;
+    HM[o] = h0; HM[o + 1] = n[0]; HM[o + 2] = n[1]; HM[o + 3] = n[2];
+  }
+}
+
+// ---------------------------------- the player -----------------------------------------
+const P = { p: null, f: null, pitch: 0 };               // position (unit) and heading (unit tangent)
+const SPEEDS = { walk: 2.5, run: 6, sprint: 8, horse: 11 }, CART_V = 5.5;
+let mode = 'run', cart = null, lift = null, auto = null, msg = '', msgT = 0;
+const T = { dist: 0, time: 0 };
+const W = { cap: 200, wind: 4, windDir: 300, glide: true, ratio: 4 };
+const eyeOf = () => cart ? 2.3 : mode === 'horse' ? 2.5 : 1.7;
+const P_E = () => cross(P.f, P.p);                        // right-hand tangent: E × N = Up
+function eyeAlt() { return lift ? lift.alt : groundAt(P.p) + eyeOf(); }
+function setPose(p, f) { P.p = norm(p); P.f = tangentize(f, P.p); }
+function moveAlong(m, ds) { // move ds metres along unit tangent m, carrying the heading with it
+  if (!ds) return;
+  const k = norm(cross(P.p, m)), a = ds / Rw;
+  P.p = norm(rotAbout(P.p, k, a)); P.f = tangentize(rotAbout(P.f, k, a), P.p);
+  T.dist += Math.abs(ds);
+}
+function turn(rad) { P.f = tangentize(rotAbout(P.f, P.p, -rad), P.p); }
+function say(s, secs = 6) { msg = s; msgT = secs; }
+
+/* ======================================================================================
+   RENDER SIDE. Only this part knows the lens radius Rv: shader uniforms, culling of ground
+   patches in drawn space, the sky's horizon dip and the "as drawn" readouts.
+   ==================================================================================== */
+const VIEW = { Rv: 1000000 };
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+if (!renderer.capabilities.isWebGL2) document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;top:40%;left:20px;color:#fff">This bench needs WebGL2.</p>');
+let resScale = 1;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, 1, 0.2, 150000);
+
+const U = { // shared uniform objects: every lens material holds these same references
+  uC: { value: new THREE.Vector3() }, uE: { value: new THREE.Vector3() }, uN: { value: new THREE.Vector3() },
+  uRw: { value: Rw }, uRv: { value: VIEW.Rv }, uCamH: { value: 1.7 }, uLodH: { value: 1.7 },
+  uSun: { value: new THREE.Vector3(...SS) }, uSunCam: { value: new THREE.Vector3() },
+  uHazeK: { value: 0 }, uHaze: { value: new THREE.Color() }, uHazeSun: { value: new THREE.Color() },
+  uAmbDay: { value: new THREE.Color(0.56, 0.62, 0.72) }, uAmbNight: { value: new THREE.Color(0.07, 0.08, 0.13) },
+  uLogFC: { value: 2 / Math.log2(camera.far + 1) }, uCap: { value: 8000 },
+  uHeight: { value: null }, uNt: { value: NT }, uGridN: { value: 8 }, uTime: { value: 0 }, uVisCut: { value: 1e7 }, uShowTiers: { value: 0 }, uAxisN: { value: new THREE.Vector3(0, 0, -1) }, uAxisK: { value: new THREE.Vector3() },
+};
+const GLSL_COMMON = `
+uniform vec3 uC, uE, uN, uSun, uSunCam, uHaze, uHazeSun, uAmbDay, uAmbNight, uAxisN, uAxisK;
+uniform float uRw, uRv, uCamH, uHazeK, uLogFC;
+varying float vFog; varying vec3 vHazeC; varying float vFragD;
+vec3 lensP; float lensS; vec3 lensK; float lensDA;
+vec3 rotK(vec3 v, vec3 k, float a) { float c = cos(a), s = sin(a); return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c); }
+vec3 toCam(vec3 v) { return vec3(dot(v, uE), dot(v, uC), -dot(v, uN)); }
+// THE LENS. xh: unit vector of the point on the walked sphere; h: its height above that sphere.
+// Keep the geodesic distance s and bearing from the camera's ground point and the height h,
+// redraw on a sphere of radius uRv. Stable form: the drop is 2(Rv+h)sin²(s/2Rv), never Rv cos - Rv.
+void lens(vec3 xh, float h) {
+  vec3 D = xh - uC; float aw = 2.0 * asin(min(1.0, 0.5 * length(D)));
+  lensS = uRw * aw;
+  vec3 t = D - dot(D, uC) * uC; float tl = length(t);
+  vec2 dir = tl > 1e-9 ? vec2(dot(t, uE), dot(t, uN)) / tl : vec2(0.0);
+  float av = lensS / uRv, sh = sin(0.5 * av), H = (uRv + h) * sin(av);
+  lensP = vec3(H * dir.x, h - 2.0 * (uRv + h) * sh * sh, -H * dir.y);
+  lensK = tl > 1e-9 ? cross(uC, t) / tl : vec3(1.0, 0.0, 0.0);
+  lensDA = av - aw;   // rotate attached vectors (normals) by this about lensK
+}
+// Lighting in walked space: each vertex sees its own place's sun.
+vec3 shade(vec3 alb, vec3 n, vec3 xh) {
+  float se = dot(xh, uSun);
+  float sunI = smoothstep(-0.035, 0.09, se);
+  vec3 sc = mix(vec3(1.0, 0.46, 0.22), vec3(1.0, 0.95, 0.86), smoothstep(0.0, 0.4, se));
+  float up = dot(n, xh) * 0.5 + 0.5;
+  vec3 amb = mix(uAmbNight, uAmbDay * mix(0.7, 1.0, up), smoothstep(-0.21, 0.18, se));
+  return alb * (amb + sc * sunI * max(dot(n, uSun), 0.0) * 1.05);
+}
+void finish(vec3 p) {
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+  vFog = uHazeK > 0.0 ? 1.0 - exp(-uHazeK * lensS) : 0.0;     // ground distance only
+  vec2 hz = p.xz, sz = uSunCam.xz; float hl = length(hz), sl = length(sz);
+  float t = (hl > 1e-3 && sl > 1e-3) ? max(dot(hz / hl, sz / sl), 0.0) : 0.0;
+  vHazeC = mix(uHaze, uHazeSun, t * t * t);
+  if (uAxisK.x > 0.0 && hl > 1e-3) { float da = acos(clamp(dot(hz / hl, normalize(uAxisN.xz)), -1.0, 1.0)); vHazeC += vec3(0.80, 0.84, 0.94) * uAxisK.x * 0.8 * exp(-da * da / (uAxisK.z * uAxisK.z)); }
+  vFragD = 1.0 + gl_Position.w;
+  gl_Position.z = log2(max(1e-6, vFragD)) * uLogFC - 1.0; gl_Position.z *= gl_Position.w;
+}
+float hash13(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float vnoise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash13(i), hash13(i + vec3(1,0,0)), f.x), mix(hash13(i + vec3(0,1,0)), hash13(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash13(i + vec3(0,0,1)), hash13(i + vec3(1,0,1)), f.x), mix(hash13(i + vec3(0,1,1)), hash13(i + vec3(1,1,1)), f.x), f.y), f.z); }
+`;
+const GLSL_HEIGHT = `
+uniform highp sampler2D uHeight; uniform float uNt;
+vec3 faceDir(float f, vec2 ab) {
+  vec2 g = tan(ab * 0.78539816); g = mix(g, sign(ab), step(1.0, abs(ab)));
+  vec3 d;
+  if (f < 0.5) d = vec3(1.0, g.x, g.y); else if (f < 1.5) d = vec3(-1.0, g.x, g.y);
+  else if (f < 2.5) d = vec3(g.x, 1.0, g.y); else if (f < 3.5) d = vec3(g.x, -1.0, g.y);
+  else if (f < 4.5) d = vec3(g.x, g.y, 1.0); else d = vec3(g.x, g.y, -1.0);
+  return normalize(d);
+}
+vec4 fetchFace(float f, vec2 ab) {
+  vec2 ij = (ab + 1.0) * 0.5 * (uNt - 1.0);
+  vec2 i0 = clamp(floor(ij), vec2(0.0), vec2(uNt - 2.0)); vec2 fr = ij - i0;
+  int nt = int(uNt + 0.5); int fi = int(f + 0.5);
+  ivec2 b = ivec2((fi - (fi / 3) * 3) * nt, (fi / 3) * nt) + ivec2(i0);
+  vec4 a00 = texelFetch(uHeight, b, 0), a10 = texelFetch(uHeight, b + ivec2(1, 0), 0);
+  vec4 a01 = texelFetch(uHeight, b + ivec2(0, 1), 0), a11 = texelFetch(uHeight, b + ivec2(1, 1), 0);
+  return mix(mix(a00, a10, fr.x), mix(a01, a11, fr.x), fr.y);
+}
+vec4 sampleDir(vec3 d) { vec3 a = abs(d); float f; vec2 g;
+  if (a.x >= a.y && a.x >= a.z) { f = d.x > 0.0 ? 0.0 : 1.0; g = d.yz / a.x; }
+  else if (a.y >= a.z) { f = d.y > 0.0 ? 2.0 : 3.0; g = d.xz / a.y; }
+  else { f = d.z > 0.0 ? 4.0 : 5.0; g = d.xy / a.z; }
+  return fetchFace(f, atan(g) * 1.2732395); }
+`;
+const FRAG_COMMON = `varying float vFog; varying vec3 vHazeC; varying float vFragD; uniform float uLogFC;`;
+
+// Generic mesh material (props, trees, boat, lantern): world placement -> lens.
+const MESH_V = GLSL_COMMON + `
+uniform vec3 uColor, uTint; uniform float uDecal, uUnlit, uGauge, uTintOn, uShowTiers;
+varying vec3 vCol;
+#ifdef USE_BAND
+attribute vec3 aCtr; attribute vec2 aBand; uniform float uVisCut;
+#endif
+void main() {
+#ifdef USE_BAND
+  { // detail tier: draw this cluster only inside its distance band, and never past the view distance
+    float sc = uRw * 2.0 * asin(min(1.0, 0.5 * length(normalize(aCtr) - uC)));
+    if (sc < aBand.x || sc >= min(aBand.y, uVisCut)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vCol = vec3(0.0); vFog = 0.0; vHazeC = vec3(0.0); vFragD = 1.0; return; } }
+#endif
+  mat4 M = modelMatrix;
+#ifdef USE_INSTANCING
+  M = M * instanceMatrix;
+#endif
+  vec3 X = (M * vec4(position, 1.0)).xyz;
+  vec3 nW = normalize(mat3(M) * normal);
+  float r = length(X); vec3 xh = X / r;
+  lens(xh, r - uRw);
+  vec3 alb = uColor;
+#ifdef USE_COLOR
+  alb *= color;
+#endif
+#ifdef USE_INSTANCING_COLOR
+  alb *= instanceColor;
+#endif
+  vCol = uUnlit > 0.5 ? alb : shade(alb, nW, xh);
+  vCol = mix(vCol, uTint, 0.6 * uTintOn * uShowTiers);
+  vec3 p = lensP;
+  if (uDecal > 0.0) { vec3 cam = vec3(0.0, uCamH, 0.0); p = cam + (p - cam) * (1.0 - uDecal); }
+  finish(p);
+  if (uGauge > 0.5) { vCol = vec3(clamp(position.y / 12.0, 0.0, 1.0), 1.0, 0.0); vFog = 0.0; }
+}`;
+// Props and trees write exact log depth per fragment: their long triangles would otherwise sort behind the ground.
+const MESH_F = FRAG_COMMON + `varying vec3 vCol; void main() { gl_FragColor = vec4(mix(vCol, vHazeC, vFog), 1.0); gl_FragDepth = log2(vFragD) * uLogFC * 0.5; }`;
+function lensMat({ color = 0xffffff, vertexColors = false, side = THREE.FrontSide, unlit = false, decal = 0, gauge = false, band = false, tint = null } = {}) {
+  return new THREE.ShaderMaterial({
+    uniforms: { ...U, uColor: { value: new THREE.Color(color) }, uDecal: { value: decal }, uUnlit: { value: unlit ? 1 : 0 }, uGauge: { value: gauge ? 1 : 0 },
+      uTint: { value: new THREE.Color(...(tint || [1, 1, 1])) }, uTintOn: { value: tint ? 1 : 0 } },
+    defines: band ? { USE_BAND: '' } : {}, vertexShader: MESH_V, fragmentShader: MESH_F, vertexColors, side,
+  });
+}
+
+// Terrain: one instanced grid patch, CDLOD-style. Each instance is a quadtree node of a cube face,
+// chosen per frame on the CPU (no geometry is ever rebuilt); heights come from the atlas in the
+// vertex shader, and vertices morph to the next coarser grid so neighbouring levels never crack.
+const TERR_V = GLSL_COMMON + GLSL_HEIGHT + `
+attribute vec4 iNode;   // a0, b0, span (face params), face
+attribute vec2 iMorph;  // morph start, end (metres)
+uniform float uGridN, uLodH;
+varying vec3 vCol; varying vec3 vW; varying float vS;
+void main() {
+  vec2 g = position.xy; float cell = iNode.z / uGridN;
+  vec3 d0 = faceDir(iNode.w, iNode.xy + g * cell);
+  float s0 = uRw * 2.0 * asin(min(1.0, 0.5 * length(d0 - uC)));
+  float k = clamp((sqrt(s0 * s0 + uLodH * uLodH) - iMorph.x) / (iMorph.y - iMorph.x), 0.0, 1.0);
+  vec2 gm = g - fract(g * 0.5) * 2.0 * k;
+  vec2 ab = iNode.xy + gm * cell;
+  vec3 dir = faceDir(iNode.w, ab);
+  vec4 hn = fetchFace(iNode.w, ab);
+  float h = hn.x; vec3 n = normalize(hn.yzw);
+  lens(dir, h);
+  float slope = dot(n, dir);
+  float vn = vnoise(dir * uRw / 70.0), vn2 = vnoise(dir * uRw / 420.0 + 3.1);
+  vec3 alb = mix(vec3(0.27, 0.42, 0.16), vec3(0.47, 0.55, 0.24), vn * 0.6 + vn2 * 0.4);
+  alb = mix(alb, vec3(0.80, 0.72, 0.50), 1.0 - smoothstep(1.6, 3.2, h));
+  if (h < -0.02) alb = mix(vec3(0.66, 0.60, 0.43), vec3(0.30, 0.33, 0.30), clamp(-h / 25.0, 0.0, 1.0));
+  alb = mix(alb, vec3(0.52, 0.48, 0.34), smoothstep(190.0, 330.0, h) * (0.6 + 0.4 * vn));
+  alb = mix(alb, vec3(0.53, 0.51, 0.47), smoothstep(0.9, 0.72, slope));
+  vCol = shade(alb, n, dir);
+  vW = dir * uRw; vS = lensS;
+  finish(lensP);
+}`;
+const TERR_F = FRAG_COMMON + `
+varying vec3 vCol; varying vec3 vW; varying float vS;
+float hash13(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float vnoise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash13(i), hash13(i + vec3(1,0,0)), f.x), mix(hash13(i + vec3(0,1,0)), hash13(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash13(i + vec3(0,0,1)), hash13(i + vec3(1,0,1)), f.x), mix(hash13(i + vec3(0,1,1)), hash13(i + vec3(1,1,1)), f.x), f.y), f.z); }
+void main() {
+  float fade = 1.0 - smoothstep(30.0, 220.0, vS);
+  float d = fade > 0.0 ? vnoise(vW / 2.2) * 0.55 + vnoise(vW / 13.0) * 0.45 : 0.5;
+  vec3 c = vCol * (1.0 + (d - 0.5) * 0.32 * fade);
+  gl_FragColor = vec4(mix(c, vHazeC, vFog), 1.0);
+}`;
+
+// Sea: a fixed polar grid around the camera (it has no features, so it may slide with you).
+const SEA_V = GLSL_COMMON + GLSL_HEIGHT + `
+uniform float uCap;
+varying vec3 vCol; varying vec3 vNl; varying vec3 vSunL; varying vec3 vView; varying vec3 vSeaW; varying float vLandFar; varying float vSunI; varying float vS;
+void main() {
+  float s = position.x, b = position.y, aw = s / uRw;
+  vec3 xh = cos(aw) * uC + sin(aw) * (cos(b) * uN + sin(b) * uE);
+  lens(xh, 0.0);
+  vNl = toCam(rotK(xh, lensK, lensDA));
+  vSunL = toCam(rotK(uSun, lensK, lensDA));
+  vView = vec3(0.0, uCamH, 0.0) - lensP;
+  vSeaW = xh * uRw; vS = s;
+  vLandFar = (s > uCap && sampleDir(xh).x > 0.5) ? 1.0 : 0.0;
+  float se = dot(xh, uSun); vSunI = smoothstep(-0.035, 0.09, se);
+  vCol = shade(vec3(0.10, 0.25, 0.31), xh, xh);
+  finish(lensP);
+}`;
+const SEA_F = FRAG_COMMON + `
+uniform vec3 uC, uE, uN; uniform float uTime;
+varying vec3 vCol; varying vec3 vNl; varying vec3 vSunL; varying vec3 vView; varying vec3 vSeaW; varying float vLandFar; varying float vSunI; varying float vS;
+void main() {
+  if (vLandFar > 0.5) discard;
+  vec3 n = normalize(vNl);
+  float fp = length(fwidth(vSeaW));
+  vec3 g = vec3(0.0);
+  vec3 k1 = vec3(0.21, 0.13, 0.07), k2 = vec3(-0.31, 0.24, 0.17), k3 = vec3(0.52, -0.41, 0.33), k4 = vec3(-0.9, 0.7, -0.8);
+  #define WAVE(k, a, w) g += k * cos(dot(k, vSeaW) - uTime * w) * a * (1.0 - smoothstep(0.25, 1.0, length(k) * fp));
+  WAVE(k1, 0.22, 1.3) WAVE(k2, 0.16, 1.9) WAVE(k3, 0.09, 2.6) WAVE(k4, 0.05, 3.7)
+  vec3 gc = vec3(dot(g, uE), 0.0, -dot(g, uN)) / (1.0 + vS / 600.0);
+  n = normalize(n - gc);
+  vec3 v = normalize(vView), l = normalize(vSunL);
+  float spec = pow(max(dot(n, normalize(l + v)), 0.0), 140.0) * vSunI * step(0.0, l.y);
+  float fr = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 5.0);
+  vec3 c = mix(vCol, vHazeC * 0.9, fr * 0.75) + vec3(1.0, 0.92, 0.78) * spec * 1.3;
+  gl_FragColor = vec4(mix(c, vHazeC, vFog), 1.0);
+  gl_FragDepth = log2(vFragD) * uLogFC * 0.5;   // exact depth: the sea's large near triangles cross the camera plane
+}`;
+
+// Sky: camera-centred dome. Its horizon sits at the drawn dip, its colours follow your own sun.
+const SKY_V = `varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = vec4(p.xy, p.w * 0.99999, p.w); }`;
+const SKY_F = `uniform vec3 uSunCam, uZen, uHor, uHorSun, uSunDisc, uAxisN, uAxisK; uniform float uDip; varying vec3 vDir;
+void main() { vec3 d = normalize(vDir); float el = asin(clamp(d.y, -1.0, 1.0)) + uDip;
+  float t = clamp(el / 1.2, 0.0, 1.0);
+  vec2 hz = d.xz, sz = uSunCam.xz; float side = (length(hz) > 1e-4 && length(sz) > 1e-4) ? max(dot(normalize(hz), normalize(sz)), 0.0) : 0.0;
+  vec3 hor = mix(uHor, uHorSun, side * side * side);
+  vec3 c = el < 0.0 ? hor * 0.96 : mix(hor, uZen, pow(t, 0.5));
+  float sd = max(dot(d, normalize(uSunCam)), 0.0);
+  c += uSunDisc * (pow(sd, 4000.0) * 2.0 + pow(sd, 160.0) * 0.2 + pow(sd, 8.0) * 0.08);
+  if (uAxisK.x > 0.0 && length(hz) > 1e-4) { float da = acos(clamp(dot(normalize(hz), normalize(uAxisN.xz)), -1.0, 1.0));
+    c += vec3(0.80, 0.84, 0.94) * uAxisK.x * exp(-da * da / (uAxisK.z * uAxisK.z)) * exp(-max(el, 0.0) / uAxisK.y); }
+  gl_FragColor = vec4(c, 1.0); }`;
+const SKYU = { uSunCam: U.uSunCam, uZen: { value: new THREE.Color() }, uHor: U.uHaze, uHorSun: U.uHazeSun, uSunDisc: { value: new THREE.Color() }, uDip: { value: 0 }, uAxisN: U.uAxisN, uAxisK: U.uAxisK };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({ uniforms: SKYU, vertexShader: SKY_V, fragmentShader: SKY_F, side: THREE.BackSide, depthTest: false, depthWrite: false }));
+sky.renderOrder = -3; sky.frustumCulled = false; scene.add(sky);
+
+// The Axis glow (canon question): a soft silver brightening low in the northern sky, drawn in the sky
+// and in the haze, never as an object. Stronger and a little higher towards the north pole; gone south of the equator.
+let axisOn = true;
+
+// Terrain mesh
+const GRID_N = 8;
+const terrGeo = new THREE.InstancedBufferGeometry();
+{
+  const pos = [], idx = [];
+  for (let j = 0; j <= GRID_N; j++) for (let i = 0; i <= GRID_N; i++) pos.push(i, j, 0);
+  for (let j = 0; j < GRID_N; j++) for (let i = 0; i < GRID_N; i++) { const a = j * (GRID_N + 1) + i, b = a + 1, c = a + GRID_N + 1, d = c + 1; idx.push(a, b, d, a, d, c); }
+  terrGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); terrGeo.setIndex(idx);
+}
+const MAXN = 4000, iNodeArr = new Float32Array(MAXN * 4), iMorphArr = new Float32Array(MAXN * 2);
+const iNodeAttr = new THREE.InstancedBufferAttribute(iNodeArr, 4), iMorphAttr = new THREE.InstancedBufferAttribute(iMorphArr, 2);
+iNodeAttr.setUsage(THREE.DynamicDrawUsage); iMorphAttr.setUsage(THREE.DynamicDrawUsage);
+terrGeo.setAttribute('iNode', iNodeAttr); terrGeo.setAttribute('iMorph', iMorphAttr); terrGeo.instanceCount = 0;
+const terrMesh = new THREE.Mesh(terrGeo, new THREE.ShaderMaterial({ uniforms: U, vertexShader: TERR_V, fragmentShader: TERR_F, side: THREE.DoubleSide }));
+terrMesh.frustumCulled = false; scene.add(terrMesh);
+
+// Sea mesh: rings from 0.3 m to 40 km
+const seaGeo = new THREE.BufferGeometry();
+{
+  const NRs = 90, NSs = 128, pos = [0, 0, 0], idx = [], q = Math.pow(40000 / 0.3, 1 / (NRs - 1));
+  for (let i = 0, s = 0.3; i < NRs; i++, s *= q) for (let j = 0; j < NSs; j++) pos.push(s, (j + 0.5) / NSs * 2 * PI, 0);
+  const at = (i, j) => 1 + i * NSs + ((j + NSs) % NSs);
+  for (let j = 0; j < NSs; j++) idx.push(0, at(0, j), at(0, j + 1));
+  for (let i = 0; i < NRs - 1; i++) for (let j = 0; j < NSs; j++) { const a = at(i, j), b = at(i, j + 1), c = at(i + 1, j), d = at(i + 1, j + 1); idx.push(a, c, d, a, d, b); }
+  seaGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); seaGeo.setIndex(idx);
+}
+const seaMesh = new THREE.Mesh(seaGeo, new THREE.ShaderMaterial({ uniforms: U, vertexShader: SEA_V, fragmentShader: SEA_F, side: THREE.DoubleSide, extensions: { derivatives: true } }));
+seaMesh.frustumCulled = false; scene.add(seaMesh);
+
+// ------------------------------------ detail tiers ----------------------------------------
+// Buildings, landmarks, posts and the far forest stand-ins live in four merged meshes, one per
+// detail tier. Every vertex carries its cluster's centre and that tier's distance band; the vertex
+// shader drops a cluster outside its band, so each cluster draws one tier, and nothing past the
+// view distance (haze cut-off, or the ground cap with haze off) is drawn at all.
+const TIER_TINT = [[0.2, 0.9, 0.35], [0.25, 0.5, 1.0], [1.0, 0.82, 0.15], [1.0, 0.25, 0.2]];
+const BANDS = {
+  small: [[0, 300], [300, 1000], [1000, 2500], [2500, 1e7]],
+  landmark: [[0, 400], [400, 1500], [1500, 4000], [4000, 1e7]],
+  shrine: [[0, 300], [300, 1000], [1000, 2200], [0, 0]],
+  post: [[0, 200], [200, 600], [0, 0], [0, 0]],
+  forest: [[0, 0], [0, 0], [0, 0], [1800, 1e7]],
+};
+const TREE_T = [160, 600, 1800];   // trees: full < 160 m, simple < 600 m, minimal < 1.8 km, then forest stand-ins
+const tierMeshes = [0, 1, 2, 3].map(t => { const m = new THREE.Mesh(new THREE.BufferGeometry(), lensMat({ vertexColors: true, band: true, tint: TIER_TINT[t] })); m.frustumCulled = false; m.matrixAutoUpdate = false; scene.add(m); return m; });
+const roadMesh = new THREE.Mesh(new THREE.BufferGeometry(), lensMat({ color: 0x8a6c4a, decal: 0.0015, side: THREE.DoubleSide }));
+roadMesh.frustumCulled = false; roadMesh.matrixAutoUpdate = false; scene.add(roadMesh);
+function mergeParts(parts) { // parts: [geometry (non-indexed), hex, ctr?, band?]
+  let n = 0; for (const [g] of parts) n += g.attributes.position.count;
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), withBand = parts.length && parts[0][2];
+  const ctr = withBand ? new Float32Array(n * 3) : null, band = withBand ? new Float32Array(n * 2) : null; const c = new THREE.Color();
+  let o = 0;
+  for (const [g, hex, ce, bd] of parts) { c.set(hex); const p = g.attributes.position.array, nn = g.attributes.normal.array, k = p.length / 3;
+    pos.set(p, o * 3); nor.set(nn, o * 3);
+    for (let i = 0; i < k; i++) { col[(o + i) * 3] = c.r; col[(o + i) * 3 + 1] = c.g; col[(o + i) * 3 + 2] = c.b;
+      if (withBand) { ctr[(o + i) * 3] = ce[0] * Rw; ctr[(o + i) * 3 + 1] = ce[1] * Rw; ctr[(o + i) * 3 + 2] = ce[2] * Rw; band[(o + i) * 2] = bd[0]; band[(o + i) * 2 + 1] = bd[1]; } }
+    o += k; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  if (withBand) { g.setAttribute('aCtr', new THREE.BufferAttribute(ctr, 3)); g.setAttribute('aBand', new THREE.BufferAttribute(band, 2)); }
+  return g;
+}
+const ni = g => g.index ? g.toNonIndexed() : g;
+// Trees: two kinds × three near tiers, instanced. Built in metres for a nominal tree; instances scale uniformly.
+function treeGeoT(kind, t) {
+  const p = [];
+  if (t === 0) { p.push([ni(new THREE.CylinderGeometry(0.18, 0.3, kind ? 4.6 : 5, 5, 1, true).translate(0, kind ? 2.3 : 2.5, 0)), 0x5a4430]);
+    p.push(kind ? [ni(new THREE.DodecahedronGeometry(1, 0).scale(3.3, 2.8, 3.3).translate(0, 6.4, 0)), 0x6c9440] : [ni(new THREE.ConeGeometry(2.5, 10.5, 7, 1, true).translate(0, 7.65, 0)), 0x3f7238]); }
+  else if (t === 1) { p.push([ni(new THREE.CylinderGeometry(0.25, 0.3, 4, 3, 1, true).translate(0, 2, 0)), 0x5a4430]);
+    p.push(kind ? [ni(new THREE.OctahedronGeometry(1, 0).scale(3.3, 2.9, 3.3).translate(0, 6.3, 0)), 0x6c9440] : [ni(new THREE.ConeGeometry(2.5, 10.8, 5, 1, true).translate(0, 7.5, 0)), 0x3f7238]); }
+  else p.push(kind ? [ni(new THREE.ConeGeometry(3.3, 8.2, 3, 1, true).translate(0, 5.0, 0)), 0x648c3c] : [ni(new THREE.ConeGeometry(2.4, 12.4, 3, 1, true).translate(0, 6.6, 0)), 0x3b6c35]);
+  return mergeParts(p);
+}
+const TREE_MAX = 7000;
+const treeMeshes = [0, 1, 2].map(t => [0, 1].map(k => { const m = new THREE.InstancedMesh(treeGeoT(k, t), lensMat({ vertexColors: true, tint: TIER_TINT[t] }), TREE_MAX);
+  m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(TREE_MAX * 3), 3); m.frustumCulled = false; m.count = 0; m.visible = false; scene.add(m); return m; }));
+const treeTriPer = treeMeshes.map(r => r.map(m => m.geometry.attributes.position.count / 3));
+let treeDensity = 0.4, treesDirty = true, cells = [], clusters = [];
+
+// Boat, lantern, gauge pole (world placement, moved per frame; all through the lens)
+const boatMesh = (() => {
+  const sh = new THREE.Shape();
+  sh.moveTo(-1.1, -4); sh.lineTo(1.1, -4); sh.lineTo(1.25, 0.6); sh.quadraticCurveTo(1.05, 3.2, 0, 4.2); sh.quadraticCurveTo(-1.05, 3.2, -1.25, 0.6); sh.closePath();
+  const hull = new THREE.ExtrudeGeometry(sh, { depth: 1.4, bevelEnabled: false, curveSegments: 6 }); hull.rotateX(-PI / 2); hull.translate(0, -0.6, 0);
+  const tri = pts => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.computeVertexNormals(); return g; };
+  const main = tri([0, 1.5, 0, 0, 9.6, 0, 0.35, 5.2, 1.6, 0, 1.5, 0, 0.35, 5.2, 1.6, 0, 1.5, 3.4]).rotateY(0.85).translate(0, 0, -0.6);
+  const jib = tri([0, 8.9, -0.6, 0.25, 4.8, -2.2, 0, 1.2, -3.9]).rotateY(0.45);
+  const g = mergeParts([[ni(hull), 0x6b3523], [ni(new THREE.BoxGeometry(2, 0.06, 6).translate(0, 0.78, 0.3)), 0xb08a5a],
+    [ni(new THREE.CylinderGeometry(0.07, 0.11, 9.2, 6).translate(0, 5.4, -0.6)), 0x3b2a1c], [main, 0xf2ead6], [jib, 0xf2ead6],
+    [tri([0, 9.98, -0.6, 0, 9.55, -0.6, 0, 9.76, 0.6]), 0xb0342a]]);
+  const m = new THREE.Mesh(g, lensMat({ vertexColors: true, side: THREE.DoubleSide })); m.matrixAutoUpdate = false; m.frustumCulled = false; scene.add(m); return m;
+})();
+const gaugeMesh = (() => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.4, 12, 0.4, 1, 48, 1).translate(0, 6, 0), lensMat({ gauge: true, unlit: true })); m.matrixAutoUpdate = false; m.frustumCulled = false; m.visible = false; scene.add(m); return m; })();
+const lanternMesh = (() => {
+  const g = mergeParts([[ni(new THREE.SphereGeometry(1, 16, 10).scale(3.2, 4.2, 3.2).translate(0, 7.5, 0)), 0xffc46a],
+    [ni(new THREE.CylinderGeometry(1.4, 1.4, 0.4, 12, 1, true).translate(0, 3.4, 0)), 0x3b2a1c]]);
+  const m = new THREE.Mesh(g, lensMat({ vertexColors: true, unlit: true, side: THREE.DoubleSide })); m.matrixAutoUpdate = false; m.frustumCulled = false; m.visible = false; scene.add(m); return m;
+})();
+
+// Placement: a world matrix whose axes are (right, up, back) at unit vector o, height h above the walked sphere.
+const _m = new THREE.Matrix4(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
+function placeM(o, fwd, h, sx = 1, sy = 1, sz = 1, out = _m) {
+  const F = tangentize(fwd, o), R = cross(F, o);
+  out.makeBasis(_a.set(R[0] * sx, R[1] * sx, R[2] * sx), _b.set(o[0] * sy, o[1] * sy, o[2] * sy), _c.set(-F[0] * sz, -F[1] * sz, -F[2] * sz));
+  out.setPosition(o[0] * (Rw + h), o[1] * (Rw + h), o[2] * (Rw + h));
+  return out;
+}
+
+// --------------------------- props, road, trees (per Rw) ------------------------------
+const prism = (() => { const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0.5, 0.5, 0, 0.5, 0, 1, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, 0, 1, -0.5], 3));
+  g.setIndex([0, 1, 2, 3, 4, 5, 1, 3, 5, 1, 5, 2, 4, 0, 2, 4, 2, 5, 0, 4, 3, 0, 3, 1]); const n = g.toNonIndexed(); n.computeVertexNormals(); return n; })();
+function buildProps() {
+  const tierParts = [[], [], [], []], cl = [];
+  let cur = null;
+  const begin = (ctr, bands) => { cur = { ctr, bands, tris: [0, 0, 0, 0] }; cl.push(cur); };
+  const add = (t, geo, hex, o, fwd, x, y, z, yaw = 0, sink = 0.4) => { // local offset (x right, y up, z back) at the ground of o
+    if (cur.bands[t][1] <= cur.bands[t][0]) return;
+    const base = groundAt(o) - sink, M = placeM(o, fwd, base).multiply(new THREE.Matrix4().makeTranslation(x, y, z)).multiply(new THREE.Matrix4().makeRotationY(yaw));
+    const g = (geo.index ? geo.toNonIndexed() : geo.clone()); g.applyMatrix4(M); tierParts[t].push([g, hex, cur.ctr, cur.bands[t]]); cur.tris[t] += g.attributes.position.count / 3;
+  };
+  const box = (w, h, d) => new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0);
+  const DARK = 0x3a2c22;
+  const house = (o, fwd, x, z, w, d, hw, hr, wall, roof, yaw = 0) => {
+    const roofG = () => prism.clone().scale(w * 1.12, hr, d * 1.06).translate(0, hw + 0.4, 0);
+    add(0, box(w, hw + 0.4, d), wall, o, fwd, x, 0, z, yaw); add(0, roofG(), roof, o, fwd, x, 0, z, yaw);
+    add(0, box(0.7, hr + 0.9, 0.7).translate(w * 0.25, hw + 0.4, d * 0.1), 0x7d6a5a, o, fwd, x, 0, z, yaw);
+    add(0, box(1.1, 2.0, 0.12).translate(0, 0.4, d / 2 + 0.02), DARK, o, fwd, x, 0, z, yaw);
+    for (const sx of [-1, 1]) add(0, box(0.9, 0.8, 0.12).translate(sx * w * 0.3, 1.8, d / 2 + 0.02), 0x2a3440, o, fwd, x, 0, z, yaw);
+    add(1, box(w, hw + 0.4, d), wall, o, fwd, x, 0, z, yaw); add(1, roofG(), roof, o, fwd, x, 0, z, yaw);
+    add(2, box(w, hw + 0.4 + hr * 0.5, d), roof, o, fwd, x, 0, z, yaw);
+  };
+  const standIn = (hs, fwd) => { // a few blocks standing for a group of houses
+    for (let i = 0; i < hs.length; i += 4) { const grp = hs.slice(i, i + 4); const o = norm(grp.reduce((a, h) => lin(a, 1, h.o, 1), [0, 0, 0]));
+      const hh = grp.reduce((a, h) => a + h.hw + h.hr * 0.6, 0) / grp.length; add(3, box(16, hh + 0.4, 24), grp[0].roof, o, fwd, 0, 0, 0, 0.3); }
+  };
+  const rnd = (s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; })(20261127);
+  const WALL = [0xe8e0cc, 0xd9c49a, 0xcfc7b8, 0xb9a37e], ROOF = [0x8e3b2c, 0x6e4a35, 0x5a5f66, 0x9b5a34];
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  // kilometre posts
+  for (let u = 1000; u < G.L; u += 1000) { const q = roadPt(u), t = roadTan(u), o = offsetPt(q, t, 3.6); begin(o, BANDS.post);
+    add(0, box(0.22, 1.9, 0.22), 0x6b5236, o, t, 0, 0, 0, 0, 0.3); add(0, new THREE.BoxGeometry(0.85, 0.45, 0.07).translate(0, 1.75, 0), 0xf1ede0, o, t, 0, 0, 0, 0, 0.3);
+    add(1, box(0.3, 2.0, 0.3), 0xd9d2c0, o, t, 0, 0, 0, 0, 0.3); }
+  // hamlet at the spawn
+  { const hs = []; for (let i = 0; i < 4; i++) hs.push({ o: offsetPt(roadPt(90 + i * 35), F0, (i % 2 ? 1 : -1) * (20 + rnd() * 25)), side: i % 2 ? 1 : -1, hw: 4, hr: 3, wall: pick(WALL), roof: pick(ROOF) });
+    begin(norm(hs.reduce((a, h) => lin(a, 1, h.o, 1), [0, 0, 0])), BANDS.small);
+    for (const h of hs) house(h.o, roadTan(90), 0, 0, 6, 8, h.hw, h.hr, h.wall, h.roof, h.side * PI / 2); standIn(hs, roadTan(90)); }
+  // the inn (a quarter): long house, stable, sign, well
+  { const s = G.inn, t = s.t; begin(s.o, BANDS.small);
+    house(s.o, t, 0, 0, 12, 9, 6.5, 4, 0xd9c49a, 0x7a3326, PI / 2); house(s.o, t, -2, -14, 7, 6, 3.5, 2.5, 0xb9a37e, 0x6e4a35, PI / 2);
+    add(0, box(0.25, 4, 0.25), 0x4a3a2a, s.o, t, 8, 0, 6); add(0, new THREE.BoxGeometry(1.6, 1, 0.1).translate(0, 3.4, 0), 0xc9a447, s.o, t, 8.9, 0, 6);
+    add(0, new THREE.CylinderGeometry(1.1, 1.1, 0.9, 10).translate(0, 0.45, 0), 0x8c877c, s.o, t, 6, 0, -9);
+    add(1, box(0.3, 4, 0.3), 0x4a3a2a, s.o, t, 8, 0, 6);
+    add(3, box(14, 9, 22), 0x7a3326, s.o, t, 0, 0, -6, 0, 0.3); }
+  // the Card House (half way, 450 m up a footpath): two great cards leaning together, a way between them
+  { const s0 = G.temple, toRoad = tangentize(lin(s0.q, 1, s0.o, -1), s0.o), t = cross(s0.o, toRoad); // local x points back down the path
+    begin(s0.o, BANDS.landmark);
+    const L = 40, th = 21 * D2R, zb = L * Math.sin(th), H = L * Math.cos(th), CREAM = 0xf0e6cf, RED = 0x9a2a22, INK = 0x2a2230, plinth = 0xb8ae96;
+    const card = (w, l, d, sgn, out = 0, yc = l / 2) => new THREE.BoxGeometry(w, l, d).translate(0, yc, out).rotateX(sgn * th).translate(0, 0, -sgn * zb);
+    for (const sg of [1, -1]) { // each card: cream slab, a red border panel and an ink diamond on its outer face
+      add(0, card(20, L, 0.9, sg), CREAM, s0.o, t, 0, 0, 0, 0, 0.6);
+      add(0, card(16.5, L - 4, 0.12, sg, -sg * 0.5, L / 2), RED, s0.o, t, 0, 0, 0, 0, 0.6);
+      add(0, card(14.5, L - 6, 0.14, sg, -sg * 0.56, L / 2), CREAM, s0.o, t, 0, 0, 0, 0, 0.6);
+      add(0, new THREE.BoxGeometry(5, 5, 0.16).rotateZ(PI / 4).translate(0, L / 2, -sg * 0.62).rotateX(sg * th).translate(0, 0, -sg * zb), INK, s0.o, t, 0, 0, 0, 0, 0.6);
+      add(1, card(20, L, 0.9, sg), CREAM, s0.o, t, 0, 0, 0, 0, 0.6); add(1, card(16, L - 4, 0.12, sg, -sg * 0.5, L / 2), RED, s0.o, t, 0, 0, 0, 0, 0.6);
+      add(2, card(20, L, 1.2, sg), CREAM, s0.o, t, 0, 0, 0, 0, 0.6); }
+    add(0, box(30, 2.6, 2 * zb + 12), plinth, s0.o, t, 0, 0, 0, 0, 1.6); add(0, box(8, 1.6, 4), plinth, s0.o, t, 17, 0, 0, 0, 1.6);
+    add(1, box(30, 2.6, 2 * zb + 12), plinth, s0.o, t, 0, 0, 0, 0, 1.6);
+    add(3, prism.clone().scale(2 * zb + 1.5, H, 20), CREAM, s0.o, t, 0, 0, 0, PI / 2, 0.6); }
+  // the shrine (three quarters): four posts, a pyramid roof, a stone
+  { const s = G.shrine, t = s.t; begin(s.o, BANDS.shrine);
+    for (const [x, z] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) add(0, box(0.3, 3, 0.3), 0x6b4a2a, s.o, t, x, 0, z);
+    add(0, new THREE.ConeGeometry(3.2, 2.2, 4).rotateY(PI / 4).translate(0, 4.0, 0), 0x7a3326, s.o, t, 0, 0, 0); add(0, box(0.9, 1.2, 0.6), 0x9a958a, s.o, t, 0, 0, 0);
+    for (const x of [-1.6, 1.6]) add(1, box(0.35, 3, 0.35), 0x6b4a2a, s.o, t, x, 0, 0);
+    add(1, new THREE.ConeGeometry(3.2, 2.2, 4).rotateY(PI / 4).translate(0, 4.0, 0), 0x7a3326, s.o, t, 0, 0, 0);
+    add(2, new THREE.ConeGeometry(3, 5, 4).rotateY(PI / 4).translate(0, 2.5, 0), 0x7a3326, s.o, t, 0, 0, 0); }
+  // the destination village
+  { const s = G.dest, hs = [];
+    for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, along = -110 + rnd() * 200, q = roadPt(G.L + along), t = roadTan(G.L + along);
+      hs.push({ o: offsetPt(q, t, side * (14 + rnd() * 50)), t, side, w: 5 + rnd() * 3, d: 6 + rnd() * 4, hw: 3.5 + rnd() * 2, hr: 2.4 + rnd() * 1.2, wall: pick(WALL), roof: pick(ROOF) }); }
+    begin(s.q, BANDS.small);
+    for (const h of hs) house(h.o, h.t, 0, 0, h.w, h.d, h.hw, h.hr, h.wall, h.roof, h.side * PI / 2); standIn(hs, s.t);
+    // and its beacon tower: a landmark, so it keeps detail farther out
+    const bt = gc(s.q, s.t, 140 / Rw); begin(bt, BANDS.landmark);
+    add(0, new THREE.CylinderGeometry(4.2, 5.2, 40, 14).translate(0, 20, 0), 0xa29c8e, bt, s.t, 0, 0, 0); add(0, new THREE.CylinderGeometry(5.6, 5.6, 0.7, 14).translate(0, 40, 0), 0x8a8478, bt, s.t, 0, 0, 0);
+    add(0, new THREE.CylinderGeometry(3.2, 3.2, 4, 10).translate(0, 42, 0), 0xffd27a, bt, s.t, 0, 0, 0); add(0, new THREE.ConeGeometry(4.6, 8, 14).translate(0, 48, 0), 0x7d3428, bt, s.t, 0, 0, 0);
+    add(1, new THREE.CylinderGeometry(4.2, 5.2, 40, 8).translate(0, 20, 0), 0xa29c8e, bt, s.t, 0, 0, 0); add(1, new THREE.CylinderGeometry(3.2, 3.2, 4, 6).translate(0, 42, 0), 0xffd27a, bt, s.t, 0, 0, 0);
+    add(1, new THREE.ConeGeometry(4.6, 8, 8).translate(0, 48, 0), 0x7d3428, bt, s.t, 0, 0, 0);
+    add(2, box(9, 44, 9), 0xa29c8e, bt, s.t, 0, 0, 0); add(2, new THREE.ConeGeometry(6.4, 8, 4).rotateY(PI / 4).translate(0, 48, 0), 0x7d3428, bt, s.t, 0, 0, 0);
+    add(3, box(8, 44, 8), 0xa29c8e, bt, s.t, 0, 0, 0); add(3, new THREE.ConeGeometry(5.6, 8, 4).rotateY(PI / 4).translate(0, 48, 0), 0x7d3428, bt, s.t, 0, 0, 0); }
+  // road strip, 4 m wide, draped on the heightmap every 4 m
+  const pos = [], nor = [], idx = []; const n = Math.ceil(G.L / 4) + 1;
+  for (let i = 0; i < n; i++) { const u = Math.min(G.L, i * 4), q = roadPt(u), t = roadTan(u);
+    for (const lat of [-2, 2]) { const o = offsetPt(q, t, lat), h = groundAt(o) + 0.18; pos.push(o[0] * (Rw + h), o[1] * (Rw + h), o[2] * (Rw + h)); nor.push(o[0], o[1], o[2]); } }
+  for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 3, a, a + 3, a + 2); }
+  { // the footpath to the Card House, 2.4 m wide
+    const u = G.temple.u, base = pos.length / 3, sg = Math.sign(G.temple.lat), A = Math.abs(G.temple.lat), m = Math.ceil((A - 22) / 4);
+    for (let i = 0; i <= m; i++) { const lat = sg * (1.5 + (A - 23.5) * i / m);
+      for (const du of [-1.2, 1.2]) { const o = offsetPt(roadPt(u + du), roadTan(u + du), lat), h = groundAt(o) + 0.16; pos.push(o[0] * (Rw + h), o[1] * (Rw + h), o[2] * (Rw + h)); nor.push(o[0], o[1], o[2]); } }
+    for (let i = 0; i < m; i++) { const a = base + i * 2; idx.push(a, a + 1, a + 3, a, a + 3, a + 2); } }
+  const road = new THREE.BufferGeometry(); road.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); road.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); road.setIndex(idx);
+  return { tierParts, clusters: cl, road, begin: (c, b) => begin(c, b), add };
+}
+// Trees in 300 m cells along the road. Each cell keeps its own instance blocks; the instanced tier
+// meshes are refilled from those blocks only when a cell changes tier (a copy, never a rebuild).
+function buildTrees(pp) {
+  const rnd = (s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; })(777);
+  const byKey = new Map(); let tries = 0, total = 0;
+  while (total < TREE_MAX && tries++ < 90000) {
+    const u = rnd() * G.L * 1.05, lat = (rnd() - 0.5) * 2 * (300 + 2700 * rnd());
+    const o = offsetPt(roadPt(u), roadTan(u), lat);
+    if (Math.abs(lat) < 16) continue;
+    if (Math.abs(u - G.temple.u) < 16 && lat * Math.sign(G.temple.lat) > 0 && Math.abs(lat) < Math.abs(G.temple.lat) + 30) continue;   // keep the footpath clear
+    const s = sampleH(o); if (s[0] < 2.2 || s[0] > 300 || dot([s[1], s[2], s[3]], o) < 0.95) continue;
+    let near = false; for (const f of G.clear) if (Rw * angle(o, f) < 120) { near = true; break; } if (near) continue;
+    const k = Rw / 1300; if (fbm(o[0] * k + 5, o[1] * k, o[2] * k - 3, 2) < 0.5 && rnd() > 0.05) continue;
+    const key = Math.floor(u / 300) * 1000 + Math.floor(lat / 300) + 500;
+    let c = byKey.get(key); if (!c) { c = { trees: [] }; byKey.set(key, c); }
+    c.trees.push({ o, t: roadTan(u), h: s[0], kind: rnd() < 0.55 ? 0 : 1, sc: 0.75 + rnd() * 0.6, tint: [0.85 + rnd() * 0.3, 0.85 + rnd() * 0.3, 0.8 + rnd() * 0.25] }); total++;
+  }
+  const out = [];
+  for (const c of byKey.values()) {
+    const ctr = norm(c.trees.reduce((a, t) => lin(a, 1, t.o, 1), [0, 0, 0]));
+    const cell = { ctr, tier: -1, n: [0, 0], mats: [], cols: [] };
+    for (let k = 0; k < 2; k++) { const ts = c.trees.filter(t => t.kind === k); cell.n[k] = ts.length; cell.mats[k] = new Float32Array(ts.length * 16); cell.cols[k] = new Float32Array(ts.length * 3);
+      ts.forEach((t, i) => { placeM(t.o, t.t, t.h - 0.6, t.sc, t.sc, t.sc).toArray(cell.mats[k], i * 16); cell.cols[k].set(t.tint, i * 3); }); }
+    // far stand-in: the cell's first trees as squat dark masses
+    pp.begin(ctr, BANDS.forest);
+    for (const t of c.trees.slice(0, 8)) pp.add(3, new THREE.ConeGeometry(4.2 * t.sc, 11 * t.sc, 4, 1, true).translate(0, 6.2 * t.sc, 0), 0x355f30, t.o, t.t, 0, 0, 0, 0, 0.6);
+    out.push(cell);
+  }
+  return out;
+}
+const visCut = () => hazeOn ? Math.min(1.2 * hazeKm * 1000, capM) : capM;
+function updateTrees() {
+  const vc = visCut(); let changed = treesDirty;
+  for (const c of cells) { const s = Rw * angle(P.p, c.ctr); const t = s >= vc ? 4 : s < TREE_T[0] ? 0 : s < TREE_T[1] ? 1 : s < TREE_T[2] ? 2 : 3; if (t !== c.tier) { c.tier = t; changed = true; } }
+  if (!changed) return;
+  treesDirty = false;
+  for (let t = 0; t < 3; t++) for (let k = 0; k < 2; k++) {
+    const m = treeMeshes[t][k], ma = m.instanceMatrix.array, ca = m.instanceColor.array; let o = 0;
+    for (const c of cells) if (c.tier === t) { const n = Math.floor(c.n[k] * treeDensity); if (!n) continue; ma.set(c.mats[k].subarray(0, n * 16), o * 16); ca.set(c.cols[k].subarray(0, n * 3), o * 3); o += n; }
+    m.count = o; m.visible = o > 0;
+    m.instanceMatrix.updateRange.count = o * 16; m.instanceColor.updateRange.count = o * 3; m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true;
+  }
+}
+function applyTreeDensity() { treesDirty = true; }
+
+// ------------------------------ the walked globes, one per Rw ------------------------------
+// All four are built at load, so switching Rw is a swap of references, not a rebuild.
+let maxDepth = 9, faceLen = 1, nodeCache = new Map();
+const worlds = {}; let curWorld = null;
+function makeWorld(km) {
+  Rw = km * 1000; HM = new Float32Array(HW * HH * 4); buildDefs(); genHeightmap();
+  const tex = new THREE.DataTexture(HM, HW, HH, THREE.RGBAFormat, THREE.FloatType);
+  tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
+  const pp = buildProps(), cellsW = buildTrees(pp);
+  return { km, Rw, G, HM, tex, cache: new Map(), faceLen: Rw * PI / 2, maxDepth: Math.max(1, Math.ceil(Math.log2(Rw * PI / 2 / 40))),
+    tiers: pp.tierParts.map(p => mergeParts(p)), road: pp.road, clusters: pp.clusters, cells: cellsW };
+}
+function useWorld(w) {
+  curWorld = w; Rw = w.Rw; G = w.G; HM = w.HM; U.uRw.value = Rw; U.uHeight.value = w.tex;
+  faceLen = w.faceLen; maxDepth = w.maxDepth; nodeCache = w.cache;
+  tierMeshes.forEach((m, t) => { m.geometry = w.tiers[t]; }); roadMesh.geometry = w.road;
+  cells = w.cells; clusters = w.clusters; for (const c of cells) c.tier = -1; treesDirty = true;
+  fillTrips();
+}
+
+// ------------------------------------ CDLOD selection --------------------------------------
+const rangeAt = dp => 6.4 * faceLen / (1 << dp);
+let nDraw = 0, capM = 8000;
+const frustum = new THREE.Frustum(), _sph = new THREE.Sphere(), _pv = new THREE.Matrix4();
+function nodeData(f, dp, ix, iy) {
+  const key = ((f * 16 + dp) * 4096 + ix) * 4096 + iy;
+  let nd = nodeCache.get(key); if (nd) return nd;
+  const span = 2 / (1 << dp), a0 = -1 + ix * span, b0 = -1 + iy * span;
+  const c = faceDirJS(f, a0 + span / 2, b0 + span / 2);
+  let rad = 0, hmin = 1e9, hmax = -1e9;
+  for (let j = 0; j <= 2; j++) for (let i = 0; i <= 2; i++) {
+    const a = a0 + span * i / 2, b = b0 + span * j / 2;
+    if ((i !== 1) && (j !== 1)) rad = Math.max(rad, angle(c, faceDirJS(f, a, b)));
+    const h = fetchFaceJS(f, a, b)[0]; hmin = Math.min(hmin, h); hmax = Math.max(hmax, h);
+  }
+  nd = { a0, b0, span, c, rad: rad * Rw * 1.02, hmin, hmax };
+  if (nodeCache.size > 60000) nodeCache.clear();
+  nodeCache.set(key, nd); return nd;
+}
+const camF = { p: null, E: null, N: null };
+function lensCPU(xh, h) { // the same lens as the shader, in doubles (render side only)
+  const C = camF.p, D = lin(xh, 1, C, -1), aw = 2 * Math.asin(Math.min(1, len(D) / 2)), s = Rw * aw;
+  const t = lin(D, 1, C, -dot(D, C)), tl = len(t), Rv = VIEW.Rv;
+  const dx = tl > 1e-15 ? dot(t, camF.E) / tl : 0, dn = tl > 1e-15 ? dot(t, camF.N) / tl : 0;
+  const av = s / Rv, H = (Rv + h) * Math.sin(av);
+  return [H * dx, h - 2 * (Rv + h) * Math.sin(av / 2) ** 2, -H * dn, s];
+}
+let lodH = 1.7;
+function visit(f, dp, ix, iy) {
+  const nd = nodeData(f, dp, ix, iy);
+  const sC = Rw * angle(camF.p, nd.c), minS = Math.max(0, sC - nd.rad);
+  if (minS > capM) return;
+  const L = lensCPU(nd.c, (nd.hmin + nd.hmax) / 2);
+  const sFar = Math.min(sC + nd.rad, PI * Rw * 0.98), sw = Rw * Math.sin(sFar / Rw);
+  const stretch = sw > 1 ? Math.min(4, Math.max(1, VIEW.Rv * Math.sin(sFar / VIEW.Rv) / sw)) : 4;
+  _sph.center.set(L[0], L[1], L[2]); _sph.radius = nd.rad * stretch + (nd.hmax - nd.hmin) / 2 + 40;
+  if (!frustum.intersectsSphere(_sph)) return;
+  if (dp < maxDepth && Math.hypot(minS, lodH) < rangeAt(dp + 1)) {
+    visit(f, dp + 1, ix * 2, iy * 2); visit(f, dp + 1, ix * 2 + 1, iy * 2); visit(f, dp + 1, ix * 2, iy * 2 + 1); visit(f, dp + 1, ix * 2 + 1, iy * 2 + 1);
+    return;
+  }
+  if (nd.hmax < -15 || nDraw >= MAXN) return;   // wholly under the sea: the sea covers it
+  const o = nDraw * 4; iNodeArr[o] = nd.a0; iNodeArr[o + 1] = nd.b0; iNodeArr[o + 2] = nd.span; iNodeArr[o + 3] = f;
+  iMorphArr[nDraw * 2] = 0.8 * rangeAt(dp); iMorphArr[nDraw * 2 + 1] = rangeAt(dp); nDraw++;
+}
+function selectTerrain() {
+  nDraw = 0;
+  _pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(_pv);
+  for (let f = 0; f < 6; f++) visit(f, 0, 0, 0);
+  terrGeo.instanceCount = nDraw;
+  iNodeAttr.updateRange.count = nDraw * 4; iMorphAttr.updateRange.count = nDraw * 2;
+  iNodeAttr.needsUpdate = iMorphAttr.needsUpdate = true;
+}
+
+// ------------------------------------- sky palette ----------------------------------------
+const PAL = [ // [sun elevation, zenith, horizon, sun-side horizon, sun disc]
+  [-18, [0.010, 0.014, 0.035], [0.030, 0.034, 0.060], [0.040, 0.036, 0.060], [0, 0, 0]],
+  [-10, [0.030, 0.045, 0.110], [0.10, 0.10, 0.17], [0.22, 0.13, 0.15], [0, 0, 0]],
+  [-4, [0.08, 0.12, 0.27], [0.38, 0.31, 0.37], [0.78, 0.40, 0.28], [0.3, 0.1, 0.05]],
+  [0, [0.16, 0.24, 0.47], [0.74, 0.58, 0.50], [1.00, 0.56, 0.30], [1.0, 0.55, 0.25]],
+  [5, [0.24, 0.37, 0.65], [0.84, 0.77, 0.67], [1.00, 0.74, 0.46], [1.0, 0.80, 0.55]],
+  [20, [0.27, 0.45, 0.77], [0.78, 0.83, 0.86], [0.93, 0.90, 0.82], [1.0, 0.95, 0.85]],
+  [90, [0.25, 0.43, 0.78], [0.76, 0.82, 0.87], [0.86, 0.88, 0.88], [1.0, 0.97, 0.9]],
+];
+function palette(e) {
+  let i = 0; while (i < PAL.length - 2 && e > PAL[i + 1][0]) i++;
+  const a = PAL[i], b = PAL[i + 1], t = Math.min(1, Math.max(0, (e - a[0]) / (b[0] - a[0])));
+  const mix = k => a[k].map((v, j) => v + (b[k][j] - v) * t);
+  return { zen: mix(1), hor: mix(2), side: mix(3), disc: mix(4) };
+}
+
+/* ======================================================================================
+   FRAME
+   ==================================================================================== */
+const keys = new Set();
+let hazeOn = true, hazeKm = 6, zoom = 1, last = performance.now(), boat = { D: 60, v: 5, run: true };
+function updatePlayer(dt) {
+  if (msgT > 0) msgT -= dt;
+  if (auto) {
+    const ds = Math.min(auto.remain, auto.speed * dt);
+    moveAlong(P.f, ds); T.time += dt; auto.remain -= ds;
+    if (auto.remain <= 1e-6) { if (auto.wrap) say(`Back at the start: ${(Rw * angle(P.p, auto.start)).toFixed(2)} m from where you set off, after ${(auto.total / 1000).toFixed(2)} km (2πR_w).`, 12); auto = null; }
+    return;
+  }
+  if (lift) { updateLift(dt); return; }
+  if (cart) {
+    if (keys.has('KeyW') || keys.has('KeyA') || keys.has('KeyS') || keys.has('KeyD')) { cart = null; $('cartBtn').setAttribute('aria-pressed', 'false'); say('You get down from the cart.'); return; }
+    const du = Math.min(CART_V * dt, G.L - cart.u); cart.u += du; T.dist += du; if (du > 0) T.time += dt;
+    const q = roadPt(cart.u), t = roadTan(cart.u); setPose(q, rotAbout(t, q, -cart.yaw));
+    if (cart.u >= G.L && !cart.done) { cart.done = true; say('The cart has reached the village.'); }
+    return;
+  }
+  let f = 0, s = 0;
+  if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1;
+  if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
+  if (keys.has('KeyD') || keys.has('ArrowRight')) s += 1;
+  if (keys.has('KeyA') || keys.has('ArrowLeft')) s -= 1;
+  if (f || s) { const a = Math.atan2(s, f), m = lin(P.f, Math.cos(a), P_E(), Math.sin(a)); moveAlong(m, SPEEDS[mode] * dt); T.time += dt; }
+}
+function drift(dt) { if (W.wind > 0) { const t = bearingVec(P.p, W.windDir); const keep = P.f; moveAlong(t, W.wind * dt); void keep; } }
+function updateLift(dt) {
+  const L = lift, g = groundAt(P.p);
+  if (L.kind === 'lantern') {
+    if (L.phase === 'rise') { L.alt += 2.5 * dt; if (L.alt >= L.top) { L.alt = L.top; L.phase = 'hang'; L.t = 40; } }
+    else if (L.phase === 'hang') { L.t -= dt; if (L.t <= 0) L.phase = 'sink'; }
+    else { L.alt -= 1.5 * dt; }
+    drift(dt);
+    if (L.phase === 'sink' && L.alt <= groundAt(P.p) + 1.7) { lift = null; say('The lantern settles; you are down.'); }
+  } else if (L.kind === 'glide') {
+    const sink = 2.0; L.alt -= sink * dt; moveAlong(P.f, W.ratio * sink * dt); T.time += dt; drift(dt);
+    if (keys.has('KeyA')) turn(-1.0 * dt); if (keys.has('KeyD')) turn(1.0 * dt);
+    if (L.alt <= g + 1.7) { lift = null; say('You land from the glide.'); }
+  } else if (L.kind === 'fall') {
+    L.vz += 9.81 * dt; L.alt -= L.vz * dt; drift(dt);
+    if (L.alt <= g + 1.7) { lift = null; say(`You drop to the ground (hitting it at ${L.vz.toFixed(1)} m/s).`); }
+  }
+}
+function lightLantern() {
+  if (lift || cart || auto) return say('The lantern lights only from standing ground.');
+  const g = groundAt(P.p); lift = { kind: 'lantern', phase: 'rise', alt: g + 1.7, top: g + W.cap };
+  say(`The lantern swells and lifts: up to ${W.cap} m above here.`);
+}
+function letGo() {
+  if (!lift || lift.kind === 'glide' || lift.kind === 'fall') return;
+  lift = W.glide ? { kind: 'glide', alt: lift.alt } : { kind: 'fall', alt: lift.alt, vz: 0 };
+  say(W.glide ? 'You let go and feather-fall: steer with the mouse and A/D.' : 'You let go, and fall.');
+}
+function rideCart() {
+  if (cart) { cart = null; $('cartBtn').setAttribute('aria-pressed', 'false'); return; }
+  if (lift) return;
+  auto = null; const u = Math.max(0, Math.min(G.L, Rw * Math.atan2(dot(P.p, F0), dot(P.p, P0))));
+  cart = { u, yaw: 0 }; $('cartBtn').setAttribute('aria-pressed', 'true'); say('You climb up beside the carter. The cart drives the road; look about as you like.');
+}
+
+function updateBoat(dt, now) {
+  if (boat.run) boat.D += boat.v * dt;
+  const a = boat.D / Rw, b = lin(P0, Math.cos(a), F0, -Math.sin(a)), fwd = lin(P0, -Math.sin(a), F0, -Math.cos(a));
+  placeM(b, fwd, 0, 1, 1, 1, boatMesh.matrix);
+  boatMesh.matrix.multiply(_m.makeRotationZ(Math.sin(now * 0.9) * 0.04)); boatMesh.matrixWorldNeedsUpdate = true;
+  placeM(b, fwd, 0, 1, 1, 1, gaugeMesh.matrix); gaugeMesh.matrixWorldNeedsUpdate = true;
+  return b;
+}
+function updateLiftMeshes() {
+  lanternMesh.visible = !!(lift && lift.kind === 'lantern');
+  if (lanternMesh.visible) { placeM(P.p, P.f, lift.alt - 1.0, 1, 1, 1, lanternMesh.matrix); lanternMesh.matrixWorldNeedsUpdate = true; }
+}
+function updateAxisGlow() {
+  const lat = latOf(P.p), nt = northAt(P.p);
+  U.uAxisN.value.set(dot(nt, camF.E), 0, -dot(nt, camF.N));
+  if (!axisOn) { U.uAxisK.value.set(0, 1, 1); return; }
+  const f = smooth(-2, 20, lat) * (0.35 + 0.65 * Math.pow(Math.max(lat, 0) / 90, 1.3)), hazeSoft = hazeOn ? 0.55 + 0.45 * smooth(2, 10, hazeKm) : 1;
+  U.uAxisK.value.set(0.42 * f * hazeSoft, (3 + 9 * Math.max(lat, 0) / 90) * D2R, (hazeOn ? 0.62 : 0.5));
+}
+
+const FT = { t: [], fi: [], js: [] };
+function record(now, fi, js) { FT.t.push(now); FT.fi.push(fi); FT.js.push(js); while (FT.t.length && now - FT.t[0] > 10000) { FT.t.shift(); FT.fi.shift(); FT.js.shift(); } }
+function stats(arr) { if (!arr.length) return { max: 0, p99: 0 }; const s = arr.slice().sort((a, b) => a - b); return { max: s[s.length - 1], p99: s[Math.min(s.length - 1, Math.floor(s.length * 0.99))] }; }
+
+let hudT = 0, fpsN = 0, fpsT = 0, fps = 0;
+function frame(now) { tick(now); requestAnimationFrame(frame); }
+function tick(now) {
+  const t0 = performance.now(), fi = now - last, dt = Math.min(0.1, fi / 1000); last = now;
+  updatePlayer(dt);
+  const eye = eyeAlt(), g = groundAt(P.p);
+  updateBoat(dt, now / 1000); updateLiftMeshes();
+  // camera frame: up = P.p, forward = P.f, right = f × p
+  camF.p = P.p; camF.N = P.f; camF.E = P_E();
+  U.uC.value.set(...camF.p); U.uN.value.set(...camF.N); U.uE.value.set(...camF.E);
+  U.uCamH.value = eye; lodH = Math.max(1, eye - g); U.uLodH.value = lodH; U.uRv.value = VIEW.Rv; U.uTime.value = now / 1000;
+  const sc = [dot(SS, camF.E), dot(SS, camF.p), -dot(SS, camF.N)]; U.uSunCam.value.set(...sc);
+  const pal = palette(sunElev(P.p));
+  U.uHaze.value.setRGB(...pal.hor); U.uHazeSun.value.setRGB(...pal.side); SKYU.uZen.value.setRGB(...pal.zen); SKYU.uSunDisc.value.setRGB(...pal.disc);
+  SKYU.uDip.value = Math.acos(VIEW.Rv / (VIEW.Rv + Math.max(eye, 0.01)));
+  U.uHazeK.value = hazeOn ? 3.912 / (hazeKm * 1000) : 0; U.uCap.value = capM; U.uVisCut.value = visCut();
+  camera.fov = 60 / zoom; camera.updateProjectionMatrix();
+  camera.position.set(0, eye, 0); camera.up.set(0, 1, 0); camera.lookAt(0, eye + Math.sin(P.pitch * D2R), -Math.cos(P.pitch * D2R)); camera.updateMatrixWorld();
+  sky.position.copy(camera.position);
+  selectTerrain(); updateTrees(); updateAxisGlow();
+  renderer.render(scene, camera);
+  const js = performance.now() - t0;
+  record(now, fi, js);
+  fpsN++; if (now - fpsT > 500) { fps = fpsN * 1000 / (now - fpsT); fpsN = 0; fpsT = now; }
+  if (now - hudT > 250) { hud(); hudT = now; }
+}
+
+/* ---------------------------------------- HUD ------------------------------------------- */
+const fmtD = m => !isFinite(m) ? '—' : Math.abs(m) < 1000 ? m.toFixed(Math.abs(m) < 10 ? 2 : 0) + ' m' : (m / 1000).toFixed(Math.abs(m) < 1e4 ? 2 : 1) + ' km';
+const fmtMin = s => { const m = s / 60; return m < 100 ? m.toFixed(1) : (m / 60).toFixed(1) + 'h'; };
+function fmtT(sec) { if (sec < 90) return sec.toFixed(0) + ' s'; const m = sec / 60; return m < 90 ? m.toFixed(1) + ' min' : (m / 60).toFixed(2) + ' h'; }
+const COMP = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+function hiddenDrawn(s, h) { const Rv = VIEW.Rv, b = s / Rv - Math.acos(Rv / (Rv + h)); return b <= 0 ? 0 : Rv * (1 / Math.cos(b) - 1); }
+function fillTrips() {
+  const modes = [['Walk', 2.5], ['Run', 6], ['Sprint', 8], ['Cart', 5.5], ['Horse', 11]], trips = [['16°', 16], ['30°', 30], ['53°', 53], ['Pole–pole', 180]];
+  $('trips').innerHTML = '<tr><th>m/s</th>' + trips.map(([n, deg]) => `<th>${n}<br>${fmtD(Rw * deg * D2R)}</th>`).join('') + '</tr>' +
+    modes.map(([n, v]) => `<tr><td>${n} ${v}</td>` + trips.map(([, deg]) => { const d = Rw * deg * D2R; return `<td>${fmtMin(d / v)}/${fmtMin(1.3 * d / v)}</td>`; }).join('') + '</tr>').join('');
+}
+function boatInfo() { const a = boat.D / Rw, b = lin(P0, Math.cos(a), F0, -Math.sin(a)), s = Rw * angle(P.p, b), e = eyeAlt();
+  return { s, hidden: hiddenDrawn(s, e), gone: VIEW.Rv * (Math.acos(VIEW.Rv / (VIEW.Rv + e)) + Math.acos(VIEW.Rv / (VIEW.Rv + 10))) }; }
+function modeName() {
+  if (auto) return auto.wrap ? 'running round the world' : `autorun ${auto.speed} m/s`;
+  if (lift) return lift.kind === 'lantern' ? `sky-lantern (${lift.phase}${lift.phase === 'hang' ? ' ' + lift.t.toFixed(0) + ' s' : ''})` : lift.kind === 'glide' ? `gliding ${W.ratio}:1` : 'falling';
+  if (cart) return `cart ${CART_V} m/s, ${fmtD(cart.u)} along the road`;
+  return `${mode} ${SPEEDS[mode]} m/s`;
+}
+const SEA_TRIS = 128 * 89 * 2 + 128;
+function drawnCounts() { // triangles that survive the tier bands and the view distance (CPU mirror of the shader test)
+  const vc = visCut(); let built = 0, trees = 0;
+  for (const c of clusters) { const s = Rw * angle(P.p, c.ctr); for (let t = 0; t < 4; t++) if (c.tris[t] && s >= c.bands[t][0] && s < Math.min(c.bands[t][1], vc)) built += c.tris[t]; }
+  treeMeshes.forEach((r, t) => r.forEach((m, k) => { if (m.visible) trees += m.count * treeTriPer[t][k]; }));
+  const ground = nDraw * 128, road = roadMesh.geometry.index ? roadMesh.geometry.index.count / 3 : 0;
+  return { ground, sea: SEA_TRIS, trees, built, road, total: ground + SEA_TRIS + trees + built + road, calls: renderer.info.render.calls, sent: renderer.info.render.triangles };
+}
+function hud() {
+  const e = eyeAlt(), g = groundAt(P.p), se = sunElev(P.p), hd = bearingOf(P.p, P.f), bi = boatInfo(), ft = stats(FT.fi), js = stats(FT.js);
+  const info = renderer.info.render;
+  $('readout').innerHTML =
+    `<span><b>R<sub>w</sub></b> ${fmtD(Rw)} walked · <b>R<sub>v</sub></b> ${fmtD(VIEW.Rv)} drawn · <b>lat</b> ${latOf(P.p).toFixed(2)}° <b>lon</b> ${lonOf(P.p).toFixed(2)}° · <b>heading</b> ${hd.toFixed(0)}° ${COMP[Math.round(hd / 22.5) % 16]}</span>` +
+    `<span><b>sun</b> ${se.toFixed(2)}° up (falls ${(180 / (PI * Rw / 1000)).toFixed(2)}°/km towards night) · <b>eye</b> ${fmtD(e)} above sea, ${fmtD(e - g)} above ground</span>` +
+    `<span><b>moving</b> ${modeName()} · <b>haze</b> ${hazeOn ? hazeKm + ' km' : 'off'} · <b>ground cap</b> ${(capM / 1000).toFixed(1)} km${zoom > 1 ? ' · <b>spyglass ×7</b>' : ''}</span>` +
+    `<span><b>frame</b> max ${ft.max.toFixed(1)} / p99 ${ft.p99.toFixed(1)} ms (10 s) · <b>script</b> max ${js.max.toFixed(1)} ms · ${fps.toFixed(0)} fps · ${info.calls} draws · ${(info.triangles / 1000).toFixed(0)}k tris</span>` +
+    (() => { const s = Rw * angle(P.p, G.temple.o), b = bearingOf(P.p, tangentize(lin(G.temple.o, 1, P.p, -1), P.p)); return `<span><b>Card House</b> ${fmtD(s)} off, bearing ${b.toFixed(0)}° · <b>village beacon</b> ${fmtD(Rw * angle(P.p, G.dest.q))}</span>`; })() +
+    (() => { const d = drawnCounts(); return `<span><b>drawn</b> ${(d.total / 1000).toFixed(1)}k tris after tiers: ground ${(d.ground / 1000).toFixed(1)}k · sea ${(d.sea / 1000).toFixed(1)}k · trees ${(d.trees / 1000).toFixed(1)}k · buildings ${(d.built / 1000).toFixed(1)}k · road ${(d.road / 1000).toFixed(1)}k</span>`; })() +
+    `<span><b>boat</b> ${fmtD(bi.s)} off, ${bi.hidden < 10 ? bi.hidden.toFixed(2) + ' m of 10 m hidden (drawn)' : 'wholly below the drawn horizon'}</span>` +
+    (msgT > 0 ? `<span class="msg">${msg}</span>` : '');
+  $('bDist').textContent = fmtD(bi.s); $('bHide').textContent = bi.hidden < 10 ? bi.hidden.toFixed(2) + ' m of 10 m' : 'all of it'; $('bGone').textContent = fmtD(bi.gone);
+  $('tDist').textContent = fmtD(T.dist); $('tTime').textContent = fmtT(T.time);
+  $('pFps').textContent = fps.toFixed(0) + ' fps'; $('pFt').textContent = `${ft.max.toFixed(1)} / ${ft.p99.toFixed(1)} ms`; $('pJs').textContent = `${js.max.toFixed(1)} / ${js.p99.toFixed(1)} ms`;
+  $('pDraw').textContent = `${info.calls} / ${(info.triangles / 1000).toFixed(0)}k`; $('pNodes').textContent = nDraw; { const d = drawnCounts(); $('pTiers').textContent = (d.total / 1000).toFixed(1) + 'k'; }
+}
+
+/* ----------------------------------------- UI ------------------------------------------- */
+function seg(el, vals, label, on, cur) {
+  el.innerHTML = vals.map(v => `<button data-v="${v}" aria-pressed="${v === cur}">${label(v)}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of el.children) x.setAttribute('aria-pressed', String(x === b)); on(b.dataset.v); });
+}
+const press = (el, v) => { for (const x of el.children) x.setAttribute('aria-pressed', String(x.dataset.v === String(v))); };
+function setRw(km) { // instant: every walked globe was built at load
+  const t0 = performance.now(), keep = [P.p.slice(), P.f.slice()];
+  useWorld(worlds[km]); setPose(...keep); lift = null; cart = null; auto = null; press($('segRw'), km);
+  return performance.now() - t0;
+}
+function setRv(km) { VIEW.Rv = km * 1000; press($('segRv'), km); }
+function setMode(m) { mode = m; press($('segMode'), m); }
+seg($('segRw'), [5, 8, 12, 15], v => v, v => setRw(+v), 12);
+seg($('segRv'), [300, 500, 1000], v => (+v).toLocaleString('en'), v => setRv(+v), 1000);
+seg($('segMode'), ['walk', 'run', 'sprint', 'horse'], v => ({ walk: 'Walk 2.5', run: 'Run 6', sprint: 'Sprint 8', horse: 'Horse 11' })[v], setMode, 'run');
+seg($('segBoat'), [2, 5, 10, 30], String, v => { boat.v = +v; }, 5);
+seg($('segRes'), [0.5, 0.75, 1], String, v => setRes(+v), 1);
+function setRes(s) { resScale = s; press($('segRes'), s); resize(); }
+const bindRange = (id, out, fmt, fn) => { const el = $(id), f = () => { fn(+el.value); $(out).textContent = fmt(+el.value); }; el.addEventListener('input', f); f(); };
+bindRange('lanCap', 'capV', v => v + ' m', v => { W.cap = v; });
+bindRange('windS', 'windV', v => v + ' m/s', v => { W.wind = v; });
+bindRange('windD', 'windDV', v => v + '°', v => { W.windDir = v; });
+bindRange('ratio', 'ratioV', v => v + ' : 1', v => { W.ratio = v; });
+bindRange('haze', 'hazeV', v => v + ' km', v => { hazeKm = v; });
+bindRange('gcap', 'capG', v => v + ' km', v => { capM = v * 1000; });
+bindRange('trees', 'treeV', v => Math.round(v * 100) + '%', v => { treeDensity = v; applyTreeDensity(); });
+$('glideChk').addEventListener('change', e => { W.glide = e.target.checked; });
+$('hazeChk').addEventListener('change', e => { hazeOn = e.target.checked; });
+$('skyBtn').addEventListener('click', () => { axisOn = !axisOn; $('skyBtn').setAttribute('aria-pressed', String(axisOn)); });
+$('tierBtn').addEventListener('click', () => { U.uShowTiers.value = U.uShowTiers.value ? 0 : 1; $('tierBtn').setAttribute('aria-pressed', String(!!U.uShowTiers.value)); });
+$('zoomBtn').addEventListener('click', () => setZoom(zoom > 1 ? 1 : 7));
+function setZoom(z) { zoom = z; $('zoomBtn').setAttribute('aria-pressed', String(z > 1)); }
+$('cartBtn').addEventListener('click', rideCart);
+$('lanternBtn').addEventListener('click', lightLantern);
+$('letGoBtn').addEventListener('click', letGo);
+$('tReset').addEventListener('click', () => { T.dist = 0; T.time = 0; });
+$('boatGo').addEventListener('click', () => { boat.D = 60; boat.run = true; gaugeMesh.visible = false; boatMesh.visible = true; });
+$('lookBoat').addEventListener('click', lookBoat);
+$('wrapBtn').addEventListener('click', runAround);
+$('fold').addEventListener('click', () => { const f = $('panel').classList.toggle('folded'); $('fold').textContent = f ? 'Open' : 'Fold'; $('fold').setAttribute('aria-expanded', String(!f)); });
+
+const TP = {
+  spawn: ['Spawn beach', () => [gc(P0, F0, 1.5 / Rw), lin(F0, -1, F0, 0)]],
+  road: ['Road start', () => [roadPt(60), roadTan(60)]],
+  hill: ['Hill top', () => [G.hill, tangentize(lin(roadPt(0.5 * G.L), 1, G.hill, -1), G.hill)]],
+  inn: ['The inn', () => [roadPt(G.inn.u - 120), G.inn.t]],
+  temple: ['Card House (from the road)', () => { const p = roadPt(G.temple.u - 150); return [p, tangentize(lin(G.temple.o, 1, p, -1), p)]; }],
+  cardhouse: ['Card House (path)', () => { const p = offsetPt(roadPt(G.temple.u), roadTan(G.temple.u), G.temple.lat - 90 * Math.sign(G.temple.lat)); return [p, tangentize(lin(G.temple.o, 1, p, -1), p)]; }],
+  shrine: ['The shrine', () => [roadPt(G.shrine.u - 60), G.shrine.t]],
+  dest: ['The village', () => [roadPt(G.L - 400), roadTan(G.L - 400)]],
+  dusk: ['Into dusk', () => { const t = bearingVec(P0, NIGHT_BEARING0), p = gc(P0, t, 17 * D2R); return [p, tangentize(lin(SS, -1, SS, 0), p)]; }],
+  pole: ['Near the pole', () => { const p = norm(lin(NP, Math.cos(120 / Rw), [1, 0, 0], Math.sin(120 / Rw))); return [p, tangentize(NP, p)]; }],
+};
+function tp(name) { const t = TP[name]; if (!t) return false; cart = null; lift = null; auto = null; const [p, f] = t[1](); setPose(p, f); P.pitch = name === 'hill' ? -4 : 0; return true; }
+$('tps').innerHTML = Object.entries(TP).map(([k, v]) => `<button class="btn quiet" data-tp="${k}">${v[0]}</button>`).join('');
+$('tps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tp(b.dataset.tp); });
+function lookBoat() { const a = boat.D / Rw, b = lin(P0, Math.cos(a), F0, -Math.sin(a)); P.f = tangentize(lin(b, 1, P.p, -1), P.p); P.pitch = 0; }
+function runAround() {
+  tp('spawn'); P.f = tangentize(F0, P.p);
+  auto = { speed: 2 * PI * Rw / 40, remain: 2 * PI * Rw, total: 2 * PI * Rw, wrap: true, start: P.p.slice() };
+  say('Running the great circle through the spawn, sped up: 40 s for the whole world.', 40);
+}
+
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'range' && e.target.type !== 'checkbox') return;
+  if (!e.repeat) {
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') setMode(mode === 'sprint' ? 'run' : 'sprint');
+    if (e.code === 'KeyC') setMode(mode === 'walk' ? 'run' : 'walk');
+    if (e.code === 'KeyH') setMode(mode === 'horse' ? 'run' : 'horse');
+    if (e.code === 'KeyT') rideCart();
+    if (e.code === 'KeyL') lightLantern();
+    if (e.code === 'KeyG') letGo();
+    if (e.code === 'KeyF') { hazeOn = !hazeOn; $('hazeChk').checked = hazeOn; }
+    if (e.code === 'KeyK') $('skyBtn').click();
+    if (e.code === 'KeyZ') setZoom(zoom > 1 ? 1 : 7);
+    if (e.code === 'KeyB') lookBoat();
+  }
+  keys.add(e.code);
+});
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+canvas.addEventListener('click', () => { if (document.pointerLockElement !== canvas && canvas.requestPointerLock) canvas.requestPointerLock(); });
+let drag = null;
+canvas.addEventListener('pointerdown', e => { if (document.pointerLockElement !== canvas) drag = [e.clientX, e.clientY]; });
+addEventListener('pointerup', () => { drag = null; });
+function lookBy(dx, dy) {
+  const k = 0.12 / zoom * D2R;
+  if (cart) cart.yaw += dx * k; else turn(dx * k);
+  P.pitch = Math.max(-89, Math.min(89, P.pitch - dy * k / D2R));
+}
+addEventListener('pointermove', e => {
+  if (document.pointerLockElement === canvas) lookBy(e.movementX, e.movementY);
+  else if (drag) { lookBy((e.clientX - drag[0]) * 1.6, (e.clientY - drag[1]) * 1.6); drag = [e.clientX, e.clientY]; }
+});
+function resize() { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * resScale); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+
+/* ------------------------------------- test handle --------------------------------------- */
+window.__lens = {
+  setRw: km => setRw(km), setRv: km => { setRv(km); return VIEW.Rv; },
+  setHaze: km => { hazeOn = !!km; if (km) hazeKm = km; $('hazeChk').checked = hazeOn; return hazeOn ? hazeKm : 0; },
+  setCap: km => { capM = km * 1000; return capM; }, setRes, setTrees: f => { treeDensity = f; applyTreeDensity(); return f; },
+  axis: on => { axisOn = !!on; $('skyBtn').setAttribute('aria-pressed', String(axisOn)); return axisOn; },
+  tiers: on => { U.uShowTiers.value = on ? 1 : 0; $('tierBtn').setAttribute('aria-pressed', String(!!on)); return !!on; },
+  counts: () => drawnCounts(),
+  mode: m => { setMode(m); return mode; }, cart: rideCart, lantern: lightLantern, letGo,
+  lift: () => lift && { ...lift }, liftSet: o => { Object.assign(W, o); return { ...W }; },
+  look: (bearing, pitch = 0) => { P.f = bearingVec(P.p, bearing); P.pitch = pitch; return bearingOf(P.p, P.f); },
+  turnTo: name => { const o = name === 'temple' ? G.temple.o : name === 'dest' ? gc(G.dest.q, G.dest.t, 140 / Rw) : name === 'hill' ? G.hill : P0; P.f = tangentize(lin(o, 1, P.p, -1), P.p); return bearingOf(P.p, P.f); },
+  tpRoad: (f, du = 0) => { cart = null; lift = null; auto = null; const u = f * G.L + du; setPose(roadPt(u), roadTan(u)); P.pitch = 0; return u; },
+  tp, zoom: z => { setZoom(z ? (z === true ? 7 : z) : 1); return zoom; },
+  boat: m => { boat.D = m; boat.run = false; return boat.D; }, lookBoat,
+  autorun: (speed, metres) => { auto = { speed, remain: metres, total: metres }; return true; }, autoDone: () => !auto,
+  runAround, perfReset: () => { FT.t.length = FT.fi.length = FT.js.length = 0; },
+  perf: () => ({ frame: stats(FT.fi), script: stats(FT.js), n: FT.fi.length, fps, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, nodes: nDraw, drawn: drawnCounts() }),
+  state: () => ({ Rw, Rv: VIEW.Rv, lat: latOf(P.p), lon: lonOf(P.p), heading: bearingOf(P.p, P.f), sunElev: sunElev(P.p), eye: eyeAlt(), ground: groundAt(P.p),
+    mode: modeName(), travel: { ...T }, boat: boatInfo(), msg: msgT > 0 ? msg : '', nodes: nDraw, roadLen: G.L, roadEndSun: sunElev(G.dest.q), spawnSun: sunElev(P0) }),
+  // the sun's change per km walked straight towards the night, against 180/(π·Rw[km])
+  sunCheck: (km = 1) => { const t = tangentize(lin(SS, -1, SS, 0), P.p), e0 = sunElev(P.p), e1 = sunElev(gc(P.p, t, km * 1000 / Rw));
+    return { perKm: (e0 - e1) / km, formula: 180 / (PI * Rw / 1000) }; },
+  // hull-down by pixels: show a 12 m gauge pole (red = height/12) at the boat's place, aim a narrow
+  // spyglass at it, render, and read the lowest visible height from the framebuffer.
+  gauge: (m, fovDeg = 1.2) => {
+    boat.D = m; boat.run = false; boatMesh.visible = false; gaugeMesh.visible = true;
+    const a = m / Rw, b = lin(P0, Math.cos(a), F0, -Math.sin(a)); P.f = tangentize(lin(b, 1, P.p, -1), P.p);
+    camF.p = P.p; camF.N = P.f; camF.E = P_E(); const e = eyeAlt(), L = lensCPU(b, 4);
+    P.pitch = Math.atan2(L[1] - e, Math.hypot(L[0], L[2])) / D2R; zoom = 60 / fovDeg; return { s: L[3], pitch: P.pitch };
+  },
+  readGauge: () => {
+    tick(performance.now()); // render now, then read before the browser clears
+    const gl = renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, cx = Math.floor(w / 2), px = new Uint8Array(5 * h * 4);
+    gl.readPixels(cx - 2, 0, 5, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    let minH = Infinity, n = 0; for (let i = 0; i < px.length; i += 4) if (px[i + 1] > 235 && px[i + 2] < 25) { minH = Math.min(minH, px[i] / 255 * 12); n++; }
+    const bi = boatInfo(); return { pixels: n, minVisible: n ? minH : null, formulaHidden: bi.hidden, s: bi.s, eye: eyeAlt() };
+  },
+  gaugeOff: () => { gaugeMesh.visible = false; boatMesh.visible = true; zoom = 1; },
+};
+
+// ------------------------------------------ start ----------------------------------------
+setPose(P0, F0); resize();
+$('busy').hidden = false;
+setTimeout(() => {
+  const t0 = performance.now();
+  for (const km of [5, 8, 12, 15]) worlds[km] = makeWorld(km);
+  for (const km of [5, 8, 15, 12]) { useWorld(worlds[km]); tp('spawn'); tick(performance.now()); }  // upload each globe to the GPU once
+  window.__lens.buildMs = performance.now() - t0;
+  $('busy').hidden = true; hud(); FT.t.length = FT.fi.length = FT.js.length = 0;
+  window.__lens.ready = true;
+  requestAnimationFrame(t => { last = t; fpsT = t; frame(t); });
+}, 50);
+</script>
+</body>
+</html>

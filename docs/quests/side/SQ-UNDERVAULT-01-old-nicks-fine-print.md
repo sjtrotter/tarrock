@@ -16,9 +16,9 @@ fires: []
 A dry caper homed in the Undervault, played while the Devil still holds it. Gambler Fessy
 Dunmore signed a bargain generations ago for a run of good luck and now wants desperately
 out, certain there must be some buried loophole in Old Nick Lowry's contract. There is —
-and that is the joke, and the horror: the terms were always in plain print, the out was
+and that is the joke, and the horror: the terms were always written out in full, the out was
 always there, and nobody, Fessy least of all, ever read the whole thing. The quest plays
-Old Nick exactly per canon — scrupulously honest, plainly printed, the terror being that
+Old Nick exactly per canon — scrupulously honest, plainly written, the terror being that
 he never once lies (`characters.md` §XV). This is a side quest, not an unbinding: the Fool
 never fights the Devil here. They read.
 
@@ -29,17 +29,17 @@ never fights the Devil here. They read.
    somewhere in the small print and wants the Fool to help him find where.
 2. **The premise (and the joke).** Old Nick's contracts are honest to the letter. There
    is an out — a plain termination clause on plain conditions — and it has been sitting in
-   the document, in ordinary readable print, the entire time. The chain's door was never
+   the document, in an ordinary readable hand, the entire time. The chain's door was never
    locked; nobody opened the paper to check.
 3. **The retrieval.** The contract is on file at the vault, weighed and ledgered with
    everything else the Undervault keeps. Getting it means a light errand through the
    pit's gilded tiers — and then the real task: actually reading the thing, dense and dry
-   and long, a mirror-script and undersized-print nod to MQ15's fine-print puzzle (cited,
+   and long, a mirror-script and undersized-hand nod to MQ15's fine-print puzzle (cited,
    not reused).
 4. **Asking the Devil.** The Fool can go straight to the desk and ask. Old Nick will tell
-   the truth — cheerfully, respectfully — because lying is not in him; the print is
+   the truth — cheerfully, respectfully — because lying is not in him; the writing is
    already honest and he sees no reason to hide it. He simply will not read it *for*
-   anyone: "Everything a soul needs is in the print. Reading was never a service I was
+   anyone: "Everything a soul needs is in the small print. Reading was never a service I was
    hired to provide." (Bound-Arcanum rule: he answers to the "Old Nick Lowry" the
    residents use as an epithet, but never says the personal name of himself, first
    person — that beat belongs to MQ15.) Pip growls, once, and settles.
@@ -72,9 +72,10 @@ man finally deciding, on purpose, to climb out. (See Open questions on offerabil
 ## Consistency references
 
 - `characters.md` §XV. The Devil — Old Nick Lowry ("a contract-keeper who never lies,
-  because the terms were always in plain print, and that is the whole horror of him");
+  because the terms were always written out in full, and that is the whole horror of him");
   §The Fool (never sarcastic by default; earnest option never cut) and the bound-Arcanum
-  "never says 'I' with a personal name" rule (`narrative.md` §The 21 Arcana / §Dialogue).
+  "never says 'I' with a personal name" rule (`characters.md` §The 21 Arcana;
+  `narrative.md` §Themes 2).
 - `quests/main/MQ15-terms-and-conditions.md` §Beats 4, 6, 11 — the fine-print puzzle and
   Old Nick's honest-negotiation register this quest echoes without unbinding him; the
   personal-name beat is reserved to MQ15.
@@ -96,3 +97,7 @@ man finally deciding, on purpose, to climb out. (See Open questions on offerabil
 - Line audit: verify at script stage that no Old Nick line has him assert his personal name
   first-person before MQ15 (the residents' epithet "Old Nick" is fine; his self-naming is
   not).
+- **Resolved (lead, 2026-12-11) — "print" before the press.** The press prints its first
+  sheet only at `WS_PRIESTESS_UNBOUND` (`world.md` §Regions, the Veil), so Old Nick's
+  contracts are written out by hand, in full; "fine print" and "small print" stay as
+  idioms. `characters.md` §XV, MQ15 and `arcana.md` §XV now read the same way.

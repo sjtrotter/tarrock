@@ -42,8 +42,8 @@ brown channel and simply stops — a clean lip of dressed stone, a bucket of mor
 gone hard as the rock it never joined. A plank walkway, added later and clearly meant to be
 temporary, carries foot traffic the rest of the way.
 
-Below and ahead, two rivers braid through a wide delta of mudbanks and reed-islands, running
-toward a pair of cups too large to be architecture — vessels the size of cathedrals, tilted
+Below and ahead, two rivers — one warm off the sunward country, one cold from the ice —
+braid through a wide delta of mudbanks and reed-islands, running toward a pair of cups too large to be architecture — vessels the size of cathedrals, tilted
 toward one another at the delta's heart, a thread of something bright pouring endlessly
 between them and never spilling a drop.
 
@@ -250,7 +250,8 @@ anyone bothered to count.
 
 **Wharf-hand Random Lines**
 > Osgood Fenn's down at the half-bridge again, taking statements. Been brokering that
-> dispute my whole life. His too. His father's before that.
+> dispute as long as I've been hauling. His father too, at the next table, checking his
+> sums.
 
 **Alchemist Random Lines**
 > Comfrey's still at her tea. Three hundred years and never once let it steep clean
@@ -274,8 +275,8 @@ immovably — between the Fool and the plaza beyond.
 > Hold a moment, traveller. I know what's down there, and I know where you're bound, and I'd
 > ask you — just ask, mind — to hear an old mason out first.
 
-> This is my stone. This one, here. I've laid it every morning for longer than I can
-> rightly be sad about. I'd like a word before you go changing what morning means.
+> This is my stone. This one, here. I've laid it every working day for longer than I can
+> rightly be sad about. I'd like a word before you go changing what a working day means.
 
 > [If CONFESSED: I know what you are now. Word's come up the delta ahead of you. I know
 > exactly what "finished" is going to mean, in the end — for the bridge, for the city, for
@@ -289,8 +290,8 @@ TRANSITION TO CUT SCENE
 > They'll tell you the bridge is a tragedy. Half a bridge, three hundred years, never joins
 > the far bank. Terrible, they say, and go on drinking their nearly-tea. [he shakes his
 > head] It was never the tragedy. It was the *work*. I have had three hundred years of good
-> work, and a stone to lay every single morning, and hands that knew what to do with the
-> day.
+> work, and a stone to lay every single working day, and hands that knew what to do with
+> it.
 
 **THE FOOL**
 > You don't want it finished.
@@ -298,7 +299,7 @@ TRANSITION TO CUT SCENE
 **ELGIN THATCH**
 > [If CONFESSED: I know it's coming. I know what you are, and I know a finished thing is a
 > done thing, and a done thing's the start of the long goodbye — I've done the sums. I'm not
-> asking you to spare the world. I'm asking you to let me not-know, one more morning. That's
+> asking you to spare the world. I'm asking you to let me not-know, one more stone. That's
 > all.]
 >
 > A finished bridge is a bridge you walk across and never think of again. I'd sooner have
@@ -313,12 +314,12 @@ TRANSITION TO CUT SCENE
 | I'll remember. *(earnest)* | Then that's more than I hoped for. Off you go. Mind the pour. And — thank you, for the hearing of it. |
 | Isn't finishing a mercy? | For most. Aye. For most it's a mercy, and I'll not argue it. Just — not everyone's waiting to be let go. Some of us are working. |
 | What will you do after? | [long pause] Do you know, I've not the faintest. Three hundred years and I never once had to wonder. That's your doing, that wondering. |
-| The stone looks well laid. | [he almost smiles] It's the same stone, lad. It's always the same stone. But aye. It's well laid. It's always well laid. |
+| The stone looks well laid. | [he almost smiles] It's the same stone, [Address: lad/lass/friend]. It's always the same stone. But aye. It's well laid. It's always well laid. |
 
 [All versions pick up here:]
 
 Elgin steps aside, sits back down at his stone, and does not watch the Fool go by. Behind,
-the sound of a trowel resumes — patient, even, a man getting one more morning of the only
+the sound of a trowel resumes — patient, even, a man getting one more stone of the only
 thing he knows how to do.
 
 **THE QUERENT** *(gentle, none of the usual dryness)*
@@ -547,23 +548,23 @@ the other side now, as if it always meant to, as if three hundred years were onl
 afternoon. The scaffolding stands pointless around a finished thing. Travellers cross it
 without a second thought.
 
-On the completed span, at the stone he laid every morning, stands ELGIN THATCH — off his
-knees, trowel in his belt, not working. He is looking at the far bank his bridge finally
+On the completed span, at the stone he laid every working day, stands ELGIN THATCH — off
+his knees, trowel in his belt, not working. He is looking at the far bank his bridge finally
 touches, and he does not know what to do with his hands.
 
 TRANSITION TO CUT SCENE
 
 **ELGIN THATCH**
 > It joined. [he says it like a word in a language he's forgetting] The far bank came up and
-> it just... joined. No stone from me. The water did it. Three hundred years of my mornings
-> and in the end the *water* finished it, in an afternoon, while I wasn't looking.
+> it just... joined. No stone from me. The water did it. Three hundred years of my stones
+> and in the end the *water* finished it, between two bells, while I wasn't looking.
 
 **THE FOOL**
 > It's a good bridge, Elgin.
 
 **ELGIN THATCH**
 > It's a *finished* bridge. [a long breath] That's the thing of it. Nobody'll ever watch it
-> being built again. Nobody'll ever lay the morning stone. [he isn't angry; he's bereft, and
+> being built again. Nobody'll ever lay the day's stone. [he isn't angry; he's bereft, and
 > gentle about it] I'm not sorry you did what you did, understand. The world had to turn. I
 > just — I mourn the *finishing* of it. Not the work. The end of the work. Is that a foolish
 > thing to grieve?
@@ -597,9 +598,9 @@ Mixer's-apprentice Calling shifts to orders that can be *finished* (`callings.md
 
 **DELPHINE MARCHETTI Random Lines** *(post-unbinding)*
 
-> I finished four orders before noon. *Finished* them. Poured out, corked, done, next. I
-> nearly wept over the first cork. You'll want an elixir for the road — on me, for the
-> steering.
+> I finished four orders before the second bell. *Finished* them. Poured out, corked, done,
+> next. I nearly wept over the first cork. You'll want an elixir for the road — on me, for
+> the steering.
 
 > Turns out the whole guild knew how to temper all along. They just weren't *allowed* to
 > pour anything out. Three hundred years of held breath and it was only ever a rule.
@@ -608,14 +609,17 @@ Mixer's-apprentice Calling shifts to orders that can be *finished* (`callings.md
 > [a real laugh, only a little frightened] Doesn't seem a fair trade for you, whatever comes
 > at the end of your road. But I'll take my finished cups and be grateful. Someone should be.]
 
-### EXT. THE CONFLUENCE: The Drained Delta Overlook — DUSK
+### EXT. THE CONFLUENCE: The Drained Delta Overlook — DAYS LATER
 
 GAMEPLAY
 
-From the wharf where the old bench sits, the whole drained delta lies out under a lowering
-light — mudbanks gone to grass, the risen rooftops of the old city catching the last of the
-sun, the two great empty cups tilted quiet above it all, and Averil somewhere down among the
-new-dry streets with two empty jugs and nothing left to hold.
+From the wharf where the old bench sits, the whole drained delta lies out below — mudbanks
+gone to grass, the risen rooftops of the old city catching the light, the two great empty
+cups tilted quiet above it all, and Averil somewhere down among the new-dry streets with
+two empty jugs and nothing left to hold.
+
+[If DAY HERE: the wet roofs shine in the sun.] [If NIGHT HERE: the rooftops catch the
+wharf-lamps instead, a street of small gold lights coming up out of the dark.]
 
 CUT SCENE
 
@@ -644,7 +648,7 @@ ends here; the Confluence is finished, and the road turns on.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| The Mixer unbound (falter + cutscene) | `WS_TEMPERANCE_UNBOUND` | The eternal pour stops; the two rivers reach the sea; over following in-game hours the Confluence delta drains — mudflats firm into grassland, the sunken pre-Stall city surfaces, and the previously submerged delta caves become enterable; elixir crafting unlocks at mixers' benches; the great half-bridge completes by physics; the Fool receives Trump XIV — Blend. |
+| The Mixer unbound (falter + cutscene) | `WS_TEMPERANCE_UNBOUND` | The eternal pour finishes, and the two rivers, which have run all along, reach the sea; over following in-game hours the Confluence delta drains — mudflats firm into grassland, the sunken pre-Stall city surfaces, and the previously submerged delta caves become enterable; elixir crafting unlocks at mixers' benches; the great half-bridge completes by physics; the Fool receives Trump XIV — Blend. |
 
 ## Consistency references
 
@@ -653,12 +657,21 @@ ends here; the Confluence is finished, and the road turns on.
   into each other to cut neutral lanes and expose her between mixtures); patience-and-geometry
   fight rewarding conducting over scrambling; Trump XIV — Blend (slots and reversed burden);
   the unbinding as the rivers reaching the sea and the delta draining.
-- `world.md` §The Confluence (delta city where nothing may be finished), §Hydrology rule
-  (the drain reads as correct plumbing finally finishing — no flood, an arrival), §Hard and
-  soft gates (the delta caves, underwater until Temperance unbound), §World-state matrix
-  (`WS_TEMPERANCE_UNBOUND`: rivers reach the sea, delta drains exposing new land, elixir
-  crafting unlocks), §The Fool's Reading order-independence rule, `WS_CHARIOT_UNBOUND`
-  (Waystation fast-travel).
+- `world.md` §The Confluence (delta city where nothing may be finished; two rivers, one
+  warm off the sunward country and one from the ice, running into the held pour),
+  §Hydrology rule (rivers run from day one and only the pour is held, so none reaches the
+  sea and the delta stays flooded until this quest; the drain reads as correct plumbing
+  finally finishing — no flood, an arrival), §What the Stall holds (the pour as the
+  tableau; Side by side: Osgood's father checks his sums beside him, not before him),
+  §Time (the sky query behind the overlook's `DAY HERE` / `NIGHT HERE` variants), §Layout
+  (the Confluence's band is **TBD** — living band, twilight ring or the ice's margin; the
+  DAY sluglines assume day-side light and change with it if it is placed at the ice's
+  margin), §Hard and soft gates (the delta caves, underwater until Temperance unbound),
+  §World-state matrix (`WS_TEMPERANCE_UNBOUND`: rivers reach the sea, delta drains
+  exposing new land, elixir crafting unlocks), §The Fool's Reading order-independence
+  rule, `WS_CHARIOT_UNBOUND` (Waystation fast-travel).
+- `arcana.md` design rule 4 — the falter's last blow is a hand laid on hers, on the office,
+  never a wound.
 - `characters.md` §XIV. Temperance — Averil (serene surface, quietly frantic underneath,
   poise three centuries too thin; regards the Fool as the unbalanced element the mixture may
   have needed); §Regional named NPCs — Elgin Thatch (the mourning mason), Delphine Marchetti
@@ -668,7 +681,9 @@ ends here; the Confluence is finished, and the road turns on.
   grief shown, not resolved), §Dialogue style guide (Fool lines ≤12 words with one
   earnest/foolish option; bound Arcana never pair "I" with a personal name; the single
   Querent wink held for the closing beat; every comic scene one honest beat, every sad scene
-  one laugh), §Act II `CONFESSED` variants.
+  one laugh; Time words: Elgin and Delphine count working days, stones and bells, never
+  mornings or noon, since the Sun may still be bound; Addressing the Fool: Elgin's address is a template), §Act II
+  `CONFESSED` variants.
 - `callings.md` — Mixer's apprentice (pour-and-temper repeating orders; post-MQ14 orders can
   be finished), the doorway Delphine's craft sits in.
 - `npc-system.md` — bark layering and post-unbinding world-state bark pools for the drained
@@ -689,5 +704,8 @@ ends here; the Confluence is finished, and the road turns on.
   remain cosmetic? This affects `world.md` traversal notes and gives SQ-CONFLUENCE-02's
   handrail/right-of-way case literal stakes — resolve **together** with that side quest's
   identical open question.
+- Is Elgin's stone, in mortar that "will never set enough to finish", a thing of the Mixer's
+  tableau, or does he simply keep relaying it? `world.md` §The Confluence names only the
+  pour as the tableau (§What the Stall holds). Settle it there; this script does not.
 - Exact Fortune cost / first-use tuning of Trump XIV's Present (the Middle Way wave) is left
   to combat tuning per `arcana.md`'s cost-tier note.

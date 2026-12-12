@@ -38,8 +38,8 @@ in, but the quest stands on its own.
 3. **The search.** Tarn is on his third ledger in three centuries — the earlier two,
    water-swollen and half-blind, are boxed under the ferry-house bench. The Fool
    cross-checks the old books against the lanterns still burning at the landing and asks
-   the patient dead themselves, who are unhurried and helpful and occasionally very
-   funny about being asked to recall their own names.
+   the patient people still waiting to die, who are unhurried and helpful and
+   occasionally very funny about being asked to recall their own names.
 4. **The find (and the laugh).** The name was never lost, only misfiled — copied three
    books back under a nickname nobody thought to look up. Old Sallow, poling past,
    supplies it at once, dry as a bone: everyone called her that, and she loathed it, and
@@ -47,10 +47,10 @@ in, but the quest stands on its own.
    kept.
 5. **Restoration.** The name is written into the current ledger properly, both the given
    name and the hated nickname side by side, so she is remembered whole. Tarn steadies.
-6. **Closing beat.** The point of the ledger comes clear: in a place where nothing ends,
+6. **Closing beat.** The point of the ledger comes clear: in a place where no one ends,
    nothing is marked either — no graves, no last dates, no closing of any account. The
-   book is the only proof these souls were ever here. It was never a record for the
-   living. Tarn keeps writing.
+   book is the only proof these souls were ever here. It was always a record of the
+   waiting. Tarn keeps writing.
 
 **[If WS_DEATH_UNBOUND: …]** — If the Fool has already unbound Death, the landing has
 emptied and the ledger has quietly become a memorial rather than a waiting-list. The
@@ -71,8 +71,9 @@ found — the first of his names to belong, at last, to someone who got to leave
   dying"); §Pip (Stillmarsh NPCs bow to Pip on sight, written as instinctive reverence,
   never spelled out).
 - `world.md` §The Stillmarsh (candle-flat wetlands, ferry lanterns, "the world's kindest
-  and wariest people"); §World-state matrix (`WS_DEATH_UNBOUND`: Stillmarsh empties over
-  days, Hollows unlock).
+  and wariest people"); §What the Stall holds (the life hold: the waiting are living
+  persons who cannot die while Death is bound); §World-state matrix (`WS_DEATH_UNBOUND`:
+  Stillmarsh empties over days, the Hollows fill).
 - `callings.md` §The Callings — Ferryman's mate (pole Old Sallow's lantern route; post-
   MQ13 "the route means something else, Sallow says so") as the quest's doorway.
 - `quests/main/MQ13-an-ending.md` §Beats — for Old Sallow's characterization and the

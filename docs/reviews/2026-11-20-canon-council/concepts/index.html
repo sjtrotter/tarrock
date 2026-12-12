@@ -1,0 +1,696 @@
+<title>The Stalled Globe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an orrery bench. The globe fills the stage; a gilt-edged ledger beside it holds the sky controls and the region readouts. One committed night look. */
+:root{
+  --space:#0a0c16;
+  --panel:#11141f;
+  --ink:#e9e2cf;
+  --dim:#9a9584;
+  --gilt:#d6ad5c;
+  --rule:#2a2c38;
+  --day:#e7b75a;
+  --night:#9fb4e0;
+  --threshold:#e08a7a;
+  --pole:#f2f0ea;
+  --warn:#e2694b;
+  --cups:#5a9ed9;
+  --swords:#a8b3cc;
+  --wands:#4d8033;
+  --coins:#e0b24d;
+  --display:"IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --body:"Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--space);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:100%}
+.stage{position:relative;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 60% 40%,#141a2e 0%,var(--space) 70%)}
+.stage canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;gap:6px;align-items:baseline;padding:2px 7px 3px;border-radius:3px;border:1px solid transparent;background:rgba(10,12,22,.62);color:var(--ink);font:500 12px/1.2 var(--body);white-space:nowrap;cursor:grab;user-select:none;-webkit-user-select:none;transform-origin:0 50%}
+.tag:hover,.tag:focus-visible{border-color:var(--gilt);outline:none}
+.tag.sel{border-color:var(--gilt);background:rgba(30,26,14,.85)}
+.tag.fixed{cursor:pointer}
+.tag .num{font:400 11px var(--mono);color:var(--k)}
+.tag.ghost{background:none;color:var(--dim);font-style:italic;cursor:default;pointer-events:none}
+.hud{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));bottom:14px;right:14px;pointer-events:none;display:flex;flex-direction:column;gap:4px;max-width:560px}
+.hud .sky{font:500 14px var(--body);text-shadow:0 1px 3px #000}
+.hud .hint{font-size:12px;color:var(--dim)}
+.stage .orrery{position:absolute;top:10px;left:calc(10px + env(safe-area-inset-left,0px));width:170px;height:200px;pointer-events:none;background:rgba(10,12,22,.55);border:1px solid var(--rule);border-radius:4px}
+.clock{position:absolute;top:12px;right:14px;font:500 13px var(--mono);color:var(--gilt);text-shadow:0 1px 3px #000;pointer-events:none}
+.panel{background:var(--panel);border-left:1px solid var(--rule);overflow-y:auto;padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font:400 30px/1.05 var(--display);color:var(--gilt);margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--dim);font-size:14px}
+h2{font:400 17px var(--display);letter-spacing:.04em;color:var(--gilt);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:9px}
+.row label,.row .lab{font-size:13px;color:var(--dim)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;color:var(--dim);font:500 13px var(--body);padding:6px 4px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:#2b2412;color:var(--gilt)}
+.seg button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gilt);outline-offset:1px}
+select{width:100%;background:#0d1019;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:5px;font:13px var(--body)}
+input[type=range]{width:100%;accent-color:var(--gilt)}
+.val{font:12px var(--mono);color:var(--ink);float:right}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:none;border:1px solid var(--gilt);color:var(--gilt);border-radius:4px;padding:6px 12px;font:500 13px var(--body);cursor:pointer}
+.btn.quiet{border-color:var(--rule);color:var(--dim)}
+.note{font-size:12.5px;color:var(--dim);margin:6px 0 0}
+.log{font:12px/1.5 var(--mono);color:var(--ink);margin:0;padding:0;list-style:none}
+.log li{color:var(--dim)}
+.log li b{color:var(--warn);font-weight:500}
+.regions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.regions li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--rule);cursor:pointer}
+.regions li.sel{background:#1b1a14}
+.regions .n{font:12px var(--mono);color:var(--k)}
+.regions .t{min-width:0}
+.regions .t b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.regions .t span{font-size:12px;color:var(--dim)}
+.chip{font:500 11.5px var(--body);padding:2px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-right:5px;vertical-align:0}
+.copied{font-size:12px;color:var(--gilt)}
+.climstatus{font-size:13.5px;margin:4px 0 8px;color:var(--ink)}
+.deck{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;font-size:12.5px}
+.deck li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:2px 0}
+.deck .ok{color:var(--dim);font-family:var(--mono)}
+.deck .off{color:var(--warn);font-family:var(--mono)}
+.gallery{display:grid;gap:12px}
+.gallery figure{margin:0}
+.gallery button{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:3px;background:none;cursor:zoom-in;overflow:hidden}
+.gallery button:hover,.gallery button:focus-visible{border-color:var(--gilt);outline:none}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gallery figcaption{font-size:12.5px;color:var(--dim);margin-top:4px}
+.lightbox{position:fixed;inset:0;z-index:20;background:rgba(5,6,12,.94);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border:1px solid var(--gilt)}
+@media (max-width:860px){
+  html,body{height:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  .stage{height:64vh;min-height:360px}
+  .panel{border-left:0;border-top:1px solid var(--rule);overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="The globe, its sun and moon"></canvas>
+    <div id="labels"></div>
+    <div class="clock" id="clock">Day 1 · 00:00</div>
+    <canvas id="orrery" class="orrery" aria-label="The sun, the world and the moon from above"></canvas>
+    <div class="hud"><div class="sky" id="sky"></div><div class="hint">Drag a region's name to move it. Drag empty space to turn the globe; scroll or pinch to zoom.</div></div>
+  </div>
+
+  <aside class="panel">
+    <header>
+      <h1>The Stalled Globe</h1>
+      <p class="lede">One sun, frozen over the Noonlands. The moon, frozen on the far side. Every region's light comes from where it stands. Move them until the light suits the card.</p>
+    </header>
+
+    <section>
+      <h2>The sky</h2>
+      <div class="row"><span class="lab">The Sun</span><div class="seg" data-key="sunMoving"><button data-v="0">Frozen</button><button data-v="1">Unbound</button></div></div>
+      <div class="row"><span class="lab">The Moon</span><div class="seg" data-key="moonMoving"><button data-v="0">Frozen</button><button data-v="1">Unbound</button></div></div>
+      <div class="row"><span class="lab">The Star</span><div class="seg" data-key="starUnbound"><button data-v="0">Bound</button><button data-v="1">Unbound</button></div></div>
+      <div class="row"><span class="lab">Death</span><div class="seg" data-key="deathUnbound"><button data-v="0">Bound</button><button data-v="1">Unbound</button></div></div>
+      <div class="row"><label for="speed">Time</label>
+        <select id="speed">
+          <option value="0.000694444">Game speed (24 min a day)</option>
+          <option value="0.0166667">A day a minute</option>
+          <option value="0.0666667" selected>A day every 15 seconds</option>
+          <option value="0.25">A day every 4 seconds</option>
+          <option value="0">Paused</option>
+        </select></div>
+      <div class="btns"><button class="btn quiet" id="resetSky">Freeze everything again</button></div>
+      <p class="note">The clock always runs, as in canon. Unbinding the Sun or the Moon moves the clock on to the next noon, so the sky always starts in step: noon at the Noonlands is midnight at the Mirrormarsh, with the moon dead opposite the sun.</p>
+    </section>
+
+    <section>
+      <h2>Climate</h2>
+      <div class="row"><label for="layer">Show</label><select id="layer"><option value="0" selected>Biomes</option><option value="1">Temperature</option><option value="2">Rain and rivers</option><option value="3">Wind</option><option value="4">Tides</option></select></div>
+      <div class="row"><label for="axtilt">Axis tilt <span class="val" id="axtiltV"></span></label><input id="axtilt" type="range" min="0" max="15" step="0.5"></div>
+      <div class="row"><label for="yearlen">Year <span class="val" id="yearlenV"></span></label><input id="yearlen" type="range" min="8" max="60" step="1"></div>
+      <div class="btns"><button class="btn quiet" id="skipDay">Skip a day</button><button class="btn quiet" id="skipWeek">Skip a week</button><button class="btn quiet" id="skipSeason">Skip a season</button></div>
+      <p class="climstatus" id="climStatus" aria-live="polite"></p>
+      <div class="legend" id="biomeLegend"></div>
+      <p class="note">While the Sun is bound the world is locked to it, one face always sunward. The Stall holds moments, not land, so this is what three hundred years under a locked sun did to the land: the noon side baked, the night side froze, and life drew into the band between. Unbinding the Sun starts the world spinning, and the climate takes about six days to catch up. Unbinding Death starts the orbit: the year turns, and with the axis tilt the seasons come, even under a sun that has not yet started to move.</p>
+      <p class="note">The model: sunlight from the sun's real position warms each place; heat flows from warm places to cold; wind blows toward warmth and bends once the world spins; moisture rises from warm water, drifts toward colder air and falls where the air cools or climbs; snow builds ice, ice melts at its edge, and runoff runs downhill into rivers and marshes. Biomes follow from warmth and rain. It is tuned to feel right, not to be exact.</p>
+    </section>
+
+    <section>
+      <h2>Map layers</h2>
+      <div class="row"><span class="lab">Region borders</span><div class="seg" data-key="showBorders"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
+      <div class="row"><span class="lab">Suit lands</span><div class="seg" data-key="showSuits"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
+      <div class="legend"><span style="--k:var(--cups)"><i></i>Cups · coasts</span><span style="--k:var(--swords)"><i></i>Swords · peaks</span><span style="--k:var(--wands)"><i></i>Wands · woods</span><span style="--k:var(--coins)"><i></i>Coins · plains</span></div>
+      <p class="note">Land now grows around the regions, so every region stands on land and the seas fall between them. Move a region and its land moves with it. Borders split the land at the halfway line between neighbouring regions. Suit lands follow canon's geography for the Minors: Cups on the coasts, Swords on the peaks, Wands in the woods, Coins on the plains. Borders are a first draft. Suit lands now come from the climate's biomes: Cups on coasts, Swords on peaks and tundra, Wands in forest and marsh, Coins on grassland and savanna; ice, desert and scorched waste belong to no suit. The four suit Courts are draft strongholds, one seat for each suit's King and Queen; drag them like regions.</p>
+    </section>
+
+    <section>
+      <h2>The Scattered Deck</h2>
+      <div class="row"><span class="lab">Show cards</span><div class="seg" data-key="showDeck"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
+      <div class="legend" id="deckSuits"></div>
+      <p class="note">All 56 Minor Arcana cards, spread by the density table in SQ-SPREAD-01 (more in the Wheelhouse, none at the Axis). Drag a card to give it a general area; hover one to see its name. Which card goes where is a first draft, and suits are dealt round-robin. The count beside each region is how many cards now sit nearest it, against the table's target.</p>
+      <ul class="deck" id="deckSummary"></ul>
+      <div class="btns"><button class="btn quiet" id="resetDeck">Re-deal the cards</button></div>
+    </section>
+
+    <section>
+      <h2>Palls</h2>
+      <p class="note">The sun lights the whole globe, but a bound Arcanum can hold a pall over its own region: fog, gloom or overcast laid over the sun's light. The Stillmarsh stays candle-dusk under a noon sun until Death is unbound. Unbind one here to watch it lift.</p>
+      <div id="palls"></div>
+      <div class="btns"><button class="btn quiet" id="liftAll">Lift every pall</button><button class="btn quiet" id="holdAll">Restore every pall</button></div>
+    </section>
+
+    <section>
+      <h2>Moon tuning</h2>
+      <div class="row"><label for="offset">Frozen offset <span class="val" id="offsetV"></span></label><input id="offset" type="range" min="0" max="20" step="0.5"></div>
+      <div class="row"><label for="cycle">Cycle <span class="val" id="cycleV"></span></label><input id="cycle" type="range" min="3" max="30" step="1"></div>
+      <div class="row"><label for="tilt">Orbit tilt <span class="val" id="tiltV"></span></label><input id="tilt" type="range" min="0" max="10" step="0.5"></div>
+      <p class="note">Offset 0° puts the frozen moon dead opposite the sun, inside the world's shadow, so it hangs red. The cycle is new moon to new moon in game days. With some tilt, the moon only eclipses the sun in some cycles.</p>
+      <ul class="log" id="log"><li>No eclipses yet.</li></ul>
+    </section>
+
+    <section>
+      <h2>The Longroad</h2>
+      <div class="row"><label for="road">Latitude <span class="val" id="roadV"></span></label><input id="road" type="range" min="20" max="80" step="1"></div>
+      <p class="note">A ring road around the Axis. Wherever it sits, it crosses every hour: the procession marches out of the day, through the night, and back.</p>
+    </section>
+
+    <section>
+      <h2>Regions</h2>
+      <div class="legend"><span style="--k:var(--day)"><i></i>Daylight card</span><span style="--k:var(--night)"><i></i>Night card</span><span style="--k:var(--threshold)"><i></i>Threshold card</span><span style="--k:var(--pole)"><i></i>Pole</span></div>
+      <p class="note">These are first-draft spots, and the colours mark my suggested grouping. The hour shown is the region's held hour while the Sun is frozen, and its live local hour once it moves.</p>
+      <ul class="regions" id="list"></ul>
+    </section>
+
+    <section>
+      <h2>Concept paintings</h2>
+      <p class="note">By GPT Sol, from the same brief: one frozen sun, the red moon opposite it, the Axis at the north pole, the Cliff at the south. Mood only, not canon art. Tap one to open it large.</p>
+      <div class="gallery" id="gallery">
+        <figure><button type="button" data-src="web/01-globe-from-space.jpg"><img src="web/01-globe-from-space.jpg" alt="The small globe from space, half in sunlight, the red moon beyond, the Axis spire at the top and the Cliff floating below" loading="lazy"></button><figcaption>The globe from space</figcaption></figure>
+        <figure><button type="button" data-src="web/02-noonlands-sun-moves.jpg"><img src="web/02-noonlands-sun-moves.jpg" alt="Gold wheat fields and harvest bunting under the sun at its height, small figures looking up" loading="lazy"></button><figcaption>The Noonlands: the sun first moves</figcaption></figure>
+        <figure><button type="button" data-src="web/03-mirrormarsh-red-moon.jpg"><img src="web/03-mirrormarsh-red-moon.jpg" alt="Fog wetlands at night with false lanterns and a huge red moon reflected in black water" loading="lazy"></button><figcaption>The Mirrormarsh under the red moon</figcaption></figure>
+        <figure><button type="button" data-src="web/04-eclipse-over-noonlands.jpg"><img src="web/04-eclipse-over-noonlands.jpg" alt="A total eclipse with a white corona over golden fields, harvest folk stopped to watch" loading="lazy"></button><figcaption>The moon crosses the frozen sun</figcaption></figure>
+        <figure><button type="button" data-src="web/05-cliff-at-the-pole.jpg"><img src="web/05-cliff-at-the-pole.jpg" alt="A floating meadow with one dead tree above a cloud sea, dawn on one side and night on the other, a tiny figure at the edge" loading="lazy"></button><figcaption>The Cliff at the pole: light or dark</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Your placement</h2>
+      <div class="btns"><button class="btn" id="copy">Copy placement</button><button class="btn quiet" id="reset">Back to the draft</button><span class="copied" id="copied" aria-live="polite"></span></div>
+      <p class="note">Your moves are kept in this browser. Copy the placement and paste it to Claude to carry it into the docs.</p>
+      <textarea id="copyBox" hidden rows="6" style="width:100%;margin-top:8px;background:#0d1019;color:var(--ink);border:1px solid var(--rule);font:11px var(--mono)"></textarea>
+    </section>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="climate.js"></script>
+<script>
+(function(){
+const D2R=Math.PI/180, R2D=180/Math.PI, TAU=Math.PI*2;
+const KIND={day:'var(--day)',night:'var(--night)',threshold:'var(--threshold)',pole:'var(--pole)',cups:'var(--cups)',swords:'var(--swords)',wands:'var(--wands)',coins:'var(--coins)'};
+const KHEX={day:0xe7b75a,night:0x9fb4e0,threshold:0xe08a7a,pole:0xf2f0ea,cups:0x5a9ed9,swords:0xa8b3cc,wands:0x4d8033,coins:0xe0b24d};
+const DRAFT=[
+ {id:'cliff',num:'0',arc:'The Fool',name:'The Cliff',lat:-90,lon:0,kind:'pole',fixed:true},
+ {id:'prestige',num:'I',arc:'The Magician',name:'The Prestige',lat:-40,lon:-45,kind:'day'},
+ {id:'veil',num:'II',arc:'The High Priestess',name:'The Veil',lat:35,lon:-150,kind:'night'},
+ {id:'bower',num:'III',arc:'The Empress',name:'The Bower',lat:-15,lon:30,kind:'day'},
+ {id:'bastion',num:'IV',arc:'The Emperor',name:'The Bastion',lat:40,lon:-15,kind:'day'},
+ {id:'chantry',num:'V',arc:'The Hierophant',name:'The Chantry',lat:15,lon:-55,kind:'day'},
+ {id:'divide',num:'VI',arc:'The Lovers',name:'The Divide',lat:-35,lon:15,kind:'day'},
+ {id:'maw',num:'VIII',arc:'Strength',name:'The Maw',lat:15,lon:45,kind:'day'},
+ {id:'dim',num:'IX',arc:'The Hermit',name:'The Dim',lat:30,lon:95,kind:'threshold'},
+ {id:'wheelhouse',num:'X',arc:'Wheel of Fortune',name:'The Wheelhouse',lat:55,lon:-90,kind:'threshold'},
+ {id:'assize',num:'XI',arc:'Justice',name:'The Assize',lat:45,lon:35,kind:'day'},
+ {id:'gallowwood',num:'XII',arc:'The Hanged Man',name:'The Gallowwood',lat:-5,lon:100,kind:'threshold'},
+ {id:'stillmarsh',num:'XIII',arc:'Death',name:'The Stillmarsh',lat:-40,lon:95,kind:'threshold'},
+ {id:'confluence',num:'XIV',arc:'Temperance',name:'The Confluence',lat:-45,lon:-95,kind:'threshold'},
+ {id:'undervault',num:'XV',arc:'The Devil',name:'The Undervault',lat:-20,lon:145,kind:'night',underground:true},
+ {id:'spire',num:'XVI',arc:'The Tower',name:'The Spire',lat:55,lon:55,kind:'day'},
+ {id:'mere',num:'XVII',arc:'The Star',name:'The Mere',lat:25,lon:175,kind:'night'},
+ {id:'mirrormarsh',num:'XVIII',arc:'The Moon',name:'The Mirrormarsh',lat:0,lon:180,kind:'night'},
+ {id:'noonlands',num:'XIX',arc:'The Sun',name:'The Noonlands',lat:0,lon:0,kind:'day'},
+ {id:'hollows',num:'XX',arc:'Judgement',name:'The Hollows',lat:75,lon:0,kind:'threshold'},
+ {id:'axis',num:'XXI',arc:'The World',name:'The Axis',lat:90,lon:0,kind:'pole',fixed:true},
+ {id:'court-cups',num:'Court',arc:'King and Queen of Cups',name:'Court of Cups',lat:-52,lon:150,kind:'cups',court:true},
+ {id:'court-swords',num:'Court',arc:'King and Queen of Swords',name:'Court of Swords',lat:62,lon:-45,kind:'swords',court:true},
+ {id:'court-wands',num:'Court',arc:'King and Queen of Wands',name:'Court of Wands',lat:12,lon:125,kind:'wands',court:true},
+ {id:'court-coins',num:'Court',arc:'King and Queen of Coins',name:'Court of Coins',lat:2,lon:62,kind:'coins',court:true}
+];
+const SKEY='tarrock-stalled-globe-v1';
+const PALLS={
+ stillmarsh:{label:'Candle-dusk',r:11,dark:0.8,tint:[0.55,0.38,0.22]},
+ mirrormarsh:{label:'Night fog',r:12,dark:0.85,tint:[0.30,0.32,0.42]},
+ dim:{label:'Mountain dusk',r:10,dark:0.72,tint:[0.30,0.26,0.40]},
+ veil:{label:'Moonlit mist',r:10,dark:0.6,tint:[0.55,0.60,0.75]},
+ spire:{label:'Storm overcast',r:9,dark:0.55,tint:[0.35,0.38,0.46]},
+ gallowwood:{label:'Stalled evening',r:9,dark:0.5,tint:[0.45,0.30,0.35]},
+ assize:{label:'Perpetual grey',r:9,dark:0.4,tint:[0.55,0.56,0.58]},
+ bower:{label:'Golden haze',r:10,dark:0.12,tint:[0.85,0.65,0.30]}
+};
+const S={deathUnbound:0,axTilt:8,yearLen:28,layer:0,sunMoving:0,moonMoving:0,starUnbound:0,showBorders:1,showSuits:0,showDeck:1,offset:0,cycle:8,tilt:5,road:55,speed:0.0666667};
+let regions=JSON.parse(JSON.stringify(DRAFT));
+try{const saved=JSON.parse(localStorage.getItem(SKEY)||'null');
+  if(saved){ if(saved.regions) saved.regions.forEach(s=>{const r=regions.find(x=>x.id===s.id); if(r&&!r.fixed){r.lat=s.lat;r.lon=s.lon;}});
+    ['offset','cycle','tilt','road'].forEach(k=>{if(typeof saved[k]==='number')S[k]=saved[k];}); }
+}catch(e){}
+regions.forEach(r=>{if(PALLS[r.id])r.pall=Object.assign({bound:true,s:1},PALLS[r.id]);});
+const pallRegions=regions.filter(r=>r.pall);
+// ---------- the Scattered Deck: 56 cards, default spread per SQ-SPREAD-01's density table
+const DECK_TARGET={cliff:2,prestige:3,bower:3,divide:3,chantry:3,maw:3,noonlands:2,bastion:2,assize:2,longroad:2,confluence:2,gallowwood:2,dim:2,wheelhouse:5,veil:3,stillmarsh:3,undervault:3,spire:3,mere:3,mirrormarsh:3,hollows:2,axis:0};
+const SUITS=['cups','swords','wands','coins'];
+const RANKS=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
+function suitName(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function draftDeck(){const out=[];let k=0;const counters={cups:0,swords:0,wands:0,coins:0};
+  Object.keys(DECK_TARGET).forEach((rid,ri)=>{const n=DECK_TARGET[rid];
+    for(let j=0;j<n;j++){const suit=SUITS[k%4];const rank=RANKS[counters[suit]++];k++;
+      let lat,lon;
+      if(rid==='longroad'){lat=S.road;lon=(j===0?60:-120);}
+      else{const r=DRAFT.find(x=>x.id===rid);const a=(ri*2.399+j*2.1)%(Math.PI*2);const d=(rid==='cliff'?2:7+((ri*7+j*5)%6));
+        lat=Math.max(-89,Math.min(89,r.lat+d*Math.cos(a)));lon=r.lon+d*Math.sin(a)/Math.max(0.2,Math.cos(r.lat*D2R));}
+      out.push({id:suit+'-'+rank.toLowerCase(),name:rank+' of '+suitName(suit),suit,lat,lon:wrapDeg(lon)});}});
+  return out;}
+let cards=draftDeck();
+try{const saved=JSON.parse(localStorage.getItem(SKEY)||'null');if(saved&&saved.cards)saved.cards.forEach(s=>{const c=cards.find(x=>x.id===s.id);if(c){c.lat=s.lat;c.lon=s.lon;}});}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({cards:cards.map(c=>({id:c.id,lat:c.lat,lon:c.lon})),regions:regions.map(r=>({id:r.id,lat:r.lat,lon:r.lon})),offset:S.offset,cycle:S.cycle,tilt:S.tilt,road:S.road}));}catch(e){}}
+
+function dir(lat,lon){const a=lat*D2R,b=lon*D2R;return new THREE.Vector3(Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b));}
+function wrapDeg(x){x=((x+180)%360+360)%360-180;return x;}
+function sstep(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
+
+// ---------- scene
+const canvas=document.getElementById('c'), stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,0.05,300);
+const cam={th:-0.75,ph:0.32,dist:5.2};
+
+const vs=`attribute vec3 aBiome;attribute vec3 aSea;attribute vec3 aData;attribute vec4 aSuit;varying vec3 vBiome;varying vec3 vSea;varying vec3 vData;varying vec4 vSuit;varying vec3 vN;varying vec3 vW;void main(){vBiome=aBiome;vSea=aSea;vData=aData;vSuit=aSuit;vN=normalize(position);vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const fs=`uniform vec3 sunDir;uniform vec3 moonDir;uniform float solarEcl;uniform vec3 pallDir[8];uniform vec4 pallP[8];uniform vec3 pallTint[8];uniform vec3 regDir[25];uniform float showSuits;uniform float showBorders;uniform float layer;varying vec3 vBiome;varying vec3 vSea;varying vec3 vData;varying vec4 vSuit;varying vec3 vN;varying vec3 vW;
+float hash(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.0-2.0*f);
+return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float v=0.0;float a=0.5;for(int k=0;k<5;k++){v+=a*noise(p);p=p*2.03+vec3(1.7);a*=0.5;}return v;}
+void main(){vec3 n=normalize(vN);float h=fbm(n*2.4+vec3(3.1,1.2,0.4));float lat=n.y;
+vec3 deep=vec3(0.07,0.20,0.30);vec3 shallow=vec3(0.16,0.40,0.44);vec3 meadow=vec3(0.30,0.46,0.22);vec3 wheat=vec3(0.74,0.60,0.30);vec3 rock=vec3(0.52,0.48,0.42);vec3 cloudC=vec3(0.88,0.89,0.92);
+float best=-2.0;float second=-2.0;
+for(int i=0;i<25;i++){float d=dot(n,regDir[i]);if(d>best){second=best;best=d;}else if(d>second){second=d;}}
+float ang=acos(clamp(best,-1.0,1.0));float shore=0.40+(h-0.5)*0.35;vec3 col;
+if(ang>=shore){col=vSea*mix(1.15,0.7,smoothstep(shore,shore+0.18,ang));}
+else{col=vBiome*(0.86+0.28*fbm(n*9.0+vec3(4.0)));
+if(showSuits>0.5&&vSuit.a>0.5){col=mix(col,vSuit.rgb,0.62);}
+if(showBorders>0.5){float gap=acos(clamp(second,-1.0,1.0))-ang;col=mix(col,vec3(0.97,0.82,0.46),1.0-smoothstep(0.004,0.012,gap));}}
+float cloud=1.0-smoothstep(-0.97,-0.86,lat);col=mix(col,cloudC,cloud*0.9);
+float d=dot(n,sunDir);float day=smoothstep(-0.12,0.10,d);
+vec3 lit=col*(0.30+0.85*max(d,0.0))*vec3(1.0,0.90,0.70);vec3 night=col*0.15+vec3(0.015,0.02,0.06);
+vec3 c=mix(night,lit,day);float tw=exp(-d*d*60.0);c+=vec3(0.85,0.42,0.18)*tw*0.28;
+for(int i=0;i<8;i++){float a=acos(clamp(dot(n,pallDir[i]),-1.0,1.0));float w=pallP[i].y*(1.0-smoothstep(pallP[i].x*0.55,pallP[i].x,a));
+c=mix(c,c*(1.0-pallP[i].z)+pallTint[i]*(0.03+0.07*pallP[i].z),w);}
+if(layer>0.5&&layer<3.5){c=mix(c,vData,0.88);}
+if(layer>3.5&&ang>=shore){float hm=dot(n,moonDir);float hs=dot(n,sunDir);float tide=0.62*(1.5*hm*hm-0.5)+0.29*(1.5*hs*hs-0.5);c=mix(c,mix(vec3(0.04,0.10,0.30),vec3(0.60,0.88,1.0),clamp(tide*0.6+0.4,0.0,1.0)),0.9);}
+float ecl=solarEcl*(1.0-smoothstep(0.015,0.06,1.0-dot(n,moonDir)));c*=1.0-0.88*ecl;
+vec3 V=normalize(cameraPosition-vW);float rim=pow(1.0-max(dot(n,V),0.0),3.0);
+c+=rim*mix(vec3(0.04,0.06,0.16),vec3(0.42,0.58,0.92),day)*0.7;gl_FragColor=vec4(c,1.0);}`;
+const U={sunDir:{value:new THREE.Vector3(0,0,1)},moonDir:{value:new THREE.Vector3(0,0,-1)},solarEcl:{value:0},
+  layer:{value:0},regDir:{value:Array.from({length:25},()=>new THREE.Vector3())},showSuits:{value:0},showBorders:{value:1},
+  pallDir:{value:Array.from({length:8},()=>new THREE.Vector3(0,1,0))},pallP:{value:Array.from({length:8},()=>new THREE.Vector4(0.1,0,0,0))},pallTint:{value:Array.from({length:8},()=>new THREE.Vector3())}};
+const globe=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs}));
+scene.add(globe);
+
+// ---------- climate engine (climate.js): grid, solutions per sky state, display on the globe
+const CL=window.TarrockClimate;const CG=CL.makeGrid(3000);
+const gGeo=globe.geometry;const VN=gGeo.attributes.position.count;
+['aBiome','aSea','aData'].forEach(k=>gGeo.setAttribute(k,new THREE.BufferAttribute(new Float32Array(VN*3),3)));
+gGeo.setAttribute('aSuit',new THREE.BufferAttribute(new Float32Array(VN*4),4));
+function cdot(c,x,y,z){return CG.P[3*c]*x+CG.P[3*c+1]*y+CG.P[3*c+2]*z;}
+function cellNear(x,y,z,start){let c=start||0,bd=cdot(c,x,y,z),moved=true;
+  while(moved){moved=false;for(let k=0;k<CG.K;k++){const j=CG.NB[c*CG.K+k];const d=cdot(j,x,y,z);if(d>bd){bd=d;c=j;moved=true;}}}
+  if(bd<0.996){for(let j=0;j<CG.N;j++){const d=cdot(j,x,y,z);if(d>bd){bd=d;c=j;}}}return c;}
+const vcell=new Int32Array(VN),vc3=new Int32Array(VN*3),vw3=new Float32Array(VN*3);{let cur=0;const pos=gGeo.attributes.position;
+  for(let v=0;v<VN;v++){const x=pos.getX(v)/1,y=pos.getY(v),z=pos.getZ(v),l=Math.hypot(x,y,z)||1;cur=cellNear(x/l,y/l,z/l,cur);vcell[v]=cur;
+    const cand=[cur];for(let k=0;k<CG.K;k++)cand.push(CG.NB[cur*CG.K+k]);
+    const sc=cand.map(c=>[c,cdot(c,x/l,y/l,z/l)]).sort((a,b)=>b[1]-a[1]).slice(0,3);let tw=0;
+    sc.forEach((e,k)=>{const w=1/Math.pow(Math.max(1e-6,1-e[1]),1.5);vc3[3*v+k]=e[0];vw3[3*v+k]=w;tw+=w;});for(let k=0;k<3;k++)vw3[3*v+k]/=tw;}}
+function regDirsForLand(){return regions.map(r=>r.id==='cliff'?[0,0,0]:dir(r.lat,r.lon).toArray());}
+const solCache=new Map();
+function reshapeLand(){CL.shapeLand(CG,regDirsForLand());solCache.clear();scheduleClimate();warmCache();}
+CL.shapeLand(CG,regDirsForLand());
+function solution(spin,dd){const key=(spin?'s':'l')+dd;if(!solCache.has(key)){if(solCache.size>60)solCache.clear();const d=dd*D2R;
+  solCache.set(key,CL.solve(CG,{spin,decl:d,sunDir:[0,Math.sin(d),Math.cos(d)]}));}return solCache.get(key);}
+const SUITC={cups:[0.35,0.62,0.85],swords:[0.66,0.70,0.80],wands:[0.30,0.50,0.20],coins:[0.88,0.70,0.30]};
+function tempColor(t){const st=[[-40,[0.15,0.22,0.60]],[-15,[0.30,0.60,0.90]],[0,[0.85,0.92,0.95]],[15,[0.55,0.80,0.40]],[28,[0.95,0.80,0.30]],[45,[0.90,0.35,0.15]],[70,[0.55,0.10,0.10]]];
+  if(t<=st[0][0])return st[0][1];for(let i=1;i<st.length;i++){if(t<=st[i][0]){const a=st[i-1],b=st[i],f=(t-a[0])/(b[0]-a[0]);return a[1].map((v,k)=>v+(b[1][k]-v)*f);}}return st[st.length-1][1];}
+function rainColor(f){const a=[0.78,0.66,0.45],b=[0.35,0.62,0.30],c=[0.15,0.35,0.80];return f<0.5?a.map((v,k)=>v+(b[k]-v)*f*2):b.map((v,k)=>v+(c[k]-v)*(f-0.5)*2);}
+let DISP=null,lastDD=null,lastThaw=-1,climTimer=0;
+const riverLines=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x5fb0ff,transparent:true,opacity:0.9}));scene.add(riverLines);
+const windLines=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xf4ead2,transparent:true,opacity:0.75}));scene.add(windLines);
+function scheduleClimate(){clearTimeout(climTimer);climTimer=setTimeout(computeClimate,30);}
+function computeClimate(){
+  const dd=Math.round(W.decl*R2D/2)*2;lastDD=dd;lastThaw=W.thaw;
+  const L=solution(false,dd);let T=L.T,PR=L.PR,flow=L.flow,WV=L.W;
+  if(S.sunMoving&&W.thaw>0){const P=solution(true,dd),f=W.thaw;const N=CG.N;T=new Float32Array(N);PR=new Float32Array(N);flow=new Float32Array(N);WV=new Float32Array(N*3);
+    for(let i=0;i<N;i++){T[i]=L.T[i]+(P.T[i]-L.T[i])*f;PR[i]=L.PR[i]+(P.PR[i]-L.PR[i])*f;flow[i]=L.flow[i]+(P.flow[i]-L.flow[i])*f;for(let k=0;k<3;k++)WV[3*i+k]=L.W[3*i+k]+(P.W[3*i+k]-L.W[3*i+k])*f;}}
+  const ice=new Uint8Array(CG.N);for(let i=0;i<CG.N;i++)ice[i]=T[i]<(CG.land[i]?-5:-3)?1:0;
+  const K=CL.classify(CG,{T,ice,PR,flow});
+  // a sea cell still needs a land colour (the shader's coastline is finer than the grid), and vice versa
+  const landB=K.biome.slice(),landS=K.suit.slice();
+  for(let i=0;i<CG.N;i++){if(CG.land[i])continue;let b=null,su=null;for(let k=0;k<CG.K;k++){const j=CG.NB[i*CG.K+k];if(CG.land[j]){b=K.biome[j];su=K.suit[j];break;}}
+    landB[i]=b||(T[i]<-5?'icecap':(T[i]>44?'scorched':'plains'));landS[i]=su||null;}
+  const prs=[...PR].sort((a,b)=>a-b),p95=prs[Math.floor(prs.length*0.95)]||1;
+  let wmax=0;for(let i=0;i<CG.N;i++)wmax=Math.max(wmax,Math.hypot(WV[3*i],WV[3*i+1],WV[3*i+2]));
+  const aB=gGeo.attributes.aBiome.array,aS=gGeo.attributes.aSea.array,aD=gGeo.attributes.aData.array,aU=gGeo.attributes.aSuit.array;
+  for(let v=0;v<VN;v++){const c=vcell[v];let b0=0,b1=0,b2=0;for(let k=0;k<3;k++){const q=CL.BIOMES[landB[vc3[3*v+k]]].c,w=vw3[3*v+k];b0+=q[0]*w;b1+=q[1]*w;b2+=q[2]*w;}aB[3*v]=b0;aB[3*v+1]=b1;aB[3*v+2]=b2;
+    const frozen=T[c]<-3;const warm=Math.max(0,Math.min(1,(T[c]+5)/40));const sc=frozen?[0.80,0.86,0.92]:[0.06+0.10*warm,0.20+0.20*warm,0.34+0.08*warm];
+    aS[3*v]=sc[0];aS[3*v+1]=sc[1];aS[3*v+2]=sc[2];
+    let dc;let tb=0;for(let k=0;k<3;k++)tb+=T[vc3[3*v+k]]*vw3[3*v+k];if(S.layer===1)dc=tempColor(tb);else if(S.layer===2)dc=CG.land[c]||true?rainColor(Math.min(1,PR[c]/p95)):[0,0,0];else{const m=Math.hypot(WV[3*c],WV[3*c+1],WV[3*c+2])/(wmax||1);dc=[0.10+0.5*m,0.14+0.45*m,0.30+0.3*m];}
+    aD[3*v]=dc[0];aD[3*v+1]=dc[1];aD[3*v+2]=dc[2];
+    const su=landS[c];if(su){const q=SUITC[su];aU[4*v]=q[0];aU[4*v+1]=q[1];aU[4*v+2]=q[2];aU[4*v+3]=1;}else{aU[4*v+3]=0;}}
+  ['aBiome','aSea','aData','aSuit'].forEach(k=>gGeo.attributes[k].needsUpdate=true);
+  // rivers: the wettest downhill runs on land
+  const fl=[];for(let i=0;i<CG.N;i++)if(CG.land[i]&&!ice[i])fl.push(flow[i]);fl.sort((a,b)=>a-b);const thr=fl[Math.floor(fl.length*0.9)]||1e9;
+  const rp=[];for(let i=0;i<CG.N;i++){if(!CG.land[i]||ice[i]||flow[i]<thr)continue;const d=L.down[i];if(d<0)continue;
+    rp.push(CG.P[3*i]*1.004,CG.P[3*i+1]*1.004,CG.P[3*i+2]*1.004,CG.P[3*d]*1.004,CG.P[3*d+1]*1.004,CG.P[3*d+2]*1.004);}
+  riverLines.geometry.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));riverLines.geometry.computeBoundingSphere();
+  const wp=[];for(let i=0;i<CG.N;i+=2){const x=CG.P[3*i],y=CG.P[3*i+1],z=CG.P[3*i+2];let wx=WV[3*i],wy=WV[3*i+1],wz=WV[3*i+2];const m=Math.hypot(wx,wy,wz);if(m<1e-6)continue;
+    const len=0.012+0.035*Math.min(1,m/(wmax||1));wx/=m;wy/=m;wz/=m;wp.push(x*1.006,y*1.006,z*1.006,(x+wx*len)*1.006,(y+wy*len)*1.006,(z+wz*len)*1.006);}
+  windLines.geometry.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));windLines.geometry.computeBoundingSphere();
+  DISP={T,biome:K.biome,landB,WV,wmax};renderClimateStatus();refreshList(true);
+}
+function climateAt(r){if(!DISP||r.underground)return r.underground&&DISP?'underground':'';const v=dir(r.lat,r.lon);const c=cellNear(v.x,v.y,v.z,0);
+  return Math.round(DISP.T[c])+'°C, '+CL.BIOMES[DISP.landB[c]].name.toLowerCase();}
+function seasonName(){const ph=(((W.orb-Math.PI/2)/TAU)%1+1)%1;return ['northern spring','northern summer','northern autumn','northern winter'][Math.floor(((ph+0.125)%1)*4)%4];}
+function renderClimateStatus(){const el=document.getElementById('climStatus');if(!el)return;
+  let t=S.sunMoving?(W.thaw<1?'The world spins. The climate is '+Math.round(W.thaw*100)+'% of the way from the locked world to a turning one.':'The world spins, and the climate has caught up with it.')
+    :'Locked to the sun: the noon side bakes, the night side lies under ice, and life keeps to the band between.';
+  t+=S.deathUnbound?' The year turns: '+seasonName()+', the sun standing '+Math.abs(Math.round(W.decl*R2D))+'° '+(W.decl>=0?'north':'south')+' of the equator.':' The year is stopped.';
+  el.textContent=t;}
+function climateTick(){riverLines.visible=(S.layer===0||S.layer===2);windLines.visible=(S.layer===3);windPts.visible=(S.layer===3);
+  const dd=Math.round(W.decl*R2D/2)*2;if(lastDD!==null&&(dd!==lastDD||Math.abs(W.thaw-lastThaw)>0.012||(W.thaw===1&&lastThaw<1)))scheduleClimate();
+  if(S.layer===3)moveWind();}
+// pre-solve every season step for both sky states, a little at a time, so changes are instant
+let warmQueue=[];function warmCache(){warmQueue=[];const max=Math.ceil(S.axTilt/2)*2;for(let d=-max;d<=max;d+=2){warmQueue.push([false,d],[true,d]);}setTimeout(warmStep,400);}
+function warmStep(){if(!warmQueue.length)return;const [sp,d]=warmQueue.shift();solution(sp,d);setTimeout(warmStep,120);}
+// wind you can watch: particles drift along the wind field
+const WPN=900,wpPos=new Float32Array(WPN*3),wpCell=new Int32Array(WPN),wpAge=new Float32Array(WPN);
+const windPts=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xfff4dc,size:2.2,sizeAttenuation:false,transparent:true,opacity:0.85,depthWrite:false}));
+windPts.geometry.setAttribute('position',new THREE.BufferAttribute(wpPos,3));scene.add(windPts);
+function seedWind(i){const c=Math.floor(Math.random()*CG.N);wpCell[i]=c;const j=Math.random()*0.03;wpPos[3*i]=CG.P[3*c]+j;wpPos[3*i+1]=CG.P[3*c+1]+j;wpPos[3*i+2]=CG.P[3*c+2]-j;wpAge[i]=Math.random()*120;}
+for(let i=0;i<WPN;i++)seedWind(i);
+function moveWind(){if(!DISP||!DISP.WV)return;const WV=DISP.WV,wm=DISP.wmax||1;
+  for(let i=0;i<WPN;i++){let x=wpPos[3*i],y=wpPos[3*i+1],z=wpPos[3*i+2];const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;
+    const c=cellNear(x,y,z,wpCell[i]);wpCell[i]=c;const sp=0.006/wm;
+    x+=WV[3*c]*sp;y+=WV[3*c+1]*sp;z+=WV[3*c+2]*sp;const m=Math.hypot(x,y,z)||1;
+    wpPos[3*i]=x/m*1.008;wpPos[3*i+1]=y/m*1.008;wpPos[3*i+2]=z/m*1.008;
+    if(--wpAge[i]<0)seedWind(i);}
+  windPts.geometry.attributes.position.needsUpdate=true;}
+
+function glowTex(inner,outer){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,inner);r.addColorStop(0.25,inner);r.addColorStop(1,outer);g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,246,214,1)','rgba(255,150,40,0)'),blending:THREE.AdditiveBlending,depthWrite:false}));
+sun.scale.set(3.4,3.4,1);scene.add(sun);
+const sunCore=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,255,240,1)','rgba(255,220,150,0)'),blending:THREE.AdditiveBlending,depthWrite:false}));
+sunCore.scale.set(1.1,1.1,1);scene.add(sunCore);
+
+const light=new THREE.DirectionalLight(0xfff1d6,1.35);scene.add(light);scene.add(new THREE.AmbientLight(0x24283a,0.35));
+const moonMat=new THREE.MeshLambertMaterial({color:0xe9e4d6,emissive:0x000000});
+const moon=new THREE.Mesh(new THREE.SphereGeometry(0.15,48,32),moonMat);scene.add(moon);
+
+// star field (the Star's) and the one impossible star (over the Mere)
+const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1800;i++){const v=new THREE.Vector3(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1).normalize().multiplyScalar(90);sp.push(v.x,v.y,v.z);}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+const starMat=new THREE.PointsMaterial({color:0xdfe6ff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false});
+scene.add(new THREE.Points(sg,starMat));
+const oneStar=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(235,242,255,1)','rgba(150,180,255,0)'),blending:THREE.AdditiveBlending,depthWrite:false}));
+oneStar.scale.set(0.9,0.9,1);scene.add(oneStar);
+
+function circle(n){const p=[];for(let i=0;i<=n;i++){const a=i/n*TAU;p.push(Math.cos(a),Math.sin(a),0);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));return g;}
+const twilight=new THREE.Line(circle(256),new THREE.LineBasicMaterial({color:0xd6ad5c,transparent:true,opacity:0.75}));twilight.scale.setScalar(1.004);scene.add(twilight);
+const road=new THREE.Line(circle(256),new THREE.LineBasicMaterial({color:0xcfc6b0,transparent:true,opacity:0.5}));road.rotation.x=Math.PI/2;scene.add(road);
+
+const axisBeam=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,2.2,12,1,true),new THREE.MeshBasicMaterial({color:0xf4f6ff,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false}));axisBeam.position.y=2.1;scene.add(axisBeam);
+const axisHalo=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.02,2.2,16,1,true),new THREE.MeshBasicMaterial({color:0x9fb4ff,transparent:true,opacity:0.18,blending:THREE.AdditiveBlending,depthWrite:false}));axisHalo.position.y=2.1;scene.add(axisHalo);
+const cliff=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.11,9),new THREE.MeshLambertMaterial({color:0x6f8a52}));cliff.position.y=-1.1;scene.add(cliff);
+
+const markers={};
+regions.forEach(r=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r.fixed?0.022:0.017,12,8),new THREE.MeshBasicMaterial({color:KHEX[r.kind]}));scene.add(m);markers[r.id]=m;});
+
+const cardGeo=new THREE.OctahedronGeometry(0.013);
+const cardMeshes=cards.map(c=>{const m=new THREE.Mesh(cardGeo,new THREE.MeshBasicMaterial({color:KHEX[c.suit]}));m.userData.card=c;scene.add(m);return m;});
+// ---------- labels
+const labels=document.getElementById('labels');
+regions.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='tag'+(r.fixed?' fixed':'');b.dataset.id=r.id;b.style.setProperty('--k',KIND[r.kind]);
+  b.innerHTML='<span class="num">'+r.num+'</span><span>'+r.name+'</span>';b.setAttribute('aria-label',r.name+', '+r.arc);labels.appendChild(b);r.el=b;});
+function ghost(text){const g=document.createElement('div');g.className='tag ghost';g.textContent=text;labels.appendChild(g);return g;}
+const gSun=ghost('under the sun'), gMoon=ghost('under the moon');
+const gCard=ghost('');gCard.style.fontStyle='normal';gCard.style.color='var(--ink)';
+
+// ---------- sky state
+// A real little solar system, seen from the world. Inertial frame: the ecliptic is the XZ
+// plane with the sun at the origin; the world's pole leans by the axis tilt toward +X. The
+// body frame is the globe as drawn (longitude 0 is the Noonlands).
+//  - Death bound: the world stands still in its orbit. Unbound: the orbit turns (the year).
+//  - Sun bound: the world is locked, the Noonlands always sunward. Unbound: it spins.
+//  - Moon bound: the moon rides above the Mirrormarsh, turning with the world. Unbound: it orbits.
+const W={t:0.5,orb:Math.PI/2,spin:0,thaw:0,decl:0,sb:new THREE.Vector3(0,0,1),mb:new THREE.Vector3(0,0,-1),
+  moonFree:false,mA:null,mB:null,mPhi:0,prevLonU:null,pristine:true};
+const THAW_DAYS=6;
+const log=[];let wasSolar=false,wasLunar=false;
+function toTilted(v){const e=S.axTilt*D2R,c=Math.cos(e),s=Math.sin(e);return new THREE.Vector3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);}
+function fromTilted(v){const e=S.axTilt*D2R,c=Math.cos(e),s=Math.sin(e);return new THREE.Vector3(v.x*c+v.y*s,-v.x*s+v.y*c,v.z);}
+function rotY(v,a){const c=Math.cos(a),s=Math.sin(a);return new THREE.Vector3(v.x*c+v.z*s,v.y,-v.x*s+v.z*c);}
+function toBody(v){return rotY(toTilted(v),-W.spin);}
+function toInertial(v){return fromTilted(rotY(v,W.spin));}
+function sunInertial(){return new THREE.Vector3(-Math.cos(W.orb),0,-Math.sin(W.orb));}
+function wrapRad(a){return Math.atan2(Math.sin(a),Math.cos(a));}
+function moonDir(){return W.mb.clone();}
+function sunDir(){return W.sb.clone();}
+function sunLonDeg(){return Math.atan2(W.sb.x,W.sb.z)*R2D;}
+function sunMotion(){const l=sunLonDeg()*D2R;return new THREE.Vector3(-Math.cos(l),0,Math.sin(l));}
+
+function step(dt){
+  const days=dt*S.speed;W.t+=days;
+  if(S.deathUnbound)W.orb+=TAU*days/S.yearLen;
+  const u=toTilted(sunInertial()),lu=Math.atan2(u.x,u.z);
+  if(!S.sunMoving)W.spin=lu;                       // locked: the Noonlands face the sun
+  else{if(W.prevLonU===null)W.prevLonU=lu;W.spin+=TAU*days+wrapRad(lu-W.prevLonU);} // one solar day per day
+  W.prevLonU=lu;
+  if(S.sunMoving)W.thaw=Math.min(1,W.thaw+days/THAW_DAYS);else W.thaw=0;
+  W.sb=toBody(sunInertial());W.decl=Math.asin(Math.max(-1,Math.min(1,W.sb.y)));
+  if(!S.moonMoving){W.moonFree=false;W.mb=dir(0,180+S.offset);}   // bound: rides above the Mirrormarsh
+  else{
+    if(!W.moonFree){const mi=toInertial(W.mb);const a=new THREE.Vector3(mi.x,0,mi.z).normalize();const i=S.tilt*D2R;
+      const b=new THREE.Vector3(-a.z*Math.cos(i),Math.sin(i),a.x*Math.cos(i)).normalize();W.mA=a;W.mB=b;W.mPhi=0;W.moonFree=true;}
+    W.mPhi+=TAU*days/S.cycle;const reg=-TAU*days/(S.cycle*6);W.mA=rotY(W.mA,reg);W.mB=rotY(W.mB,reg);
+    const mi=W.mA.clone().multiplyScalar(Math.cos(W.mPhi)).add(W.mB.clone().multiplyScalar(Math.sin(W.mPhi)));W.mb=toBody(mi);}
+  W.pristine=!S.sunMoving&&!S.moonMoving&&!S.deathUnbound;
+}
+step(0);
+
+// the orrery: the solar system from above, so the sky's causes are visible
+const orr=document.getElementById('orrery'),octx=orr.getContext('2d');
+function drawOrrery(){const dpr=Math.min(window.devicePixelRatio||1,2),Wc=170,Hc=200;
+  if(orr.width!==Wc*dpr){orr.width=Wc*dpr;orr.height=Hc*dpr;}octx.setTransform(dpr,0,0,dpr,0,0);octx.clearRect(0,0,Wc,Hc);
+  const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim(),dim=cs.getPropertyValue('--dim').trim(),gilt=cs.getPropertyValue('--gilt').trim();
+  const cx=85,cy=82,R=60;
+  octx.strokeStyle=dim;octx.globalAlpha=0.5;octx.beginPath();octx.arc(cx,cy,R,0,TAU);octx.stroke();octx.globalAlpha=1;
+  const g=octx.createRadialGradient(cx,cy,0,cx,cy,14);g.addColorStop(0,'rgba(255,244,210,1)');g.addColorStop(1,'rgba(255,170,60,0)');octx.fillStyle=g;octx.beginPath();octx.arc(cx,cy,14,0,TAU);octx.fill();
+  const ex=cx+R*Math.cos(W.orb),ey=cy+R*Math.sin(W.orb);
+  const toSun=Math.atan2(cy-ey,cx-ex);
+  octx.fillStyle='#16233c';octx.beginPath();octx.arc(ex,ey,7,0,TAU);octx.fill();
+  octx.fillStyle='#3d78b8';octx.beginPath();octx.arc(ex,ey,7,toSun-Math.PI/2,toSun+Math.PI/2);octx.fill();
+  const nl=toInertial(new THREE.Vector3(0,0,1));octx.strokeStyle=gilt;octx.lineWidth=2;octx.beginPath();octx.moveTo(ex,ey);octx.lineTo(ex+nl.x*12,ey+nl.z*12);octx.stroke();octx.lineWidth=1;
+  octx.strokeStyle=dim;octx.setLineDash([2,3]);octx.beginPath();octx.arc(ex,ey,18,0,TAU);octx.stroke();octx.setLineDash([]);
+  const mi=toInertial(W.mb);octx.fillStyle=lunarNow>0.5?'#c2502c':'#e9e4d6';octx.beginPath();octx.arc(ex+mi.x*18,ey+mi.z*18,3,0,TAU);octx.fill();
+  octx.fillStyle=ink;octx.font='11px "IBM Plex Mono", monospace';
+  octx.fillText('Year  '+(S.deathUnbound?'turning':'stopped'),8,168);
+  octx.fillText('Spin  '+(S.sunMoving?'turning':'locked'),8,182);
+  octx.fillText('Moon  '+(S.moonMoving?'orbiting':'riding the world'),8,196);
+}
+
+// ---------- camera & input
+function placeCamera(){camera.position.set(cam.dist*Math.cos(cam.ph)*Math.sin(cam.th),cam.dist*Math.sin(cam.ph),cam.dist*Math.cos(cam.ph)*Math.cos(cam.th));camera.lookAt(0,0,0);}
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const ptrs=new Map();let dragId=null,pinch0=0,dist0=0,moved=0,flyTo=null;
+function hit(e){const r=stage.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObject(globe)[0];return h?h.point.clone().normalize():null;}
+let dragCard=null,hoverCard=null;
+function pickCard(e){if(!S.showDeck)return null;const r=stage.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
+  const hc=ray.intersectObjects(cardMeshes)[0];if(!hc)return null;const hg=ray.intersectObject(globe)[0];if(hg&&hg.distance<hc.distance-0.005)return null;return hc.object.userData.card;}
+labels.addEventListener('pointerdown',e=>{const b=e.target.closest('.tag');if(!b||!b.dataset.id)return;e.preventDefault();e.stopPropagation();select(b.dataset.id);
+  const r=regions.find(x=>x.id===b.dataset.id);if(!r.fixed){dragId=r.id;stage.setPointerCapture(e.pointerId);}});
+stage.addEventListener('pointerdown',e=>{if(dragId)return;const pc=pickCard(e);if(pc){dragCard=pc;hoverCard=pc;stage.setPointerCapture(e.pointerId);return;}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);moved=0;flyTo=null;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);dist0=cam.dist;}});
+stage.addEventListener('pointermove',e=>{
+  if(dragCard){const p=hit(e);if(p){dragCard.lat=Math.asin(Math.max(-1,Math.min(1,p.y)))*R2D;dragCard.lon=Math.atan2(p.x,p.z)*R2D;save();}return;}
+  if(!ptrs.size)hoverCard=pickCard(e);
+  if(dragId){const p=hit(e);if(p){const r=regions.find(x=>x.id===dragId);r.lat=Math.asin(Math.max(-1,Math.min(1,p.y)))*R2D;r.lon=Math.atan2(p.x,p.z)*R2D;save();}return;}
+  const o=ptrs.get(e.pointerId);if(!o)return;
+  if(ptrs.size===1){const dx=e.clientX-o.x,dy=e.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);cam.th-=dx*0.006;cam.ph=Math.max(-1.45,Math.min(1.45,cam.ph+dy*0.006));}
+  o.x=e.clientX;o.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0>0)cam.dist=Math.max(1.8,Math.min(14,dist0*pinch0/d));}
+});
+function up(e){if(dragCard){dragCard=null;renderDeck();}if(dragId){dragId=null;reshapeLand();refreshList(true);renderDeck();}ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0;}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(1.8,Math.min(14,cam.dist*(1+Math.sign(e.deltaY)*0.08)));},{passive:false});
+
+// ---------- readouts
+function hh(h){h=((h%24)+24)%24;const H=Math.floor(h),M=Math.floor((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0');}
+const PHASES=['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
+function moonPhase(sd,md){const el=Math.acos(Math.max(-1,Math.min(1,sd.dot(md))));const flat=new THREE.Vector3(md.x,0,md.z);const cross=new THREE.Vector3().crossVectors(sd,flat).y;
+  const ang=(cross<0?el:TAU-el);return PHASES[Math.round(ang/TAU*8)%8];}
+function readout(r,sd,md,solar,lunar){
+  const n=dir(r.lat,r.lon);const alt=Math.asin(Math.max(-1,Math.min(1,n.dot(sd))))*R2D;
+  const polar=Math.abs(r.lat)>85;const rising=n.dot(sunMotion())>0;
+  const hour=polar?null:12+wrapDeg(r.lon-sunLonDeg())/15;
+  let cls,col;
+  if(r.underground){cls='No sky';col='var(--dim)';}
+  else if(solar>0.3&&alt>0&&n.dot(md)>Math.cos(0.33)){cls='Eclipse';col='var(--warn)';}
+  else if(polar){cls='Sun on the horizon';col='var(--threshold)';}
+  else if(alt>=60){cls='High sun';col='var(--day)';}
+  else if(alt>=25){cls='Day';col='var(--day)';}
+  else if(alt>=8){cls='Low golden sun';col='var(--day)';}
+  else if(alt>=-6){cls=rising?'Dawn':'Dusk';col='var(--threshold)';}
+  else if(alt>=-18){cls=rising?'Before dawn':'Nightfall';col='var(--threshold)';}
+  else{const malt=Math.asin(Math.max(-1,Math.min(1,n.dot(md))))*R2D;
+    cls=malt>5?(lunar>0.5?'Night, red moon':'Moonlit night'):'Dark night';col='var(--night)';}
+  if(r.pall&&r.pall.s>0.5&&!r.underground&&cls!=='Eclipse'){
+    if(alt>-6&&r.pall.dark>=0.3){cls=r.pall.label;col='var(--threshold)';} else cls+=' · '+r.pall.label.toLowerCase();}
+  if(S.starUnbound&&!r.underground&&alt<-6)cls+=' · stars';
+  if(r.id==='mere'&&!S.starUnbound&&alt<-6)cls+=' · one star';
+  return {alt,hour,cls,col};
+}
+const list=document.getElementById('list');
+regions.forEach(r=>{const li=document.createElement('li');li.dataset.id=r.id;li.style.setProperty('--k',KIND[r.kind]);
+  li.innerHTML='<span class="n">'+r.num+'</span><span class="t"><b>'+r.name+'</b><span class="meta"></span></span><span class="chip"></span>';
+  li.addEventListener('click',()=>{select(r.id);flyTo={th:r.lon*D2R,ph:Math.max(-1.3,Math.min(1.3,r.lat*D2R))};});
+  list.appendChild(li);r.li=li;});
+let selected=null;
+function select(id){selected=id;regions.forEach(r=>{r.el.classList.toggle('sel',r.id===id);r.li.classList.toggle('sel',r.id===id);});}
+let lastList=0;
+function refreshList(force){const now=performance.now();if(!force&&now-lastList<250)return;lastList=now;
+  const sd=sunDir(),md=moonDir();
+  regions.forEach(r=>{const o=readout(r,sd,md,U.solarEcl.value,lunarNow);
+    const hourTxt=o.hour===null?'all hours meet':(S.sunMoving?'local ':'held ')+hh(o.hour);
+    const cl=climateAt(r);r.li.querySelector('.meta').textContent=r.arc+' · '+hourTxt+(r.underground?'':' · sun '+Math.round(o.alt)+'°')+(cl?' · '+cl:'');
+    const chip=r.li.querySelector('.chip');chip.textContent=o.cls;chip.style.color=o.col;});
+}
+function nearest(v){let best=null,bd=-2;regions.forEach(r=>{if(r.fixed)return;const d=dir(r.lat,r.lon).dot(v);if(d>bd){bd=d;best=r;}});return best;}
+
+// ---------- controls
+document.querySelectorAll('.seg').forEach(seg=>{const k=seg.dataset.key;
+  const sync=()=>seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===S[k])));
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const nv=+b.dataset.v;
+    // the Sun's and the Moon's unbindings close at noon on the clock: noon at the Noonlands is
+    // midnight at the Mirrormarsh, so either order starts the sky in step
+    if((k==='sunMoving'||k==='moonMoving')&&nv===1&&!S[k]){const frac=((W.t%1)+1)%1;const wait=((0.5-frac)%1+1)%1;
+      if(wait>1e-6)skipDays(wait);log.push(stamp()+' — the '+(k==='sunMoving'?'Sun':'Moon')+'\'s unbinding closes at noon');renderLog();}
+    S[k]=nv;if(k==='sunMoving'||k==='deathUnbound'){if(k==='sunMoving'&&!S.sunMoving)W.thaw=0;scheduleClimate();}
+    sync();refreshList(true);});sync();});
+function bindRange(id,key,fmt){const el=document.getElementById(id),v=document.getElementById(id+'V');el.value=S[key];v.textContent=fmt(S[key]);
+  el.addEventListener('input',()=>{S[key]=+el.value;v.textContent=fmt(S[key]);save();refreshList(true);});}
+bindRange('offset','offset',x=>x+'°');bindRange('axtilt','axTilt',x=>x+'°');bindRange('yearlen','yearLen',x=>x+' days');
+document.getElementById('axtilt').addEventListener('input',()=>{scheduleClimate();clearTimeout(window.__wt);window.__wt=setTimeout(warmCache,600);});
+function skipDays(n){const sp=S.speed;S.speed=1;let left=n;while(left>0){const d=Math.min(0.25,left);step(d);left-=d;}S.speed=sp;scheduleClimate();}
+document.getElementById('skipDay').addEventListener('click',()=>skipDays(1));
+document.getElementById('skipWeek').addEventListener('click',()=>skipDays(7));
+document.getElementById('skipSeason').addEventListener('click',()=>skipDays(S.yearLen/4));
+const layerEl=document.getElementById('layer');layerEl.value=String(S.layer);layerEl.addEventListener('change',()=>{S.layer=+layerEl.value;scheduleClimate();});
+document.getElementById('biomeLegend').innerHTML=['scorched','desert','savanna','jungle','plains','forest','marsh','taiga','tundra','peaks','icecap','seaice'].map(k=>{const c=CL.BIOMES[k].c.map(v=>Math.round(v*255)).join(',');return '<span style="--k:rgb('+c+')"><i></i>'+CL.BIOMES[k].name+'</span>';}).join('');bindRange('cycle','cycle',x=>x+' days');bindRange('tilt','tilt',x=>x+'°');bindRange('road','road',x=>x+'°N');
+const speedEl=document.getElementById('speed');speedEl.value=String(S.speed);speedEl.addEventListener('change',()=>{S.speed=+speedEl.value;});
+document.getElementById('resetSky').addEventListener('click',()=>{S.sunMoving=0;S.moonMoving=0;S.starUnbound=0;S.deathUnbound=0;Object.assign(W,{orb:Math.PI/2,spin:0,thaw:0,prevLonU:null,moonFree:false,pristine:true});step(0);scheduleClimate();
+  pallRegions.forEach(r=>{r.pall.bound=true;});syncPalls();
+  log.length=0;renderLog();document.querySelectorAll('.seg[data-key]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===S[s.dataset.key]))));refreshList(true);});
+document.getElementById('reset').addEventListener('click',()=>{DRAFT.forEach(d=>{const r=regions.find(x=>x.id===d.id);r.lat=d.lat;r.lon=d.lon;});save();refreshList(true);});
+document.getElementById('copy').addEventListener('click',()=>{
+  const txt=JSON.stringify({globe:'tarrock-stalled-globe',moon:{frozenOffsetDeg:S.offset,cycleDays:S.cycle,orbitTiltDeg:S.tilt},longroadLatDeg:S.road,
+    regions:regions.map(r=>({card:r.num,region:r.name,lat:+r.lat.toFixed(1),lon:+r.lon.toFixed(1)})),scatteredDeck:cards.map(c=>({card:c.name,lat:+c.lat.toFixed(1),lon:+c.lon.toFixed(1),nearest:deckRegionOf(c)}))},null,1);
+  const box=document.getElementById('copyBox'),msg=document.getElementById('copied');
+  const fallback=()=>{box.hidden=false;box.value=txt;box.focus();box.select();msg.textContent='Select-all and copy from the box.';};
+  try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Copied.';box.hidden=true;},fallback);}catch(e){fallback();}
+});
+const pallsEl=document.getElementById('palls');
+pallRegions.forEach(r=>{const row=document.createElement('div');row.className='row';
+  row.innerHTML='<span class="lab">'+r.num+' '+r.name.replace('The ','')+'</span><div class="seg"><button data-v="1">Bound</button><button data-v="0">Unbound</button></div>';
+  row.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;r.pall.bound=b.dataset.v==='1';syncPalls();refreshList(true);});
+  r.pallRow=row;pallsEl.appendChild(row);});
+function syncPalls(){pallRegions.forEach(r=>r.pallRow.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===r.pall.bound))));}
+syncPalls();
+document.getElementById('liftAll').addEventListener('click',()=>{pallRegions.forEach(r=>{r.pall.bound=false;});syncPalls();refreshList(true);});
+document.getElementById('holdAll').addEventListener('click',()=>{pallRegions.forEach(r=>{r.pall.bound=true;});syncPalls();refreshList(true);});
+function deckRegionOf(c){if(Math.abs(c.lat-S.road)<3)return 'longroad';let best=null,bd=-2;const v=dir(c.lat,c.lon);
+  regions.forEach(r=>{if(r.court)return;const d=dir(r.lat,r.lon).dot(v);if(d>bd){bd=d;best=r;}});return best.id;}
+function renderDeck(){const counts={};cards.forEach(c=>{const k=deckRegionOf(c);counts[k]=(counts[k]||0)+1;});
+  const rows=Object.keys(DECK_TARGET).map(id=>{const r=regions.find(x=>x.id===id);const name=r?r.name:'The Longroad';const n=counts[id]||0,t=DECK_TARGET[id];
+    return '<li><span>'+name+'</span><span class="'+(n===t?'ok':'off')+'">'+n+' / '+t+'</span></li>';}).join('');
+  const bySuit=SUITS.map(su=>'<span style="--k:var(--'+su+')"><i></i>'+suitName(su)+' 14</span>').join('');
+  document.getElementById('deckSummary').innerHTML=rows;document.getElementById('deckSuits').innerHTML=bySuit;}
+renderDeck();
+document.getElementById('resetDeck').addEventListener('click',()=>{const fresh=draftDeck();cards.forEach(c=>{const f=fresh.find(x=>x.id===c.id);c.lat=f.lat;c.lon=f.lon;});save();renderDeck();});
+const lb=document.createElement('div');lb.className='lightbox';lb.hidden=true;lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.getElementById('gallery').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const im=lb.querySelector('img');im.src=b.dataset.src;im.alt=b.querySelector('img').alt;lb.hidden=false;});
+lb.addEventListener('click',()=>{lb.hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});
+function renderLog(){const el=document.getElementById('log');el.innerHTML=log.length?log.slice(-6).map(x=>'<li>'+x+'</li>').join(''):'<li>No eclipses yet.</li>';}
+
+// ---------- frame
+let lunarNow=0,last=performance.now();
+const v3=new THREE.Vector3();
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);resize();
+const skyEl=document.getElementById('sky'),clockEl=document.getElementById('clock');
+function stamp(){return 'Day '+(Math.floor(W.t)+1)+' '+hh((W.t%1)*24);}
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000);last=now;step(dt);
+  if(flyTo){cam.th+=(wrapDeg((flyTo.th-cam.th)*R2D)*D2R)*0.12;cam.ph+=(flyTo.ph-cam.ph)*0.12;if(Math.abs(flyTo.ph-cam.ph)<0.002)flyTo=null;}
+  placeCamera();
+  const sd=sunDir(),md=moonDir();
+  U.sunDir.value.copy(sd);U.moonDir.value.copy(md);
+  const ae=Math.acos(Math.max(-1,Math.min(1,sd.dot(md))));const solar=1-sstep(0.03,0.08,ae);U.solarEcl.value=solar;
+  const al=Math.acos(Math.max(-1,Math.min(1,-sd.dot(md))));lunarNow=1-sstep(0.04,0.10,al);
+  sun.position.copy(sd).multiplyScalar(14);sunCore.position.copy(sun.position);sunCore.material.opacity=1-0.85*solar;
+  light.position.copy(sd).multiplyScalar(10);
+  moon.position.copy(md).multiplyScalar(3.0);
+  moonMat.color.setRGB(0.91-0.55*lunarNow,0.89-0.75*lunarNow,0.84-0.78*lunarNow);
+  moonMat.emissive.setRGB(0.42*lunarNow,0.10*lunarNow,0.04*lunarNow);
+  twilight.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),sd);
+  const L=S.road*D2R;road.position.y=Math.sin(L)*1.004;road.scale.setScalar(Math.cos(L)*1.004);
+  regions.forEach((r,i)=>{if(i<25){if(r.id==='cliff')U.regDir.value[i].set(0,0,0);else U.regDir.value[i].copy(dir(r.lat,r.lon));}});
+  U.showSuits.value=S.showSuits;U.showBorders.value=S.showBorders;U.layer.value=S.layer;
+  climateTick();
+  pallRegions.forEach((r,i)=>{if(i>7)return;r.pall.s+=((r.pall.bound?1:0)-r.pall.s)*Math.min(1,dt*1.5);
+    U.pallDir.value[i].copy(dir(r.lat,r.lon));U.pallP.value[i].set(r.pall.r*D2R,r.pall.s,r.pall.dark,0);U.pallTint.value[i].set(r.pall.tint[0],r.pall.tint[1],r.pall.tint[2]);});
+  starMat.opacity+=((S.starUnbound?0.95:0)-starMat.opacity)*0.05;
+  const mere=regions.find(r=>r.id==='mere');oneStar.position.copy(dir(mere.lat,mere.lon)).multiplyScalar(40);
+  // eclipse log
+  if(solar>0.6&&!wasSolar){const r=nearest(md);log.push(stamp()+' — <b>solar eclipse</b> near '+r.name);renderLog();}
+  if(lunarNow>0.6&&!wasLunar&&!W.pristine){log.push(stamp()+' — <b>lunar eclipse</b>, the moon in the world\'s shadow');renderLog();}
+  wasSolar=solar>0.6;wasLunar=lunarNow>0.6;
+  // markers and labels
+  const camN=camera.position.clone().normalize();const rect=stage.getBoundingClientRect();
+  const place=(el,n,lift)=>{const vis=n.dot(camN);if(vis<0.12){el.style.visibility='hidden';return;}
+    v3.copy(n).multiplyScalar(lift).project(camera);const x=(v3.x+1)/2*rect.width,y=(1-v3.y)/2*rect.height;
+    el.style.visibility='visible';el.style.opacity=String(Math.min(1,(vis-0.12)*4));el.style.transform='translate('+(x+8)+'px,'+(y-9)+'px)';};
+  regions.forEach(r=>{let n=dir(r.lat,r.lon);markers[r.id].position.copy(n).multiplyScalar(r.id==='cliff'?1.17:(r.id==='axis'?1.02:1.012));
+    place(r.el,n,r.id==='cliff'?1.2:1.03);});
+  cardMeshes.forEach(m=>{const c=m.userData.card;m.visible=!!S.showDeck;m.position.copy(dir(c.lat,c.lon)).multiplyScalar(1.014);m.rotation.y+=0.01;});
+  const hc=dragCard||hoverCard;if(hc&&S.showDeck){gCard.textContent=hc.name;place(gCard,dir(hc.lat,hc.lon),1.03);}else gCard.style.visibility='hidden';
+  place(gSun,sd,1.0);place(gMoon,md,1.0);
+  // hud
+  const sunTxt=S.sunMoving?'The world is turning.':'The sun is frozen over '+nearest(sd).name+'.';
+  let moonTxt;
+  if(lunarNow>0.5)moonTxt=(S.moonMoving?'The moon':'The bound moon')+' sits in the world\'s shadow and glows red.';
+  else moonTxt=(S.moonMoving?'The moon is orbiting: ':'The bound moon rides with the world: ')+moonPhase(sd,md).toLowerCase()+', over '+nearest(md).name+'.';
+  skyEl.textContent=sunTxt+' '+moonTxt+(solar>0.3?' Solar eclipse near '+nearest(md).name+'.':'');
+  clockEl.textContent=stamp();
+  refreshList(false);drawOrrery();
+  renderer.render(scene,camera);requestAnimationFrame(frame);
+}
+select('noonlands');refreshList(true);computeClimate();warmCache();requestAnimationFrame(frame);
+window.__globe={S,W,cam,scheduleClimate,computeClimate,skipDays};
+})();
+</script>

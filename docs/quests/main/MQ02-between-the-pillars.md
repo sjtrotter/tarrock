@@ -13,7 +13,7 @@ fires: [WS_PRIESTESS_UNBOUND]
 
 ## Introduction
 
-The player follows the Longroad's western spur into permanent moonlit mist and finds a
+The player follows a spur of the Longroad into permanent moonlit mist and finds a
 cloister-library strung between two colossal pillars, its archivist nuns moving in
 total silence. There is no monster gate here, no obvious boss door — only a rule,
 whispered by the one novice who will speak at all: *nothing is asked twice, and nothing
@@ -37,23 +37,31 @@ to.
 
 GAMEPLAY
 
-The Longroad's western spur narrows to a single pale causeway, and the mist comes up to
-meet it. Within a dozen strides the road behind the Fool is gone, the sky is gone, the
-horizon is gone — and two things remain: two colossal pillars, far ahead, rising out of
-the white until their tops are lost in it. The moon hangs at one fixed angle above them,
-bright and cold and utterly still, as though someone stopped the sky mid-breath and never
-came back to start it again.
+The spur narrows to a single pale causeway, and the mist comes up to meet it: ice fog
+off the frozen country beyond, cold enough to rime the causeway's edges. Within a dozen
+strides the road behind the Fool is gone, the sky is gone, the horizon is gone — and two
+things remain: two colossal pillars, far ahead, rising out of the white until their tops
+are lost in it. The mist itself is lit, a cold, even silver with no lamp anywhere to
+account for it: the Veil's moonlight is its own. Low beyond the pillars, faint through
+the white, hangs the true moon, dim and coppery-red and utterly still, as though someone
+stopped the sky mid-breath and never came back to start it again.
 
 Everything here is quiet in the wrong way — not peaceful, *held*. The Fool's own
 footsteps sound too loud. Pip walks close at heel, game as ever, entirely unbothered —
 though even his trot has dropped, unbidden, to something like a dog's idea of a whisper.
 
-[If WS_SUN_UNBOUND: elsewhere in the Spread the sky has learned to move again — but here
-the moon still hangs nailed at its one angle, and the wrongness of that is now plain to
-anyone who has seen a real evening.]
+[If WS_SUN_UNBOUND and not WS_MOON_UNBOUND: the sky moves again, even here — somewhere
+above the white the sun goes round, and the mist brightens a little toward its noon — but
+the true moon still hangs nailed at its one angle, red now only for its hour each day, and
+the mist keeps its silver regardless. The wrongness of that is plain to anyone who has
+seen a real evening.]
 
-[If WS_STAR_UNBOUND: a few stars have pricked back into the frozen dark above the pillars,
-caught there like everything else in the Veil — present, but not permitted to wheel.]
+[If WS_MOON_UNBOUND: the true moon is gone from its old place beyond the pillars; it
+wanders the sky now like any honest moon. The mist's silver never needed it, and shines on
+just the same.]
+
+[If WS_STAR_UNBOUND and NIGHT HERE: a few stars have pricked back into the dark above the
+pillars, faint through the silver — present, but outshone.]
 
 **[Prompt: follow the causeway toward the pillars. The two pillars are the only
 navigational landmark; the mist has no other features.]**
@@ -198,7 +206,7 @@ GAMEPLAY
 The stair climbs to an open gallery strung between the two pillars — the Bell-Walk, a
 rank of a dozen cloister bells hung along a stone rail, each the size of a cauldron,
 each utterly silent. The mist pours through the gallery. Below, the whole white nothing;
-above, the frozen moon.
+above, the mist's frozen silver.
 
 Sister Amity waits at the rail, hands clasped, nervous as a held breath.
 
@@ -243,8 +251,8 @@ END CUT SCENE
 GAMEPLAY
 
 The inner cloister proper: a round chamber open to the frozen sky, floored in a great
-moon-dial of pale flagstones, walled on every side by shelves — and every shelf sealed
-over in a skin of grey wax, poured across the books three centuries ago and never
+moon-dial of pale flagstones, walled on every side by shelves — and every shelf skinned
+over in grey wax, poured across the books three centuries ago and never
 broken. Ten thousand volumes no hand has opened since the Stall. Between the two pillars,
 at the dial's centre, stands THE HIGH PRIESTESS.
 
@@ -309,12 +317,12 @@ at the end of Task Three.]
 GAMEPLAY
 
 A second stair, tighter and older, climbs the near pillar to a broken belfry where the
-mist thins and the frozen moon is nearest. Here an owl — one of the "small hunters,"
-unmoving as everything else, mid-swivel of its head — sits over a nest wedged in the
-rafters. The nest is a magpie's midden: bright things an owl has no use for and hoarded
-anyway. A silver thimble. A brass button. A coin gone green. And, torn and half-shredded
-into bedding, a single leaf of an index — the Veil's own lost catalogue-page, the finding
--key to a whole sealed wing, dragged up here who knows when and made into a bed.
+mist thins and its silver is brightest. Here an owl — one of the "small hunters," a
+live and wary bird, its head swivelling to follow the Fool — sits over a nest wedged in
+the rafters. The nest is a magpie's midden: bright things an owl has no use for and
+hoarded anyway. A silver thimble. A brass button. A coin gone green. And, torn and half-shredded into
+bedding, a single leaf of an index — the Veil's own lost catalogue-page, the finding
+-key to a whole lost wing, dragged up here who knows when and made into a bed.
 
 **[Prompt: call Pip's Seek — Pip noses through the nest and pulls the torn index-leaf
 free of the bedding, ignoring the shiny trinkets entirely, being a dog of taste.]**
@@ -332,7 +340,7 @@ numbers running off a ragged edge into nothing.
 |---|---|
 | The owl took part of it. This is the rest. | *(she takes the torn leaf; her eyes do not leave the Fool)* Torn, and you say so. A small thing to be honest about. Small things are where it starts, both ways. |
 | This is what the Veil lost. All of it. | *(a pause a half-beat too long)* Is it. Then the Veil has lost less than it feared, or you have found less than you claim. One of those. We shall not settle which today. |
-| Found it. The owl wants it back, though. *(foolish)* | *(the faintest dry breath that is not quite a laugh)* The owl may petition in writing. It has three hundred years and excellent penmanship, for a bird. |
+| Found it. The owl wants it back, though. *(foolish)* | *(the faintest dry breath that is not quite a laugh)* The owl may petition in writing. Owls have nested up there three hundred years; the penmanship is excellent, for a bird. |
 
 [The second line — claiming the torn leaf is whole — is a lie, and silently flips the
 Examination state to **lied**. It is presented as an ordinary, confident answer; nothing
@@ -351,7 +359,12 @@ The Priestess turns her face — barely — toward the great moon-dial underfoot
 of its pale flagstones lies lit by the frozen moon, edge to edge, the whole floor a page
 the moonlight has read a hundred thousand times. Except: at the foot of the second
 pillar, one flagstone lies drowned in the pillar's permanent shadow — the single square
-of this courtyard the moon has never once touched and, frozen where it is, never will.
+of this courtyard the moon has never once touched in three hundred years.
+
+[**TBD** staging (`world.md` §The Veil): whether the dial's light is the office's own
+silver or the true moon's, low and red beyond the pillars, and so whether the shadowed
+stone stays dark once `WS_MOON_UNBOUND` sets the true moon moving. The task plays the same
+either way: one stone the light has never touched.]
 
 **[Prompt: find and stand upon the one flagstone locked in the second pillar's shadow.
 Every other stone is moonlit; the shadowed stone is unlit and, on close approach, a
@@ -523,7 +536,7 @@ END CUT SCENE
 ### INT. THE VEIL: Between the Pillars — THE SHADOW DUEL
 
 GAMEPLAY: A fast, punishing single-duelist fight against the Priestess's SHADOW across
-the moon-dial floor, in and out of the wax-sealed stacks — the Veil's one and only combat
+the moon-dial floor, in and out of the wax-skinned stacks — the Veil's one and only combat
 (encounter tier S, `arcana.md` §II; the region is built around never reaching this room,
 so reaching it in anger is the failure state made flesh). The Shadow is a mirror-mage: her
 single defining trick is that she **repeats the Fool's own last action a half-beat late** —
@@ -575,14 +588,14 @@ questions.]
 CUT SCENE
 
 However the examination closed — kept in silence or won with a staff — the ending is the
-same. All at once, on both colossal pillars, the grey wax that has sealed the shelves for
+same. All at once, on both colossal pillars, the grey wax that has skinned the stacks for
 three centuries *cracks* — a long, spreading, cloister-wide sound like ice going out on a
 river, ten thousand books breathing in at once. The frozen moonlight wavers, for the first
 time, as if remembering it is allowed to move.
 
 The office cracks with the wax. The Priestess's face — that unhurried, reading, rude-with-
 patience mask — comes apart at some seam the Fool cannot see, and underneath is only a
-tired woman who has been holding her breath since before anyone alive was born.
+tired woman who has been holding her breath for three hundred years.
 
 **THE HIGH PRIESTESS**
 > [If liar's path — optional acknowledgment, per Open questions: You earned this the hard
@@ -654,6 +667,16 @@ surfacing slowly, quills lifting from three-hundred-year-old sentences, heads co
 one and then another, blinking at a hall that is thinning into ordinary lamplight around
 them. And they are beginning, softly, to *murmur* — the first the Veil has heard.
 
+Somewhere off the scriptorium comes a sound the Veil has never once made: the long creak
+of a press-screw turning, and the soft, flat clap of a platen coming down. The cloister's
+printing press, built and set since the Stall, prints its first sheet. Along the common
+shelves the wax lies cracked and the books can be read again; what was meant to be read goes
+out on the sheet, and what was sealed is still the Keeper's to keep.
+
+**[Staging TBD: where in the cloister the press stands, who pulls the sheet, and what it
+says (`world.md` §Regions, the Veil; `arcana.md` §II, Unbinding). It prints what was
+always meant to be read, never the sealed shelves. See Open questions.]**
+
 Sister Amity stands at the head of the scriptorium stair, hands pressed to her mouth,
 watching her silent order dissolve into sound.
 
@@ -710,7 +733,7 @@ begin to dream, and every region gains a dreaming bark layer (`world.md`; `npc-s
 > up and I wasn't frightened, which frightened me more than the dream did.]
 
 **Under-librarian (lay staff) Random Lines**
-> The sealed wing's open. Do you know how long I kept a shelf-space for books that
+> The lost wing's found. Do you know how long I kept a shelf-space for books that
 > couldn't arrive? Long enough that I'd best go and see what's been waiting to be shelved.
 
 > [If CONFESSED: The Sisters dream of endings now. I catalogue what they say when they wake.
@@ -730,7 +753,7 @@ GAMEPLAY
 
 The Fool leaves the way they came, back down the pale causeway — only now the mist is
 lifting off it in long slow banners, and the two pillars behind stand clear and whole
-against a sky that is, at last, only *waiting* to move rather than forbidden to. Vesper
+against a sky the Veil has not shown anyone in three hundred years. Vesper
 stands between them, small at this distance, watching the Fool go. She does not wave. She
 lifts one hand, palm out — not a farewell so much as an acknowledgment, keeper to
 Excuse — and lets it fall.
@@ -757,7 +780,7 @@ MQ02 ends here; the Veil stands open behind the Fool, dreaming.
 
 | Trigger | Flag(s) | Player-visible result |
 |---|---|---|
-| Quest completion (either Examination path — honest or liar's-duel; both converge) | `WS_PRIESTESS_UNBOUND` | The Veil's mist lifts world-wide; hidden doors become visible to **all** players without needing a Trump (`world.md` matrix); NPCs everywhere begin to dream — a new dreaming bark pool activates in every region (`npc-system.md` world-state bark layer). The Fool receives Trump II (Secrets); if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. The Veil's sealed wing and cloister doors stand open (enabling SQ-VEIL-03, which hard-requires this flag). |
+| Quest completion (either Examination path — honest or liar's-duel; both converge) | `WS_PRIESTESS_UNBOUND` | The Veil's mist lifts world-wide; hidden doors become visible to **all** players without needing a Trump (`world.md` matrix); NPCs everywhere begin to dream — a new dreaming bark pool activates in every region (`npc-system.md` world-state bark layer). The cloister's press prints its first sheet (what was always meant to be read; the sealed shelves stay sealed), and her verb of life, the printed word, begins to spread (full effects: `world.md` §World-state matrix, the `WS_PRIESTESS_UNBOUND` row). The Fool receives Trump II (Secrets); if it is the Fool's first Trump, the Pocket Spread's Present slot unlocks with it. The Veil's lost wing and cloister doors stand open (enabling SQ-VEIL-03, which hard-requires this flag). |
 
 Both Examination paths set the **same** flag and yield the **same** Trump — there is no
 branch. The honest/liar fork is a hidden, unflagged difference in *how* the room is closed
@@ -772,12 +795,27 @@ no other quest reads it.
   the Veil lost / stand where the moon can't see / be told a secret and keep it), the
   never-marked correct option, the honest-no-combat vs. any-lie-mirror-duel fork, the
   Shadow's half-beat mirroring, "liars earn it the hard way," and Trump II (Secrets) — all
-  staged here, none altered. Encounter tier S.
-- `world.md` §The Veil — the moonlit cloister-library between two pillars, silent archivist
-  nuns plus a small **lay** staff of under-librarians addressed Brother/Sister by courtesy
-  (not vow), the stealth/riddle register.
+  staged here, none altered. Encounter tier S. Unbinding — the press prints its first sheet,
+  what was always meant to be read; the sealed shelves stay sealed (staged at The Cloister
+  Wakes).
+- `world.md` §The Veil — the cloister-library between two pillars at the night side's ice
+  edge, in cold ice fog the office lights silver (its pall, §Time: Palls), with the true moon
+  red and low beyond the pillars; silent archivist nuns plus a small **lay** staff of
+  under-librarians addressed Brother/Sister by courtesy (not vow), the stealth/riddle
+  register. Whether the office's light shows as a moon of its own, and how the moon-dial
+  reads under it, are `world.md`'s **TBD** (staged neutrally at Task Two). *Tableau:* the
+  cloister's printing press, built and set, its first sheet held, and the grey wax over
+  the common stacks, which cracks at the release; the rest of the tableau is **TBD** (see Open questions).
+- `world.md` §What the Stall holds (Two holds), §Living land; `characters.md` §Office
+  creatures — the belfry owl is a free owl, not on the register and not held: owls have
+  nested and bred in the belfry all through the Stall.
+- `world.md` §Time (the moon: red while the Sun is bound, red only at its daily red hour
+  once the Sun turns, free of its place after `WS_MOON_UNBOUND`; the sky query for
+  `NIGHT HERE`) — the causeway's sky variants.
 - `world.md` §World-state matrix (`WS_PRIESTESS_UNBOUND`) — exact world effects: mist lifts
-  world-wide, hidden doors visible to all, NPCs begin dreaming (new bark pool everywhere).
+  world-wide, hidden doors visible to all, NPCs begin dreaming (new bark pool everywhere),
+  the press prints its first sheet, and the printed word spreads as her verb of life
+  (§How people live).
 - `world.md` §Hard and soft gates — the Veil is *not* hard-gated; MQ02 requires nothing and
   may be the Fool's first unbinding (order-independence, handled at the Trump/Present-slot
   note).
@@ -800,7 +838,9 @@ no other quest reads it.
   keeping lay work the under-librarian barks borrow their verbs from; the post-MQ02 "new
   books actually arrive" hook echoed in the under-librarian's post-unbinding line.
 - `combat.md` §Light string, §Dodge / Fool's Chance, §Swords — the liar's-path Shadow duel's
-  pure kit and Swords-fast precision, with no arena gimmick or adds.
+  pure kit and Swords-fast precision, with no arena gimmick or adds. §Ordinary people (no
+  harm), with `arcana.md` design rule 4 — the duel's blows land on the office's withheld
+  double, never on the woman between the pillars, and release is the only result.
 - `progression.md` §Slot unlock pacing — Present slot with the first Trump (see Open
   questions on the MQ01/MQ02 order-independence).
 - `quests/side/SQ-VEIL-01/02/03` — not contradicted: MQ02 leaves the three Veil side-quest
@@ -825,3 +865,14 @@ no other quest reads it.
   purchase before Task Three. Confirm this is desired, versus driving the honest/lie state
   **solely** from Task Three's tell-prompts and treating Tasks One/Two as doing-only. Both
   read cleanly; the multi-task version makes the "answer falsely at any step" line literal.
+- **TBD (owner: `world.md` §Regions, the Veil; `arcana.md` §II):** the press's first sheet.
+  What it says, where in the cloister the press stands, and who pulls it are unruled; the
+  script stages only the sound of the pull and the rule that it prints what was always
+  meant to be read.
+- **TBD (owner: `world.md` §Regions, the Veil):** the rest of the Veil's tableau. Canon
+  names the press and the wax over the common stacks. This script also stages the stopped
+  scriptorium (the nuns caught mid-word, their quills dried to the page) as held; whether
+  it belongs to the tableau, and which nuns are looped, waits on the owner.
+- **Resolved (lead, 2026-12-11; `world.md` §Regions, the Veil; `arcana.md` §II):** the
+  grey wax over the common stacks is a thing of the act and cracks at the release; the
+  sealed shelves, the world's secrets, are a different thing and stay sealed.

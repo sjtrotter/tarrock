@@ -14,8 +14,9 @@ fires: []
 ## Introduction
 
 A quiet pre-unbinding piece, played while Death still holds the Stillmarsh. In a window
-above the wetlands, one candle has burned since the night before the Stall — unconsumed,
-never dripping, never guttering. Widower Corse Millbank tends it for his late wife and
+just outside the marsh, looking across the reeds, one candle has burned since the night
+before the Stall — unconsumed, never dripping, never guttering. Corse Millbank tends it
+for his wife, who lies among the Stillmarsh's waiting and asked him not to watch; he
 knows exactly what it means and tends it anyway. The quest offers the Fool no puzzle to
 solve and nothing to mend; the candle cannot be fixed because it is not broken. What it
 offers is company, a running feud with a tallow merchant, and an ending the quest itself
@@ -30,15 +31,17 @@ never grim.
    Pip on sight, as everyone here does (`characters.md` §Pip), and offers the Fool the
    good chair.
 2. **What he knows.** Corse knows precisely what the candle is: his wife is among the
-   Stillmarsh's waiting, and the flame will burn exactly as long as nothing here is
-   allowed to end — which is to say, until the Fool changes that. He tends it not out of
-   confusion but out of love, and he'd thank the Fool not to explain it to him.
+   Stillmarsh's waiting, the flame is held in that waiting with her, and it will burn
+   exactly as long as she is not allowed to end — which is to say, until the Fool changes
+   that. She asked him not to watch, so this window across the reeds is the watching he
+   can do. He tends it not out of confusion but out of love, and he'd thank the Fool not
+   to explain it to him.
 3. **The feud (the comic scene, with its honest beat).** Down the lane, a tallow
    merchant has lost three centuries of business to this one candle that never needs
    replacing, and comes round weekly to say so at length. Corse relishes the argument
    enormously. The honest beat underneath: the merchant keeps a stub of his own, for his
-   own dead, that he cannot bring himself to light — and comes to argue because arguing is
-   easier than grieving next to someone.
+   own dead, gone before the Stall, that he cannot bring himself to light — and comes to
+   argue because arguing is easier than grieving next to someone.
 4. **The "help."** Whatever chore the Fool imagines — trim the wick, catch the drip,
    relight it — there is nothing to do; the candle needs none of it. The actual help Corse
    wants is someone to sit while he tells one story about her. The Fool can be earnest or
@@ -50,9 +53,11 @@ never grim.
    to the window, and the quest closes on nothing resolved — the whole point.
 
 **[If WS_DEATH_UNBOUND: …]** — If the Fool unbinds Death after meeting Corse, the candle
-finally gutters — the first honest flame-death in three hundred years. Corse does not
+finally gutters — its first honest guttering in three hundred years. Corse does not
 grieve any louder for it; he simply watches it go out and thanks the Fool for having sat
-with him *before* it did. The tallow merchant, absurdly and unbidden, brings him a fresh
+with him *before* it did. (The candle goes out at the release, as the tableau lets go;
+his wife's own passing is hers, in the days the Stillmarsh empties, and stays off
+screen.) The tallow merchant, absurdly and unbidden, brings him a fresh
 unlit candle — "for when you're ready" — and the two of them stand in the smell of cold
 wax, not arguing, for once. The laugh inside the ending.
 
@@ -64,10 +69,16 @@ wax, not arguing, for once. The laugh inside the ending.
 
 ## Consistency references
 
-- `world.md` §The Stillmarsh ("the world's kindest and wariest people"); §Hydrology /
-  stasis logic and §World-state matrix (`WS_DEATH_UNBOUND`: what an *ending* means for the
-  candle, applied here as order-independence handling).
-- `characters.md` §Pip (bow-on-sight reverence, written as instinctive, never stated).
+- `world.md` §The Stillmarsh ("the world's kindest and wariest people"; its tableau is the
+  waiting, the vigil and the candles that never gutter, among them Corse's candle in his
+  window just outside the marsh, a subject of the tableau, not a reach of the pall);
+  §What the Stall holds (the candle is held because it is in the act, and only the
+  unbinding ends it; the life hold keeps his wife from dying) and §World-state
+  matrix (`WS_DEATH_UNBOUND`: what an *ending* means for the candle, applied here as
+  order-independence handling).
+- `characters.md` §Regional named NPCs (Corse Millbank: not a widower; his wife lies
+  among the waiting and asked him not to watch; he lives just outside the marsh); §Pip
+  (bow-on-sight reverence, written as instinctive, never stated).
 - `narrative.md` §Themes 1 & 3 (endings as mercy; the ordinary grief an ending touches,
   shown and not resolved); §Dialogue style guide (melancholy rule — the merchant's honest
   beat inside the comic feud; the fresh-candle laugh inside the sad ending; Fool's

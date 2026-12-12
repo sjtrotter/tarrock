@@ -19,10 +19,10 @@ gilded pit: a city where everyone signed for their own chains and will tell you,
 cheerfully, that they are delighted with the arrangement. The heart of this quest is not
 the fight but the *negotiation before it*. Old Nick receives the Fool at a beautiful desk
 and offers three real deals — a cut of your coins, a petal of the White Rose, and Pip
-waiting outside the gate — each buying a buff that works exactly as printed, each costing
+waiting outside the gate — each buying a buff that works exactly as written, each costing
 exactly what it says. Sign none and the fight is brutal and proud; Old Nick will respect
 that answer above any other. Sign all three and he barely needs to lift a hand, because
-one clause in the print lets him borrow the Fool's own equipped Trumps and turn them
+one clause in the small print lets him borrow the Fool's own equipped Trumps and turn them
 reversed against them. Every contract is honest. That is the whole horror. After the fight
 the chains fall across the Undervault — and, per `world.md`, not everyone climbs out;
 Merrow Slate walks partway up the stair and comes quietly back down. If the player reaches
@@ -34,23 +34,28 @@ transaction he has ever been offered.
 
 ## QUEST: TERMS AND CONDITIONS
 
-### EXT./INT. THE UNDERVAULT: The Gate Stair — DUSK (LAST SKY)
+### EXT./INT. THE UNDERVAULT: The Gate Stair — LAST SKY
 
 GAMEPLAY
 
-The way in is a long stone stair sunk into the western hills, and above it the last open
-sky the Fool will see until they climb back out. A velvet rope, absurdly, cordons the
-descent — gold-tasselled, a little frayed, the sort a theatre keeps to make a queue feel
-chosen. Warm gaslight rises from below in place of daylight, the colour of butter and old
-brandy. It smells of coin, and beeswax, and something sweet underneath that the Fool
+[**TBD** staging (`world.md` §Layout): which of the Undervault's three descents this is —
+from the Mirrormarsh, the Gallowwood or the Dim — and so what the last sky above it looks
+like; written here neutrally.]
+
+The way in is a long stone stair sunk into the hills, and above it the last open sky the
+Fool will see until they climb back out. A velvet rope, absurdly, cordons the descent —
+gold-tasselled, a little frayed, the sort a theatre keeps to make a queue feel chosen.
+Warm gaslight rises from below in place of daylight, the colour of butter and old brandy,
+and the air that comes up the stair with it is warm too, a warm room's breath under the
+cold country overhead. It smells of coin, and beeswax, and something sweet underneath that the Fool
 can't name and isn't sure they want to.
 
 **[Player action: descend the Gate Stair past the velvet rope. Pip trots at heel, game
 as ever — he simply keeps one ear on the Fool the whole way down, the way a good dog
 minds a companion in a stranger's house.]**
 
-[If WS_SUN_UNBOUND: the last sky overhead is a real dusk, colours moving in it. The Fool
-pauses at the rope without being told to.]
+[If WS_SUN_UNBOUND: the last sky overhead is a moving one now, keeping its own hour. The
+Fool pauses at the rope without being told to.]
 
 **THE QUERENT**
 > Down we go, then. Mind the last of the sky on your way past — they don't keep any of it
@@ -100,7 +105,7 @@ let the Fool pass and mistakes them, warmly, for a prospective signatory.
 
 | The Fool | Chained Resident's response |
 |---|---|
-| What did the chain cost you? | A morning I was never going to use anyway. Woke early my whole life; now I don't. Fair trade. |
+| What did the chain cost you? | My early rising. Up before the first bell my whole life; now I'm not. Fair trade. |
 | Aren't you trapped? | Trapped! [she laughs, kindly, not defensively] Dear, the door's right there. I've simply nowhere I'd rather be. That's not a trap, that's a *home*. |
 | Do you ever miss the sky? *(earnest)* | [a small pause — the one honest beat] ...You know, nobody's asked me that in years. No. No, I don't think I do. Isn't that a strange thing to be sure of. |
 
@@ -157,7 +162,7 @@ perfect ease.
 [If CONFESSED, the Querent adds:]
 
 > You've met his cousins by now. Death gave endings away for nothing. This one charges,
-> and prints the bill. I couldn't tell you which of them I trust less.
+> and writes out the bill. I couldn't tell you which of them I trust less.
 
 ### INT. THE UNDERVAULT: The Reading Room — GASLIGHT
 
@@ -166,7 +171,7 @@ GAMEPLAY
 The last room before the desk is a small counting-office where a single standing contract
 is pinned open under a reading-lamp — a document whose real terms are set backward, in
 mirror-script, in a smaller hand than the rest, tucked below a flourish of ordinary
-readable print. Nothing here fights. The Fool must simply hold the lamp, or Pip's Seek,
+readable writing. Nothing here fights. The Fool must simply hold the lamp, or Pip's Seek,
 or their own patience against the glass to read the reversed lines the right way round —
 a light observation puzzle, and the game's only nod to Trump XV's Past-slot power (*fine
 print made legible*) before the Fool ever holds the Trump.
@@ -245,15 +250,15 @@ END CUT SCENE
 
 *The three clauses below are offered together, at the desk, in any order. **Each clause is
 its own first-pick-commits choice** — Sign or Decline, confirmed, locked for the
-encounter. The Fool may sign any number: all three, none, or any subset. Old Nick prints
-every term in full and reads none of them wrong; the plain print is the whole of the
+encounter. The Fool may sign any number: all three, none, or any subset. Old Nick writes
+every term out in full and reads none of them wrong; the plain wording is the whole of the
 threat. Declining any clause costs nothing and offends him not at all. The Fool may ask
 one short question per clause before deciding (the earnest/foolish option is preserved in
 each set); the question does not commit.*
 
 ### THE COIN CLAUSE
 
-Old Nick slides the first contract forward. The printed body reads, in full and in plain
+Old Nick slides the first contract forward. The body reads, in full and in his clear plain
 hand:
 
 > **THE COIN CLAUSE.** The signatory's fortune shall run richer for the coming
@@ -281,7 +286,7 @@ hand:
 ### THE FLESH CLAUSE
 
 Old Nick slides the second contract forward. He does not linger on it, which is its own
-kind of tell. The printed body reads, in full and in plain hand:
+kind of tell. The body reads, in full and in plain hand:
 
 > **THE FLESH CLAUSE.** For the coming engagement the signatory's White Rose shall blossom
 > whole and carry one petal beyond its natural span — a fuller measure of mending than the
@@ -307,9 +312,9 @@ kind of tell. The printed body reads, in full and in plain hand:
 ### THE COMPANIONSHIP CLAUSE
 
 Old Nick slides the third contract forward more gently than the others, and for the first
-time all evening something moves behind the ease in his face — not guilt, he hasn't the
-equipment for guilt, but something adjacent to it, a craftsman's respect for a cut that
-lands. Pip, at the dais foot, growls again, low.
+time since the Fool came in something moves behind the ease in his face — not guilt, he
+hasn't the equipment for guilt, but something adjacent to it, a craftsman's respect for a
+cut that lands. Pip, at the dais foot, growls again, low.
 
 > **THE COMPANIONSHIP CLAUSE.** For the coming engagement a second shall stand at the
 > signatory's side — a spectral echo bearing the likeness of the signatory's Present-slot
@@ -323,7 +328,7 @@ lands. Pip, at the dais foot, growls again, low.
 > the dog will be *bored*, which for a creature like that is nearly an insult. It hurts
 > *you*. That's the term. I don't touch him. I don't need to. I only shut a gate, and you
 > fight the biggest fight of your life listening to him wait for you on the other side of
-> it. Everything printed. Nothing hidden. The cruelty's entirely in the arithmetic.
+> it. Everything written. Nothing hidden. The cruelty's entirely in the arithmetic.
 
 ### CHOICE DIALOG — the Companionship Clause *(one question may be asked; does not commit)*
 
@@ -349,7 +354,7 @@ underneath a thing that has been running a city on its charm for three hundred y
 has not had to actually fight for any of it in nearly as long.
 
 **OLD NICK LOWRY**
-> Terms concluded. Now the other half of the evening. Do try to make me *work* for it —
+> Terms concluded. Now the other half of the appointment. Do try to make me *work* for it —
 > it's been an age since anyone did, and a body forgets it's a pleasure.
 
 TRANSITION TO CUT SCENE
@@ -366,7 +371,7 @@ the residents wear — snapping them out to yank the Fool between tiers, to drag
 off a ledge, to anchor them while he crosses the floor. The fight is built, per
 `arcana.md` §XV, from three things: **chains, the pit's tiers, and the Fool's own
 choices** — every clause the Fool signed is present on the floor, working exactly as it
-was printed.*
+was written.*
 
 **GAMEPLAY — parameterized by what the Fool signed:**
 
@@ -377,17 +382,17 @@ has to offer. No spectral second, no swollen Rose, no richer Fortune — only th
 at their side, and a contract-keeper who has decided to be, for once, entirely direct.
 He is fast, and clean, and he does not gloat; there's no need. The chains come in
 punishing rhythm across the tiers. When the Fool finally staggers him, Old Nick actually
-*laughs* — the first ungoverned sound he's made all night.
+*laughs* — the first ungoverned sound he's made in an age.
 
 **OLD NICK LOWRY** *(mid-fight, if no clauses signed)*
 > You took *nothing*. Do you know how long it's been since someone took nothing? You
 > walked into the one shop in the world that gives fair value and you paid full price in
-> the only coin I don't stock — *pride*. I could kiss you. I could also end you. Both, I
+> the only coin I don't stock — *pride*. I could kiss you. I could also best you. Both, I
 > think. In that order.
 
 [If the Fool signed SOME but not all clauses:]
 
-Each signed clause manifests on the floor exactly as printed and no more: [if Coin: the
+Each signed clause manifests on the floor exactly as written and no more: [if Coin: the
 Fool's Fortune runs visibly richer, powers coming faster]; [if Flesh: the Rose blooms
 overfull, one extra charge of mending in hand]; [if Companionship: a spectral second
 stands at the Fool's shoulder, mirroring every Present-slot Trump the Fool casts, while
@@ -397,7 +402,7 @@ without malice, a merchant approving of a customer's taste.
 
 **OLD NICK LOWRY** *(mid-fight, if some clauses signed)*
 > You took the *sensible* ones. Most do. A little comfort, a little edge, nothing you
-> couldn't look at square in the morning. That's the trouble with sensible, though —
+> couldn't look at square when you wake. That's the trouble with sensible, though —
 > [a chain snaps taut] — it leaves a man wondering what you'd have paid if I'd only asked
 > nicer.
 
@@ -407,7 +412,7 @@ The Fool enters richer, fuller-healed, flanked by a spectral echo of their own P
 Trump — and Old Nick, for the first minute, genuinely coasts, letting the buffs make the
 fight look won, unhurried as a man watching a wager he already knows the result of. Then,
 at the midpoint, he taps the stacked contracts on the desk, once, with two fingers, and
-exercises the clause buried in the ordinary print of all three at once — a borrowing
+exercises the clause buried in the ordinary hand of all three at once — a borrowing
 right the Fool signed thrice without reading it three times.
 
 **OLD NICK LOWRY** *(exercising the borrow-clause)*
@@ -445,11 +450,12 @@ one of those cards, in ink, at the desk, and can go back and read where they sai
 ### INT. THE UNDERVAULT: The Falter — GASLIGHT
 
 However the fight ran — earned brutal, bought easy, or somewhere between — it comes to the
-same floor. The Fool lands the telling blow, and something goes out of Old Nick that has
-nothing to do with the wound. He stops. He looks at his own hand as if the chain in it
-were a thing he'd been handed by mistake. Beneath three centuries of charm and terms and
-the smooth green-leather ease of him, a man who has not lost at anything in longer than he
-can remember discovers that he is losing, and does not, at first, recognise the feeling.
+same floor. The Fool lands the telling blow on the office, and something goes out of Old
+Nick that has nothing to do with the blow. He stops. He looks at his own hand as if the
+chain in it were a thing he'd been handed by mistake. Beneath three centuries of charm and
+terms and the smooth green-leather ease of him, a man who has not lost at anything in
+longer than he can remember discovers that he is losing, and does not, at first, recognise
+the feeling.
 
 **OLD NICK LOWRY** *(the falter)*
 > That's — hm. That's not a term I recall drafting. Losing. I'd have priced it differently
@@ -490,7 +496,7 @@ closes a ledger he never expects to reopen.
 > Trump the Fifteenth. Bargain, they'll call it — and they'll be right, it's the honest
 > one, it always was. [If CONFESSED: You know what you're doing to all of us, region by
 > region. You told me nothing and I read it off you at the desk in the first minute —
-> you're the fellow spending down the whole world's chains, one signature at a time. I
+> you're the one spending down the whole world's chains, one signature at a time. I
 > find I don't mind. It's the first deal in three centuries where I could see the whole
 > price up front, and it's *fair*. That's rarer than you'd think. That's nearly holy.]
 > Take it. Both hands — there. A thing given freely. I don't believe I've done one of
@@ -502,7 +508,7 @@ down the stair before the cutscene ends — the clause is void with its author.]
 
 END CUT SCENE
 
-### INT. THE UNDERVAULT: The Chains Fall — GASLIGHT INTO FIRST LIGHT
+### INT. THE UNDERVAULT: The Chains Fall — GASLIGHT INTO OPEN SKY
 
 GAMEPLAY
 
@@ -513,12 +519,15 @@ clause at once. Residents look down at their open chains. Some laugh. Some weep.
 after a moment, begin to climb — a slow, dazed, upward tide toward a stair most of them
 haven't taken in decades.
 
-[If WS_SUN_UNBOUND: at the top of the stair a real dawn is breaking, and the climbers
-reach it blinking, hands raised against a genuine, moving light.]
+[If WS_SUN_UNBOUND and DAY HERE: at the top of the stair is real daylight, and the
+climbers reach it blinking, hands raised against a genuine, moving light.]
 
-[If not WS_SUN_UNBOUND: at the top of the stair waits the stalled, colourless not-quite-day
-of the frozen world — no less strange to eyes that haven't seen any sky at all in years,
-the climbers squinting up at a light that at least *is* one.]
+[If WS_SUN_UNBOUND and NIGHT HERE: at the top of the stair is a real night, and the
+climbers stand in it with their faces turned up, learning the dark all over again.]
+
+[If not WS_SUN_UNBOUND: at the top of the stair waits the held sky of the stalled world,
+its hour where the Stall left it — no less strange to eyes that haven't seen any sky at
+all in years, the climbers squinting up at a light that at least *is* one.]
 
 Pip, back at the Fool's side, watches the climbing crowd with his head tilted, tail going
 uncertainly, unsure whether this is a thing to herd.
@@ -528,7 +537,7 @@ uncertainly, unsure whether this is a thing to herd.
 > And the terms *were* good, that's the — the terms were always good. [a beat] So why are
 > they all in such a hurry up that stair. I'll be chewing on that one a while.
 
-### INT. THE UNDERVAULT: The Stair — GASLIGHT INTO FIRST LIGHT
+### INT. THE UNDERVAULT: The Stair — GASLIGHT INTO OPEN SKY
 
 GAMEPLAY
 
@@ -553,7 +562,7 @@ climb.]**
 
 > I know what you are, and I know it's coming for everyone, up there and down here both.
 > A man like me does the sums. And I'd still rather meet the end of the whole business
-> sat at a table I can't lose at, than gamble on the daylight for whatever's left. Chosen,
+> sat at a table I can't lose at, than gamble on the open sky for whatever's left. Chosen,
 > mind. Not chained. There's a difference, even if it looks the same from the stair.
 
 [All versions pick up here:]
@@ -588,7 +597,7 @@ the Fool looks back down at Merrow's small, re-latched figure, at ease at his ta
 
 END CUT SCENE
 
-The western way out of the Undervault stands open, its velvet rope struck, the last stair
+The way out of the Undervault stands open, its velvet rope struck, the last stair
 climbing toward whatever sky the world currently keeps. MQ15 ends here.
 
 ### BARKS — the Undervault *(post-unbinding, freed tiers)*
@@ -596,7 +605,7 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
 **Freed Resident Random Lines**
 
 > Chain's gone. Just — gone. I keep reaching for it. Thirty years you reach for a thing,
-> your hand doesn't stop overnight.
+> your hand doesn't stop in a day.
 
 > I'm going up. I'm going *up*. Haven't the faintest what's up there any more. That's the
 > frightening bit and it's the good bit and I can't tell them apart yet.
@@ -644,15 +653,28 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
   Merrow Slate as the "walked back down" NPC (kept distinct from Wend Corrigan / SQ-02;
   Fessy Dunmore / SQ-01 and Prosper Vane / SQ-03 are not featured here, per their quests).
 - `world.md` §The Undervault (the only region with no sky; gilded consensual pit; darkest
-  comedy); §World-state matrix `WS_DEVIL_UNBOUND` (chains fall, freed folk return, some walk
-  back down — per-NPC, permanent, unresolved on purpose); §Layout (Undervault entered from
-  the western regions); the `WS_SUN_UNBOUND` order-independence variant on the surface light.
+  comedy; under the night side and warm, a warm room under the cold — whether that warmth
+  is the springs' warm ground is `world.md`'s **TBD**, not named here); §World-state matrix
+  `WS_DEVIL_UNBOUND` (chains fall, freed folk return, some walk back down — per-NPC,
+  permanent, unresolved on purpose); §Layout (the Undervault entered by its three descents,
+  from the Mirrormarsh, the Gallowwood and the Dim; which one the Gate Stair is: **TBD**);
+  §Time (the sky query: the surface light at the stairhead reads `DAY HERE` / `NIGHT HERE`
+  once the Sun turns, and the held hour before); §What the Stall holds (the Devil's tableau
+  is **TBD**, see Open questions; Side by side: the residents' "thirty years" and "decades"
+  are years lived unaged under the chain); §The Veil and the `WS_PRIESTESS_UNBOUND` row
+  (the printing press stands in the Veil's tableau, its first sheet held until that
+  release, so Old Nick's contracts are written out by hand; "fine print" and
+  "small print" stay as idioms).
+- `arcana.md` design rule 4 — the telling blow lands on the office, never on the man
+  beneath it; release is the only result.
 - `narrative.md` §Themes 2 (offices eat people; the name returns at unbinding — bound Arcana
   never pair "I" with a personal name, so Old Nick answers to the residents' epithet but says
   "Nick" of himself only at the crack) and 3 (freedom isn't wanted by everyone — Merrow shown,
   not resolved); §Dialogue style guide (Fool lines ≤12 words with one earnest/foolish option;
   one honest beat per comic scene and one laugh per sad; the single Querent wink; storybook
-  register, no modern slang); §Act III tone and the `CONFESSED` variants.
+  register, no modern slang; Time words: the resident counts bells, and nobody in the
+  pit names a part of the day by its light (the pit has no sky, and the Sun may still be
+  bound); Addressing the Fool: Nick's CONFESSED line says "the one", not a gendered word); §Act III tone and the `CONFESSED` variants.
 - `npc-system.md` §Bark layers, §Named vs. ambient (ambient Minors read by suit + Court, so
   the gate resident, the singer, and the mother stay unnamed; barks slot into the region's
   layer-3 `WS_DEVIL_UNBOUND` pool).
@@ -675,7 +697,7 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
   is a truly permanent reduction (a heavy price for one optional signature) or is healable at
   a later system (a Waystation shrine, a Star-region grace, a New Game+ restoration). The
   script prints it honestly as permanent to preserve the horror; if canon rules it restorable,
-  the printed term must change in the same edit so Old Nick keeps never lying.
+  the written term must change in the same edit so Old Nick keeps never lying.
 - **Naming tension (carried forward).** "Old Nick" is a real-world folk-epithet for the Devil
   and risks reading as an office-title rather than a private name — the Undervault already
   calls him "Old Nick Lowry" before this quest. This script resolves it exactly as the outline
@@ -694,6 +716,12 @@ climbing toward whatever sky the world currently keeps. MQ15 ends here.
 - **Does declining all three clauses grant anything beyond Old Nick's respect (and the hardest
   fight)?** Outline recommended the respect *is* the reward; this script keeps that. Confirm
   no material acknowledgment (Renown, Almanack note) is wanted, per tone.
+- **The Devil's tableau.** `world.md` §The Undervault leaves the tableau **TBD** (MQ15): what
+  Old Nick's held act is, how far it reaches, and so which residents are looped in it and
+  which merely live under their contracts (`world.md` §What the Stall holds, Loops). This
+  script names no resident as looped; settle it in `world.md` first.
+- **Resolved (lead, 2026-12-11): "printed" in Trump XV's Past slot.** `arcana.md` §XV now
+  reads "costs written out honestly", matching the hand-written contracts here.
 - **Borrow-clause scope with partial spreads.** The reversed-Trump clause fires only on
   all-three-signed and only borrows filled Pocket Spread slots. Confirm at combat tuning that
   a Fool arriving with a near-empty spread (legal, given order-independence) still gets a

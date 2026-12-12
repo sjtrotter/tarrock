@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Globe Scale Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Council round 10 prototype: walk a true sphere and change its radius. Same ledger look as
+   globe-v2.html; the stage is a daylit world, the ledger floats beside it and folds away. */
+:root{
+  --space:#0a0c16;--panel:rgba(17,20,31,.92);--ink:#e9e2cf;--dim:#9a9584;--gilt:#d6ad5c;--rule:#2a2c38;
+  --warn:#e2694b;--ok:#8fb36a;
+  --display:"IM Fell English SC","Iowan Old Style",Georgia,serif;
+  --body:"Alegreya Sans","Gill Sans","Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--space);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.4}
+.stage{position:fixed;inset:0;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.grid button:last-child{grid-column:span 2}
+.readout{position:absolute;left:12px;top:10px;pointer-events:none;font:500 13px var(--mono);color:#fff;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 24px)}
+.readout b{color:var(--gilt);font-weight:500}
+.hint{position:absolute;left:12px;bottom:10px;pointer-events:none;font:12px var(--body);color:#f3f0e6;text-shadow:0 1px 3px #000;max-width:calc(100% - 24px)}
+.panel{position:fixed;top:10px;right:10px;bottom:10px;width:330px;max-width:calc(100% - 20px);box-sizing:border-box;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow-y:auto;padding:12px 14px 20px;display:flex;flex-direction:column;gap:14px}
+.panel.folded{bottom:auto;width:auto;overflow:hidden}
+.panel.folded > section,.panel.folded .lede{display:none}
+header{display:flex;align-items:flex-start;gap:8px}
+header div{flex:1}
+h1{font:400 23px/1.05 var(--display);color:var(--gilt);margin:0}
+.lede{margin:4px 0 0;color:var(--dim);font-size:12.5px}
+h2{font:400 15px var(--display);letter-spacing:.04em;color:var(--gilt);margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.grid button,.seg button{background:none;border:0;color:var(--dim);font:500 12.5px var(--body);padding:5px 2px;cursor:pointer}
+.grid button{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{flex:1}.seg button+button{border-left:1px solid var(--rule)}
+.grid button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:#2b2412;color:var(--gilt)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gilt);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--gilt);margin:6px 0 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--dim);margin-top:4px}
+.row b{font:500 13px var(--mono);color:var(--ink)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:none;border:1px solid var(--gilt);color:var(--gilt);border-radius:4px;padding:4px 9px;font:500 12.5px var(--body);cursor:pointer}
+.btn.quiet{border-color:var(--rule);color:var(--dim)}
+.btn[aria-pressed="true"]{background:#2b2412}
+#fold{flex:none;padding:2px 8px}
+table{width:100%;border-collapse:collapse;font:12px var(--mono)}
+td{padding:2px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font:12.5px var(--body);color:var(--dim);padding-right:6px}
+td:last-child{text-align:right}
+.note{font-size:12px;color:var(--dim);margin:6px 0 0}
+.lab{font-size:12px;color:var(--dim);margin:8px 0 3px}
+@media (max-width:700px){.panel{top:auto;height:46vh}.readout{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="c" aria-label="First-person view standing on a true sphere of the chosen radius"></canvas>
+  <div class="readout" id="readout"></div>
+  <div class="hint">Click the view to look (Esc frees the mouse) · W A S D move · Shift run · H horse · F haze on/off · B look at the boat · Z spyglass</div>
+</div>
+
+<aside class="panel" id="panel">
+  <header>
+    <div>
+      <h1>Globe Scale</h1>
+      <p class="lede">You stand on a true sphere. Ground, sea, boat and houses all sit at their real places on it, so the horizon and everything sinking below it come out of the geometry. Change the radius: you stay put, and only the curve changes.</p>
+    </div>
+    <button class="btn quiet" id="fold" aria-expanded="true" aria-controls="panel">Fold</button>
+  </header>
+
+  <section>
+    <h2>Radius</h2>
+    <div class="grid" id="gridR"></div>
+    <input id="sliderR" type="range" min="0" max="1000" step="1" aria-label="Radius, logarithmic">
+    <div class="row"><span>R</span><b id="rVal"></b></div>
+  </section>
+
+  <section>
+    <h2>Haze</h2>
+    <div class="seg" id="segHaze"></div>
+    <p class="note">Exponential fog that ends in the sky's horizon colour. The number is the visibility: the distance at which contrast falls to 2%. F flips haze off and back.</p>
+  </section>
+
+  <section>
+    <h2>Height and movement</h2>
+    <div class="lab">Altitude above the ground (m)</div>
+    <div class="seg" id="segAlt"></div>
+    <div class="lab">Go to</div>
+    <div class="btns" id="tps"></div>
+    <div class="btns" style="margin-top:6px">
+      <button class="btn quiet" id="horse" aria-pressed="false">Horse 12 m/s</button>
+      <button class="btn quiet" id="lookBoat">Look at the boat</button>
+      <button class="btn quiet" id="zoom" aria-pressed="false">Spyglass ×7</button>
+    </div>
+    <div class="row"><span>Speed now</span><b id="spdVal"></b></div>
+  </section>
+
+  <section>
+    <h2>The boat</h2>
+    <div class="btns"><button class="btn" id="boatGo">Restart from the shore</button><button class="btn quiet" id="boatPause" aria-pressed="false">Pause</button></div>
+    <div class="lab">Speed (m/s)</div>
+    <div class="seg" id="segBoat"></div>
+    <table style="margin-top:6px">
+      <tr><td>From you</td><td id="bDist"></td></tr>
+      <tr><td>Hidden below the horizon</td><td id="bHide"></td></tr>
+      <tr><td>Fully gone at</td><td id="bGone"></td></tr>
+    </table>
+    <p class="note">The mast top stands 10 m above the water; the hull's freeboard is 0.8 m.</p>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <table id="nums"></table>
+    <p class="note">Drop is the ground's fall below a flat tangent plane, d²/(R + √(R² − d²)). "Hidden" is how much of an object at that distance sits below your own horizon.</p>
+  </section>
+
+  <section>
+    <h2>Travelled</h2>
+    <table>
+      <tr><td>Distance</td><td id="tDist"></td></tr>
+      <tr><td>Time moving</td><td id="tTime"></td></tr>
+      <tr><td>Share of pole to pole</td><td id="tShare"></td></tr>
+    </table>
+    <div class="btns" style="margin-top:6px"><button class="btn quiet" id="tReset">Reset</button></div>
+  </section>
+
+  <section>
+    <p class="note">The sun is pinned in your own sky (low in the west-south-west) so every radius is lit the same; on the real globe it would move as you walk. The test scene keeps its ground distances from the spawn at every radius: villages at 1, 3, 8 and 20 km up the road north, the tower 2 km out on the plain to the north-west, the 500 m hill about 3.6 km east along the coast, the open plain to the west. From "The plain" a line of 3 m standing stones runs north-west (fanned 1° apart so none hides another) at 0.1, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5 and 6 km.</p>
+  </section>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const PI = Math.PI, D2R = PI / 180;
+
+/* ---------------------------------------------------------------------------------------
+   Globe maths, all in JS doubles. The sphere's centre is the origin; the spawn is S.
+   Every place is named by its spawn coordinates (x east, z north, metres): azimuthal-
+   equidistant, so a place keeps its ground distance and bearing from the spawn at every R.
+   ------------------------------------------------------------------------------------- */
+let R = 80000;
+const EYE = 1.7, TERRAIN_MAX = 540;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const vlen = a => Math.hypot(a[0], a[1], a[2]);
+
+// Unit vector and local frame (E, N) at spawn coords (x, z): the spawn frame carried along
+// the great circle from the spawn. S = [0,1,0], E_s = [1,0,0], N_s = [0,0,-1].
+function frameAt(x, z) {
+  const s = Math.hypot(x, z);
+  if (s < 1e-9) return { o: [0, 1, 0], E: [1, 0, 0], N: [0, 0, -1] };
+  const a = s / R, ux = x / s, uz = z / s, ca = Math.cos(a), sa = Math.sin(a);
+  const omc = 2 * Math.sin(a / 2) ** 2; // 1 - cos a, stable
+  return {
+    o: [sa * ux, ca, -sa * uz],
+    E: [1 - ux * ux * omc, -ux * sa, ux * uz * omc],
+    N: [-ux * uz * omc, -uz * sa, -(1 - uz * uz * omc)],
+  };
+}
+// Unit vector -> spawn coords.
+function toXZ(o) {
+  const st = Math.hypot(o[0], o[2]);
+  if (st < 1e-15) return [0, 0];
+  const s = Math.atan2(st, o[1]) * R;
+  return [s * o[0] / st, s * (-o[2]) / st];
+}
+// Position of the point (unit o, height h above sea) in a local frame F: three.js axes with
+// +x = F.E, +y = up at F.o, -z = F.N, origin at F's sea-level point. Stable form: the vertical
+// is h - 2ρ sin²(a/2), never ρcos(a) - R, so nothing cancels even at Earth radius.
+function local(o, h, F) {
+  const c = F.o, d = [o[0] - c[0], o[1] - c[1], o[2] - c[2]];
+  const dd = vlen(d), a = 2 * Math.asin(Math.min(1, dd / 2));
+  const dc = dot(d, c), t = [d[0] - dc * c[0], d[1] - dc * c[1], d[2] - dc * c[2]], st = vlen(t);
+  const rho = R + h, hor = rho * Math.sin(a), y = h - 2 * rho * Math.sin(a / 2) ** 2;
+  if (st < 1e-18) return [0, y, 0];
+  return [hor * dot(t, F.E) / st, y, -hor * dot(t, F.N) / st];
+}
+const dirLocal = (v, F) => [dot(v, F.E), dot(v, F.o), -dot(v, F.N)];
+function arcBetween(a, b) { // stable angle between unit vectors
+  const d = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  return 2 * Math.asin(Math.min(1, vlen(d) / 2));
+}
+// Horizon and hidden height, exact and stable.
+const horizonAngle = h => 2 * Math.asin(Math.sqrt(Math.max(h, 0) / (2 * (R + h)))); // acos(R/(R+h))
+function hiddenAt(s, h) { // metres of an object at geodesic distance s hidden below the horizon from eye height h
+  const b = s / R - horizonAngle(h);
+  if (b <= 0) return 0;
+  if (b >= PI / 2) return Infinity;
+  return 2 * R * Math.sin(b / 2) ** 2 / Math.cos(b);
+}
+const dropAt = d => d >= R ? NaN : d * d / (R + Math.sqrt(R * R - d * d));
+function goneAt(hEye, hObj) { return R * (horizonAngle(hEye) + horizonAngle(hObj)); }
+
+/* --------------------------------- terrain (spawn coords) ------------------------------- */
+function hash(ix, iz) {
+  let h = Math.imul(ix, 374761393) ^ Math.imul(iz, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+}
+function vnoise(x, z) {
+  const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz;
+  const ux = fx * fx * (3 - 2 * fx), uz = fz * fz * (3 - 2 * fz);
+  const a = hash(ix, iz), b = hash(ix + 1, iz), c = hash(ix, iz + 1), d = hash(ix + 1, iz + 1);
+  return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
+}
+const fbm3 = (x, z) => (vnoise(x, z) * 0.57 + vnoise(x * 2.03 + 5.2, z * 2.03 - 1.3) * 0.29 + vnoise(x * 4.1 - 3.7, z * 4.1 + 8.1) * 0.14);
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const coastZ = x => 34 * Math.sin(x / 610) + 17 * (Math.sin(x / 233 + 0.7) - Math.sin(0.7)) - 600 * smooth(500, 3000, x);
+const HILL = [3500, 900];
+let gD = 0, gW = 0, gHill = 0;
+function terrain(x, z) {
+  const d = z - coastZ(x); gD = d;
+  let h = d < 0 ? Math.max(-60, -0.05 + 0.04 * d) : Math.min(1.0, -0.05 + 0.02 * d); // beach rises to 1 m over ~50 m
+  const w = smooth(150, 900, x) * smooth(60, 500, d); gW = w;     // rolling land east of the road
+  if (w > 0) h += w * (28 * fbm3(x / 1100 + 3.1, z / 1100 - 1.7) + 4 * vnoise(x / 180 + 7.3, z / 180 - 2.1));
+  const dx = x - HILL[0], dz = z - HILL[1], r2 = dx * dx + dz * dz;
+  gHill = 0;
+  if (r2 < 7.3e6) { gHill = 520 * Math.exp(-(Math.sqrt(r2 + 3600) - 60) / 800) * (0.92 + 0.1 * vnoise(x / 260, z / 260)) * smooth(2700, 1400, Math.sqrt(r2)); h += gHill; }
+  const f = smooth(0.82 * PI * R, 0.93 * PI * R, Math.hypot(x, z)); // tiny globes: the far side is sea
+  if (f > 0) h = h * (1 - f) - 60 * f;
+  return h;
+}
+const groundAt = (x, z) => Math.max(terrain(x, z), 0);
+
+/* ------------------------------------ the test scene ------------------------------------ */
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const VILLAGES = [1000, 3000, 8000, 20000];
+const TOWER = [-1600, 1200];             // 2.0 km from the spawn, out on the plain
+const TP = {
+  spawn: { x: 0, z: 0, yaw: 180, pitch: 0 },
+  hill: { x: HILL[0], z: HILL[1], yaw: 255, pitch: -2 },
+  plain: { x: -3000, z: 1500, yaw: 315, pitch: 0 },
+  village8: { x: 0, z: 7900, yaw: 0, pitch: 0 },
+};
+const STONES = [100, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 5000, 6000]; // metres from the plain point, bearing 315°
+const TP_NAMES = { spawn: 'Spawn (beach)', hill: 'Hill top', plain: 'The plain', village8: '8 km village' };
+
+const houses = [], trees = [], markers = [], shrubs = [];
+(function buildScene() {
+  const rnd = mulberry(20261127);
+  for (const K of VILLAGES) {
+    const n = 10 + Math.floor(rnd() * 4);
+    for (let i = 0; i < n; i++) {
+      const side = i % 2 ? 1 : -1, x = side * (12 + rnd() * 55), z = K - 100 + rnd() * 200;
+      const w = 5 + rnd() * 3, dpt = 6 + rnd() * 4, hw = 3.5 + rnd() * 2, hr = 2.4 + rnd() * 1.2;
+      houses.push({ x, z, yaw: (side > 0 ? 270 : 90) + (rnd() - 0.5) * 24, w, d: dpt, hw, hr, wall: rnd(), roof: rnd() });
+    }
+    // a hall: longer, taller
+    houses.push({ x: 26, z: K + 125, yaw: 270, w: 9, d: 16, hw: 7, hr: 5, wall: 0.1, roof: 0.9 });
+  }
+  for (let k = 1; k <= 22; k++) markers.push({ x: 4.2, z: k * 1000 });
+  // woods on the rolling land east of the road, thinning to clumps near the villages
+  let tries = 0;
+  while (trees.length < 2600 && tries < 60000) {
+    tries++;
+    const x = 200 + rnd() * 8800, z = -700 + rnd() * 9700;
+    const h = terrain(x, z);
+    if (gW < 0.35 || h < 1.5 || gHill > 260) continue;
+    if (fbm3(x / 1300 + 11, z / 1300 - 4) < 0.47 && rnd() > 0.04) continue;
+    const slope = Math.abs(terrain(x + 6, z) - terrain(x - 6, z)) + Math.abs(terrain(x, z + 6) - terrain(x, z - 6));
+    if (slope > 9) continue;
+    trees.push({ x, z, h, kind: rnd() < 0.55 ? 0 : 1, s: 0.75 + rnd() * 0.6, c: rnd() });
+  }
+  // sparse low shrubs on the plain: scale cues that sink, without hiding the bare curve
+  while (shrubs.length < 2600) {
+    const x = -8500 + rnd() * 8000, z = 250 + rnd() * 6500;
+    const h = terrain(x, z); if (gW > 0.02 || h < 0.95) continue;
+    shrubs.push({ x, z, h, s: 0.5 + rnd() * 0.8, c: rnd() });
+  }
+  for (const K of VILLAGES) for (let i = 0; i < 16; i++) {
+    const side = rnd() < 0.5 ? -1 : 1, x = side * (75 + rnd() * 160), z = K - 220 + rnd() * 440;
+    trees.push({ x, z, h: terrain(x, z), kind: 1, s: 0.8 + rnd() * 0.5, c: rnd() });
+  }
+})();
+
+/* -------------------------------------- three.js ---------------------------------------- */
+THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n\tfogDepth = length( mvPosition.xyz );\n#endif';
+THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace(
+  'exp( - fogDensity * fogDensity * fogDepth * fogDepth )', 'exp( - fogDensity * fogDepth )');
+
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1e5);
+const HOR = new THREE.Color('#d8ddd6'), ZEN = new THREE.Color('#4f7cba');
+scene.fog = new THREE.FogExp2(HOR.getHex(), 0);
+
+const hemi = new THREE.HemisphereLight(0xc4d8f0, 0x6a5b40, 0.62);
+const sun = new THREE.DirectionalLight(0xfff0d4, 0.95);
+scene.add(hemi, sun, sun.target);
+const SUN_AZ = 245, SUN_EL = 22;
+
+// Sky: a camera-centred dome, gradient from the true (dipped) horizon up.
+const skyU = { uUp: { value: new THREE.Vector3(0, 1, 0) }, uSun: { value: new THREE.Vector3() }, uDip: { value: 0 },
+  uHor: { value: HOR }, uZen: { value: ZEN }, uSunCol: { value: new THREE.Color('#fff2d8') } };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({
+  uniforms: skyU, side: THREE.BackSide, depthTest: false, depthWrite: false, fog: false,
+  vertexShader: 'varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = vec4(p.xy, p.w * 0.9999, p.w); }',
+  fragmentShader: `uniform vec3 uUp,uSun,uHor,uZen,uSunCol; uniform float uDip; varying vec3 vDir;
+    void main(){ vec3 d = normalize(vDir); float el = asin(clamp(dot(d,uUp),-1.0,1.0)) + uDip;
+      float t = clamp(el / 1.25, 0.0, 1.0); vec3 c = mix(uHor, uZen, pow(t, 0.5));
+      if (el < 0.0) c = uHor * (1.0 - 0.06 * clamp(-el * 6.0, 0.0, 1.0));
+      float sd = max(dot(d, uSun), 0.0);
+      c += uSunCol * (pow(sd, 30000.0) * 1.6 + pow(sd, 400.0) * 0.22 + pow(sd, 10.0) * 0.08 * (1.0 - t));
+      gl_FragColor = vec4(c, 1.0); }`,
+}));
+sky.renderOrder = -10; sky.frustumCulled = false;
+scene.add(sky);
+
+// Ground and sea: one polar grid around the floating origin c0, dense near, coarse far.
+const NR = 150, NS = 180, NV = 1 + NR * NS;
+const tPos = new Float32Array(NV * 3), sPos = new Float32Array(NV * 3), tNor = new Float32Array(NV * 3), tCol = new Float32Array(NV * 3);
+const sNor = new Float32Array(NV * 3);
+const gDs = new Float32Array(NV), gWs = new Float32Array(NV), gHs = new Float32Array(NV);
+const hts = new Float64Array(NV), vx = new Float64Array(NV), vz = new Float64Array(NV), upv = new Float32Array(NV * 3);
+const maxIdx = (NS + (NR - 1) * NS * 2) * 3;
+function makeGeo(pos, nor, col) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  if (col) g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(maxIdx), 1));
+  return g;
+}
+const terrGeo = makeGeo(tPos, tNor, tCol), seaGeo = makeGeo(sPos, sNor, null);
+const terrMesh = new THREE.Mesh(terrGeo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+const seaU = { uOff: { value: new THREE.Vector2() }, uTime: { value: 0 }, uSkyHor: { value: HOR } };
+const seaMat = new THREE.MeshPhongMaterial({ color: 0x2b5e70, specular: 0x5d6862, shininess: 140 });
+seaMat.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, seaU);
+  sh.vertexShader = 'uniform vec2 uOff; varying vec2 vSeaP; varying float vSeaDist;\n' + sh.vertexShader
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\n vSeaP = vec2(transformed.x + uOff.x, -transformed.z + uOff.y);')
+    .replace('#include <project_vertex>', '#include <project_vertex>\n vSeaDist = length(mvPosition.xyz);');
+  sh.fragmentShader = 'uniform float uTime; uniform vec3 uSkyHor; uniform mat3 normalMatrix; varying vec2 vSeaP; varying float vSeaDist;\n' + sh.fragmentShader
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec2 g = vec2(0.0); vec2 p = vSeaP; float fp = length(fwidth(p));
+        vec2 k1 = vec2(0.42, 0.91) * 0.29; vec2 k2 = vec2(-0.83, 0.55) * 0.47; vec2 k3 = vec2(0.97, -0.24) * 0.83; vec2 k4 = vec2(0.2, 0.98) * 1.7;
+        #define AA(k) (1.0 - smoothstep(0.25, 1.0, length(k) * fp))
+        g += k1 * cos(dot(k1, p) - uTime * 1.6) * 0.20 * AA(k1); g += k2 * cos(dot(k2, p) - uTime * 2.1) * 0.15 * AA(k2);
+        g += k3 * cos(dot(k3, p) - uTime * 2.8) * 0.09 * AA(k3); g += k4 * cos(dot(k4, p) - uTime * 4.1) * 0.05 * AA(k4);
+        g *= 1.0 / (1.0 + vSeaDist / 400.0);
+        normal = normalize(normal + normalMatrix * vec3(-g.x, 0.0, g.y)); }`)
+    .replace('#include <fog_fragment>', `{ vec3 vv = normalize(vViewPosition); float fr = pow(1.0 - clamp(dot(normal, vv), 0.0, 1.0), 5.0);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, uSkyHor * 0.92, fr * 0.7); }
+      #include <fog_fragment>`);
+};
+seaMat.extensions = { derivatives: true };
+const seaMesh = new THREE.Mesh(seaGeo, seaMat);
+for (const m of [terrMesh, seaMesh]) { m.frustumCulled = false; m.matrixAutoUpdate = false; scene.add(m); }
+
+// Instanced scenery
+const lam = (c, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o));
+function inst(geo, mat, n) { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.matrixAutoUpdate = false; scene.add(m); return m; }
+const boxGeo = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+const prism = (() => { // unit roof: ridge along z, 1 wide, 1 tall, 1 deep, eaves at y=0
+  const g = new THREE.BufferGeometry();
+  const v = [-0.5, 0, 0.5, 0.5, 0, 0.5, 0, 1, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, 0, 1, -0.5];
+  const idx = [0, 1, 2, 3, 4, 5, 1, 3, 5, 1, 5, 2, 4, 0, 2, 4, 2, 5, 0, 4, 3, 0, 3, 1];
+  g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx);
+  const ng = g.toNonIndexed(); ng.computeVertexNormals(); return ng;
+})();
+const wallsI = inst(boxGeo, lam(0xffffff), houses.length);
+const roofsI = inst(prism, lam(0xffffff), houses.length);
+const WALLS = ['#e8e0cc', '#d9c49a', '#cfc7b8', '#b9a37e', '#efe9da'].map(c => new THREE.Color(c));
+const ROOFS = ['#8e3b2c', '#6e4a35', '#5a5f66', '#9b5a34', '#7a3326'].map(c => new THREE.Color(c));
+houses.forEach((hs, i) => { wallsI.setColorAt(i, WALLS[Math.floor(hs.wall * WALLS.length)]); roofsI.setColorAt(i, ROOFS[Math.floor(hs.roof * ROOFS.length)]); });
+const nCon = trees.filter(t => t.kind === 0).length, nBro = trees.length - nCon;
+const trunkI = inst(new THREE.CylinderGeometry(0.18, 0.28, 1, 5).translate(0, 0.5, 0), lam(0x5a4430), trees.length);
+const coneI = inst(new THREE.ConeGeometry(1, 1, 8).translate(0, 0.5, 0), lam(0xffffff), nCon);
+const blobI = inst(new THREE.IcosahedronGeometry(1, 1), lam(0xffffff), nBro);
+{ let a = 0, b = 0; const tc = new THREE.Color();
+  for (const t of trees) {
+    if (t.kind === 0) coneI.setColorAt(a++, tc.setHSL(0.30 + t.c * 0.05, 0.38, 0.20 + t.c * 0.07));
+    else blobI.setColorAt(b++, tc.setHSL(0.20 + t.c * 0.09, 0.45, 0.27 + t.c * 0.10));
+  } }
+const shrubI = inst(new THREE.IcosahedronGeometry(1, 0), lam(0xffffff), shrubs.length);
+{ const tc = new THREE.Color(); shrubs.forEach((b, i) => shrubI.setColorAt(i, tc.setHSL(0.19 + b.c * 0.07, 0.40, 0.22 + b.c * 0.08))); }
+const stoneI = inst(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), lam(0xb8b2a4), STONES.length);
+const postI = inst(new THREE.BoxGeometry(0.2, 1, 0.2).translate(0, 0.5, 0), lam(0x6b5236), markers.length);
+const boardI = inst(new THREE.BoxGeometry(0.9, 0.5, 0.08), lam(0xf1ede0), markers.length);
+// Tower: 25 m stone drum + 6 m roof
+const tower = new THREE.Group(); tower.matrixAutoUpdate = false;
+tower.add(new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.8, 25, 16).translate(0, 12.5, 0), lam(0x9c968a)));
+tower.add(new THREE.Mesh(new THREE.CylinderGeometry(3.7, 3.7, 1.2, 16).translate(0, 25.4, 0), lam(0x8a8478)));
+tower.add(new THREE.Mesh(new THREE.ConeGeometry(4.1, 5.6, 16).translate(0, 28.8, 0), lam(0x7d3428)));
+scene.add(tower);
+// Road strip
+const ROAD_N = 1100, roadPos = new Float32Array(ROAD_N * 2 * 3), roadNor = new Float32Array(ROAD_N * 2 * 3);
+const roadGeo = new THREE.BufferGeometry();
+roadGeo.setAttribute('position', new THREE.BufferAttribute(roadPos, 3));
+roadGeo.setAttribute('normal', new THREE.BufferAttribute(roadNor, 3));
+{ const idx = []; for (let i = 0; i < ROAD_N - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 3, a, a + 3, a + 2); } roadGeo.setIndex(idx); }
+const road = new THREE.Mesh(roadGeo, lam(0x8a6f4e, { side: THREE.DoubleSide }));
+road.frustumCulled = false; road.matrixAutoUpdate = false; scene.add(road);
+// Boat: hull 8 m, freeboard 0.8 m, mast top exactly 10 m above the water
+const boat = new THREE.Group(); boat.matrixAutoUpdate = false;
+{
+  const sh = new THREE.Shape();
+  sh.moveTo(-1.1, -4); sh.lineTo(1.1, -4); sh.lineTo(1.25, 0.6); sh.quadraticCurveTo(1.05, 3.2, 0, 4.2); sh.quadraticCurveTo(-1.05, 3.2, -1.25, 0.6); sh.closePath();
+  const hull = new THREE.ExtrudeGeometry(sh, { depth: 1.4, bevelEnabled: false, curveSegments: 6 });
+  hull.rotateX(-PI / 2); hull.translate(0, -0.6, 0);
+  boat.add(new THREE.Mesh(hull, lam(0x6b3523)));
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.06, 6.0).translate(0, 0.78, 0.3), lam(0xb08a5a)); boat.add(deck);
+  boat.add(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.11, 9.2, 6).translate(0, 5.4, -0.6), lam(0x3b2a1c)));
+  const sailMat = lam(0xf2ead6, { side: THREE.DoubleSide, emissive: 0x5c574c });
+  const tri = (pts) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals(); return g; };
+  const main = new THREE.Mesh(tri([0, 1.5, 0, 0, 9.6, 0, 0.35, 5.2, 1.6, 0, 1.5, 3.4]), sailMat);
+  const mainG = new THREE.Group(); mainG.position.set(0, 0, -0.6); mainG.rotation.y = 0.85; mainG.add(main); boat.add(mainG);
+  const jib = new THREE.Mesh(tri([0, 8.9, -0.6, 0.25, 4.8, -2.2, 0, 1.2, -3.9, 0, 1.3, -1.0]), sailMat);
+  const jibG = new THREE.Group(); jibG.rotation.y = 0.45; jibG.add(jib); boat.add(jibG);
+  const pen = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 9.95, -0.6, 0, 9.55, -0.6, 0, 9.75, 0.6], 3)), lam(0xb0342a, { side: THREE.DoubleSide }));
+  pen.geometry.computeVertexNormals(); boat.add(pen);
+}
+scene.add(boat);
+
+/* ---------------------------------------- state ---------------------------------------- */
+const P = { x: 0, z: 0, yaw: 180, pitch: 0 };
+let alt = 0, hazeKm = 0, lastHaze = 2, horse = false, zoom = false;
+const BOAT0 = 60;
+const B = { D: BOAT0, v: 5, run: true };
+const T = { dist: 0, time: 0 };
+let C0 = frameAt(0, 0), c0xz = [0, 0], builtR = -1, builtAlt = -1, builtHext = -1, rebuildMs = 0, terrTris = 0, seaTris = 0;
+const hEye = () => groundAt(P.x, P.z) + EYE + alt;
+
+function extentFor(h) { return Math.min(PI * R * 0.999, (R * (horizonAngle(h) + horizonAngle(TERRAIN_MAX))) * 1.06 + 300); }
+
+const _m = new THREE.Matrix4(), _r = new THREE.Vector3(), _u = new THREE.Vector3(), _f = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _p = new THREE.Vector3();
+// Matrix placing an object at spawn coords (x,z), height h, yaw (deg clockwise from north), scale
+function placeMatrix(x, z, h, yawDeg, sx, sy, sz, out) {
+  const F = frameAt(x, z), p = local(F.o, h, C0);
+  const e = dirLocal(F.E, C0), u = dirLocal(F.o, C0), n = dirLocal(F.N, C0);
+  const cy = Math.cos(yawDeg * D2R), sy_ = Math.sin(yawDeg * D2R);
+  _f.set(cy * n[0] + sy_ * e[0], cy * n[1] + sy_ * e[1], cy * n[2] + sy_ * e[2]);
+  _r.set(cy * e[0] - sy_ * n[0], cy * e[1] - sy_ * n[1], cy * e[2] - sy_ * n[2]);
+  _u.set(u[0], u[1], u[2]);
+  out.makeBasis(_r.multiplyScalar(sx), _u.multiplyScalar(sy), _f.multiplyScalar(-sz));
+  out.setPosition(p[0], p[1], p[2]);
+  return out;
+}
+
+function rebuild() {
+  const t0 = performance.now();
+  c0xz = [P.x, P.z]; C0 = frameAt(P.x, P.z);
+  const he = hEye(); builtHext = he * 1.3 + 15; builtR = R; builtAlt = alt;
+  const ext = extentFor(builtHext), r0 = Math.max(0.35, 0.012 * (EYE + alt));
+  const q = Math.pow(ext / r0, 1 / (NR - 1));
+  const c = C0.o, E = C0.E, N = C0.N;
+  // pass 1: positions
+  hts[0] = terrain(P.x, P.z); vx[0] = P.x; vz[0] = P.z; gDs[0] = gD; gWs[0] = gW; gHs[0] = gHill;
+  tPos[0] = 0; tPos[1] = hts[0]; tPos[2] = 0; sPos[0] = sPos[1] = sPos[2] = 0; upv[0] = 0; upv[1] = 1; upv[2] = 0;
+  const cph = new Float64Array(NS), sph = new Float64Array(NS);
+  for (let j = 0; j < NS; j++) { cph[j] = Math.cos((j + 0.5) / NS * 2 * PI); sph[j] = Math.sin((j + 0.5) / NS * 2 * PI); } // half-step: no grid edge lies on a cardinal bearing
+  let s = r0;
+  for (let i = 1; i <= NR; i++, s *= q) {
+    const a = s / R, ca = Math.cos(a), sa = Math.sin(a), sh2 = 2 * Math.sin(a / 2) ** 2;
+    for (let j = 0; j < NS; j++) {
+      const k = 1 + (i - 1) * NS + j, cp = cph[j], sp = sph[j];
+      const dt0 = cp * N[0] + sp * E[0], dt1 = cp * N[1] + sp * E[1], dt2 = cp * N[2] + sp * E[2];
+      const xz = toXZ([ca * c[0] + sa * dt0, ca * c[1] + sa * dt1, ca * c[2] + sa * dt2]);
+      const h = terrain(xz[0], xz[1]);
+      hts[k] = h; vx[k] = xz[0]; vz[k] = xz[1]; gDs[k] = gD; gWs[k] = gW; gHs[k] = gHill;
+      const rho = R + h, hor = rho * sa, k3 = k * 3;
+      tPos[k3] = hor * sp; tPos[k3 + 1] = h - rho * sh2; tPos[k3 + 2] = -hor * cp;
+      sPos[k3] = R * sa * sp; sPos[k3 + 1] = -R * sh2; sPos[k3 + 2] = -R * sa * cp;
+      upv[k3] = sa * sp; upv[k3 + 1] = ca; upv[k3 + 2] = -sa * cp;
+    }
+  }
+  // pass 2: normals (grid differences), colours
+  const at = (i, j) => i === 0 ? 0 : 1 + (i - 1) * NS + ((j + NS) % NS);
+  const col = new THREE.Color(), tmp = new THREE.Color();
+  const SAND = new THREE.Color('#d9c793'), WET = new THREE.Color('#a99a74'), BED = new THREE.Color('#8f8566'),
+    GR1 = new THREE.Color('#557a35'), GR2 = new THREE.Color('#7b9444'), MEAD = new THREE.Color('#879a46'), MEAD2 = new THREE.Color('#b5ad64'),
+    ROCK = new THREE.Color('#8b857a'), HEATH = new THREE.Color('#7d7a55');
+  for (let k = 0; k < NV; k++) {
+    const k3 = k * 3;
+    let nx = upv[k3], ny = upv[k3 + 1], nz = upv[k3 + 2];
+    if (k > 0) {
+      const i = 1 + Math.floor((k - 1) / NS), j = (k - 1) % NS;
+      const a1 = at(i, j + 1) * 3, a0 = at(i, j - 1) * 3, b1 = at(Math.min(NR, i + 1), j) * 3, b0 = at(i - 1, j) * 3;
+      const tx = tPos[a1] - tPos[a0], ty = tPos[a1 + 1] - tPos[a0 + 1], tz = tPos[a1 + 2] - tPos[a0 + 2];
+      const rx = tPos[b1] - tPos[b0], ry = tPos[b1 + 1] - tPos[b0 + 1], rz = tPos[b1 + 2] - tPos[b0 + 2];
+      nx = ty * rz - tz * ry; ny = tz * rx - tx * rz; nz = tx * ry - ty * rx;
+      const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    }
+    tNor[k3] = nx; tNor[k3 + 1] = ny; tNor[k3 + 2] = nz;
+    sNor[k3] = upv[k3]; sNor[k3 + 1] = upv[k3 + 1]; sNor[k3 + 2] = upv[k3 + 2];
+    const slope = nx * upv[k3] + ny * upv[k3 + 1] + nz * upv[k3 + 2];
+    const x = vx[k], z = vz[k], h = hts[k];
+    gD = gDs[k]; gW = gWs[k]; gHill = gHs[k];
+    const n1 = vnoise(x / 7, z / 7), n2 = vnoise(x / 55 + 3, z / 55 - 9), n3 = vnoise(x / 400 - 2, z / 400 + 5);
+    if (h < 0) col.copy(BED).lerp(WET, Math.max(0, 1 + h / 3));
+    else {
+      col.copy(GR1).lerp(GR2, 0.25 + 0.5 * n2 + 0.25 * n1);
+      col.lerp(tmp.copy(MEAD).lerp(MEAD2, n3 * 0.6 + n1 * 0.15 + n2 * 0.25).lerp(GR1, 0.35 * smooth(0.55, 0.8, vnoise(x / 140 + 4, z / 140 - 6))), 1 - gW); // the meadow plain
+      const sand = gD < 75 && h < 3.2 ? 1 - smooth(45, 75, gD) : 0, ns = vnoise(x / 2.2 + 1, z / 2.2 - 3);
+      if (sand > 0) col.lerp(tmp.copy(WET).lerp(SAND, smooth(0, 7, gD) * (0.8 + 0.2 * n1)).multiplyScalar(0.9 + 0.14 * ns), sand);
+      if (gHill > 150) col.lerp(HEATH, smooth(150, 330, gHill) * (0.6 + 0.4 * n2));
+      col.lerp(ROCK, smooth(0.86, 0.62, slope));
+    }
+    const shade = 0.9 + 0.2 * n1 * n2;
+    tCol[k3] = col.r * shade; tCol[k3 + 1] = col.g * shade; tCol[k3 + 2] = col.b * shade;
+  }
+  // indices: terrain skips deep sea floor, sea skips high dry land
+  const ti = terrGeo.index.array, si = seaGeo.index.array; let nt = 0, ns = 0;
+  const addT = (a, b, cc) => { if (hts[a] > -8 || hts[b] > -8 || hts[cc] > -8) { ti[nt++] = a; ti[nt++] = b; ti[nt++] = cc; }
+    if (hts[a] < 0.5 || hts[b] < 0.5 || hts[cc] < 0.5) { si[ns++] = a; si[ns++] = b; si[ns++] = cc; } };
+  for (let j = 0; j < NS; j++) addT(0, at(1, j + 1), at(1, j));
+  for (let i = 1; i < NR; i++) for (let j = 0; j < NS; j++) {
+    const a = at(i, j), b = at(i, j + 1), cc = at(i + 1, j), d = at(i + 1, j + 1);
+    addT(a, d, cc); addT(a, b, d);
+  }
+  for (const g of [terrGeo, seaGeo]) { g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true; g.index.needsUpdate = true; }
+  terrGeo.attributes.color.needsUpdate = true;
+  terrGeo.setDrawRange(0, nt); seaGeo.setDrawRange(0, ns); terrTris = nt / 3; seaTris = ns / 3;
+  terrGeo.computeBoundingSphere(); seaGeo.computeBoundingSphere();
+  seaU.uOff.value.set(P.x, P.z);
+  // scenery
+  houses.forEach((hs, i) => {
+    const g = groundAt(hs.x, hs.z) - 0.4;
+    wallsI.setMatrixAt(i, placeMatrix(hs.x, hs.z, g, hs.yaw, hs.w, hs.hw + 0.4, hs.d, _m));
+    roofsI.setMatrixAt(i, placeMatrix(hs.x, hs.z, g + hs.hw + 0.4, hs.yaw, hs.w * 1.12, hs.hr, hs.d * 1.06, _m));
+  });
+  let a = 0, b = 0;
+  trees.forEach((t, i) => {
+    const hT = (t.kind === 0 ? 13 : 10) * t.s, base = t.h - 0.8;
+    trunkI.setMatrixAt(i, placeMatrix(t.x, t.z, base, 0, 1.2 * t.s, hT * 0.45 + 0.8, 1.2 * t.s, _m));
+    if (t.kind === 0) coneI.setMatrixAt(a++, placeMatrix(t.x, t.z, base + hT * 0.22 + 0.8, t.c * 360, 2.6 * t.s, hT * 0.8, 2.6 * t.s, _m));
+    else blobI.setMatrixAt(b++, placeMatrix(t.x, t.z, base + hT * 0.6 + 0.8, t.c * 360, 3.6 * t.s, 3.0 * t.s, 3.6 * t.s, _m));
+  });
+  shrubs.forEach((b, i) => shrubI.setMatrixAt(i, placeMatrix(b.x, b.z, b.h + 0.2 * b.s, b.c * 360, 1.6 * b.s, 1.0 * b.s, 1.4 * b.s, _m)));
+  { // standing stones on a true great circle from the plain point, bearing 315°
+    // fanned 1° apart across the line so the near ones do not hide the far ones
+    const F = frameAt(TP.plain.x, TP.plain.z);
+    STONES.forEach((d, i) => { const bb = (315 + (i - 5)) * D2R, m = [0, 1, 2].map(k => Math.cos(bb) * F.N[k] + Math.sin(bb) * F.E[k]);
+      const a = d / R, xz = toXZ([0, 1, 2].map(k => Math.cos(a) * F.o[k] + Math.sin(a) * m[k]));
+      stoneI.setMatrixAt(i, placeMatrix(xz[0], xz[1], groundAt(xz[0], xz[1]) - 0.3, 20, 1.3, 3.3, 0.8, _m)); });
+  }
+  markers.forEach((mk, i) => {
+    const g = groundAt(mk.x, mk.z);
+    postI.setMatrixAt(i, placeMatrix(mk.x, mk.z, g - 0.3, 0, 1, 2.8, 1, _m));
+    boardI.setMatrixAt(i, placeMatrix(mk.x, mk.z, g + 2.2, 0, 1, 1, 1, _m));
+  });
+  for (const m of [wallsI, roofsI, trunkI, coneI, blobI, postI, boardI, shrubI, stoneI]) m.instanceMatrix.needsUpdate = true;
+  wallsI.instanceColor.needsUpdate = roofsI.instanceColor.needsUpdate = true;
+  placeMatrix(TOWER[0], TOWER[1], groundAt(TOWER[0], TOWER[1]) - 0.5, 0, 1, 1, 1, tower.matrix); tower.matrixWorldNeedsUpdate = true;
+  // road: 5 m wide, 12 cm proud of the ground, every 20 m from the beach to 22 km (stops short of a tiny globe's far side)
+  const zMax = Math.min(22000, 0.8 * PI * R);
+  for (let i = 0; i < ROAD_N; i++) {
+    const z = 50 + (zMax - 50) * i / (ROAD_N - 1);
+    for (let sd = 0; sd < 2; sd++) {
+      const x = sd ? 2.5 : -2.5, F = frameAt(x, z), p = local(F.o, groundAt(x, z) + 0.12, C0), u = dirLocal(F.o, C0), o = (i * 2 + sd) * 3;
+      roadPos[o] = p[0]; roadPos[o + 1] = p[1]; roadPos[o + 2] = p[2]; roadNor[o] = u[0]; roadNor[o + 1] = u[1]; roadNor[o + 2] = u[2];
+    }
+  }
+  roadGeo.attributes.position.needsUpdate = roadGeo.attributes.normal.needsUpdate = true; roadGeo.computeBoundingSphere();
+  rebuildMs = performance.now() - t0;
+}
+
+function needRebuild() {
+  if (builtR !== R || builtAlt !== alt) return true;
+  const he = hEye();
+  if (he > builtHext || he * 1.3 + 15 < builtHext * 0.5) return true;
+  const moved = R * arcBetween(frameAt(P.x, P.z).o, C0.o);
+  return moved > Math.max(30, 0.03 * (EYE + alt));
+}
+
+/* --------------------------------------- movement --------------------------------------- */
+const keys = new Set();
+let shift = false;
+function speedNow() { return horse ? 12 : (shift ? 6 : 1.4); }
+function step(dt) {
+  let f = 0, s = 0;
+  if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1;
+  if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
+  if (keys.has('KeyD') || keys.has('ArrowRight')) s += 1;
+  if (keys.has('KeyA') || keys.has('ArrowLeft')) s -= 1;
+  if (f || s) walk(Math.atan2(s, f) / D2R, speedNow() * dt, dt);
+}
+function walk(relDeg, ds, dt) { // move ds metres along the great circle at heading yaw+relDeg
+  const F = frameAt(P.x, P.z), h = (P.yaw + relDeg) * D2R, y = P.yaw * D2R, al = ds / R;
+  const m = [0, 1, 2].map(i => Math.cos(h) * F.N[i] + Math.sin(h) * F.E[i]);
+  const fv = [0, 1, 2].map(i => Math.cos(y) * F.N[i] + Math.sin(y) * F.E[i]);
+  const e2 = [0, 1, 2].map(i => Math.cos(al) * F.o[i] + Math.sin(al) * m[i]);
+  const fm = dot(fv, m), fv2 = [0, 1, 2].map(i => fv[i] - fm * m[i] + fm * (-Math.sin(al) * F.o[i] + Math.cos(al) * m[i]));
+  const xz = toXZ(e2), F2 = frameAt(xz[0], xz[1]);
+  P.x = xz[0]; P.z = xz[1]; P.yaw = (Math.atan2(dot(fv2, F2.E), dot(fv2, F2.N)) / D2R + 360) % 360;
+  T.dist += ds; T.time += dt;
+}
+
+/* ---------------------------------------- frame ----------------------------------------- */
+function placeCamera() {
+  const F = frameAt(P.x, P.z), he = hEye(), p = local(F.o, he, C0);
+  const e = dirLocal(F.E, C0), u = dirLocal(F.o, C0), n = dirLocal(F.N, C0);
+  const y = P.yaw * D2R, pt = P.pitch * D2R;
+  const fw = [0, 1, 2].map(i => Math.cos(pt) * (Math.cos(y) * n[i] + Math.sin(y) * e[i]) + Math.sin(pt) * u[i]);
+  camera.position.set(p[0], p[1], p[2]);
+  camera.up.set(u[0], u[1], u[2]);
+  camera.lookAt(p[0] + fw[0], p[1] + fw[1], p[2] + fw[2]);
+  const ext = extentFor(builtHext);
+  camera.fov = zoom ? 60 / 7 : 60;
+  camera.near = alt > 500 ? 1 : 0.1;
+  camera.far = ext * 1.2 + 2 * (he + 100);
+  camera.updateProjectionMatrix();
+  // sun pinned in the viewer's sky
+  const az = SUN_AZ * D2R, el = SUN_EL * D2R;
+  const sd = [0, 1, 2].map(i => Math.cos(el) * (Math.cos(az) * n[i] + Math.sin(az) * e[i]) + Math.sin(el) * u[i]);
+  sun.position.set(p[0] + sd[0], p[1] + sd[1], p[2] + sd[2]); sun.target.position.set(p[0], p[1], p[2]);
+  sun.target.updateMatrixWorld();
+  hemi.position.set(u[0], u[1], u[2]);
+  skyU.uUp.value.set(u[0], u[1], u[2]); skyU.uSun.value.set(sd[0], sd[1], sd[2]); skyU.uDip.value = horizonAngle(he);
+  sky.position.copy(camera.position);
+}
+function boatFrame(tNow) {
+  const D = B.D, x = 0, z = -D;
+  placeMatrix(x, z, 0, 180, 1, 1, 1, boat.matrix);
+  _m.makeRotationZ(Math.sin(tNow * 0.9) * 0.04); boat.matrix.multiply(_m);
+  _m.makeRotationX(Math.sin(tNow * 0.7 + 1) * 0.02); boat.matrix.multiply(_m);
+  boat.matrixWorldNeedsUpdate = true;
+}
+function boatInfo() {
+  const he = hEye(), dist = R * arcBetween(frameAt(P.x, P.z).o, frameAt(0, -B.D).o);
+  return { D: B.D, distEye: dist, hidden: hiddenAt(dist, he), goneAt: goneAt(he, 10) };
+}
+
+let last = performance.now(), fpsAcc = 0, fpsN = 0, fps = 0, hudT = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  step(dt);
+  if (B.run) B.D += B.v * dt;
+  if (needRebuild()) rebuild();
+  placeCamera();
+  boatFrame(now / 1000);
+  seaU.uTime.value = now / 1000;
+  scene.fog.density = hazeKm > 0 ? 3.912 / (hazeKm * 1000) : 0;
+  renderer.render(scene, camera);
+  fpsAcc += dt; fpsN++; if (fpsAcc > 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
+  if (now - hudT > 200) { hud(); hudT = now; }
+  requestAnimationFrame(frame);
+}
+
+/* ------------------------------------------ HUD ----------------------------------------- */
+const fmtD = m => !isFinite(m) ? '—' : m < 1000 ? m.toFixed(m < 10 ? 2 : 0) + ' m' : (m / 1000).toFixed(m < 1e4 ? 2 : m < 1e5 ? 1 : 0) + ' km';
+const fmtH = m => !isFinite(m) ? 'all' : m < 0.005 ? '0' : m < 10 ? m.toFixed(2) + ' m' : m < 1000 ? m.toFixed(0) + ' m' : fmtD(m);
+function fmtT(sec) {
+  if (sec < 90) return sec.toFixed(0) + ' s';
+  const mins = sec / 60; if (mins < 90) return mins.toFixed(0) + ' min';
+  const h = mins / 60; return h < 48 ? h.toFixed(1) + ' h' : h.toFixed(0) + ' h (' + (h / 24).toFixed(1) + ' d)';
+}
+const COMP = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+function hud() {
+  const he = hEye(), approx = Math.sqrt(2 * R * he), arc = R * horizonAngle(he), los = Math.sqrt(2 * R * he + he * he), bi = boatInfo();
+  $('readout').innerHTML =
+    `<span><b>R</b> ${fmtD(R)} · <b>eye</b> ${fmtD(he)} above sea · <b>horizon</b> ${fmtD(arc)}</span>` +
+    `<span><b>heading</b> ${P.yaw.toFixed(0)}° ${COMP[Math.round(P.yaw / 45) % 8]} · <b>pitch</b> ${P.pitch.toFixed(1)}° · <b>haze</b> ${hazeKm ? hazeKm + ' km' : 'off'} · ${speedNow()} m/s${zoom ? ' · <b>spyglass ×7</b>' : ''}</span>` +
+    `<span><b>boat</b> ${fmtD(bi.distEye)} off, ${isFinite(bi.hidden) && bi.hidden < 10 ? fmtH(bi.hidden) + ' of 10 m hidden' : 'wholly below the horizon'}</span>`;
+  const nb = d => fmtD(R * d * D2R) + ' · ' + fmtT(R * d * D2R / 6) + ' run';
+  const pp = PI * R;
+  $('nums').innerHTML = [
+    ['Radius R', fmtD(R)],
+    ['Eye above sea', fmtD(he)],
+    ['Horizon √(2Rh)', fmtD(approx)],
+    ['Horizon, exact arc', fmtD(arc)],
+    ['Line of sight to it', fmtD(los)],
+    ['Drop at 1 km / 5 km', fmtH(dropAt(1000)) + ' / ' + fmtH(dropAt(5000))],
+    ['Hidden at 1 km / 5 km', fmtH(hiddenAt(1000, he)) + ' / ' + fmtH(hiddenAt(5000, he))],
+    ['Pole to pole πR', fmtD(pp)],
+    ['… walking 1.4 m/s', fmtT(pp / 1.4)],
+    ['… running 6 m/s', fmtT(pp / 6)],
+    ['… horse 12 m/s', fmtT(pp / 12)],
+    ['Neighbours 16°', nb(16)],
+    ['Neighbours 30° (typical)', nb(30)],
+    ['Neighbours 53°', nb(53)],
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  $('bDist').textContent = fmtD(bi.distEye) + ' (' + fmtD(bi.D) + ' from the spawn)';
+  $('bHide').textContent = isFinite(bi.hidden) && bi.hidden < 10 ? fmtH(bi.hidden) + ' of 10 m' : 'all of it';
+  $('bGone').textContent = fmtD(bi.goneAt) + ' from you';
+  $('tDist').textContent = fmtD(T.dist);
+  $('tTime').textContent = fmtT(T.time);
+  $('tShare').textContent = (T.dist / pp * 100).toFixed(T.dist / pp < 0.01 ? 2 : 1) + '%';
+  $('spdVal').textContent = speedNow() + ' m/s';
+  $('rVal').textContent = fmtD(R);
+}
+
+/* ------------------------------------------ UI ------------------------------------------ */
+const R_PRESETS = [8, 20, 50, 80, 100, 300, 1000, 3000, 6371];
+const R_MIN = 5, R_MAX = 6371;
+function setR(km) {
+  R = Math.min(R_MAX, Math.max(R_MIN, km)) * 1000;
+  $('sliderR').value = Math.round(Math.log(R / 1000 / R_MIN) / Math.log(R_MAX / R_MIN) * 1000);
+  for (const b of $('gridR').children) b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.v * 1000 - R) < 1));
+}
+function setHaze(km) { hazeKm = km; if (km) lastHaze = km; for (const b of $('segHaze').children) b.setAttribute('aria-pressed', String(+b.dataset.v === km)); }
+function setAlt(m) { alt = m; for (const b of $('segAlt').children) b.setAttribute('aria-pressed', String(+b.dataset.v === m)); }
+function setBoatV(v) { B.v = v; for (const b of $('segBoat').children) b.setAttribute('aria-pressed', String(+b.dataset.v === v)); }
+function look(yaw, pitch) { P.yaw = ((yaw % 360) + 360) % 360; P.pitch = Math.max(-89, Math.min(89, pitch)); }
+function tp(name) { const t = TP[name]; if (!t) return false; P.x = t.x; P.z = t.z; look(t.yaw, t.pitch); return true; }
+function lookBoat() {
+  const F = frameAt(P.x, P.z), o = frameAt(0, -B.D).o, d = [o[0] - F.o[0], o[1] - F.o[1], o[2] - F.o[2]];
+  P.yaw = (Math.atan2(dot(d, F.E), dot(d, F.N)) / D2R + 360) % 360; P.pitch = 0;
+}
+function fillSeg(el, vals, label, fn) {
+  el.innerHTML = vals.map(v => `<button data-v="${v}" aria-pressed="false">${label(v)}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) fn(+b.dataset.v); });
+}
+fillSeg($('gridR'), R_PRESETS, v => v === 6371 ? 'Earth' : v.toLocaleString('en'), setR);
+fillSeg($('segHaze'), [0, 0.5, 1, 2, 5, 10, 30], v => v ? String(v) : 'Off', setHaze);
+fillSeg($('segAlt'), [0, 10, 50, 200, 500, 2000, 10000], v => v >= 1000 ? (v / 1000) + 'k' : String(v), setAlt);
+fillSeg($('segBoat'), [2, 5, 10, 30, 100], String, setBoatV);
+$('sliderR').addEventListener('input', e => setR(R_MIN * Math.pow(R_MAX / R_MIN, e.target.value / 1000)));
+$('tps').innerHTML = Object.keys(TP).map(k => `<button class="btn quiet" data-tp="${k}">${TP_NAMES[k]}</button>`).join('');
+$('tps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tp(b.dataset.tp); });
+$('horse').addEventListener('click', () => { horse = !horse; $('horse').setAttribute('aria-pressed', String(horse)); });
+$('lookBoat').addEventListener('click', lookBoat);
+function setZoom(z) { zoom = z; $('zoom').setAttribute('aria-pressed', String(z)); }
+$('zoom').addEventListener('click', () => setZoom(!zoom));
+$('boatGo').addEventListener('click', () => { B.D = BOAT0; B.run = true; $('boatPause').setAttribute('aria-pressed', 'false'); $('boatPause').textContent = 'Pause'; });
+$('boatPause').addEventListener('click', () => { B.run = !B.run; $('boatPause').setAttribute('aria-pressed', String(!B.run)); $('boatPause').textContent = B.run ? 'Pause' : 'Resume'; });
+$('tReset').addEventListener('click', () => { T.dist = 0; T.time = 0; });
+$('fold').addEventListener('click', () => { const f = $('panel').classList.toggle('folded'); $('fold').textContent = f ? 'Open' : 'Fold'; $('fold').setAttribute('aria-expanded', String(!f)); });
+
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') shift = true;
+  if (e.code === 'KeyH' && !e.repeat) $('horse').click();
+  if (e.code === 'KeyF' && !e.repeat) setHaze(hazeKm ? 0 : lastHaze);
+  if (e.code === 'KeyB' && !e.repeat) lookBoat();
+  if (e.code === 'KeyZ' && !e.repeat) setZoom(!zoom);
+  keys.add(e.code);
+});
+addEventListener('keyup', e => { if (e.code.startsWith('Shift')) shift = false; keys.delete(e.code); });
+addEventListener('blur', () => { keys.clear(); shift = false; });
+canvas.addEventListener('click', () => { if (document.pointerLockElement !== canvas && canvas.requestPointerLock) canvas.requestPointerLock(); });
+let drag = null;
+canvas.addEventListener('pointerdown', e => { if (document.pointerLockElement !== canvas) drag = [e.clientX, e.clientY]; });
+addEventListener('pointerup', () => { drag = null; });
+addEventListener('pointermove', e => {
+  if (document.pointerLockElement === canvas) look(P.yaw + e.movementX * (zoom ? 0.02 : 0.12), P.pitch - e.movementY * (zoom ? 0.02 : 0.12));
+  else if (drag) { look(P.yaw + (e.clientX - drag[0]) * 0.2, P.pitch - (e.clientY - drag[1]) * 0.2); drag = [e.clientX, e.clientY]; }
+});
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+/* -------------------------------------- test handle ------------------------------------- */
+const ray = new THREE.Raycaster();
+const blockers = [seaMesh, terrMesh];
+function ensureBuilt() { if (needRebuild()) rebuild(); placeCamera(); }
+function eyeLocal() { const F = frameAt(P.x, P.z); return local(F.o, hEye(), C0); }
+function blocked(from, to) {
+  const d = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]), L = d.length();
+  ray.set(new THREE.Vector3(from[0], from[1], from[2]), d.normalize()); ray.near = 0; ray.far = L - 0.02;
+  return ray.intersectObjects(blockers, false).length > 0;
+}
+window.__scale = {
+  setR: km => { setR(km); ensureBuilt(); return R / 1000; },
+  setAlt: m => { setAlt(m); ensureBuilt(); return alt; },
+  setHaze: km => { setHaze(km || 0); return hazeKm; },
+  look: (y, p) => { look(y, p); return [P.yaw, P.pitch]; },
+  tp: n => { const ok = tp(n); ensureBuilt(); return ok; },
+  boat: km => { B.D = km * 1000; B.run = false; return B.D; },
+  lookBoat,
+  zoom: z => { setZoom(!!z); return zoom; },
+  state: () => {
+    const he = hEye();
+    return { R_km: R / 1000, alt, eyeAboveSea: he, x: P.x, z: P.z, yaw: P.yaw, pitch: P.pitch, hazeKm,
+      horizon: { approx: Math.sqrt(2 * R * he), arc: R * horizonAngle(he), lineOfSight: Math.sqrt(2 * R * he + he * he) },
+      drop1km: dropAt(1000), drop5km: dropAt(5000), boat: boatInfo(), boatSpeed: B.v,
+      poleToPole: PI * R, rebuildMs, terrTris, seaTris, fps, extent: extentFor(builtHext) };
+  },
+  // Measures the horizon and the boat's hiding from the rendered meshes by raycasting, and
+  // compares with the formulas. az: bearing to probe (deg); D: boat distance from the spawn (m).
+  probe: (opt = {}) => {
+    ensureBuilt();
+    const he = hEye(), az = (opt.az ?? 180) * D2R, F = frameAt(P.x, P.z);
+    const e = dirLocal(F.E, C0), u = dirLocal(F.o, C0), n = dirLocal(F.N, C0), eye = eyeLocal();
+    const hit = p => { const dv = [0, 1, 2].map(i => Math.cos(p) * (Math.cos(az) * n[i] + Math.sin(az) * e[i]) + Math.sin(p) * u[i]);
+      ray.set(new THREE.Vector3(...eye), new THREE.Vector3(...dv)); ray.near = 0; ray.far = 1e9; return ray.intersectObjects(blockers, false)[0]; };
+    let lo = -0.5, hi = 0.0005;
+    for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (hit(mid)) lo = mid; else hi = mid; }
+    const hh = hit(lo), centre = [0, -R, 0];
+    const hp = hh ? [hh.point.x - centre[0], hh.point.y - centre[1], hh.point.z - centre[2]] : null, ep = [eye[0] - centre[0], eye[1] - centre[1], eye[2] - centre[2]];
+    const hitArc = hp ? R * arcBetween(hp.map(v => v / vlen(hp)), ep.map(v => v / vlen(ep))) : NaN;
+    const out = { R_km: R / 1000, eyeAboveSea: he,
+      horizonFormula: { approx: Math.sqrt(2 * R * he), arc: R * horizonAngle(he), dipDeg: horizonAngle(he) / D2R },
+      horizonMeasured: { dipDeg: -lo / D2R, arcFromDip: -lo * R, hitArc, hitLineOfSight: hh ? hh.distance : NaN } };
+    // mast-top vanish distance: bisect the boat distance (from the spawn, due south)
+    const vis = (D, y) => !blocked(eye, local(frameAt(0, -D).o, y, C0));
+    const f10 = goneAt(he, 10);
+    let a = 10, b = Math.min(PI * R * 0.98, Math.max(3 * f10, 200));
+    if (vis(b, 10)) out.vanishMeasured = '> ' + b;
+    else { for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (vis(m, 10)) a = m; else b = m; } out.vanishMeasured = (a + b) / 2; }
+    out.vanishFormula = f10; out.vanishApprox = Math.sqrt(2 * R * he) + Math.sqrt(2 * R * 10);
+    const D = opt.D ?? f10 * 0.8;
+    let y0 = 0, y1 = 10;
+    if (vis(D, 0)) out.hiddenMeasured = 0;
+    else { for (let k = 0; k < 40; k++) { const m = (y0 + y1) / 2; if (vis(D, m)) y1 = m; else y0 = m; } out.hiddenMeasured = (y0 + y1) / 2; }
+    out.hiddenAtD = D; out.hiddenFormula = hiddenAt(R * arcBetween(F.o, frameAt(0, -D).o), he);
+    return out;
+  },
+};
+
+setR(80); setHaze(0); setAlt(0); setBoatV(5); tp('spawn');
+resize(); rebuild(); hud();
+window.__scale.ready = true;
+requestAnimationFrame(t => { last = t; frame(t); });
+</script>
+</body>
+</html>

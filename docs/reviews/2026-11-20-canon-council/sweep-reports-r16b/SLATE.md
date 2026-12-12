@@ -1,0 +1,4 @@
+# Sweep report SLATE (condensed by lead)
+- Earlier sweep correct, mirrors characters.md; 3 gaps fixed: :142–145 Tibb's row stands until it falls (§U.1); :203 Pell "becoming his own man" (not "becoming a person"); :881–884 TBD whether the Fool's broken tie stands before WS_SUN_UNBOUND (mirrors SQ-NOONLANDS-03 Open q).
+- Departures: kept "day" (clock count); kept "generations ago" idiom; Sol mortal bees / Wager release superseded.
+Carried (lead): (1) "afternoon" as duration idiom in prose (SLATE:510, :644; characters.md:627; SQ-CONFLUENCE-02:20; SQ-ASSIZE-02:18) vs SQ-SPIRE-02 strict reading — pick one; (2) Marrow drawer opens vs sealed shelves (SLATE:119–122, characters.md:419–422, world.md:608); (3) Fessy "plain print" before the press (SLATE:674, characters.md:637–640) — §U.19; (4) "Nothing may be finished" across Confluence (SLATE:623,:653; world.md:495) strains §U.5; (5) typo SLATE:540 "gently comedy".

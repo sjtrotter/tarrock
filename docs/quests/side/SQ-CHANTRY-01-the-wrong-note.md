@@ -34,7 +34,7 @@ caught her mid-breath.
 3. **The comedy.** Elaborate, doctrine-heavy schemes to correct one note inside a hymn
    that cannot change — different breathing, different posture, prayer, penance. The Fool
    can help her attempt a "correction" that of course cannot take, because nothing in the
-   Chantry is allowed to be finished or fixed. The harder she tries, the flatter it sits.
+   held hymn is allowed to be finished or fixed. The harder she tries, the flatter it sits.
 4. **The turn (theme 1).** The Fool, or Perpetua herself, realizes the flat note is the
    one honest thing in a town pretending nothing ever broke — proof she was a living woman
    mid-breath when the world stopped, not a carving of one. The imperfection isn't the
@@ -62,6 +62,8 @@ token — nothing gated.
 
 - `world.md` §The Chantry — the eternal single hour, doctrine-as-weather, choir acoustics
   carrying from every stone surface.
+- `world.md` §What the Stall holds (Loops) — Perpetua is caught in the hymn's loop, which
+  her correction cannot finish; only the unbinding ends it.
 - `world.md` §World-state matrix (`WS_HIEROPHANT_UNBOUND`) — the post-unbinding variant
   only; this quest fires nothing.
 - `docs/quests/main/MQ05-the-same-old-song.md` — the eternal hymn and its unbinding; this

@@ -46,6 +46,30 @@ Rules:
 - Main quests must handle being played in any order consistent with their `requires`
   (order-independence rule, world.md). If a scene changes when another world-state is
   already set, the script marks the variant: `[If WS_SUN_UNBOUND: …]`.
+- **Day and night are the sky's, never a flag's.** A scene that plays differently by day
+  and by night writes its variants against the sky query
+  ([`../design/world.md`](../design/world.md) §Time, the sky query):
+  `[If DAY HERE: …]` / `[If NIGHT HERE: …]`. Never `[If WS_SUN_UNBOUND: …]` for an hour:
+  that flag says days exist, not that it is day here. How a scene tags twilight is
+  **TBD**.
+- `requires` names only flags and quests. It may never name an aftermath stage, a
+  season, a tide, weather or a climate event
+  ([`../design/world.md`](../design/world.md) §The world underneath); a quest that
+  reacts to one writes a variant instead, in plain words against the modelled state
+  (`[If snow lies on the terraces: …]`), never against a flag.
+- **What people say about the hour and the season** follows the time-word rule
+  ([`../design/narrative.md`](../design/narrative.md) §Dialogue style guide, Time words):
+  where the sky gives no alternation, nobody names a part of the day by its light.
+- **Words that gender the Fool are address templates**
+  ([`../design/narrative.md`](../design/narrative.md) §Dialogue style guide, Addressing
+  the Fool). Until the string syntax is fixed, a script writes the stopgap
+  `[Address: lad/lass/friend]`: masculine word, feminine word, neutral word.
+- **Memory variants are presentation only.** A scene dressed by the memory of past Fools
+  ([`../design/narrative.md`](../design/narrative.md) §Between deals) marks its variants
+  `[Memory: pristine]` (a world never played), `[Memory: after a True Shuffle]` and
+  `[Memory: after an Early Shuffle]`. They change what is shown, and at most a line about
+  the thing shown, and nothing else: never a flag, never in `requires`, `fires` or `branches`, never a gate, reward or consequence,
+  and every variant reaches the same pickup.
 - Every quest from MQ02 onward carries **post-confession variants** for its key scenes
   (`[If CONFESSED: …]`) per [`../design/narrative.md`](../design/narrative.md) §Act II.
 

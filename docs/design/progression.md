@@ -20,11 +20,11 @@ growth is horizontal**, not vertical: the Fool does not get bigger numbers, they
 There is no armor system and no charm system. Outfits found or bought across the Spread
 are **cosmetic only** — they change how the Fool looks, never how the Fool plays. This is
 a deliberate, explicit scope cut: it keeps the build space small enough to balance by
-hand (21 Trumps × 3 slots × 2 orientations is already the intended ceiling of
+hand (20 Trumps × 3 slots × 2 orientations is already the intended ceiling of
 build complexity) and it keeps every visible outfit a pure expression of player taste
 rather than a stat trap. The Bindle's **unfoldings** ([`combat.md`](combat.md)
-§Unfoldings) are not a fourth vector: a lantern or a rod is a verb the Fool learns, and
-none of them changes a number, a move, or a fight.
+§Unfoldings) are not a fourth vector: a lantern, a rod or the coracle is a verb the Fool
+knows or learns, and none of them changes a number, a move, or a fight.
 
 ## The Pocket Spread
 
@@ -62,9 +62,9 @@ orientations), not from grinding any one of them.
   covers moment-to-moment adaptation; Waystation loadouts cover deliberate, considered
   builds the player wants to return to.
 - **Revive-class rule (Future slot):** a Future effect that stands the Fool back up from
-  defeat (a *revive-class* Future — [`arcana.md`](arcana.md) names Reveille, Passage, and
-  Bloom) fires **at most once per rest**, whichever card provides it; resting at a
-  Waystation re-arms it. Only one revive can be armed at a time regardless of how the
+  defeat (a *revive-class* Future — in [`arcana.md`](arcana.md): Bloom (III), Rite (V),
+  Passage (XIII), Wish (XVII), and Reveille (XX)) fires **at most once per rest**,
+  whichever card provides it; resting at a Waystation re-arms it. Only one revive can be armed at a time regardless of how the
   Spread is built (there is only one Future slot), and the count resets on rest, not on
   region change or save/load.
 
@@ -123,11 +123,11 @@ health bar and no heal button; healing *is* the Rose regrowing.
   a plain resource:
   - **Fully regrows at Waystations**, instantly, on rest.
   - **Regrows slowly over time** while the Fool is in a region that has been unbound
-    ("living" / unbound regions only) — the world's own aliveness feeds the Rose.
-  - **Does not regrow at all in still-bound regions.** Stasis means nothing grows,
-    including the Fool's own healing — a small, constant pressure that is *felt*
-    mechanically before it is explained narratively, and one that eases naturally as
-    more of the Spread wakes up over a playthrough.
+    (unbound regions only) — the released office's region feeds the Rose.
+  - **Does not regrow at all in still-bound regions.** The bound office's stasis reaches
+    the Fool's own healing, though the land round it lives — a small, constant pressure
+    that is *felt* mechanically before it is explained narratively, and one that eases
+    naturally as more of the Spread wakes up over a playthrough.
 
 ## Waystations
 
@@ -135,7 +135,11 @@ Wayside shrines, one per region and along the Longroad, are the game's rest poin
 [`world.md`](world.md) §Regions for their placement). At a Waystation the Fool can:
 
 - **Rest** — fully regrow the White Rose, respawn ambient (non-boss) enemies, and sleep
-  to the next morning ([`world.md`](world.md) §Time).
+  to the next morning, noon or midnight by the clock, whichever the Fool chooses; clock
+  noon is the hour the Sun's and the Moon's encounters wait on ([`world.md`](world.md)
+  §Time). Each rest also plays the Fool's whittling beat, which changes nothing the rest
+  does ([`characters.md`](characters.md) §The Fool — Whittles, where the campfire rest
+  it names is still **TBD**: no campfire rest is defined yet).
 - **Respec the Pocket Spread** — save, name, and switch between full loadouts.
 - **Fast travel** — Waystations become fast-travel points world-wide once
   `WS_CHARIOT_UNBOUND` fires (see [`world.md`](world.md) §World-state matrix); before
@@ -155,7 +159,13 @@ found, looted, earned through quests and **as wages** at a Calling
   local suit and by relevant **world-states** — a shop's stock and prices are a live
   reflection of the world-state matrix in [`world.md`](world.md), not a static price
   list. (E.g., `WS_EMPEROR_UNBOUND` halves nothing by itself, but food prices halve
-  Spread-wide on `WS_EMPRESS_UNBOUND` — shop pricing simply reads that state.)
+  Spread-wide on `WS_EMPRESS_UNBOUND`, when the Bower's granary opens — shop pricing
+  simply reads that state.)
+- **Passage and horses are bought like anything else:** a seat with a carter, on a ferry
+  or on a boat, and a horse at a stable, cost Coins at the local price. Their rules are
+  [`combat.md`](combat.md) §Traversal's; working a passage instead of paying is
+  [`callings.md`](callings.md) §Working your passage. Prices are **TBD** at the content
+  pass.
 - **Staff heads** are the game's only "gear": roughly **8–10** exist across the Spread,
   found in the world or bought from specific shops. Each is a small, distinct twist on
   the Bindle's moveset or a minor property (reach, an elemental tag, a different heavy
@@ -185,6 +195,16 @@ and [`world.md`](world.md):
 | Winning a formal duel or contest | Neutral | Renown up (soldierly virtue) | Slight up (spectacle) | Neutral |
 | Striking a sharp bargain | Slight down (feels cold) | Neutral | Neutral | Renown up (shrewdness prized) |
 | Finishing a craft or creative work | Slight up | Neutral | Renown up (craft is the culture) | Slight up (sellable) |
+| Menacing a person | **TBD** | **TBD** | **TBD** | **TBD** |
+| Theft, found out | **TBD** | **TBD** | **TBD** | **TBD** |
+| Breaking someone's work | **TBD** | **TBD** | **TBD** | **TBD** |
+| Cruelty to an animal, witnessed | **TBD** | **TBD** | **TBD** | **TBD** |
+
+The last four rows are choices the no-harm rule leaves open ([`combat.md`](combat.md)
+§Ordinary people). Who remembers them, and how word spreads, is
+[`npc-system.md`](npc-system.md) §Menace and the watch. Each suit reads them by its own
+values, as with every row above, so they do not make Renown a morality meter. Their
+per-suit values, and whether standing can fall below Stranger, are **TBD**.
 
 Renown also trickles in from honest work at a Calling — paid per shift and capped, by
 [`callings.md`](callings.md) §Shifts, wages, and the day.
