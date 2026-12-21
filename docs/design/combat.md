@@ -333,6 +333,10 @@ no in-fiction excuse after that state fires either; he is simply the one creatur
 Reading never intended to lose. Outside an Arcanum's encounter, Pip's commands never
 take a person as their target (§Ordinary people).
 
+Out of a fight, Fetch is also a game: the Fool throws a stick and Pip brings it back
+([`characters.md`](characters.md) §Pip — Fetch, for play). What Pip does with no command
+given is his character's, not this document's (§Pip — At ease, Never far).
+
 ## Defeat (the Fool at zero petals)
 
 Owns the player's defeat loop (decided with the director, 2026-07-23). The Fool cannot
