@@ -72,7 +72,7 @@ threshold-fired events, weather from the model, tides at named sites, and golden
   heat (world.md §Hydrology rule; the reduced current model is **TBD** at the currents
   prototype); a release is a
   transition the model runs through, never a snap. Fine detail comes from fixed
-  per-place factors baked once from the sculpted terrain (height, rain shadow, valley
+  per-place factors computed once from the grown terrain when the world is made (height, rain shadow, valley
   channelling, coastal breeze), applied on top of the coarse field. A rest or a long
   wait runs every step it covers, in order, so a wait gives the same world as playing
   through it. The save holds the model's state (tens of KB). The globe prototype
@@ -82,7 +82,8 @@ threshold-fired events, weather from the model, tides at named sites, and golden
 - **The model never decides canon.** A test run over the release orders, the seasons
   and a spread of seeds checks every region against what world.md says of its climate
   (a region the doc says is never scorched is never scorched) and fails on a breach;
-  the fix is the land or a region's place, never the doc quietly. Biomes are set from a
+  the fix is a region taking another site, or a world not shown ([`world.md`](world.md)
+  §Layout), or a change to the rules the land is grown by, never the doc quietly. Biomes are set from a
   year's statistics per deal and sky state; seasons move only the surface (snow, ice,
   leaf, thaw).
 - **Climate events.** `ClimateEventDefinition`: ID, region or site, the modelled value
@@ -198,13 +199,14 @@ threshold-fired events, weather from the model, tides at named sites, and golden
     western current; the settle is too slow for a new game (7 to 24 minutes a world
     in the reference model); the C# port.
 - **Tide sites.** `TideSiteDefinition`: site, mean level, sun and moon amplitudes, lag,
-  the safe range of water levels, and the shore anchors. A site's level is a closed-form
+  the safe range of water levels, and the shore anchors (those are authored per tide site; strained by the grown land:
+  [`world.md`](world.md) §Layout, **TBD**). A site's level is a closed-form
   function of the sky query, so unloaded sites keep their phase; only loaded shores
   animate water. Every other shore uses the same function with one small default
   amplitude (world.md §Time, Tides); a tide raised by a body that does not move against
   the ground is zero, never a standing bulge.
-- **Rivers: baked flow, live water only near the Fool.** River flow is computed offline
-  from the sculpted terrain and baked into versioned flow maps, two sets: before and
+- **Rivers: computed flow, live water only near the Fool.** River flow is computed
+  from the grown terrain when the world is made, two states: before and
   after `WS_TEMPERANCE_UNBOUND`, when the pour finishes and the water reaches the sea
   ([`world.md`](world.md) §Hydrology rule, [`arcana.md`](arcana.md) §XIV). Swimming, the
   float and every boat read the computed current ([`combat.md`](combat.md) §Water); live
@@ -280,7 +282,7 @@ built in front of the player, and each engine's §World streaming translates it.
     together to 1e-7.
 - **4. The ground.** For each tile of land: ground cover, grass (density, height,
   tint), trees and shrubs (species, place, size), rocks, snow and ice cover, mud and
-  puddles, fallen leaf. A pure function of the baked terrain, the deal's biome map,
+  puddles, fallen leaf. A pure function of the grown terrain, the deal's biome map,
   layers 1–3 and the world seed, so a tile rebuilt after the Fool has been away grows
   the same tree in the same spot. It runs at two speeds:
   - *Live:* snow, ice, wetness, puddles, grass tint, leaf and flower follow layer 3 as
@@ -290,8 +292,10 @@ built in front of the player, and each engine's §World streaming translates it.
     aftermath stages (world.md §Time), only on tiles out of the Fool's sight; a wood
     never changes while watched. How the steps are chosen and staged: **TBD** at the 3D
     prototype.
-  - *Authored ground wins.* Towns, roads, farms, landmarks, quest places and each
-    Arcanum's site are made by hand in their region and carry masks the ground obeys:
+  - *Authored ground wins.* Towns, farms, landmarks, quest places and each
+    Arcanum's site, and the roads inside them, are made by hand and seated on the grown
+    land; roads between places may be laid by rule over it
+    ([`world.md`](world.md) §Layout). They carry masks the ground obeys:
     nothing grows through a building or across a road, and every route world.md
     promises stays open whatever grows.
   - *Saved:* only what play changed on a tile, as a per-tile change list in the save;
@@ -327,7 +331,7 @@ built in front of the player, and each engine's §World streaming translates it.
 The rules every layer keeps:
 
 - **Down only.** A layer reads the layers above it, never below. Nothing in layers 3–6
-  writes to the climate or the sky; the climate reads only the baked terrain, once.
+  writes to the climate or the sky; the climate reads only the grown terrain, once.
 - **Deterministic.** The same deal, place and instant give the same answer whatever was
   loaded before and in whatever order: a tile first seen on day 90 matches one watched
   since day 1. Seeds are the world seed hashed with place and time, never draws from a
@@ -346,7 +350,7 @@ The rules every layer keeps:
   is the people simulation's lives: what happens in one (a birth, an elder's death, the rest of
   [`npc-system.md`](npc-system.md)'s lives) is real and saved, though it never fires a
   `WS_*` flag or opens a gate.
-- **Water.** Rivers are baked flow, the sea's level at any shore comes from the sky
+- **Water.** Rivers are computed flow, the sea's level at any shore comes from the sky
   query (above), and the sea's currents come from the climate model; the loader moves
   the near water surface and wet line from them. Live water simulation runs only in the
   near ring.
@@ -1086,7 +1090,8 @@ the reasoning behind a contract, not for the API.
 
 1. **SSOT carried into code.** The design docs are the source of truth; data flows
    **docs → ScriptableObject assets → runtime**. A fact — a Trump's Present-slot effect,
-   a world-state's fired-by quest, a region's adjacency — is authored once, as data, in
+   a world-state's fired-by quest, a region's adjacency (strained by the grown land:
+   [`world.md`](world.md) §Layout, **TBD**) — is authored once, as data, in
    one asset. Code reads that asset; it never hardcodes a second copy of the fact. If a
    canon doc changes, exactly one asset changes to match it — never a scattering of
    constants across scripts.
@@ -1325,8 +1330,9 @@ the world underneath** (both forms, above).
 - **Persistent core scene** holds the bootstrap-wired services (WorldState, save,
   audio, UI root, Fool/Pip) and is never unloaded.
 - **One additive scene per region**, matching `world.md`'s region list one-to-one; the
-  Longroad's ring structure and each region's adjacency (`world.md` §Layout) determine
-  which neighboring region scenes preload near a boundary.
+  Longroad's ring structure and each region's adjacency (`world.md` §Layout; strained
+  by the grown land, **TBD**) determine which neighboring region scenes preload near a
+  boundary.
 - **Addressables** deliver region scene content and region-scoped data assets, so a
   region's art/audio/data footprint is only resident in memory while the player is near
   it — required both for PC performance targets and to keep a console/mobile port

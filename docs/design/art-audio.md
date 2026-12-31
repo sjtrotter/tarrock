@@ -41,12 +41,12 @@ time for what matters; they are not a poverty plan):
   is multiple beings (the Lovers). The 21 Arcana are the game's art budget's first
   priority, and each is iterated until it could carry a poster.
 
-## Current build: sculpted terrain, stand-in characters (playtest phase)
+## Current build: human-scale terrain, stand-in characters (playtest phase)
 
 **Two forms (2026-11-21; ruled 3D 2026-11-26).** The game's form is 3D (`GDD.md`
 §Theme / Setting / Genre); the 2D form is kept as history, no longer maintained.
-Everything in this section — Unity Terrain, sculpted
-human-scale landforms, 3D stand-in characters — describes the **3D form's** build in
+Everything in this section — human-scale landforms, 3D stand-in
+characters — describes the **3D form's** build in
 `unity/`. The visual philosophy above is unchanged and transferred intact to the 2D form: silhouette first, the fill-black test,
 the shape-language table, and the materials and costume rules
 ([`art-bible.md`](art-bible.md)). The 2D form's working sprite and animation standards
@@ -54,8 +54,12 @@ stay in `godot/art/ART-REQUESTS.md` and
 `godot/art/fool-walk-production-v1/ANIMATION-BIBLE.md` as history.
 
 **Status (blessed 2026-07-25, superseding the 2026-07-15 hex-diorama call):** the world
-is built as **continuous sculpted terrain at human scale**, authored in-engine; only
-**characters** remain CC0 stand-in art. The Visual pillars above remain the target, and
+is built as **continuous terrain at human scale**. The playtest build so far (the Cliff
+scene) was sculpted in-engine under that call. Since the director ruling of 2026-12-23
+([`world.md`](world.md) §Layout) the land is grown per playthrough, which supersedes
+this paragraph's "continuous sculpted terrain, authored in-engine" for everything but
+the authored places seated on that land; how terrain art direction applies to grown
+land is **TBD** at the world prototype. Only **characters** remain CC0 stand-in art. The Visual pillars above remain the target, and
 every system is built assuming character art gets swapped.
 
 **Why the hex module was dropped.** The tile kit read as a *diorama on a table*, which
@@ -68,11 +72,12 @@ on should feel like a place, not a board.
 
 **What the world is made of:**
 
-- **Terrain: Unity Terrain, one per region scene** — heightmap-sculpted, no tile kit.
-  Regions stay **discrete authored scenes with gating boundaries**; Tarrock is not a
-  seamless streamed landmass, and smooth terrain must not be read as license to build
-  one. Overhangs and true refusing cliffs are separate meshes — Terrain heightmaps
-  cannot overhang.
+- **Terrain: no tile kit.** Superseded (2026-12-23): "Unity Terrain, one per region
+  scene, heightmap-sculpted" and "not a seamless streamed landmass" no longer hold; the
+  land is grown per playthrough ([`world.md`](world.md) §Layout) and streamed as
+  [`technical.md`](technical.md)'s globe sections say. The terrain technology and how
+  overhangs and refusing cliffs are made on grown land are **TBD** at the world
+  prototype.
 - **Ground material: procedural Shader Graph** — triplanar noise with slope and height
   blending into color ramps, not tiling photo-splats. This reads painterly by default
   (Visual pillar 1), needs no texture assets, and makes the bound/unbound state swap a
@@ -104,13 +109,15 @@ on should feel like a place, not a board.
    installer concern, swappable per rig.
 5. **Terrain grammar is direction, not art**: elevation signposts the path — cliffs
    refuse, slopes permit, landmarks pull the eye. This survives any art swap and should
-   be treated as canon direction for region building.
+   be treated as canon direction for region building. On grown land it is direction for
+   the authored places and for the rules the land is grown by.
 6. **No uniform corridors.** A guided path must still breathe: vary its width (pinch
    points and open bulges), its floor (terraces and dips reached by ramps, not one flat
    ribbon), and its walls (ridge heights that rise and fall, occasional breaches that
    show sky). Reward stepping off the path with small pockets — a hollow, a stone
    circle, an overlook. Regions should also be sized to their content: traversal time
-   between beats, not raw footprint, is the design variable.
+   between beats, not raw footprint, is the design variable; on grown land, region size
+   and travel time between places vary by world.
 
 ## The world-state is the art direction
 
