@@ -664,7 +664,7 @@ ends here; the Confluence is finished, and the road turns on.
   finally finishing — no flood, an arrival), §What the Stall holds (the pour as the
   tableau; Side by side: Osgood's father checks his sums beside him, not before him),
   §Time (the sky query behind the overlook's `DAY HERE` / `NIGHT HERE` variants), §Layout
-  (the Confluence's band is **TBD** — living band, twilight ring or the ice's margin; the
+  (the Confluence's band is **TBD** — the living band's outer margin or the frost country's coast; the
   DAY sluglines assume day-side light and change with it if it is placed at the ice's
   margin), §Hard and soft gates (the delta caves, underwater until Temperance unbound),
   §World-state matrix (`WS_TEMPERANCE_UNBOUND`: rivers reach the sea, delta drains

@@ -81,6 +81,10 @@ and warmed toward the Hollows' summer, sunk toward twilight in its winter. Eithe
 is the colour of the hour before a thing is decided, that has been the hour before a thing
 was decided for three hundred years.]
 
+[If the Sun is still bound (the Hollows' held frost, `world.md` §Regions): rime lies on
+every verge and stone and a thin dry snow in the corners the tenders have not reached; the
+grass under it is short, grey-green and stiff.]
+
 [If snow lies on the terraces (the Hollows' winter, `world.md` §Climate bands): the paths
 are swept and the headstones brushed clean, the open graves white to their lips, and the only
 footprints ahead are the tenders'.]
@@ -104,9 +108,10 @@ is sleeping.
 A beat. Wind moves along the terraces without disturbing a single blade of the trimmed
 grass.
 
-[**TBD** staging (`world.md` §The Hollows): this beat stands only if the trimmed terrace
-grass is part of Judgement's tableau; if it is not, the wind combs it like any grass and
-the beat is cut.]
+[Staging (`world.md` §The Hollows, ruled 2026-12-23): the beat stands in every state.
+Under the held frost the grass is stiff with rime and does not move; after the thaw it
+stays trimmed and still because Judgement is bound and it is a thing of the office's
+act.]
 
 **THE QUERENT**
 > You gave it that, you know. Back in the Stillmarsh. Every grave down here came unlatched
@@ -765,8 +770,8 @@ END CUT SCENE
   is bound; the tilt and the poles: a sun circling low once the Sun turns, never fully
   dark, never high day, polar light **TBD**; the sky query behind `NIGHT HERE`), §Climate
   bands (once Death turns the year the high latitudes' winters bring snow, the Hollows'
-  terraces under it), §The Hollows tableau (**TBD** whether the trimmed grass is held,
-  staged at the approach), §What the Stall holds (the life hold: nobody died during the
+  terraces under it), §The Hollows tableau (the trimmed grass: kept by the frost while it lies, held by
+  the office after the thaw; staged at the approach), §What the Stall holds (the life hold: nobody died during the
   Stall, so the shrines keep the dead of before it; see Open questions on the waiting),
   §Global states (`CONFESSED` at MQ13; `ACT_II`/`ACT_III` scaling of the wave).
 - `combat.md` §Ordinary people (no-harm covers persons; whether the restless are persons
