@@ -36,10 +36,71 @@ Noonlands directly under the stalled sun; the Mirrormarsh at the exact opposite 
 under the stalled moon; the Mere near the Mirrormarsh (north or south of it: TBD). Every
 other region goes wherever its light should be (§Time).
 
-**Corridors and distance** (director ruling, 2026-11-27). The corridors between regions
-(roads, rivers, coasts) are hand-built. Regions are not moved closer together to
-shorten travel: where each stands under the sun is what its climate is made of. A
-region's place may still change to fit its climate (§The world underneath, Runtime).
+**Corridors and distance** (director ruling, 2026-11-27; amended 2026-12-23). The
+corridors between regions (roads, rivers, coasts) need not be hand-built: they may be
+laid by rule over the land as it comes out (roads along the easiest routes, rivers where
+the water runs).
+Regions are not moved closer together to shorten travel: where each stands under the sun
+is what its climate is made of. A region's place may still change to fit its climate
+(§The world underneath, Runtime).
+
+**The land is grown; the places are kept** (director ruling, 2026-12-23: "random with
+fixed places"). Each playthrough has its own land: the continents, ranges, rivers,
+coasts, soils and woods are grown from that playthrough's seed, by physics in order
+(plates raise the ranges, water carves them, the climate runs over the result, climate
+and rock give the soil, the soil gives the woods), so two players do not walk the same
+country. The places the story needs are always there:
+
+- The four fixed points above stay fixed by the sky, and each always has land of the
+  kind it needs.
+- Every other region takes the best site its band offers (§Climate bands) in that world.
+- A world that cannot seat every required place is never shown; the next world from the
+  same seed is taken, so one seed always gives one world.
+
+Where a place stands, how the roads run and how far apart things lie therefore differ
+between playthroughs; which places exist, what each is, and how each lies under the
+sun do not. **TBD**, all at the world prototype (the first sketch is
+`tools/worldgen-sketch/`, not canon): each region's list of needs; how an authored
+place seats itself on ground it has not seen; how quests name places by role; whether
+every required place must be joined by land (§Travel on the globe, the on-foot rule:
+the sketch's worlds need about three sea crossings each); and the wording elsewhere in
+this doc that still speaks of sculpted coasts and of moving the land to fit a climate,
+which now means changing the rules the land is grown by.
+
+**Strained by the grown land (2026-12-24), TBD.** Canon written for one drawn map,
+which the ruling above has not yet been carried into. Each stays as written until
+ruled; none may be built on as if settled:
+
+- **Which regions touch.** The adjacency below gives one fixed chain of neighbours. On
+  grown land, neighbours fall out of where each region is seated. Open: whether any
+  neighbour pairs are kept in every world (as needs the seating must meet), and which.
+  [`npc-system.md`](npc-system.md)'s rumour spread and
+  [`technical.md`](technical.md)'s region data and preloading read this list.
+- **The Longroad's shape.** A ring round the Axis with a spoke from every region, the
+  Wheelhouse and the Veil standing on it (below; MQ07 stages the ring). Open: whether
+  the ring and its spokes are laid by rule over each world's land, and what happens to a
+  spoke that would cross sea.
+- **The Undervault's three descents,** from the Mirrormarsh, the Gallowwood and the Dim
+  (below; MQ15). Open: whether those three are kept, which asks the seating to put all
+  three within reach of one underground.
+- **The leap's landing.** The Cliff's only exit ends over the Prestige crossroads (below;
+  MQ00, MQ01). Open: whether the Prestige must therefore be seated near the Cliff in
+  every world, or the leap carries the Fool as far as that world needs.
+- **Where water ends.** The southern sea and the Confluence's delta (§Hydrology rule),
+  the Mere's outlet and the Mirrormarsh's (SQ-MERE-01, SQ-MIRRORMARSH-01, which ask for a
+  place "on the map"). Open: which of these are needs a world must meet and which are
+  read from each world as it comes.
+- **Things placed on roads and shores:** temples "on a road between two cards"
+  (§Travel on the globe), tide sites (§Time: the clock and the sky), wayside shrines
+  ([`progression.md`](progression.md)). Open: placed by rule per world, or by hand on
+  each authored place.
+- **The old roads between deals** (§What the Stall holds, "The old roads";
+  [`narrative.md`](narrative.md) §Between deals). Open: whether the land is grown once
+  for a playthrough and kept across its deals, or grown again at each Shuffle; if grown
+  again, what a road walked on the last land means on the next, and what the pristine
+  world's authored road is laid on.
+- **The on-foot rule** (§Travel on the globe; [`combat.md`](combat.md);
+  [`GDD.md`](../GDD.md)), already open above.
 
 **Placement bands** (director ruling, 2026-11-23; what each band is: §Climate bands).
 Ruled so far; exact coordinates wait on the globe prototype for every region:
@@ -335,9 +396,9 @@ rivers run into and never pass, so none reaches the sea and the delta stays floo
 until MQ14 finishes the pour. A held shape must still be a shape water could have had.
 (2026-11-23: reverses the earlier wording that the Stall could pause water generally,
 e.g. the Mere's held-breath stillness.)
-Flow is real physics on crafted land: sculpt the terrain, compute the flow from it, and
-bake flow maps for before and after MQ14 ([`technical.md`](technical.md) §The sky and
-the world underneath). The currents carry swimmers, floats and boats
+Flow is real physics on grown land: compute the flow from the land when the world is
+made, for both states, before and after MQ14 ([`technical.md`](technical.md) §The sky
+and the world underneath). The currents carry swimmers, floats and boats
 ([`combat.md`](combat.md) §Water); live water simulation runs only near the Fool.
 Greybox passes check this rule the way they check walkability; MQ14's delta drain must
 read as *correct plumbing finally finishing*.
@@ -368,9 +429,11 @@ strength is **TBD**). Once the Sun
 turns, the spin sets the seas circling: a warm current up one side of each sea, a cold
 one down the other, and cold water rising along the equator. They build up as the sea
 settles after the release (§The world underneath), never at once. The currents come
-from the sea's shape: they are read from the sculpted coasts, never painted against
-them, and a coastline may be moved to steer one. The model never decides canon: where a
-current would break a region's climate, the land changes (§Climate bands). At sea the
+from the sea's shape: they are read from the grown coasts, never painted against
+them, and no coastline is moved by hand to steer one. The model never decides canon:
+where a current would break a region's climate, the place takes another site in that
+world, or that world is not shown (§Layout); changing what worlds come out like means
+changing the rules the land is grown by (§Climate bands). At sea the
 currents carry swimmers, floats and boats as the rivers do ([`combat.md`](combat.md)
 §Water); which currents matter to play is **TBD** with sailing.
 
@@ -438,6 +501,13 @@ itself. How many, on which roads, and what each holds are **TBD** with placement
 stop, their fares and the role each offers aboard are **TBD** with placement, and so is
 where the stables stand ([`combat.md`](combat.md) §Horses). From MQ07 the Chariot's
 fast travel and caravans are the `WS_CHARIOT_UNBOUND` row's.
+
+**Boats and the currents** (director, 2026-12-23: to be thought through). Fast travel
+by boat, and how the sea's currents (§Hydrology rule, The sea moves too) help or hinder
+it, are **TBD**. With the land grown per playthrough (§Layout) a world may put sea
+between required places, so this is also where the on-foot rule above is settled:
+either every world joins its required places by land, or a crossing by boat counts as
+part of the starting kit.
 
 ## Side-view sequences (2D form)
 
@@ -962,7 +1032,8 @@ depends on keeping them separate: the clock, and the sky.
     full moon and neap tides between.
 
   The water rises and falls a little on every shore. At the **tide sites**, chosen
-  shores where the rise and fall is authored, it goes high and low. No tide shows under
+  shores where the rise and fall is authored (strained by the grown land: §Layout,
+  **TBD**), it goes high and low. No tide shows under
   sea ice. Which shores are tide sites, how many, and how high the water goes are
   **TBD** at the water prototype. Every tide level leaves a way out of the water on every shore, and no quest
   needs a particular tide.
@@ -1060,7 +1131,8 @@ the day).
   the tide sites, and golden test vectors that pin the numbers
   ([`technical.md`](technical.md) §The sky and the world underneath). The climate model
   is checked against this doc and never decides canon. Where it disagrees with this
-  doc, the land or a region's place changes, or the doc is changed deliberately.
+  doc, a region takes another site in that world, that world is not shown (§Layout), or
+  the doc is changed deliberately.
 
 ## What the Stall holds (the office holds its act; the air moves around it)
 

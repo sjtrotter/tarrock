@@ -229,7 +229,7 @@ Every way onto the water is supported (director ruling, 2026-11-23):
 
 Rules:
 
-- **Rivers flow from day one** by real physics on crafted land, and their currents carry
+- **Rivers flow from day one** by real physics on the grown land, and their currents carry
   swimmers, floats and boats alike ([`world.md`](world.md) §Hydrology rule). The only
   water an office holds is its own act's ([`world.md`](world.md) §What the Stall holds);
   for the rivers that is Temperance's eternal pour (`arcana.md` §XIV).

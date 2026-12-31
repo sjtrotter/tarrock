@@ -138,7 +138,7 @@ Deeds don't announce themselves only where they happened. Completing a main ques
 a rumor bark pool that spreads outward on a delay, so news reads as *traveling* rather
 than teleporting:
 
-1. **Adjacent regions first** — per `world.md` §Layout's adjacency, the regions bordering
+1. **Adjacent regions first** — per `world.md` §Layout's adjacency (strained by the grown land: **TBD** there), the regions bordering
    the quest's home region gain rumor barks after a short in-game-time delay (hours, not
    seconds — long enough that a player who fast-travels immediately still beats the
    news).

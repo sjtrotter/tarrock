@@ -13,8 +13,9 @@ personality by [`characters.md`](characters.md); fight design by
 [`technical.md`](technical.md).
 
 **Status note.** Playable builds currently use CC0 stand-in art **for characters**
-under the swap discipline in `art-audio.md` §Current build; terrain, foliage, and
-props are authored in-house at human scale (1 unit = 1 m), so that work is already
+under the swap discipline in `art-audio.md` §Current build; the land is grown per playthrough
+([`world.md`](world.md) §Layout), and foliage, props and the authored places are made
+in-house at human scale (1 unit = 1 m), so that work is already
 target art rather than stand-in. This bible describes the **target** art the character
 stand-ins will be swapped for. Where a target decision is still
 open (final character proportions, texture pipeline), it is marked TBD rather than
@@ -282,6 +283,9 @@ stills, not a cycle. The families, by what the hand is doing:
   main vantages. The skyline must show one dominant designed shape (and read as this
   region's card and no other's); if it is an undifferentiated band of noise, the
   terrain is not done — the same shape-first gate characters pass, applied to ground.
+  A region's landform now differs per world ([`world.md`](world.md) §Layout): the test
+  applies to the region's authored places and to sample grown worlds; how many sample
+  worlds, and what passes, are **TBD** at the world prototype.
 - Kit pieces obey the region's card geometry (shape-language leak rule) and the
   suit craft-motif rule for anything made by hands.
 - Human-usable props are sized to people and tagged per the prop-scale rule in
