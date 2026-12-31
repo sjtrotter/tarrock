@@ -1,0 +1,12 @@
+PASS 15x7 dry 72h 15 checkpoints, max scaled 1.727e-13 maxWind h24 first >1e-7 none 60h replay exact water drift (mm) --
+PASS 15x7 sea 72h 15 checkpoints, max scaled 7.366e-14 depth h36 first >1e-7 none 60h replay exact water drift (mm) -4.87e-10
+PASS 15x7 yearFirst 72h 15 checkpoints, max scaled 1.313e-13 toa h42 first >1e-7 none 60h replay exact water drift (mm) -4.58e-10
+PASS 15x10 dry 72h 15 checkpoints, max scaled 2.870e-13 maxWind h6 first >1e-7 none 60h replay exact water drift (mm) --
+PASS 15x10 sea 72h 15 checkpoints, max scaled 4.151e-14 depth h12 first >1e-7 none 60h replay exact water drift (mm) -5.02e-10
+PASS 15x10 yearFirst 72h 15 checkpoints, max scaled 8.960e-14 toa h42 first >1e-7 none 60h replay exact water drift (mm) -3.64e-10
+PASS 21x10 dry 72h 15 checkpoints, max scaled 1.944e-13 maxWind h6 first >1e-7 none 60h replay exact water drift (mm) --
+PASS 21x10 sea 72h 15 checkpoints, max scaled 4.408e-14 depth h36 first >1e-7 none 60h replay exact water drift (mm) -4.73e-10
+PASS 21x10 yearFirst 72h 15 checkpoints, max scaled 9.554e-14 toa h42 first >1e-7 none 60h replay exact water drift (mm) -4.58e-10
+PASS 31x10 dry 72h 15 checkpoints, max scaled 6.862e-13 maxWind h6 first >1e-7 none 60h replay exact water drift (mm) --
+PASS 31x10 sea 72h 15 checkpoints, max scaled 6.790e-14 depth h42 first >1e-7 none 60h replay exact water drift (mm) -1.32e-9
+PASS 31x10 yearFirst 72h 15 checkpoints, max scaled 1.142e-13 toa h42 first >1e-7 none 60h replay exact water drift (mm) -1.50e-9

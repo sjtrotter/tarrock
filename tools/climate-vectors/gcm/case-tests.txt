@@ -1,0 +1,16 @@
+PASS C T21L10 C++ 72h trajectory max scaled 6.719e-13 toa h72 first >1e-7 none 8h and 72h exact water drift (mm) -4.00e-11 energy residual (W/m²) -0.669
+PASS C C++ independent one-hour 5 packets 1170655 values max scaled 5.788e-11 hourSurface[1058] h1
+PASS A T21L10 C++ 72h trajectory max scaled 4.315e-13 toa h72 first >1e-7 none 8h and 72h exact water drift (mm) 7.28e-12 energy residual (W/m²) -0.632
+PASS A C++ independent one-hour 5 packets 1170655 values max scaled 9.459e-11 hourSurface[664] h24
+PASS A-bays T21L10 C++ 72h trajectory max scaled 4.249e-13 toa h72 first >1e-7 none 8h and 72h exact water drift (mm) -6.91e-11 energy residual (W/m²) -0.613
+PASS A-bays C++ independent one-hour 5 packets 1170655 values max scaled 3.980e-11 hourSurface[1036] h24
+PASS D1 T21L10 C++ 72h trajectory max scaled 5.397e-13 toa h72 first >1e-7 none 8h and 72h exact water drift (mm) 7.28e-12 energy residual (W/m²) -0.820
+PASS D1 C++ independent one-hour 5 packets 1170655 values max scaled 7.865e-11 hourSurface[787] h1
+PASS C15 T15L7 C++ 72h trajectory max scaled 1.616e-12 toa h54 first >1e-7 none 8h and 72h exact water drift (mm) 3.64e-12 energy residual (W/m²) -1.109
+PASS C15 C++ independent one-hour 5 packets 509155 values max scaled 2.172e-10 hourSurface[146] h1
+PASS A15 T15L7 C++ 72h trajectory max scaled 6.368e-13 toa h30 first >1e-7 none 8h and 72h exact water drift (mm) -3.64e-11 energy residual (W/m²) -0.665
+PASS A15 C++ independent one-hour 5 packets 509155 values max scaled 3.776e-10 hourSurface[635] h24
+PASS B T21L10 C++ 72h trajectory max scaled 1.137e-13 toa h36 first >1e-7 none 8h and 72h exact water drift (mm) 1.82e-11 energy residual (W/m²) -1.786
+PASS B C++ independent one-hour 5 packets 1170655 values max scaled 5.957e-11 hourSurface[1623] h1
+PASS D2 T21L10 C++ 72h trajectory max scaled 8.018e-14 toa h60 first >1e-7 none 8h and 72h exact water drift (mm) 8.37e-11 energy residual (W/m²) -1.743
+PASS D2 C++ independent one-hour 5 packets 1170655 values max scaled 2.598e-9 hourSens[1148] h72

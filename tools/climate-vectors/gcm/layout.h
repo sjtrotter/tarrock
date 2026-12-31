@@ -1,0 +1,43 @@
+// Generated binary compare layout for reference.cpp
+static void transferState(bool writing) {
+    scalar(writing,MassTarget);
+    scalar(writing,currentOmega);
+    scalar(writing,filterStrength);
+    scalar(writing,dryMode);
+    scalar(writing,stepCount);
+    scalar(writing,maxPieces);
+    scalar(writing,externalMode);
+    transfer(writing,X,sizeof(X)/sizeof(double));
+    transfer(writing,Prev,sizeof(Prev)/sizeof(double));
+    transfer(writing,Land,sizeof(Land)/sizeof(double));
+    transfer(writing,Height,sizeof(Height)/sizeof(double));
+    transfer(writing,Q,sizeof(Q)/sizeof(double));
+    transfer(writing,Cloud,sizeof(Cloud)/sizeof(double));
+    transfer(writing,Ps,sizeof(Ps)/sizeof(double));
+    transfer(writing,px,sizeof(px)/sizeof(double));
+    transfer(writing,py,sizeof(py)/sizeof(double));
+    transfer(writing,LandH,sizeof(LandH)/sizeof(double));
+    transfer(writing,SeaH,sizeof(SeaH)/sizeof(double));
+    transfer(writing,Bucket,sizeof(Bucket)/sizeof(double));
+    transfer(writing,SnowMass,sizeof(SnowMass)/sizeof(double));
+    transfer(writing,SeaMass,sizeof(SeaMass)/sizeof(double));
+    transfer(writing,RunoffStore,sizeof(RunoffStore)/sizeof(double));
+    transfer(writing,LandT,sizeof(LandT)/sizeof(double));
+    transfer(writing,SeaT,sizeof(SeaT)/sizeof(double));
+    transfer(writing,IceFraction,sizeof(IceFraction)/sizeof(double));
+    transfer(writing,SnowFraction,sizeof(SnowFraction)/sizeof(double));
+    transfer(writing,CloudCover,sizeof(CloudCover)/sizeof(double));
+    transfer(writing,Optical,sizeof(Optical)/sizeof(double));
+    transfer(writing,hourRain,sizeof(hourRain)/sizeof(double));
+    transfer(writing,hourSnow,sizeof(hourSnow)/sizeof(double));
+    transfer(writing,hourEvap,sizeof(hourEvap)/sizeof(double));
+    transfer(writing,hourTOA,sizeof(hourTOA)/sizeof(double));
+    transfer(writing,hourSurface,sizeof(hourSurface)/sizeof(double));
+    transfer(writing,hourSens,sizeof(hourSens)/sizeof(double));
+    transfer(writing,hourSW,sizeof(hourSW)/sizeof(double));
+    transfer(writing,hourLW,sizeof(hourLW)/sizeof(double));
+    transfer(writing,hourConv,sizeof(hourConv)/sizeof(double));
+    transfer(writing,hourRunoff,sizeof(hourRunoff)/sizeof(double));
+    transfer(writing,hourTauX,sizeof(hourTauX)/sizeof(double));
+    transfer(writing,hourTauY,sizeof(hourTauY)/sizeof(double));
+}
