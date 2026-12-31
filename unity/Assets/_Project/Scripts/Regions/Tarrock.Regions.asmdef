@@ -6,7 +6,13 @@
         "Tarrock.WorldState",
         "Tarrock.Companion",
         "Tarrock.Quests",
-        "Tarrock.Player"
+        "Tarrock.Player",
+        "Tarrock.Sky",
+        "Tarrock.Weather",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Tarrock.WeatherHolds"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

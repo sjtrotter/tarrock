@@ -8,8 +8,11 @@
         "Tarrock.Regions",
         "Tarrock.Player",
         "Tarrock.Companion",
+        "Tarrock.Sky",
+        "Tarrock.Weather",
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Tarrock.WeatherHolds"
     ],
     "includePlatforms": [
         "Editor"

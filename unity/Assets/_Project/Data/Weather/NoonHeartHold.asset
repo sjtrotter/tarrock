@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d5f2ccba95d78104bfe31dee8f4917b, type: 3}
+  m_Name: NoonHeartHold
+  m_EditorClassIdentifier: Tarrock.WeatherHolds::Tarrock.WeatherHolds.WeatherHoldDefinition
+  _id: noon-heart
+  _latitudeDegrees: 0
+  _longitudeDegrees: 0
+  _centreOnNearestLand: 1
+  _zones:
+  - _reach: 1000
+    _edge: 80
+    _clearSky: 1
+    _holdPrecipitation: 1
+    _precipitationScale: 0
+    _holdFog: 1
+    _fog: 0
+    _holdTemperature: 1
+    _temperature: 27
+    _holdWind: 1
+    _windScale: 0.5
+    _dryGround: 1
+    _clearingOpensUpward: 1
+    _clearingHalfAngleDegrees: 55
+    _holdPrecipitationRate: 0
+    _precipitationRate: 0
+    _innerReach: 0
+    _innerEdge: 0
+  - _reach: 1400
+    _edge: 60
+    _clearSky: 0
+    _holdPrecipitation: 0
+    _precipitationScale: 1
+    _holdFog: 1
+    _fog: 0
+    _holdTemperature: 0
+    _temperature: 20
+    _holdWind: 0
+    _windScale: 1
+    _dryGround: 0
+    _clearingOpensUpward: 0
+    _clearingHalfAngleDegrees: 0
+    _holdPrecipitationRate: 1
+    _precipitationRate: 30
+    _innerReach: 0
+    _innerEdge: 0
+  - _reach: 2600
+    _edge: 250
+    _clearSky: 0
+    _holdPrecipitation: 0
+    _precipitationScale: 1
+    _holdFog: 1
+    _fog: 0.7
+    _holdTemperature: 1
+    _temperature: 45
+    _holdWind: 0
+    _windScale: 1
+    _dryGround: 0
+    _clearingOpensUpward: 0
+    _clearingHalfAngleDegrees: 0
+    _holdPrecipitationRate: 0
+    _precipitationRate: 0
+    _innerReach: 1400
+    _innerEdge: 60
+  _endsWith: 1
+  _developerNote: 'PROTOTYPE STAND-IN values (canon has not set the sizes; the heart
+    is a picture''s ''flat out to a far rim''): the Noonlands'' heart under the held
+    sun. Heart: 1,000 m reach, 80 m edge: sky clear (the clearing''s foot at the
+    cloud''s base, opening upward above it at 55 degrees from the vertical: a storm''s
+    eye), no rain, no fog, ground dry, air 27 C, the wind halved. Curtain: from the
+    heart''s reach out to 1,400 m, 60 m outer edge: rain held at a steady 30 mm/h
+    (a tropical downpour), no steam, under the model''s cloud: the rain standing
+    round the heart as a wall. Ring: from the curtain''s outer edge (1,400 m, blending
+    in over 60 m) to 2,600 m, 250 m edge: air 45 C and ground steam (fog 0.7); rain
+    and cloud the model''s. Centre: the sun''s point (latitude 0, longitude 0), moved
+    at run time to the nearest land. Ends with the Sun''s release.'
