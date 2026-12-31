@@ -18,8 +18,9 @@ reason the Fool alone can walk the whole Spread (see `GLOSSARY.md`).
 
 - **Appearance:** the player chooses the Fool's gender from a small set of authored
   bodies on one shared skeleton; there is no full character creator. **TBD:** how many
-  bodies; whether anything else of the look (face, hair) is chosen with the body; and
-  whether the body can be changed mid-journey.
+  bodies; whether anything else of the look (face, hair) is chosen with the body;
+  whether the body can be changed mid-journey; and whether the Fool's bodies are shaped
+  from the traits every other person's likeness uses (`npc-system.md` §Likeness).
   Outfits are cosmetic only; none grant stats or gate content, so a player's Fool can
   look as the player likes, within that scope, without ever touching balance. Concept direction sits inside the storybook-painterly pillar (see
   `art-audio.md`), not photoreal. The player's last Fool hands their look on to the
