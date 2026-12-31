@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World generator test</title>
+<meta name="claude:search" content="A test page that grows small spherical worlds from a seed: tectonic plates, erosion and rivers, a simple climate under a held sun, soil, woods and eight sited places joined by roads. It shows several seeds side by side as globes, compares two seeds on the ground with a local map, a skyline and difference figures, and plays the making of one world. It exists to judge whether worlds from different seeds look noticeably different under three generation modes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --space: #0b0d14;
+  --panel: #151a26;
+  --line: #2b3245;
+  --ink: #ebe6d9;
+  --muted: #98a0b0;
+  --sun: #f0b968;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --gutter: 16px;
+  --radius: 6px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--space); color: var(--ink);
+  font: 15px/1.5 var(--font-ui); overflow-x: hidden;
+}
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
+header { padding: 28px 0 8px; }
+h1 { font: 650 30px/1.15 var(--font-display); margin: 0 0 6px; letter-spacing: 0.005em; }
+h2 { font: 600 20px/1.25 var(--font-display); margin: 0 0 10px; }
+h3 { font: 600 13px/1.3 var(--font-ui); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.lede { margin: 0; max-width: 68ch; color: var(--ink); }
+.note { margin: 6px 0 0; color: var(--muted); font-size: 13px; max-width: 80ch; }
+.note strong { color: var(--sun); font-weight: 500; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .field > .label { font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=text], select {
+  font: 14px var(--font-ui); color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 7px 10px; min-height: 36px; max-width: 100%;
+}
+input[type=text] { width: 9em; font-family: var(--font-mono); }
+button {
+  font: 500 14px var(--font-ui); color: var(--space); background: var(--sun); border: 1px solid var(--sun);
+  border-radius: var(--radius); padding: 7px 14px; min-height: 36px; cursor: pointer;
+}
+button.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+button:hover { filter: brightness(1.08); }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; flex-wrap: wrap; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg label { padding: 7px 12px; font-size: 14px; cursor: pointer; background: var(--panel); color: var(--muted); border-right: 1px solid var(--line); min-height: 36px; display: flex; align-items: center; }
+.seg label:last-of-type { border-right: 0; }
+.seg input:checked + label { background: #2a2418; color: var(--sun); }
+.seg input:focus-visible + label { outline: 2px solid var(--sun); outline-offset: -2px; }
+.mode-help { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 90ch; }
+
+/* tabs */
+.tabs { display: flex; gap: 4px; margin: 18px 0 0; flex-wrap: wrap; }
+.tabs button { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom-color: var(--line); border-radius: var(--radius) var(--radius) 0 0; }
+.tabs button[aria-selected=true] { color: var(--ink); border-color: var(--line); border-bottom-color: var(--space); background: var(--panel); }
+.view { padding: 18px 0 40px; }
+.view[hidden] { display: none; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; min-width: 0; }
+.card canvas { display: block; width: 100%; height: auto; }
+.globe { touch-action: pan-y; cursor: grab; }
+.globe:active { cursor: grabbing; }
+.pano { margin-top: 6px; border-radius: 3px; image-rendering: auto; }
+.cap { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-top: 8px; flex-wrap: wrap; }
+.cap .seed { font: 500 15px var(--font-mono); }
+.cap .facts { font: 12px var(--font-mono); color: var(--muted); }
+.cap button { padding: 3px 10px; min-height: 30px; font-size: 13px; }
+.pano-cap { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* compare */
+.cmp-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; margin-bottom: 16px; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.side { min-width: 0; }
+.side canvas { display: block; max-width: 100%; height: auto; }
+.side .globe { width: min(100%, 340px); }
+.side .map { width: min(100%, 560px); margin-top: 10px; border-radius: 3px; }
+.sky { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 10px; max-width: 560px; }
+.sky figure { margin: 0; }
+.sky canvas { width: 100%; border-radius: 2px; }
+.sky figcaption { font-size: 12px; color: var(--muted); }
+.figs { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.figs dl { display: grid; grid-template-columns: minmax(0, 22em) auto; gap: 6px 18px; margin: 0; }
+.figs dt { color: var(--muted); }
+.figs dd { margin: 0; font-family: var(--font-mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 8px; max-width: 560px; }
+.legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; background: var(--c); vertical-align: -1px; }
+.status { color: var(--muted); font-size: 13px; min-height: 1.5em; }
+
+/* grow */
+.grow { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.grow canvas { width: 100%; height: auto; display: block; }
+.grow .stage { font: 600 22px var(--font-display); margin: 0 0 6px; }
+input[type=range] { width: 100%; accent-color: var(--sun); min-height: 36px; }
+
+@media (max-width: 860px) {
+  .cmp, .grow { grid-template-columns: 1fr; }
+  h1 { font-size: 25px; }
+}
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: 1fr; }
+  .figs dl { grid-template-columns: 1fr; }
+  .figs dd { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>World generator test</h1>
+    <p class="lede">Small round worlds, 12 km in radius, grown from a seed: plates raise ranges, water carves valleys, a held sun sets the climate, then soil, woods and eight places with roads. The question: do two seeds give noticeably different worlds?</p>
+    <p class="note"><strong>Sketch:</strong> the climate is a simple stand-in and the trees are symbols, not the game's art.</p>
+  </header>
+
+  <form class="controls" id="controls">
+    <div class="field">
+      <span class="label" id="mode-label">Mode</span>
+      <div class="seg" role="radiogroup" aria-labelledby="mode-label">
+        <input type="radio" name="mode" id="mode-1" value="1"><label for="mode-1">Dressing only</label>
+        <input type="radio" name="mode" id="mode-2" value="2" checked><label for="mode-2">Same skeleton</label>
+        <input type="radio" name="mode" id="mode-3" value="3"><label for="mode-3">Everything</label>
+        <input type="radio" name="mode" id="mode-4" value="4"><label for="mode-4">Everything, places guaranteed</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="seed">First seed</label>
+      <div class="row"><input type="text" id="seed" value="1" inputmode="numeric" autocomplete="off" spellcheck="false"><button type="button" id="next-seeds">Next seeds</button></div>
+    </div>
+    <div class="field">
+      <label for="resolution">Detail</label>
+      <select id="resolution">
+        <option value="light">Light (12,000 cells)</option>
+        <option value="standard" selected>Standard (40,000 cells)</option>
+        <option value="fine">Fine (120,000 cells)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="relief">Relief</label>
+      <select id="relief">
+        <option value="low">Low (peaks near 500 m)</option>
+        <option value="medium" selected>Medium (near 800 m)</option>
+        <option value="high">High (near 1,200 m)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="layer">Globe layer</label>
+      <select id="layer">
+        <option value="terrain" selected>Terrain</option>
+        <option value="plates">Plates</option>
+        <option value="rain">Rain</option>
+        <option value="soil">Soil</option>
+        <option value="woods">Woods</option>
+      </select>
+    </div>
+  </form>
+  <p class="mode-help" id="mode-help"></p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-gallery" aria-controls="view-gallery" aria-selected="true">Gallery</button>
+    <button type="button" role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false">Compare two seeds</button>
+    <button type="button" role="tab" id="tab-grow" aria-controls="view-grow" aria-selected="false">Grow</button>
+  </div>
+
+  <section class="view" id="view-gallery" role="tabpanel" aria-labelledby="tab-gallery">
+    <p class="status" id="gallery-status">Growing worlds…</p>
+    <div class="gallery" id="gallery"></div>
+    <p class="note">Drag any globe to turn them all. The ringed dot is the sun's point; the far side is night. Light dots are the eight role places, pale blue diamonds the required places, pale lines roads. Under each globe: the skyline all round from the harbour town, north at the left edge.</p>
+  </section>
+
+  <section class="view" id="view-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="cmp-controls">
+      <div class="field"><label for="seed-a">Seed A</label><input type="text" id="seed-a" value="1" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="seed-b">Seed B</label><input type="text" id="seed-b" value="2" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="place">Place</label><select id="place"></select></div>
+      <div class="field"><label for="map-layer">Map colouring</label>
+        <select id="map-layer"><option value="woods" selected>Woods</option><option value="soil">Soil</option></select></div>
+    </div>
+    <p class="status" id="compare-status"></p>
+    <div class="cmp">
+      <div class="side" id="side-a"></div>
+      <div class="side" id="side-b"></div>
+    </div>
+    <div class="figs" id="figs"><h2>Difference figures</h2><dl id="figs-list"></dl></div>
+  </section>
+
+  <section class="view" id="view-grow" role="tabpanel" aria-labelledby="tab-grow" hidden>
+    <div class="grow">
+      <canvas id="grow-canvas" class="globe" width="460" height="460" aria-label="The world being made"></canvas>
+      <div>
+        <p class="stage" id="grow-stage">Plates drift</p>
+        <p class="note" id="grow-seed"></p>
+        <label for="grow-scrub" class="note">Time</label>
+        <input type="range" id="grow-scrub" min="0" max="1000" value="0">
+        <div class="row"><button type="button" id="grow-play">Play</button><button type="button" class="quiet" id="grow-restart">From the start</button></div>
+        <p class="note">About fifteen seconds: plates drift into place and ranges rise, rivers carve the land, ice spreads from the night side and woods from the day side, then places and roads appear. It uses the first seed and the chosen mode.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
