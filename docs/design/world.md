@@ -350,8 +350,18 @@ docs; what the Fool may take up among it, and where "almost anything" stops, is
   Stall, and on the day side only the hearths burn. The Fool's own light away from
   them is the Bindle's lantern ([`combat.md`](combat.md) §Unfoldings).
 - **Knowledge of the period.** Medicine, mathematics, astronomy and clocks as the period
-  knew them belong to the Spread, and so do its scholars. People keep the clock by bells
+  knew them belong to the Spread, and so do its scholars, schooled at the Chantry's
+  college (§Regions). People keep the clock by bells
   and clocks (§Time).
+- **Makers.** Painting and sculpture belong to the Spread as the period had them:
+  trades, learned by apprenticeship in a master's workshop and never at the college
+  (§Regions, the Chantry). They are Wands crafts, since craft and making are Wands values
+  ([`characters.md`](characters.md) §The Minors), so painters, carvers and masons are met
+  across the world, as the Minor carvers are, and they work for whoever can pay: the
+  Courts, the towns and the Chantry. Their great works are ones the regions already
+  hold, the Bastion's colossus and the Chantry's cathedral among them. (2026-12-22:
+  placed by the college's rule, where canon fits them best.) Which workshops stand
+  where, who the painters are, and what the Stall caught half-made are **TBD**.
 - **Gunpowder** exists for fireworks and for blasting in mines, and for nothing else.
   There are no guns.
 - **Land and tenure.** The Courts are the lords ([`characters.md`](characters.md) §The
@@ -607,6 +617,17 @@ settled with the region's quest. Every tableau's extent is **TBD** at its greybo
   monumental, grey with precise gold. *Tableau:* **TBD** (MQ04).
 - **The Chantry (V):** A cathedral-town where the bells have rung the same hour, the
   same hymn, since the Stall. Doctrine as weather. Choir acoustics everywhere.
+  The Chantry keeps the Spread's **college**: the cathedral's school, where the period's
+  learning is taught as the period taught it (grammar and disputation first, then the
+  four arts of number: arithmetic, geometry, music and astronomy) and where the Spread's
+  scholars are made (§How people live). It stands here because canon fits it here best
+  (director ruling, 2026-12-22). Card defence: the Hierophant is the teacher and the
+  institution, learning handed down from master to pupil, and the period's colleges grew
+  out of cathedral schools; music was one of their four arts of number, so the town of
+  the hymn is the town of the school. Reversed he is dogma, and the college has gone the
+  hymn's way: one lesson since the Stall, read again and never disputed. The Veil keeps
+  the books; the Chantry does the teaching. The college's name, its people, what the
+  release changes in it, and whether MQ05 touches it are **TBD**.
   *Tableau:* **TBD** (MQ05).
 - **The Divide (VI):** A canyon — two towns glaring across it, joined by an unfinished
   bridge and an unsealed engagement. Every ferryman is a gossip. Romantic, ridiculous, quietly sad. *Tableau:* **TBD** (MQ06).

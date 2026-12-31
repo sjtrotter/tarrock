@@ -117,7 +117,7 @@ The World (XXI) yields no Trump: its card is turned, not carried.
 | **The Veil** | II. High Priestess | A misted cloister-library between two pillars at the night side's near margin, within the ice. |
 | **The Bower** | III. Empress | A garden-realm strangling on unharvested abundance. |
 | **The Bastion** | IV. Emperor | A stone city ruled by unamendable law. |
-| **The Chantry** | V. Hierophant | A cathedral-town whose bells ring the same hour forever. |
+| **The Chantry** | V. Hierophant | A cathedral-town whose bells ring the same hour forever; seat of the Spread's college, the cathedral's school. |
 | **The Divide** | VI. Lovers | A canyon between two towns; an engagement never sealed. |
 | **The Longroad** | VII. Chariot | The great causeway ringing the Axis; an endless triumphal procession. |
 | **The Maw** | VIII. Strength | Savage highlands; a woman holding a lion's jaws, forever. |
