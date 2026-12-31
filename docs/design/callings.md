@@ -158,7 +158,7 @@ when Pip's commands do.
 | The Mere | Wish-tender | Trim wicks on the wish-lights | Doing MQ17's vigil forever, by choice |
 | The Mirrormarsh | Fog-warden | Walk the rope-line; guide the lost out | Post-MQ18: guide them *home* instead |
 | The Noonlands | Harvest hand | Sheaf-toss at the eternal festival | Post-MQ19: the day's work can finish and evenings come; seasonal once Death is unbound too (§Seasons and the work) — the first *last* harvest |
-| The Hollows | Groundskeeper | Tend plots, water, weed | Open from the start, like the region; post-MQ20: gardener of the bloom |
+| The Hollows | Groundskeeper | Tend plots: sweep frost and snow, set stones true; water and weed once the ground thaws | Open from the start, like the region, which lies under frost while the Sun is bound (`world.md` §Regions); post-MQ20: gardener of the bloom |
 | The Axis | — | The Axis offers no Calling. The center has exactly one job, and it is taken. | |
 | Across the Spread | Bath-attendant | Carry water, linen and fuel; set out the baths | Wherever a bathhouse stands ([`world.md`](world.md) §How people live). Nothing sexual: no Calling is |
 

@@ -48,10 +48,10 @@ Ruled so far; exact coordinates wait on the globe prototype for every region:
 |---|---|---|---|
 | The Noonlands | Sunward: directly under the sun (fixed) | Equator | — |
 | The Bower | The living band, moved out of the sunward storm country; never scorched | — | Latitude (three seats lean south) |
-| The Gallowwood | Moved sunward, a living wood near the cold | Low | Whether in the living band or on its twilight edge |
+| The Gallowwood | Moved sunward, a living wood near the cold | Low | Whether inside the living band or at its outer margin, by the frost country |
 | The Stillmarsh | Moved sunward, cold country near | **South** (MQ13: Death's release brings it autumn) | Whether in the living band or at its cold edge |
-| The Confluence | Where a sunward river and a river from the ice meet | South | Its band (living band, twilight ring, or the ice's margin) |
-| The Veil | The night side's ice edge | North | Exact latitude, and with it whether it stands on the Longroad's ring (adjacency, below) |
+| The Confluence | Where a sunward river and a river from the ice meet | South | Its band (the living band's outer margin or the frost country's coast, wherever the ice's river reaches the sunward one) |
+| The Veil | The night side's near margin, past the twilight ring, where the moon first shows | North | Exact latitude, and with it whether it stands on the Longroad's ring (adjacency, below); it stood "at the ice edge" until the ice edge moved sunward of the ring (2026-12-23), and how it reads standing within the ice |
 | The Mere | The night side, near the Mirrormarsh | — | North or south of the Mirrormarsh (three seats lean north) |
 | The Mirrormarsh | The night side's far point, under the moon (fixed) | Equator | — |
 | The Undervault | Under the night side | — | Whether its warmth is the same warm ground that feeds the springs (§Hydrology rule) |
@@ -83,7 +83,7 @@ water) is retired: on a globe, a region's hour is where it stands relative to th
 (§Time). Placement guide, a draft and not a rule: **daylight cards** (the outward,
 worldly ones) near the sun, **night cards** around the moon, and **threshold cards** on
 the twilight ring. Where the bands above place a region, they win (2026-11-23): the
-Priestess's Veil stands at the ice edge rather than round the moon, and Death's
+Priestess's Veil stands at the night side's near margin rather than round the moon, and Death's
 Stillmarsh and the Hanged Man's Gallowwood moved sunward off the twilight ring. The Fool
 starts at the south pole, where the held sky keeps the sun on the horizon (a dawn that
 holds while the world is held at its equinox, §Time), and every way off the Cliff is
@@ -128,40 +128,95 @@ Gallowwood's descent into the Undervault, which lies under the night side; and w
 the Veil stands on the Longroad's ring. They stand until the prototype proves or breaks
 them, and no new border is added meanwhile.
 
+**Strained by the frost country (2026-12-23), TBD:** every region that needs growing
+ground takes its seat inside the living band as it now lies (§Climate bands), which the
+rules that seat regions must read from the climate model (§Layout, "The land is grown;
+the places are kept"); on the hand-drawn reference map the Bower, the Gallowwood, the
+Stillmarsh and the Confluence stand too far out and come out frozen. The Veil must stand
+past the twilight ring to see the moon, so it now stands within the ice, not at its
+edge.
+
+**Which regions need growing ground, read from canon** (top-level reading, 2026-12-23,
+for the director to confirm; it adds no fact, it sorts what the region sketches, the
+palls and the scripts already say):
+
+| Needs | Regions | Canon that says so |
+|---|---|---|
+| Growing ground or open water while the Sun is bound: a seat in the storm country or the living band | The Noonlands; the Bower; the Gallowwood; the Stillmarsh; the Confluence; the Divide; the Maw; the Prestige | The storm and the held harvest; wheat and orchards, "her garden grows in growing country"; "a living wood near the cold ... not an ice field"; candle-flat wetlands and ferry lanterns; a flooded delta where two rivers run; ferrymen on the canyon's water (MQ06); real beasts, herds and a lion (§Living land, MQ08); "warm, gaslit" |
+| Frost or ice already written, or nothing that the cold breaks: the frost country, the ring or the night side | The Veil; the Mere; the Mirrormarsh; the Undervault (warm within); the Dim; the Spire; the Axis; the Hollows | Ice fog; a frozen lake; mirror-ice; "a warm room under the cold"; "frost that has never once melted" (MQ09); a ruin under storm overcast; white stone at the pole; graveyards whose snow variants are already scripted (MQ20) |
+| Canon is silent: towns of stone that could stand in either | The Bastion; the Chantry; the Assize; the Wheelhouse; the Longroad's ring | Seated in the living band until ruled otherwise, because harvests "have come in all along everywhere" (§Living land) and three of them are early regions |
+
+Two things this reading could not settle, both now ruled. **The Hollows** start under
+frost (director ruling, 2026-12-23: they "can start under frost if it works with the
+canon", and it does; §Regions, the Hollows). **The Cliff** is ruled (director, 2026-12-23): it stands a little outside
+the climate, as a frosted meadow (§Regions, the Cliff).
+
+**No thaw gate.** A region in the frost or under the ice is reached before the Sun's
+release as well as after it: the climate never takes a route away (§The world
+underneath), and the main quests stand in any order. What the thaw changes is how such
+a region looks and how the way to it reads (over sea ice before, by open water after,
+which belongs with boats, §Travel on the globe), and its scenes carry the variants.
+
 ### Climate bands (the held sky and after the Sun)
 
 While the Sun is bound the world keeps one face to the sun (§Time), and three hundred
 years of one noon and one night have laid the land out in bands by distance from the sun
 (director ruling, 2026-11-23). This section owns the bands and how they look; it states
-no temperature. The climate simulation is checked against it and never decides canon
-(§The world underneath).
+no temperature. The climate simulation never decides canon by itself (§The world
+underneath): it is checked against this section, and where it has changed the section a
+director ruling did it. One has (2026-12-23, on the joined climate model): the star is
+set where the turning world is as warm as the Earth, and the held world is taken as that
+star makes it, so the living band ends short of the twilight ring and the outer day side
+lies in frost ([`technical.md`](technical.md) §Architecture, the weather hand-over, holds
+the figures).
 
 - **Sunward:** the country nearest the sun, under a noon that never ends. Beneath the
   held sun the air rises hardest and draws the wet air in from all round, so sunward is
-  the hottest country in the world and the wettest: scalding, rain-lashed and steaming
-  under a storm that has stood over it since the Stall, its fields drowned and scoured
-  (director ruling, 2026-11-26, following the globe prototype; it reverses "baked,
-  bleached and dry" of 2026-11-23). The rain eases with distance from the sun. The
+  the wettest country in the world: rain-lashed and steaming under a storm that has
+  stood over it since the Stall, its fields drowned and scoured (director ruling,
+  2026-11-26, following the globe prototype; it reverses "baked, bleached and dry" of
+  2026-11-23). By the sky alone it is warm and no more: the storm's cloud never breaks,
+  and the ground under it never sees the sun it stands beneath (director ruling,
+  2026-12-23, from the climate model; it amends "the hottest country in the world" of
+  2026-11-26). The scalding heat of the Noonlands' storm ring is their office's hold,
+  not the sky's, and reaches no further than that hold (§Regions, the Noonlands: the
+  heat is the office's to govern). The very centre of the Noonlands is the one exception
+  to the climate, by its held office, and once the office is broken the climate resumes
+  there (director ruling, 2026-12-23). The rain eases with distance from the sun. The
   Noonlands' golden heart is the one held gold in it, kept clear and dry in the storm's
   middle by its office (§Regions).
-- **The living band:** the day side's lower-sun country, out to about the twilight ring,
-  where things grow and people farm: wetter nearest the sunward storm, drier towards the
-  twilight ring. The Bower stands here.
-- **The ice edge:** just past the twilight ring on the night side, where the living band
-  gives out to frost and the ice begins. The Veil stands here.
-- **The night side:** under ice, deepest at the far point beneath the moon. Standing water
+- **The living band:** the day side's country beyond the storm, out to about two-thirds
+  of the way to the twilight ring, where things grow and people farm: wetter nearest the
+  sunward storm, drier and cooler outward. Its inner part, clear of the storm's cloud
+  with the sun still high, is the warmest open country in the world. The Bower stands
+  here.
+- **The frost country:** the outer day side, from the living band's end to the twilight
+  ring: a low sun, long shadows, frozen ground and lying snow, where little grows
+  (2026-12-23). Its coasts are pack ice and its inland is snow. Who lives there, and
+  how, is **TBD**.
+- **The ice edge:** where the open sea gives out to ice and the land's snow stops
+  melting: inside the day side, a little beyond where the farms end, about
+  three-quarters of the way from the sun to the twilight ring (2026-12-23; it stood
+  "just past the twilight ring on the night side" before).
+- **The night side:** the twilight ring and everything past it,
+  under ice, deepest at the far point beneath the moon. Standing water
   lies frozen, but springs from warm ground keep a little open (§Hydrology rule): the
   Mere's pool, the Mirrormarsh's steaming springs.
 
 **After the Sun.** An unbinding lets its office's act go at once; the land answers the
 changed sky over days, not at the release. Once the world turns, the extremes ease: the
-sunward country cools, and its storm, after building for a few days, breaks up and
-moves on, its rain settling into a belt that runs round the world's middle; and the night side thaws, the Mere's ice
+Noonlands' held heat goes with the office, and the sunward country cools for some weeks
+as its storm, after building for a few days, breaks up and moves on, its rain settling
+into a belt that runs round the world's middle. With the cloud gone and the sun crossing
+its sky each day it then warms again, over seasons and years, into an ordinary hot
+country of the world's middle (2026-12-23, from the climate model). The frost country
+thaws, and the night side after it, slowly: the sea ice begins to go out within weeks
+and takes years, the Mere's ice
 going out and the Mirrormarsh's mirror-ice opening into marsh. The thaw is the Sun's
 turning, not the Moon's release: the Moon clears the lie, never the ice. The poles and the
-high latitudes round them, which the held sky kept in low light, grow colder, and once
-Death turns the year their winters bring snow (the Hollows' terraces under it, the
-Axis's wreath untouched). These are climate events (§The world underneath), so they fire
+high latitudes round them, which the held sky kept in low light and hard frost, grow
+colder still and take real snow, and once Death turns the year their winters bring it
+deep (the Hollows' terraces under it, the Axis's wreath untouched). These are climate events (§The world underneath), so they fire
 in any order; when each lands is the model's, and **TBD** at the globe prototype.
 
 Names for the hot and cold extremes as places (*the Glare* and *the Rime*, or *the
@@ -169,11 +224,12 @@ scorch* and *rime*) are **TBD**; *the Glare* fits a storm country less well than
 a dry one. Until one is ruled, write plain words.
 
 Card defence: the Sun reversed is excess, burnout and delay, a joy too bright to end. A
-noon that cannot end gives the land more warmth than it can hold, and the heat has one
-way out, upward, as a storm that cannot pass: under a turning sun a hot country's rain
-comes in the afternoon and clears by evening, and held, it never clears. The Sun's
-reversed burden is still *scorch* ([`arcana.md`](arcana.md) §XIX): the storm country is
-scorching, only not dry. Upright, the Sun is warmth and vitality, and once it turns, its
+noon that cannot end pours the world's whole warmth on one country and leaves the rest
+in frost, and there the warmth has one way out, upward, as a storm that cannot pass:
+under a turning sun a hot country's rain comes in the afternoon and clears by evening,
+and held, it never clears, so the country under the sun never sees it. The Sun's
+reversed burden is still *scorch* ([`arcana.md`](arcana.md) §XIX): the Noonlands' ring
+scalds by the office's hold, where the sky alone would leave it only warm and drowned. Upright, the Sun is warmth and vitality, and once it turns, its
 warmth comes and goes and its rain becomes the rain things grow in.
 
 ### Living land (beasts, plants and harvests through the Stall)
@@ -224,6 +280,14 @@ docs; what the Fool may take up among it, and where "almost anything" stops, is
   mills. There is no electricity. **Progress resumes as completion:** once an office is
   unbound, people can finish what the Stall left half-done; nothing arrives that the
   period did not have.
+- **Light after dark** (director ruling, 2026-12-22). Moonlight is only what the moon
+  gives (§Time, The moon), and a night under the far moon is truly dark. People bring
+  their own light: torches at doors and along the road, braziers and fires in yards,
+  lanterns on posts, candle and hearth light in windows. A settlement at night is a
+  cluster of warm lights seen from far off. Fires are lit as the day ends where they
+  stand and put out as it begins, so on the night side they have burned since the
+  Stall, and on the day side only the hearths burn. The Fool's own light away from
+  them is the Bindle's lantern ([`combat.md`](combat.md) §Unfoldings).
 - **Knowledge of the period.** Medicine, mathematics, astronomy and clocks as the period
   knew them belong to the Spread, and so do its scholars. People keep the clock by bells
   and clocks (§Time).
@@ -278,13 +342,26 @@ the world underneath). The currents carry swimmers, floats and boats
 Greybox passes check this rule the way they check walkability; MQ14's delta drain must
 read as *correct plumbing finally finishing*.
 
+**How much water a river carries follows the weather** (director ruling, 2026-12-22;
+§The world underneath). Where a river runs is computed from the land when the world is grown; how full it runs is
+the rain and the melt upstream, so rivers rise after rain, flood with a thaw and run
+low in a dry spell. Under the held sun the night side's snow never melts: it packs to
+ice, and the ice creeps slowly back towards the ice edge and the sea, where its
+meltwater feeds the rivers of the twilight country. A high or low river changes how a
+crossing looks and feels and never closes a route a quest needs (§The world
+underneath). Water an office holds is outside all this until its unbinding (the
+Confluence's pour, [`arcana.md`](arcana.md) §XIV). Which rivers are the great ones,
+how high each may run, and whether the sea itself stands higher once the ice goes out
+are **TBD** at the weather prototype.
+
 **The sea moves too** (director ruling, 2026-11-26). The sea has currents, by physics,
 and they shape the climate as the air does: they carry heat, and cold water rising along
 a coast brings fog and a cool shore. While the Sun is held the world does not spin, so
 the sea has no great circling currents. The wind drives the surface water in towards
-the standing storm, where it sinks, and cold water wells up beneath the sun, so the
-sunward sea runs a little cooler and the storm a little weaker, though still the
-hottest and wettest place. The sea carries some heat towards the night, far less than
+the standing storm, where it sinks: with no spin there is nothing to turn the water
+aside, and no cold water rises beneath the sun (2026-12-23, from the climate model; the
+earlier currents prototype had it welling up there). The open sea is one warm pool round
+the sunward country, and beyond the ice edge it lies under ice. The sea carries some heat towards the night, far less than
 the air does, and the night side stays under ice (currents prototype,
 `docs/reviews/2026-11-20-canon-council/concepts/currents-report.md`; the overturning's
 strength is **TBD**). Once the Sun
@@ -401,7 +478,16 @@ settled with the region's quest. Every tableau's extent is **TBD** at its greybo
 - **The Cliff (0):** A high meadow plateau at the world's broken edge, floating over
   the south pole, scattered with the campsites of Fools long gone. While the world is
   held at its equinox the pole lies on the twilight ring, so the Cliff's sun sits on its
-  horizon: a dawn that holds (§Time). Tutorial
+  horizon: a dawn that holds (§Time). **A frosted meadow** (director ruling,
+  2026-12-23): the Cliff stands a little outside the climate. At the pole, on the
+  twilight ring, the Spread's climate gives frozen ground under snow (§Climate bands);
+  the Cliff, floating outside the Spread and gathered by no Shuffle, keeps a living
+  meadow at its held dawn instead, cold and green, with frost on the grass and in the
+  shade that the low sun never quite lifts. It is milder than the country below it, not
+  warm, and no office keeps it so. It is a standing exception on the weather
+  ([`technical.md`](technical.md) §Architecture, office holds on the weather), with no
+  release to end it; whether it ever thaws (once the Sun turns, once Death's year
+  brings its summer) is **TBD**. Tutorial
   space: an **island in a sea of cloud** —
   sealed from the Spread by sheer drop on every side, the drop lost in a bright cloud
   deck drifting below the lip; the sanctioned exit is the leap of faith.
@@ -426,7 +512,7 @@ settled with the region's quest. Every tableau's extent is **TBD** at its greybo
   nations. Warm, gaslit, uncanny. Intended first region. *Tableau:* the show and its
   seated audience.
 - **The Veil (II):** A cloister-library between two colossal pillars at the night
-  side's ice edge, in perpetual mist: cold ice fog that the office lights silver (its
+  side's near margin, within the ice, in perpetual mist: cold ice fog that the office lights silver (its
   pall, §Time). That silver is the Priestess's own light, kept from the sky; the true
   moon, red, hangs low beyond the pillars. Silent order of archivist nuns, plus a small
   lay staff of under-librarians (addressed as Brother or Sister by cloister courtesy,
@@ -534,9 +620,10 @@ settled with the region's quest. Every tableau's extent is **TBD** at its greybo
   steam goes on rising off the springs once the fog's lie and its pall lift.
 - **The Noonlands (XIX):** A held golden festival heart in a ring of storm, under a sun
   fixed at noon for 300 years. Directly beneath the held sun the air rises hardest, so
-  the Noonlands are the hottest and the wettest country in the world (§Climate bands;
+  the Noonlands are the wettest country in the world (§Climate bands;
   director ruling, 2026-11-26, from the globe prototype's
-  `docs/reviews/2026-11-20-canon-council/concepts/climate-v2-report.md`): a storm has
+  `docs/reviews/2026-11-20-canon-council/concepts/climate-v2-report.md`), and by their
+  office's hold the hottest (**The heat**, below): a storm has
   stood over them since the Stall, scalding rain on scalding ground, three hundred years
   of it drowning the fields and scouring them to steaming mud. The storm runs off as the
   warm sunward river (§Hydrology rule), and until the Tower falls it never thunders (§The
@@ -546,7 +633,14 @@ settled with the region's quest. Every tableau's extent is **TBD** at its greybo
   round them; the dry ground and the clear sky end where the tableau ends, no wider. This
   is the office's doing, not physics: a held world has no rotating storm and so no eye,
   and the climate model shows none. **The heat** is the office's to govern too (same
-  ruling). Inside the eye the held festival is warm and livable. The storm ring between
+  ruling), and since 2026-12-23 it is wholly the office's: the sky alone would leave the
+  storm country warm under its cloud (§Climate bands), so the ring's scald is the Sun's
+  hold and the climate model does not show it. The heart and its ring are the very
+  centre of the sunward country and the one exception to the climate, by the held
+  office; once the office is broken the climate resumes there (director ruling,
+  2026-12-23). The exception is small beside the climate's own grain, so the model runs
+  without it and the weather is overridden locally where the hold reaches
+  ([`technical.md`](technical.md) §Architecture, office holds on the weather). Inside the eye the held festival is warm and livable. The storm ring between
   the eye and the ring's outer edge is too hot for anyone to live in, and no one does;
   physics agrees, since saturated air that hot is beyond survival. The roads in cross it,
   and the Fool can: it does no damage and has no meter, only the body's answer to heat
@@ -577,12 +671,24 @@ settled with the region's quest. Every tableau's extent is **TBD** at its greybo
   pony is an office creature; whether it changes when Aurel returns to his own age is
   **TBD** (MQ19; [`characters.md`](characters.md) §Office creatures).
 - **The Hollows (XX):** Terraced graveyards ringing the Axis approach, tended and
-  waiting; the road to the Axis runs through them. Open land from the start: before
+  waiting; the road to the Axis runs through them. **Under frost from the start**
+  (director ruling, 2026-12-23): round the pole, in the frost country's low light, the
+  terraces lie under hard frost and a thin dry snow while the Sun is bound: rime on the
+  verges and the stones, the grass short and unmoving under it, the tenders' work
+  sweeping and setting true more than watering. Once the world turns the high latitudes
+  grow colder and take real snow, and Death's year brings it deep in their winters and
+  lifts it in their summers (§Climate bands, After the Sun), so the terraces' first snow
+  is older than Death's year and their first green summer is not. The bloom at MQ20 comes
+  up through whatever lies there. Open land from the start: before
   Death the terraces are tended but empty of gathered souls, their living tenders at
   work (Yew Halloway among them), and the Herald waits — MQ20 cannot begin until Death
   is unbound (§Hard and soft gates). After MQ13 it fills with the newly-able-to-die and
-  the long-overdue; after MQ20 it empties, blooming. *Tableau:* **TBD** (MQ20; whether
-  the trimmed terrace grass is held).
+  the long-overdue; after MQ20 it empties, blooming. *Tableau:* the trimmed terrace
+  grass, once there is anything to hold (director ruling, 2026-12-23): while the frost
+  lies, the grass stays trimmed because nothing grows; after the thaw it stays trimmed
+  for as long as Judgement is bound, as a thing of the office's act; its release needs no
+  scene of the grass growing, because the bloom follows at once. The rest of the tableau
+  is **TBD** (MQ20).
 - **The Axis (XXI):** The still center. A wreath-shaped amphitheater of white stone; a
   single figure dancing, and has been since the last Shuffle, three hundred years past the
   hour they should have been relieved ([`narrative.md`](narrative.md) §The Twist). Always
@@ -658,7 +764,9 @@ depends on keeping them separate: the clock, and the sky.
   lasts **twenty-four real minutes** of play — one game minute per real second, one game
   hour per real minute (what stops or stretches it is [`technical.md`](technical.md)
   §Time). The clock keeps the Noonlands' hour: clock noon is noon beneath the sun and,
-  at the same instant, midnight at the Mirrormarsh. A rest at a Waystation sleeps to the
+  at the same instant, midnight at the Mirrormarsh. The first step falls at clock noon
+  (director ruling, 2026-12-22): the world is suspended, so the hour it starts on changes
+  nothing. A rest at a Waystation sleeps to the
   next morning, noon or midnight by this clock, as the Fool chooses
   ([`progression.md`](progression.md) §Waystations). The day count is what the
   Almanack's Days Lived page, a Calling's wages, and every "per day" rule in the design
@@ -771,6 +879,18 @@ depends on keeping them separate: the clock, and the sky.
   | The Assize | Perpetual grey | `WS_JUSTICE_UNBOUND` |
   | The Bower | Golden haze (warm, barely darkening) | `WS_EMPRESS_UNBOUND` |
 
+- **The sun.** The sun is a small amber star, cooler and much nearer than a sun like
+  ours (director ruling, 2026-12-22). The sky's open points are answered from the
+  physics, and a year of twenty-eight days at this world's warmth leaves only that kind
+  of star: about a third of our sun's mass, a little over 3,400 K, with the world about an eighth
+  as far from it as the Earth is from its sun. In the sky it is about **1.45°** wide,
+  nearly three times the width of our sun, and its light is the warm white of lamplight,
+  reddening as it sinks. Day at a place begins when the sun's upper edge clears the
+  horizon, twilight lasts until the sun is 18° down, and night lies beyond; the figures
+  are [`technical.md`](technical.md)'s (§Time, the sky port). The twilight ring is
+  therefore just inside the day: there the sun sits on the horizon with most of its disc
+  showing, lifted a little by the air. How the amber light sits in each region's palette is **TBD**
+  ([`art-audio.md`](art-audio.md)).
 - **The moon.** There is one moon, and it is near. While bound it hangs above the
   Mirrormarsh and turns with the world, so every sky that sees it keeps it in one place,
   whether or not the Sun is unbound. The moon is red whenever it lies inside the world's
@@ -787,17 +907,38 @@ depends on keeping them separate: the clock, and the sky.
     brightens to full, and from then on rises and sets and keeps its own phases. It goes
     red again only when it passes through the world's shadow, at a lunar eclipse.
 
-  The moon's distance and size, its month, its orbit's tilt and how long the red hour
-  lasts are **TBD** at the globe prototype.
+  The moon follows the physics (director ruling, 2026-12-22), and gravity with the
+  lines above leaves one moon. Bound, it hangs **6.48 world radii** out, a little
+  over three of the world's own widths away: the one distance at which a moon keeps pace
+  with a world turning once a day, and near enough that no season carries it out of the
+  shadow: at the solstices just over half of it still lies inside. It is a little
+  under three tenths of the world across (0.29 of its radius), the least that lets its
+  first eclipse put the sun out over the Noonlands' heart (Eclipses, below), so overhead
+  at the Mirrormarsh it is about 6° wide, some twelve times the width of a moon like
+  ours. The red hour lasts about an hour: forty-five minutes wholly red, eighty-six from
+  first touch to last. Let go, it cannot circle at that distance in more than a day, so
+  its orbit is a long one that swings: the place it hung is its nearest point, it goes
+  out to about 18 radii and comes back every **two and a half days**, in the plane of the
+  world's own turning. It is large when near and small when far (about a third of
+  its near width), and its light and its tide swell and fall with it.
+  The sun's pull turns that orbit slowly, over years. Card defence: the Moon is
+  illusion and fluctuation, the light that will not hold one shape. The figures are
+  [`technical.md`](technical.md)'s (§Time, the sky port).
 - **Eclipses.** Each of the two lights eclipses the other's region while the other is
   still bound. Moon unbound first: during its cycle the moon crosses the frozen sun and
-  eclipses it over the Noonlands, in some cycles and not others (its orbit decides;
-  which cycles: **TBD** with the orbit). Sun unbound first: once a day, at the
+  eclipses it over the Noonlands, in some cycles and not others, as the sun's pull
+  slowly turns its orbit. With the year still held: the first crossing comes a day and a
+  quarter after the release and is total at the Noonlands' heart for about five minutes
+  of the clock; the next three are partial, each slighter than the last; then none for
+  some 127 days, when a run of a dozen cycles begins, half of them total. Runs return
+  every 130 to 150 days. With the year turning the sky query decides the same way. Sun unbound first: once a day, at the
   Mirrormarsh's noon (clock midnight), the turning sun passes behind the bound moon, an
   eclipse over the Mirrormarsh, total while the year is held at its equinox. Once Death
-  turns the year, the sun's path drifts with the season; whether the daily eclipse then
-  thins to a partial one towards the solstices or comes only in eclipse seasons is
-  **TBD** (it waits on the moon's distance and size). Both unbound: eclipses come only
+  turns the year, the sun's path drifts with the season and the daily eclipse comes to
+  the Mirrormarsh only round the equinoxes: about three days of total eclipse and one
+  partial at each. For the rest of the year the moon's shadow still falls each day on
+  the Mirrormarsh's meridian, north or south of the marsh, as far as about 56° of
+  latitude at the solstices. Both unbound: eclipses come only
   now and then. An eclipse is local: only the places under the moon's shadow see the sun
   go out.
 - **Stars.** Before `WS_STAR_UNBOUND` the sky is starless but for two lights that belong
@@ -813,17 +954,17 @@ depends on keeping them separate: the clock, and the sky.
     the Mirrormarsh, so its pull never moves and raises no tide. A small sun tide comes
     and goes twice a clock day.
   - *The Moon let go first, the Sun still held:* the moon circles a still world and
-    drags its tide round with it: **slow tides**, high water every few days (every four
-    with the globe prototype's eight-day month), creeping in over two.
-  - *Both let go:* the moon's tide comes twice in a little over a clock day, and with
-    the sun's it makes spring tides at new and full moon and neap tides between, a few
-    days apart.
+    drags its tide round with it: **slow tides**, a close pair of high waters once in
+    each lap of two and a half days, as the moon swings near, and little while it is
+    far (its pull is about twenty times stronger at its nearest than at its farthest).
+  - *Both let go:* the moon's tide comes twice in a little over a clock day, strongest
+    on the days the moon is near, and with the sun's it makes spring tides at new and
+    full moon and neap tides between.
 
   The water rises and falls a little on every shore. At the **tide sites**, chosen
   shores where the rise and fall is authored, it goes high and low. No tide shows under
   sea ice. Which shores are tide sites, how many, and how high the water goes are
-  **TBD** at the water prototype; the moon's month is TBD with the moon's numbers
-  (above). Every tide level leaves a way out of the water on every shore, and no quest
+  **TBD** at the water prototype. Every tide level leaves a way out of the water on every shore, and no quest
   needs a particular tide.
 - **The sky query.** One query answers every question about the time of day, and it is
   the only gate for one (director ruling, 2026-11-23): at this place, at this instant on
@@ -895,15 +1036,27 @@ the day).
   place looks and how a route feels; it never removes access a quest needs. Heat and
   cold never harm the Fool and there is no meter: extremes change how a route reads and
   how people treat the Fool ([`combat.md`](combat.md) §Weather and the body).
-- **Weather** is drawn from seeded tables per region, season and sky state, so what the
-  Almanack forecasts is what comes; thunderstorms join only after `WS_TOWER_UNBOUND`.
+- **The world is a small copy of a real one** (director ruling, 2026-12-22: weather,
+  climate and wind "should be somewhat of a microcosm of what happens in real life.
+  Like for example the water cycle"). Water goes round as it does on a real world: the
+  sun lifts it from the sea and the wet ground, the wind carries it, it gathers as
+  cloud, falls as rain or snow, soaks the ground, lies as snow and ice, and runs back
+  down the rivers to the sea (§Hydrology rule). None of it is made or lost on the way.
+  Cloud shades the day and keeps the night mild; a wet spell upstream is a high river
+  downstream a day later; a dry one is a low river.
+- **Weather** comes out of that model: the rain that falls is the water the wind
+  brought (the same ruling; it replaces the seeded tables of 2026-11-23). The deal's
+  seed only shapes it, deciding where storms gather and how they wander. Nothing the
+  Fool does changes the weather, so the Almanack's forecast is the same model run
+  ahead, and what it forecasts is what comes. Thunder joins only after
+  `WS_TOWER_UNBOUND`: the rain is the world's, the lightning is the Tower's to hold.
   Weather blows in bound regions as it does anywhere, because an office holds only its
   tableau (§What the Stall holds). Before the Sun turns, a region's weather **stands**:
   steady winds and its own local weather, set by where it lies under the held sun, with
   cloud, rain and snow moving in them but no fronts travelling from region to region.
   Once the Sun turns, weather travels.
 - **Runtime.** The sky is computed, not simulated; the climate is simulated, live: an
-  analytic sky, a live climate model, threshold-fired events, seeded weather, tides at
+  analytic sky, a live climate model whose weather is its own, threshold-fired events, tides at
   the tide sites, and golden test vectors that pin the numbers
   ([`technical.md`](technical.md) §The sky and the world underneath). The climate model
   is checked against this doc and never decides canon. Where it disagrees with this
