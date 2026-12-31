@@ -91,6 +91,39 @@ entry covers Pip as a character.
 - **Protection rule:** Pip cannot be harmed permanently, and the game never threatens him
   for drama. The single exception is the illusion beat in MQ18, which is owned and scoped
   entirely by that quest — no other quest may borrow this beat or imply real harm to Pip.
+- **At ease.** With no fight on and no command given, Pip is a dog being a dog: he chases
+  his tail, scratches an ear, sits, lies down, barks at things. His barking is sound only,
+  never subtitled or translated (**Never speaks**, above), and it is not one of the bark
+  layers of [`npc-system.md`](npc-system.md).
+- **At rest** (director's list, 2026-12-23). The small things a dog does when nothing is
+  asked of him, all of them Pip's:
+  - He sits, and he pants sitting. He pants standing still as well. **TBD:** whether the
+    panting follows a run and warm country, or comes and goes on its own.
+  - He lies down two ways. From a sit, he walks his front feet out and lowers himself. From
+    a walk, he turns a circle on the spot and settles.
+  - He scratches his own belly with a hind foot.
+  - He licks himself clean, as dogs do, with no modesty about where. Played plainly, never
+    as a joke at his expense.
+  - He gets up again from a sit and from lying down. (Implied by the list, not on it.)
+- **Never far.** Now and then Pip sees something and goes after it. He never goes far:
+  never out of the Fool's sight in open country, never more than two corners away in a
+  city or town, and he comes back. **TBD:** how this is kept visibly apart from the point
+  he gives on a Seek (`combat.md` §Pip), so that an idle moment never reads as a hint.
+- **Petted.** When Pip is close, the Fool can touch him: scratch his ears, pat him, stroke
+  him, almost anywhere — head, back, rump. **TBD:** how the player picks the spot (lean:
+  by where the Fool stands beside him, no menu).
+- **Asks for more.** Sometimes Pip likes it and wants more: he rolls over, and the Fool
+  can scratch his belly. His demeanor never changes with the plot (**Utterly unbothered**,
+  above), so this is the same dog in every act and every world state.
+- **Nothing is earned.** Petting Pip and playing with him give no reward and fill no
+  meter. It is one more thing the Fool can do in the world, and that is the whole of it.
+- **Fetch, for play.** The Fool can pick a stick up off the ground and throw it, and Pip
+  brings it back: the Fetch of the command wheel (`combat.md` §Pip), played as a game. A
+  ball does the same if balls come into the game. **TBD:** whether the Bindle carries a
+  ball of the Fool's own for this.
+- **Clips:** Pip's side of all of the above, **At rest** included, waits for the Pip
+  manifest, and the Fool's side (the petting, the belly scratch, the throw) for an addition to
+  `3d-models-inwork/fool-animation-manifest.md`. Both **TBD**.
 
 ## The Querent
 

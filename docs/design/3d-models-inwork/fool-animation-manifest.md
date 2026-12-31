@@ -255,4 +255,11 @@ scenework it doesn't own).*
   not covered by this document, nor are the ones `combat.md` §Traversal now adds for him:
   his weather reactions (pressing against the Fool's leg with a paw up in the cold;
   panting and seeking shade in the heat), riding the float, paddling beside a swimming
-  Fool, and helping calm a wild horse.
+  Fool, and helping calm a wild horse. `characters.md` §Pip now adds his at-ease set
+  (tail chase, ear scratch, sit, lie down, bark, the short chase and return), his answers
+  to being petted (by spot: head, back, rump; the roll-over and belly scratch), and play
+  fetch.
+- **The Fool's side of petting and play** (`characters.md` §Pip — Petted, Asks for more,
+  Fetch, for play) is not in this manifest yet: petting Pip at the head, back and rump,
+  the belly scratch, and a throw. The stick pick-up can reuse `PickUp`. These are paired
+  with Pip's clips, so they are best specified together with the Pip manifest.
