@@ -11,5 +11,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Regions/TheCliff.unity
     guid: a1f572829bff707c7a71d5f1ba2deef9
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sandbox/GlobeProto.unity
+    guid: 2111b3a6ab376500b908c44458e40a0c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sandbox/GlobeHamlet.unity
+    guid: 268d4b01d147bae38ba7f16c8e940ae6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

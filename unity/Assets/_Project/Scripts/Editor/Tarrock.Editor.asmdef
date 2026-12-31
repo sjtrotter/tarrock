@@ -11,7 +11,10 @@
         "Unity.InputSystem",
         "Unity.Cinemachine",
         "Unity.RenderPipelines.Universal.Runtime",
-        "Unity.RenderPipelines.Core.Runtime"
+        "Unity.RenderPipelines.Core.Runtime",
+        "Tarrock.Sky",
+        "Tarrock.Weather",
+        "Tarrock.WeatherHolds"
     ],
     "includePlatforms": [
         "Editor"
