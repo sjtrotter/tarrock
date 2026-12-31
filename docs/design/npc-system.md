@@ -3,7 +3,8 @@
 Owns: the system that makes the ambient population feel lively, dialogue-rich, and
 aware — bark layering, named-NPC memory, rumor propagation, how people meet the Fool's
 menace and what deeds they remember, and the people simulation: how ordinary people
-spend their days, age, are born and die, and how many there are.
+spend their days, age, are born and die, how they look alike and differ (likeness),
+and how many there are.
 `characters.md` owns *who* NPCs are (the Fool, Pip, the Arcana, suit-cultures, Courts,
 recurring named NPCs); this document owns *how* the population behaves and talks around
 them. World-state facts, the world-state matrix, `READING_ORDER`, and act thresholds are
@@ -244,7 +245,7 @@ the world-state matrix):
 - **Births.** Pregnancies held since the Stall come to term. New conceptions among
   persons need `WS_EMPRESS_UNBOUND` as well, in either order (the Empress's verb of
   life). Gestation and the birth rate are **TBD**. No birth is shown: the scene cuts
-  before it.
+  before it. A child's looks come from its two parents (§Likeness).
 - **One birth story.** The game tells one woman's story of a birth, warmly: never body
   horror, never a joke at her expense. Her name, her region and the quest that tells it
   are **TBD**.
@@ -259,6 +260,68 @@ the world-state matrix):
   Whether inheritance resumes is **TBD**.
 - The village prototype's deaths are not yet elder-only and off screen; this section
   wins over it.
+
+## Likeness (how people look alike and differ)
+
+People differ, and the differences hold (director ruling, 2026-12-30). Every person has
+a **likeness**: the inherited part of how they look, body and face. Dress, insignia and
+bearing are not part of it; those belong to suit and rank (§Named vs. ambient NPCs,
+Identity read).
+
+- **One shared body.** Every human person is the same model, shaped by their likeness;
+  nobody ambient is modelled by hand. The production rule and the data are
+  [`art-bible.md`](art-bible.md) §Characters and [`technical.md`](technical.md)'s
+  `NPCProfile`.
+- **What a likeness covers.** The body: height and frame, how much fat a person
+  carries and where it sits (belly; in grown women also breast, hip and buttock),
+  how much muscle. The face: cheeks, nose, mouth, ears. The full list of traits, how
+  far each may range, and whether colouring (skin, hair, eyes) is inherited the same
+  way are **TBD** at the character-art direction pass (`art-bible.md` §Characters,
+  Proportions).
+- **Grown bodies only.** A trait that belongs to a grown body shows only on an adult;
+  a child or a youth carries the trait unseen until grown. The age it shows from is
+  **TBD** (the director's modelling rule puts it in the early twenties).
+- **It holds for the whole playthrough.** A person looks the same at every meeting.
+  Ambient people's likenesses are grown from that playthrough's seed, as the land is
+  ([`world.md`](world.md) §Layout), so the same seed gives the same people and another
+  playthrough gives others. Whether and how ageing changes what a likeness shows is
+  §Ambient lives' open question on visible ageing.
+- **It is inherited.** A person carries two copies of every trait, one from each
+  parent, and shows what the two make together. A child takes one copy of each trait
+  from each parent, so kin resemble each other without matching. Which traits blend
+  and which follow a stronger-and-weaker rule, and how far a child may drift from its
+  parents, are **TBD**.
+- **Parents can always be found.** From any person, the likenesses of the parents can
+  be produced: each parent holds one of the person's two copies and one copy of their
+  own. Nobody has been born or has died since the Stall (the life hold), so a
+  parent is either still alive when the journey begins or died before the Stall. A parent produced
+  this way must agree with any kin the person already has (a brother and sister share
+  both parents; a parent met twice is the same person). How far back kin are kept, and
+  how many of the starting population are placed in households of kin, are **TBD**
+  with how a life is planned (§Daily life).
+- **Children born in play** (§Ambient lives, Births) take their likeness from their two
+  parents by the same rule.
+- **Likeness never marks suit or rank.** A suit-culture is read by dress and speech
+  ([`characters.md`](characters.md) §The Minors: suit-cultures), never by the body.
+  Whether a region's people lean toward some traits (a family look to a valley, say)
+  is **TBD**.
+- **Named people have likenesses too** (director ruling, 2026-12-30). A named NPC, and
+  any Arcanum who is human once unbound (the person whose name returns:
+  [`arcana.md`](arcana.md)), is made on the shared body with a likeness like anyone
+  else, so named kin (the Hallows' and the Loaches' four generations) and an ambient
+  person's named relative resemble each other by the same rule. What their owning doc
+  says of their looks is set by hand and holds in every playthrough; whether the rest
+  of a named person's likeness is fixed or grown from the seed is **TBD**.
+- **The otherworldly are authored pieces.** A bound office's form, and any Arcanum or
+  creature that is not human in shape, is a set piece made by hand and has no
+  likeness. Which of them count is their owners' to say
+  ([`arcana.md`](arcana.md), [`characters.md`](characters.md)). Whether the seed
+  varies such a piece's style from one playthrough to the next, so that it too is
+  that playthrough's own, is **TBD** (the director is open to it).
+- **The Fool** is the player's choice ([`characters.md`](characters.md) §The Fool,
+  Appearance). Whether the Fool's bodies are shaped from the same traits is **TBD**
+  there. Office creatures and Pip have no likeness in this sense; they look as
+  `characters.md` says.
 
 ## Population
 
@@ -313,8 +376,8 @@ that could be mistaken for a tooltip has failed, regardless of how "aware" it is
 ## Consistency note
 
 This document owns the **system**: the seven layers, their evaluation order, the
-named/ambient split, rumor propagation, and the shape of the people simulation (daily
-life, ambient lives, population). It owns **no line of
+named/ambient split, rumor propagation, the shape of the people simulation (daily
+life, ambient lives, population), and the rules of likeness. It owns **no line of
 dialogue and no specific pool**. Bark content is authored per-region in each region's
 quest and side-quest docs (as bark-set sections, per `quests/TEMPLATE.md`), and,
 eventually, in a dedicated `barks/` content folder once volume outgrows quest docs.
@@ -332,3 +395,10 @@ Writers adding a bark pool cite this doc's layer number and the `world.md` /
   `art-audio.md`, not this doc.
 - Final per-region pool-size numbers (table above) — tuning targets only until regions
   are greyboxed.
+- Likeness (§Likeness): the trait list and each trait's range; whether colouring is
+  inherited; which traits blend; drift; the age grown-body traits show from; how far
+  back kin are kept and how the starting population is placed in households;
+  regional leanings; how much of a named person's likeness is fixed; whether the seed
+  styles the otherworldly set pieces; and whether one
+  set of movement shapes can serve every body or heavier and slighter bodies need
+  their own (a production question, measured at the character prototype).

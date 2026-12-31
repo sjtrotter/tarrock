@@ -266,6 +266,15 @@ stills, not a cycle. The families, by what the hand is doing:
   wins** — players remember shapes, not polygons.
 - **Modularity (hero assets):** hair, equipment, and accessories are separate
   meshes; one material per logical surface, no orphan material slots.
+- **One shared body (director ruling, 2026-12-30).** Every human character is built on
+  one mesh layout and one skeleton, man or woman, slight or heavy. A person's likeness
+  (`npc-system.md` §Likeness) is a set of named shapes on that mesh plus bone lengths;
+  garments are fitted to the shared body and carry the same shapes, so one garment
+  dresses every build. Named people and the Arcana who are human once unbound use it
+  too; hand-made bodies are for the otherworldly set pieces only (bound-office forms
+  and anything not human in shape).
+  A character prototype is testing this; the shape list, the ranges that hold up in
+  motion and the base mesh are **TBD** until it reports.
 - **Scale:** 1 unit = 1 meter in Blender and Unity alike, transforms applied,
   origin at the base. The player is human-scale at ≈ 1.7 m; world assembly obeys
   the same contract (`art-audio.md` §Current build, rule 3).
